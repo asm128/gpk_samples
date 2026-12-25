@@ -10,8 +10,8 @@
 
  GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
-::gpk::error_t			cleanup		(::gme::SApplication & app)						{ return ::gpk::mainWindowDestroy(app.Framework.RootWindow); }
-::gpk::error_t			setup		(::gme::SApplication & app)						{
+::gpk::err_t			cleanup		(::gme::SApplication & app)						{ rtrn ::gpk::mainWindowDestroy(app.Framework.RootWindow); }
+::gpk::err_t			setup		(::gme::SApplication & app)						{
 	::gpk::SFramework				& framework					= app.Framework;
 	::gpk::SWindow					& mainWindow				= framework.RootWindow;
 	framework.Settings.GUIZoom											= false;
@@ -83,7 +83,7 @@
 
 	//---------------------------
 
-	stacxpr ::gpk::sc_t													ragnaPath	[]								= "\\data_2005\\data\\";
+	stxp ::gpk::sc_t													ragnaPath	[]								= "\\data_2005\\data\\";
 
 	::gpk::sc_t																		temp		[512]							= {};
 	::gpk::SRSWFileContents														& rswData									= app.RSWData;
@@ -122,22 +122,22 @@
 	// Blend normals.
 	for(::gpk::u2_t y = 0; y < app.GNDData.Metrics.Size.y - 1; ++y)
 	for(::gpk::u2_t x = 0; x < app.GNDData.Metrics.Size.x - 1; ++x) {
-		const ::gpk::STileGeometryGND	& tileGeometry0			= tileGeometryView[y][x];
-		const ::gpk::STileGeometryGND	& tileGeometry1			= tileGeometryView[y][x + 1];
-		const ::gpk::STileGeometryGND	& tileGeometry2			= tileGeometryView[y + 1][x];
-		const ::gpk::STileGeometryGND	& tileGeometry3			= tileGeometryView[y + 1][x + 1];
-		const ::gpk::STileMapping		& tileMapping0			= app.GNDModel.TileMapping.View[y + 0][x + 0];
-		const ::gpk::STileMapping		& tileMapping1			= app.GNDModel.TileMapping.View[y + 0][x + 1];
-		const ::gpk::STileMapping		& tileMapping2			= app.GNDModel.TileMapping.View[y + 1][x + 0];
-		const ::gpk::STileMapping		& tileMapping3			= app.GNDModel.TileMapping.View[y + 1][x + 1];
-		const ::gpk::b8_t						processTile0			= (tileGeometry0.SkinMapping.SkinIndexTop != -1);// && (app.GNDData.lstTileTextureData[tileGeometry0.SkinMapping.SkinIndexTop].TextureIndex != -1);
-		const ::gpk::b8_t						processTile1			= (tileGeometry1.SkinMapping.SkinIndexTop != -1) && tileGeometry0.SkinMapping.SkinIndexFront == -1;// && (app.GNDData.lstTileTextureData[tileGeometry1.SkinMapping.SkinIndexTop].TextureIndex != -1);
-		const ::gpk::b8_t						processTile2			= (tileGeometry2.SkinMapping.SkinIndexTop != -1) && tileGeometry0.SkinMapping.SkinIndexRight == -1;// && (app.GNDData.lstTileTextureData[tileGeometry2.SkinMapping.SkinIndexTop].TextureIndex != -1);
-		const ::gpk::b8_t						processTile3			= (tileGeometry3.SkinMapping.SkinIndexTop != -1) && (tileGeometry0.SkinMapping.SkinIndexFront == -1 && tileGeometry0.SkinMapping.SkinIndexRight == -1);// && (app.GNDData.lstTileTextureData[tileGeometry3.SkinMapping.SkinIndexTop].TextureIndex != -1);
-		const ::gpk::s2_t					texIndex0				= processTile0 ? app.GNDData.lstTileTextureData[tileGeometry0.SkinMapping.SkinIndexTop].TextureIndex : -1;
-		const ::gpk::s2_t					texIndex1				= processTile1 ? app.GNDData.lstTileTextureData[tileGeometry1.SkinMapping.SkinIndexTop].TextureIndex : -1;
-		const ::gpk::s2_t					texIndex2				= processTile2 ? app.GNDData.lstTileTextureData[tileGeometry2.SkinMapping.SkinIndexTop].TextureIndex : -1;
-		const ::gpk::s2_t					texIndex3				= processTile3 ? app.GNDData.lstTileTextureData[tileGeometry3.SkinMapping.SkinIndexTop].TextureIndex : -1;
+		cnst ::gpk::STileGeometryGND	& tileGeometry0			= tileGeometryView[y][x];
+		cnst ::gpk::STileGeometryGND	& tileGeometry1			= tileGeometryView[y][x + 1];
+		cnst ::gpk::STileGeometryGND	& tileGeometry2			= tileGeometryView[y + 1][x];
+		cnst ::gpk::STileGeometryGND	& tileGeometry3			= tileGeometryView[y + 1][x + 1];
+		cnst ::gpk::STileMapping		& tileMapping0			= app.GNDModel.TileMapping.View[y + 0][x + 0];
+		cnst ::gpk::STileMapping		& tileMapping1			= app.GNDModel.TileMapping.View[y + 0][x + 1];
+		cnst ::gpk::STileMapping		& tileMapping2			= app.GNDModel.TileMapping.View[y + 1][x + 0];
+		cnst ::gpk::STileMapping		& tileMapping3			= app.GNDModel.TileMapping.View[y + 1][x + 1];
+		cnst ::gpk::b8_t						processTile0			= (tileGeometry0.SkinMapping.SkinIndexTop != -1);// && (app.GNDData.lstTileTextureData[tileGeometry0.SkinMapping.SkinIndexTop].TextureIndex != -1);
+		cnst ::gpk::b8_t						processTile1			= (tileGeometry1.SkinMapping.SkinIndexTop != -1) && tileGeometry0.SkinMapping.SkinIndexFront == -1;// && (app.GNDData.lstTileTextureData[tileGeometry1.SkinMapping.SkinIndexTop].TextureIndex != -1);
+		cnst ::gpk::b8_t						processTile2			= (tileGeometry2.SkinMapping.SkinIndexTop != -1) && tileGeometry0.SkinMapping.SkinIndexRight == -1;// && (app.GNDData.lstTileTextureData[tileGeometry2.SkinMapping.SkinIndexTop].TextureIndex != -1);
+		cnst ::gpk::b8_t						processTile3			= (tileGeometry3.SkinMapping.SkinIndexTop != -1) && (tileGeometry0.SkinMapping.SkinIndexFront == -1 && tileGeometry0.SkinMapping.SkinIndexRight == -1);// && (app.GNDData.lstTileTextureData[tileGeometry3.SkinMapping.SkinIndexTop].TextureIndex != -1);
+		cnst ::gpk::s2_t					texIndex0				= processTile0 ? app.GNDData.lstTileTextureData[tileGeometry0.SkinMapping.SkinIndexTop].TextureIndex : -1;
+		cnst ::gpk::s2_t					texIndex1				= processTile1 ? app.GNDData.lstTileTextureData[tileGeometry1.SkinMapping.SkinIndexTop].TextureIndex : -1;
+		cnst ::gpk::s2_t					texIndex2				= processTile2 ? app.GNDData.lstTileTextureData[tileGeometry2.SkinMapping.SkinIndexTop].TextureIndex : -1;
+		cnst ::gpk::s2_t					texIndex3				= processTile3 ? app.GNDData.lstTileTextureData[tileGeometry3.SkinMapping.SkinIndexTop].TextureIndex : -1;
 		::gpk::n3f2_t					normal					= {};
 		::gpk::u2_t						divisor					= 0;
 		if(processTile0) { ++divisor; ::gpk::SModelNodeGND & gndNode0 = app.GNDModel.Nodes[texIndex0]; normal += gndNode0.Normals[tileMapping0.VerticesTop[3]]; }
@@ -170,7 +170,7 @@
 	minimapTemp.resize(gndData.Metrics.Size);
 
 	::gpk::g8bgra				& minimapView								= minimapTemp.View;
-	const ::gpk::f2_t					heightRange									= heightMinMax.Max - heightMinMax.Min;
+	cnst ::gpk::f2_t					heightRange									= heightMinMax.Max - heightMinMax.Min;
 	for(::gpk::u2_t y = 0, yMax = minimapView.metrics().y; y < yMax; ++y)
 	for(::gpk::u2_t x = 0, xMax = minimapView.metrics().x; x < xMax; ++x) {
 		::gpk::f2_t						fAverageHeight								= 0;
@@ -215,10 +215,10 @@
 	controlTable.Constraints[sliderV->IdGUIControl].DockToControl.Top	= viewport->IdGUIControl;
 	controlTable.Constraints[sliderV->IdGUIControl].DockToControl.Right	= viewport->IdGUIControl;
 	::gpk::sliderSetValue(*sliderV, 0);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::err_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	::gpk::STimer															timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -230,8 +230,8 @@
 
 	::gpk::SGUI					& gui			= *framework.GUI;
 	::gpk::acid					toProcess		= {};
-	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { return one_if(iControl == app.IdExit); }))
-		return 1;
+	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { rtrn one_if(iControl == app.IdExit); }))
+		rtrn 1;
 
 	app.DialogMain.Update();
 
@@ -264,7 +264,7 @@
 	lightDir.Normalize();
 
 	::gpk::SRSWFileContents														& rswData									= app.RSWData;
-	const ::gpk::n3f2_t													halfMapDir									= ::gpk::n3f2_t{app.GNDData.Metrics.Size.x / 2.0f, 0.0f, (app.GNDData.Metrics.Size.y / 2.0f)};
+	cnst ::gpk::n3f2_t													halfMapDir									= ::gpk::n3f2_t{app.GNDData.Metrics.Size.x / 2.0f, 0.0f, (app.GNDData.Metrics.Size.y / 2.0f)};
 	for(::gpk::u2_t iLight = 0; iLight < rswData.RSWLights.size(); ++iLight) {
 		rswData.RSWLights[iLight].Position										-= halfMapDir;
 		rswData.RSWLights[iLight].Position.RotateY(frameInfo.Seconds.LastFrame);
@@ -293,30 +293,30 @@
 	gui.Controls.Text[app.IdFrameRateUpdate].Text							= app.StringFrameRateUpdate;
 	::gpk::controlMetricsInvalidate(gui, app.IdFrameRateUpdate);
 
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t				drawGND
+::gpk::err_t				drawGND
 	( ::gpk::SRenderCache						& renderCache
 	, ::gpk::SSceneTransforms					& transforms
 	, ::gpk::SSceneCamera						& camera
 	, ::gpk::SWindow::TOffscreen				& target
-	, const ::gpk::SModelPivot<::gpk::f2_t>			& modelPivot
-	, const ::gpk::n3f2_t						& lightDir
-	, const ::gpk::SModelGND					& modelGND
-	, const ::gpk::SRSWWorldLight				& directionalLight
-	, const ::gpk::view<const ::gpk::img8bgra>	& textures
-	, const ::gpk::view<const ::gpk::SLightInfoRSW>	& lights
+	, cnst ::gpk::SModelPivot<::gpk::f2_t>			& modelPivot
+	, cnst ::gpk::n3f2_t						& lightDir
+	, cnst ::gpk::SModelGND					& modelGND
+	, cnst ::gpk::SRSWWorldLight				& directionalLight
+	, cnst ::gpk::view<cnst ::gpk::img8bgra>	& textures
+	, cnst ::gpk::view<cnst ::gpk::SLightInfoRSW>	& lights
 	, ::gpk::b8_t											wireframe
 	);
-::gpk::error_t			draw		(::gme::SApplication & app)							{
+::gpk::err_t			draw		(::gme::SApplication & app)							{
 	::gpk::STimer															timer;
 	::gpk::SFramework				& framework									= app.Framework;
 	::gpk::SGUI						& gui										= *framework.GUI;
-	static ::gpk::rtbgra8d32				buffer3D;
+	sttc ::gpk::rtbgra8d32				buffer3D;
 	::gpk::pobj<::gpk::SDialogViewport>									viewport									= {};
 	app.DialogMain.Controls[app.Viewport].as(viewport);
-	const ::gpk::n2<::gpk::u2_t>											& offscreenMetrics							= gui.Controls.Placement[viewport->IdClient].Area.Size.Cast<::gpk::u2_t>();
+	cnst ::gpk::n2<::gpk::u2_t>											& offscreenMetrics							= gui.Controls.Placement[viewport->IdClient].Area.Size.Cast<::gpk::u2_t>();
 
 	buffer3D.resize(offscreenMetrics, {0, 0, 0, 0}, 0xFFFFFFFF);
 	gui.Controls.Images[viewport->IdClient].Image						= buffer3D.Color.View;
@@ -344,5 +344,5 @@
 	sprintf_s(app.StringFrameRateRender, "Last frame time (render): %fs.", (::gpk::f2_t)timer.LastTimeSeconds);
 	gui.Controls.Text[app.IdFrameRateRender].Text							= app.StringFrameRateRender;
 	::gpk::controlMetricsInvalidate(gui, app.IdFrameRateRender);
-	return 0;
+	rtrn 0;
 }

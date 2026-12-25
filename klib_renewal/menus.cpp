@@ -10,24 +10,24 @@ CONSOLE_FONT_INFOEX							getFontParams			() {
 	infoFont.FontWeight							= 0;
 	infoFont.nFont								= 0;
 	::wcscpy_s(infoFont.FaceName, L"Terminal");
-	return infoFont;
+	rtrn infoFont;
 }
 
-::klib::SGameState							processMenuReturn		(const ::klib::SGameState& returnValue_) {
+::klib::SGameState							processMenuReturn		(cnst ::klib::SGameState& returnValue_) {
 	::klib::SGameState								returnValue;
-	static ::gpk::b8_t										bSmallFonts				= false;
+	sttc ::gpk::b8_t										bSmallFonts				= false;
 
-	static const HANDLE								hConsoleOut				= ::GetStdHandle( STD_OUTPUT_HANDLE );
-	static CONSOLE_FONT_INFOEX						infoFont				= ::getFontParams();
+	stcs HANDLE								hConsoleOut				= ::GetStdHandle( STD_OUTPUT_HANDLE );
+	sttc CONSOLE_FONT_INFOEX						infoFont				= ::getFontParams();
 
 	switch(returnValue_.State) {
 	case ::klib::GAME_STATE_MENU_MAIN:
-	default:
-		return returnValue_;
+	dflt:
+		rtrn returnValue_;
 	case ::klib::GAME_STATE_MENU_OPTIONS:
 		switch(returnValue_.Substate) {
-		default:
-			return returnValue_;
+		dflt:
+			rtrn returnValue_;
 		case ::klib::GAME_SUBSTATE_SCREEN:
 			bSmallFonts									= !bSmallFonts;
 			if(bSmallFonts) {
@@ -44,10 +44,10 @@ CONSOLE_FONT_INFOEX							getFontParams			() {
 			break;
 		}
 	}
-	return returnValue;
+	rtrn returnValue;
 }
 
-static	void						handleSubstateChange				(::klib::SGame& instanceGame, const ::klib::SGameState& newState) {
+sttc	void						handleSubstateChange				(::klib::SGame& instanceGame, cnst ::klib::SGameState& newState) {
 	::klib::clearASCIIBackBuffer(' ', ::klib::ASCII_COLOR_INDEX_WHITE);
 	instanceGame.GlobalDisplay.Clear();
 	::klib::SGamePlayer						& player							= instanceGame.Players[::klib::PLAYER_INDEX_USER];
@@ -66,11 +66,11 @@ static	void						handleSubstateChange				(::klib::SGame& instanceGame, const ::k
 	//resetCursorString(instanceGame.SlowMessage);	we shuold leave this out unless it becomes a need. This is because it turns screen transitions into an annoyance.
 }
 
-static	void						drawTacticalMap						(::klib::SGame& instanceGame, ::gpk::gchar display, ::gpk::gu16 textAttributes) {
+sttc	void						drawTacticalMap						(::klib::SGame& instanceGame, ::gpk::gchar display, ::gpk::gu16 textAttributes) {
 	klib::drawTacticalBoard(instanceGame, instanceGame.TacticalInfo, display, textAttributes, ::klib::PLAYER_INDEX_USER, ::klib::TEAM_TYPE_CIVILIAN, instanceGame.Players[::klib::PLAYER_INDEX_USER].Tactical.Selection, false);
 }
 
-::gpk::error_t						handleStateChange					(::klib::SGame& instanceGame, const ::klib::SGameState& newState, const ::klib::SGameState& prevState)	{
+::gpk::err_t						handleStateChange					(::klib::SGame& instanceGame, cnst ::klib::SGameState& newState, cnst ::klib::SGameState& prevState)	{
 	::klib::clearASCIIBackBuffer(' ', ::klib::ASCII_COLOR_INDEX_WHITE);
 	instanceGame.ClearDisplays();
 	//::klib::resetCursorString(instanceGame.SlowMessage);
@@ -113,15 +113,15 @@ static	void						drawTacticalMap						(::klib::SGame& instanceGame, ::gpk::gchar
 				::klib::handleMissionEnd(instanceGame);
 		}
 		break;
-	default:
+	dflt:
 		break;
 	}
 	//if(prevState.State != GAME_STATE_START_MISSION && prevState.State != GAME_STATE_TACTICAL_CONTROL)
 	//	instanceGame.Messages.UserLog.clear();
-	return 0;
+	rtrn 0;
 }
 
-static	void							updateState					(::klib::SGame& instanceGame, const ::klib::SGameState& newState) {
+sttc	void							updateState					(::klib::SGame& instanceGame, cnst ::klib::SGameState& newState) {
 	if(newState.State == ::klib::GAME_STATE_START_MISSION && newState.State != instanceGame.State.State) {
 		::klib::SGamePlayer							& player					= instanceGame.Players[::klib::PLAYER_INDEX_USER];
 		::gpk::s3_t										playCost					= ::klib::missionCost(player, player.Tactical.Squad, player.Tactical.Squad.Size);
@@ -148,21 +148,21 @@ static	void							updateState					(::klib::SGame& instanceGame, const ::klib::SG
 }
 
 ::klib::SGameState					drawSquadSetupMenu	(::klib::SGame& instanceGame);
-::klib::SGameState					drawResearch		(::klib::SGame& instanceGame, const ::klib::SGameState& returnState);
-::klib::SGameState					drawWelcome			(::klib::SGame& instanceGame, const ::klib::SGameState& returnState);
-::klib::SGameState					drawBuy				(::klib::SGame& instanceGame, const ::klib::SGameState& returnState);
-::klib::SGameState					drawEquip			(::klib::SGame& instanceGame, const ::klib::SGameState& returnState);
-::klib::SGameState					drawTacticalScreen	(::klib::SGame& instanceGame, const ::klib::SGameState& returnState);
-::klib::SGameState					drawUpgrade			(::klib::SGame& instanceGame, const ::klib::SGameState& returnState);
-::klib::SGameState					drawFactory			(::klib::SGame& instanceGame, const ::klib::SGameState& returnState);
+::klib::SGameState					drawResearch		(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState);
+::klib::SGameState					drawWelcome			(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState);
+::klib::SGameState					drawBuy				(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState);
+::klib::SGameState					drawEquip			(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState);
+::klib::SGameState					drawTacticalScreen	(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState);
+::klib::SGameState					drawUpgrade			(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState);
+::klib::SGameState					drawFactory			(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState);
 
-::gpk::error_t						klib::showMenu		(::klib::SGame& instanceGame)			{
+::gpk::err_t						klib::showMenu		(::klib::SGame& instanceGame)			{
 	SGameState								newAction			= instanceGame.State;
 
-	static ::klib::SMenuHeader<::klib::SGameState>	menuMain			( {::klib::GAME_STATE_EXIT				},	"Main Menu"		, 30, true, "Exit game");
-	static ::klib::SMenuHeader<::klib::SGameState>	menuMainInGame		( {::klib::GAME_STATE_EXIT				},	"Main Menu"		, 30, true, "Exit game");
-	static ::klib::SMenuHeader<::klib::SGameState>	menuConfig			( {::klib::GAME_STATE_MENU_MAIN			},	"Options"		, 26);
-	static ::klib::SMenuHeader<::klib::SGameState>	menuSell			( {::klib::GAME_STATE_WELCOME_COMMANDER	},	"Sell"			);
+	sttc ::klib::SMenuHeader<::klib::SGameState>	menuMain			( {::klib::GAME_STATE_EXIT				},	"Main Menu"		, 30, true, "Exit game");
+	sttc ::klib::SMenuHeader<::klib::SGameState>	menuMainInGame		( {::klib::GAME_STATE_EXIT				},	"Main Menu"		, 30, true, "Exit game");
+	sttc ::klib::SMenuHeader<::klib::SGameState>	menuConfig			( {::klib::GAME_STATE_MENU_MAIN			},	"Options"		, 26);
+	sttc ::klib::SMenuHeader<::klib::SGameState>	menuSell			( {::klib::GAME_STATE_WELCOME_COMMANDER	},	"Sell"			);
 
 	::gpk::SRenderTarget<::gpk::sc_t, ::gpk::u1_t>			& globalDisplay		= instanceGame.GlobalDisplay.Screen;
 
@@ -170,13 +170,13 @@ static	void							updateState					(::klib::SGame& instanceGame, const ::klib::SG
 	switch(instanceGame.State.State) {
 	case ::klib::GAME_STATE_MENU_MAIN			:
 		if( ::gpk::bit_true(instanceGame.Flags, ::klib::GAME_FLAGS_STARTED) )
-			newAction = ::processMenuReturn(::klib::drawMenu(globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuMainInGame, ::gpk::view<const ::klib::SMenuItem<::klib::SGameState>>{optionsMainInGame}, instanceGame.FrameInput, instanceGame.State));
+			newAction = ::processMenuReturn(::klib::drawMenu(globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuMainInGame, ::gpk::view<cnst ::klib::SMenuItem<::klib::SGameState>>{optionsMainInGame}, instanceGame.FrameInput, instanceGame.State));
 		else
-			newAction = ::processMenuReturn(::klib::drawMenu(globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuMain, ::gpk::view<const ::klib::SMenuItem<::klib::SGameState>>{optionsMain}, instanceGame.FrameInput, instanceGame.State));
+			newAction = ::processMenuReturn(::klib::drawMenu(globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuMain, ::gpk::view<cnst ::klib::SMenuItem<::klib::SGameState>>{optionsMain}, instanceGame.FrameInput, instanceGame.State));
 		break;
 
-	case ::klib::GAME_STATE_MENU_OPTIONS		: { newAction = ::processMenuReturn(::klib::drawMenu	(globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuConfig	, ::gpk::view<const ::klib::SMenuItem<::klib::SGameState>>{optionsConfig}, instanceGame.FrameInput, instanceGame.State ));	}break;
-	case ::klib::GAME_STATE_MENU_SELL			: { newAction = ::processMenuReturn(::klib::drawMenu	(globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuSell		, ::gpk::view<const ::klib::SMenuItem<::klib::SGameState>>{optionsSell}, instanceGame.FrameInput, instanceGame.State ));	}break;
+	case ::klib::GAME_STATE_MENU_OPTIONS		: { newAction = ::processMenuReturn(::klib::drawMenu	(globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuConfig	, ::gpk::view<cnst ::klib::SMenuItem<::klib::SGameState>>{optionsConfig}, instanceGame.FrameInput, instanceGame.State ));	}break;
+	case ::klib::GAME_STATE_MENU_SELL			: { newAction = ::processMenuReturn(::klib::drawMenu	(globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuSell		, ::gpk::view<cnst ::klib::SMenuItem<::klib::SGameState>>{optionsSell}, instanceGame.FrameInput, instanceGame.State ));	}break;
 	case ::klib::GAME_STATE_MENU_EQUIPMENT		: { newAction = ::processMenuReturn(::drawEquip				(instanceGame, instanceGame.State));	} break;
 	case ::klib::GAME_STATE_TACTICAL_CONTROL	: { newAction = ::processMenuReturn(::drawTacticalScreen	(instanceGame, instanceGame.State));	} break;
 	case ::klib::GAME_STATE_MENU_SQUAD_SETUP	: { newAction = ::processMenuReturn(::drawSquadSetupMenu	(instanceGame));						} break;
@@ -204,12 +204,12 @@ static	void							updateState					(::klib::SGame& instanceGame, const ::klib::SG
 		newAction							= instanceGame.State;
 		break;
 
-	default:
+	dflt:
 		newAction.State						= (::klib::GAME_STATE)-1;
 		instanceGame.Messages.StateMessage	= ::gpk::view_const_string{"Unrecognized game state!!"};
 	}
 
 	::klib::eventProcess(instanceGame);
 	::updateState(instanceGame, newAction);
-	return 0;
+	rtrn 0;
 }

@@ -5,34 +5,34 @@
 #ifndef KLIB_TIMER_H_23627
 #define KLIB_TIMER_H_23627
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 	template<typename _tValue>
-	struct SAccumulator {
+	stct SAccumulator {
 		_tValue					Value;
 		_tValue					MaxValue;
 
 		// The Accumulate and Deplete functions of SAccumulator won't prevent overflow when using negative numbers as arguments.
 		// This is so we don't have unnecessary condition checks in places where we are going to operate always with positive values
-		_tValue					Accumulate				( _tValue amount )	noexcept	{
+		_tValue					Accumulate				( _tValue amount )	nxpt	{
 			if( (Value += amount) > MaxValue ) {
 				_tValue						difference				= Value - MaxValue;
 				Value					= MaxValue;
-				return difference;
+				rtrn difference;
 			}
-			return 0;
+			rtrn 0;
 		}
 
 		// The Accumulate and Deplete functions of SAccumulator won't prevent overflow when using negative numbers as arguments.
 		// This is so we don't have unnecessary condition checks in places where we know that we are going to operate always with positive values
-		_tValue					Deplete					( _tValue amount )	noexcept	{
+		_tValue					Deplete					( _tValue amount )	nxpt	{
 			if( (Value -= amount) < 0 ) {
 				_tValue						difference				= Value;
 				Value					= 0;
-				return difference;
+				rtrn difference;
 			}
-			return 0;
+			rtrn 0;
 		}
 	};	// struct
 
@@ -48,12 +48,12 @@ namespace klib
 	//};
 
 	// --- This thing is to provide high-precision
-	struct STimer : public ::gpk::STimer {
+	stct STimer : pblc ::gpk::STimer {
 		::gpk::f3_t					FramesLastSecond		= 0;
 		::gpk::f3_t					FrameCounterSeconds		= 0.0;				// The following are to get the FPS.
 		::gpk::s3_t					FramesThisSecond		= 0;
 
-		inline					STimer					()								{ Reset(); }
+		inln					STimer					()								{ Reset(); }
 
 		void					Reset					();
 		void					Frame					();	// Calculate time elapsed since the last Frame() or Reset() call.

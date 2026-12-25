@@ -8,19 +8,19 @@
 #ifndef __TACTICALINFO_H__9238640297346098273469823746982__
 #define __TACTICALINFO_H__9238640297346098273469823746982__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
 	// This struct holds both the tile coordinate as integers and the floating point vector indicating the position inside the tile.
 	// This is done this way for simplifying a bunch of operations for which we only need the integer part
 	// while improving the precision of the floating point values by only requiring them to represent a value between 0 and 1 for a very small distance.
-	struct STacticalCoord {
+	stct STacticalCoord {
 		::gpk::n3<::gpk::s2_t>									Cell											;	// Position in tile map.
 		::gpk::n3f2_t									Offset											;	// Position between 0 and 1 relative to the tile.
 
-		::gpk::b8_t													operator==										(const STacticalCoord& other)			const	noexcept	{
-			return	(Cell.x		== other.Cell.x	)
+		::gpk::b8_t													oper==										(cnst STacticalCoord& other)			csnx	{
+			rtrn	(Cell.x		== other.Cell.x	)
 				 && (Cell.y		== other.Cell.y	)
 				 && (Cell.z		== other.Cell.z	)
 				 && (Offset.x	== Offset.x		)
@@ -29,7 +29,7 @@ namespace klib
 		}
 	};
 
-	struct SBulletPoints {
+	stct SBulletPoints {
 		SEntityGrade											Tech											;
 		ATTACK_EFFECT											Effect											;
 		COMBAT_STATUS											StatusInflict									;
@@ -37,8 +37,8 @@ namespace klib
 		SLifePoints												DirectDamage									;
 		::gpk::s2_t													Level											;
 
-		constexpr ::gpk::b8_t											operator==										(const SBulletPoints& other)			const	noexcept	{
-			return Tech					== other.Tech
+		cxpr ::gpk::b8_t											oper==										(cnst SBulletPoints& other)			csnx	{
+			rtrn Tech					== other.Tech
 				&& Effect				== other.Effect
 				&& StatusInflict		== other.StatusInflict
 				&& Damage				== other.Damage
@@ -48,14 +48,14 @@ namespace klib
 		}
 	};
 
-	struct SBullet {
+	stct SBullet {
 		STacticalCoord											Position										;
 		::gpk::n3f2_t									Direction										;
 		STileCharacter											Shooter											;
 		SBulletPoints											Points											;
 
-		::gpk::b8_t													operator==										(const SBullet& other)					const	noexcept	{
-			const ::gpk::b8_t													bResult											=
+		::gpk::b8_t													oper==										(cnst SBullet& other)					csnx	{
+			cnst ::gpk::b8_t													bResult											=
 				(Position			== other.Position		)
 			 && (Direction.x		== other.Direction.x	)
 			 && (Direction.y		== other.Direction.y	)
@@ -64,11 +64,11 @@ namespace klib
 			 && (Points				== other.Points)
 			;
 
-			return bResult;
+			rtrn bResult;
 		}
 	};
 
-	struct SAOE {
+	stct SAOE {
 		STacticalCoord											Position										;	// AOE Center
 		::gpk::f3_t													RadiusOrHalfSize								;	// For both radial AOE and square/cube AOE.
 		STileCharacter											Caster											;	// We need to keep track of the one who spanwed this AOE in order to enable a variety of operations such as creating AOE that affect only a given character or team.
@@ -77,8 +77,8 @@ namespace klib
 		::gpk::u0_t													Level											;
 		::gpk::u0_t													TurnsLeft										;
 
-		::gpk::b8_t													operator==										(const SAOE& other)						const	noexcept	{
-			const ::gpk::b8_t													bResult											=
+		::gpk::b8_t													oper==										(cnst SAOE& other)						csnx	{
+			cnst ::gpk::b8_t													bResult											=
 				(Position			== other.Position)
 			 && (RadiusOrHalfSize	== other.RadiusOrHalfSize)
 			 && (Caster				== other.Caster)
@@ -88,16 +88,16 @@ namespace klib
 			 && (TurnsLeft			== other.TurnsLeft)
 			;
 
-			return bResult;
+			rtrn bResult;
 		}
 	};
 #pragma pack(pop)
-	struct SMapShots {
+	stct SMapShots {
 		::gpk::array_pod<::klib::SBullet>					Bullet											= {};
 		::gpk::array_pod<::gpk::n3<::gpk::s2_t>>			Coords											= {};
 	};
 
-	struct SMapInventory {
+	stct SMapInventory {
 		::gpk::array_pod<::klib::SProfession>				Profession										= {};
 		::gpk::array_pod<::klib::SAccessory	>				Accessory										= {};
 		::gpk::array_pod<::klib::SArmor		>				Armor											= {};
@@ -121,7 +121,7 @@ namespace klib
 	GDEFINE_ENUM_TYPE(PLAYER_INDEX, ::gpk::s0_t);
 	GDEFINE_ENUM_VALUE(PLAYER_INDEX, USER, 0);
 #pragma pack(push, 1)
-	struct STacticalSetup {
+	stct STacticalSetup {
 		::gpk::u3_t													Seed				;//= 15731;
 		::gpk::u2_t													TotalPlayers		;//= 0;
 		::gpk::u2_t													TotalTeams			;//= 0;
@@ -147,17 +147,17 @@ namespace klib
 	};
 #pragma pack(pop)
 
-	struct SMapAOE {
+	stct SMapAOE {
 		::gpk::apod<SAOE>			AOE						= {};
 		::gpk::apod<::gpk::n3s2_t>	Coords					= {};
 	};
 
-	struct STacticalBoard {
+	stct STacticalBoard {
 		::klib::SMapShots			Shots				= {};
 		::klib::SMapAOE				AreaOfEffect		= {};
 		::klib::SGameTiles			Tiles				= {};
 
-		inline	::gpk::s2_t				Resize				(::gpk::n2<::gpk::u2_t> newSize)	{ return Tiles.Resize(newSize); }
+		inln	::gpk::s2_t				Resize				(::gpk::n2<::gpk::u2_t> newSize)	{ rtrn Tiles.Resize(newSize); }
 		void						Clear				()								{
 			Tiles.Clear();
 			Shots						= {};
@@ -165,11 +165,11 @@ namespace klib
 		};
 	};
 
-	stacxpr	::gpk::u2_t		GAME_MAP_DEPTH		= 36;
-	stacxpr	::gpk::u2_t		GAME_MAP_WIDTH		= GAME_MAP_DEPTH * 2;
+	stxp	::gpk::u2_t		GAME_MAP_DEPTH		= 36;
+	stxp	::gpk::u2_t		GAME_MAP_WIDTH		= GAME_MAP_DEPTH * 2;
 
 	// This structure holds all the data that is only valid once we enter the tactical mode and that is of no use outside of it.
-	struct STacticalInfo {
+	stct STacticalInfo {
 		STacticalSetup			Setup											= {};
 		::gpk::s0_t					CurrentPlayer									= -1;	// this is an index to the local "Players" member (not SGame::Players!)
 		::gpk::s0_t					CurrentTeam										= -1;	// this is an index to the local "Players" member (not SGame::Players!)
@@ -178,17 +178,17 @@ namespace klib
 		STacticalBoard			Board											= {};
 		SMapInventory			Drops											= {};
 
-		inline	::gpk::s2_t			ResizeBoard		(::gpk::n2u2_t newSize)							{ Board.Resize(newSize); }
-		::gpk::b8_t					AddBullet		(const SBullet & newBullet)									{
+		inln	::gpk::s2_t			ResizeBoard		(::gpk::n2u2_t newSize)							{ Board.Resize(newSize); }
+		::gpk::b8_t					AddBullet		(cnst SBullet & newBullet)									{
 			Board.Shots.Bullet.push_back(newBullet);
 			Board.Shots.Coords.push_back(newBullet.Position.Cell);
-			return true;
+			rtrn true;
 		}
 
-		::gpk::b8_t					AddAOE			(const SAOE & newAOE)										{
+		::gpk::b8_t					AddAOE			(cnst SAOE & newAOE)										{
 			Board.AreaOfEffect.AOE		.push_back(newAOE);
 			Board.AreaOfEffect.Coords	.push_back(newAOE.Position.Cell);
-			return true;
+			rtrn true;
 		}
 
 		void					Clear			()															{
@@ -201,8 +201,8 @@ namespace klib
 			Board.Clear();
 		}
 
-		::gpk::b8_t					HasDrops		(const ::gpk::n3s2_t & coord)	const	noexcept	{
-			return ( (Board.Tiles.Entities.Coins[coord.z][coord.x] != 0)
+		::gpk::b8_t					HasDrops		(cnst ::gpk::n3s2_t & coord)	csnx	{
+			rtrn ( (Board.Tiles.Entities.Coins[coord.z][coord.x] != 0)
 				|| (-1) != Drops.CoordsProfession	.find(coord)
 				|| (-1) != Drops.CoordsWeapon		.find(coord)
 				|| (-1) != Drops.CoordsArmor		.find(coord)

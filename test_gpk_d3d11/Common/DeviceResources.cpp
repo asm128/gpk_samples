@@ -2,37 +2,37 @@
 #include "DeviceResources.h"
 #include "DirectXHelper.h"
 
-using namespace D2D1;
-using namespace DirectX;
-using namespace Microsoft::WRL;
-using namespace Windows::Foundation;
-using namespace Windows::Graphics::Display;
-using namespace Windows::UI::Core;
-using namespace Windows::UI::Xaml::Controls;
-using namespace Platform;
+usns D2D1;
+usns DirectX;
+usns Microsoft::WRL;
+usns Windows::Foundation;
+usns Windows::Graphics::Display;
+usns Windows::UI::Core;
+usns Windows::UI::Xaml::Controls;
+usns Platform;
 
-namespace DisplayMetrics
+nmsp DisplayMetrics
 {
 	// High resolution displays can require a lot of GPU and battery power to render.
 	// High resolution phones, for example, may suffer from poor battery life if
 	// games attempt to render at 60 frames per second at full fidelity.
 	// The decision to render at full fidelity across all platforms and form factors
 	// should be deliberate.
-	static const ::gpk::b8_t SupportHighResolutions = false;
+	stcs ::gpk::b8_t SupportHighResolutions = false;
 
 	// The default thresholds that define a "high resolution" display. If the thresholds
 	// are exceeded and SupportHighResolutions is false, the dimensions will be scaled
 	// by 50%.
-	static const ::gpk::f2_t DpiThreshold = 192.0f;		// 200% of standard desktop display.
-	static const ::gpk::f2_t WidthThreshold = 1920.0f;	// 1080p width.
-	static const ::gpk::f2_t HeightThreshold = 1080.0f;	// 1080p height.
+	stcs ::gpk::f2_t DpiThreshold = 192.0f;		// 200% of standard desktop display.
+	stcs ::gpk::f2_t WidthThreshold = 1920.0f;	// 1080p width.
+	stcs ::gpk::f2_t HeightThreshold = 1080.0f;	// 1080p height.
 };
 
 // Constants used to calculate screen rotations
-namespace ScreenRotation
+nmsp ScreenRotation
 {
 	// 0-degree Z-rotation
-	static const XMFLOAT4X4 Rotation0(
+	stcs XMFLOAT4X4 Rotation0(
 		1.0f, 0.0f, 0.0f, 0.0f,
 		0.0f, 1.0f, 0.0f, 0.0f,
 		0.0f, 0.0f, 1.0f, 0.0f,
@@ -40,7 +40,7 @@ namespace ScreenRotation
 		);
 
 	// 90-degree Z-rotation
-	static const XMFLOAT4X4 Rotation90(
+	stcs XMFLOAT4X4 Rotation90(
 		0.0f, 1.0f, 0.0f, 0.0f,
 		-1.0f, 0.0f, 0.0f, 0.0f,
 		0.0f, 0.0f, 1.0f, 0.0f,
@@ -48,7 +48,7 @@ namespace ScreenRotation
 		);
 
 	// 180-degree Z-rotation
-	static const XMFLOAT4X4 Rotation180(
+	stcs XMFLOAT4X4 Rotation180(
 		-1.0f, 0.0f, 0.0f, 0.0f,
 		0.0f, -1.0f, 0.0f, 0.0f,
 		0.0f, 0.0f, 1.0f, 0.0f,
@@ -56,7 +56,7 @@ namespace ScreenRotation
 		);
 
 	// 270-degree Z-rotation
-	static const XMFLOAT4X4 Rotation270(
+	stcs XMFLOAT4X4 Rotation270(
 		0.0f, -1.0f, 0.0f, 0.0f,
 		1.0f, 0.0f, 0.0f, 0.0f,
 		0.0f, 0.0f, 1.0f, 0.0f,
@@ -261,7 +261,7 @@ void DX::DeviceResources::CreateWindowSizeDependentResources()
 
 			// Everything is set up now. Do not continue execution of this method. HandleDeviceLost will reenter this method 
 			// and correctly set up the new device.
-			return;
+			rtrn;
 		}
 		else
 		{
@@ -358,7 +358,7 @@ void DX::DeviceResources::CreateWindowSizeDependentResources()
 		m_orientationTransform3D = ScreenRotation::Rotation90;
 		break;
 
-	default:
+	dflt:
 		throw ref new FailureException();
 	}
 
@@ -698,5 +698,5 @@ DXGI_MODE_ROTATION DX::DeviceResources::ComputeDisplayRotation()
 		}
 		break;
 	}
-	return rotation;
+	rtrn rotation;
 }

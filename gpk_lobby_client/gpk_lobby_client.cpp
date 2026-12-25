@@ -9,14 +9,14 @@
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
-::gpk::error_t			cleanup		(::gme::SApplication & app)							{
+::gpk::err_t			cleanup		(::gme::SApplication & app)							{
 	::gpk::mainWindowDestroy(app.Framework.RootWindow);
 	::gpk::clientDisconnect(app.LobbyClient.Client);
 	::gpk::tcpipShutdown();
 	::gpk::sleep(100);
-	return 0;
+	rtrn 0;
 }
-::gpk::error_t			setup		(::gme::SApplication & app)						{
+::gpk::err_t			setup		(::gme::SApplication & app)						{
 	::gpk::SFramework				& framework					= app.Framework;
 	::gpk::SWindow					& mainWindow				= framework.RootWindow;
 	es_if(errored(::gpk::mainWindowCreate(mainWindow, framework.RuntimeValues.PlatformDetail, mainWindow.Input)));
@@ -39,7 +39,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	app.LobbyClient.Client.AddressConnect	= {};
 	::gpk::tcpipAddress(9998, 0, ::gpk::TRANSPORT_PROTOCOL_UDP, app.LobbyClient.Client.AddressConnect);	// If loading the remote IP from the json fails, we fall back to the local address.
 	{ // attempt to load address from config file.
-		const ::gpk::SJSONReader		& jsonReader				= framework.JSONConfig.Reader;
+		cnst ::gpk::SJSONReader		& jsonReader				= framework.JSONConfig.Reader;
 		{ //
 			::gpk::vcs						jsonIP						= {};
 			wf_if(errored(::gpk::jsonExpressionResolve(::gpk::vcs{"application.test_udp_client.remote_ip"}, jsonReader, 0, jsonIP)), "Failed to load config from json! Last contents found: %s.", jsonIP.begin())
@@ -60,9 +60,9 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		}
 	} 
 	//::gpk::clientConnect(app.LobbyClient.Client);
-	return 0;
+	rtrn 0;
 }
-::gpk::error_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::err_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	::gpk::STimer					timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -75,8 +75,8 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
 	::gpk::SGUI					& gui			= *framework.GUI;
 	::gpk::acid					toProcess		= {};
-	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { return one_if(iControl == app.IdExit); }))
-		return 1;
+	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { rtrn one_if(iControl == app.IdExit); }))
+		rtrn 1;
 
 	//static bool bSend = true;
 	//reterr_gerror_if(app.LobbyClient.Client.State != ::gpk::UDP_CONNECTION_STATE_IDLE, "Failed to connect to server.")
@@ -117,10 +117,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
 	//timer.Frame();
 	//warning_printf("Update time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			draw		(::gme::SApplication & app)						{
+::gpk::err_t			draw		(::gme::SApplication & app)						{
 	::gpk::STimer					timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target.create();
@@ -137,5 +137,5 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	}
 	//timer.Frame();
 	//warning_printf("Draw time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }

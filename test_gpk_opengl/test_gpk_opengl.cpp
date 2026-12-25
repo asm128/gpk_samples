@@ -20,7 +20,7 @@ GLfloat		trans[3];			/* current translation */
 GLfloat		rot[2];				/* current rotation */
 
 
-static void update(::gpk::s2_t state, ::gpk::s2_t ox, ::gpk::s2_t nx, ::gpk::s2_t oy, ::gpk::s2_t ny) {
+sttc void update(::gpk::s2_t state, ::gpk::s2_t ox, ::gpk::s2_t nx, ::gpk::s2_t oy, ::gpk::s2_t ny) {
 	::gpk::s2_t dx = ox - nx;
 	::gpk::s2_t dy = ny - oy;
 
@@ -42,7 +42,7 @@ static void update(::gpk::s2_t state, ::gpk::s2_t ox, ::gpk::s2_t nx, ::gpk::s2_
 	}
 }
 
-static void reshape(::gpk::s2_t width, ::gpk::s2_t height) {
+sttc void reshape(::gpk::s2_t width, ::gpk::s2_t height) {
 	glViewport(0, 0, width, height);
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
@@ -52,7 +52,7 @@ static void reshape(::gpk::s2_t width, ::gpk::s2_t height) {
 	glTranslatef(0.0f, 0.0f, -3.0f);
 }
 
-static void display(HDC hDC) {
+sttc void display(HDC hDC) {
 	/* rotate a triangle around */
 	glEnable(GL_DEPTH_TEST);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -83,22 +83,22 @@ static void display(HDC hDC) {
 
 
 LRESULT WINAPI WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) { 
-	static PAINTSTRUCT ps;
-	static GLboolean left  = GL_FALSE;	/* left button currently down? */
-	static GLboolean right = GL_FALSE;	/* right button currently down? */
-	static GLuint    state   = 0;	/* mouse state flag */
-	static ::gpk::s2_t omx, omy, mx, my;
+	sttc PAINTSTRUCT ps;
+	sttc GLboolean left  = GL_FALSE;	/* left button currently down? */
+	sttc GLboolean right = GL_FALSE;	/* right button currently down? */
+	sttc GLuint    state   = 0;	/* mouse state flag */
+	sttc ::gpk::s2_t omx, omy, mx, my;
 
 	switch(uMsg) {
 	case WM_PAINT:
 		BeginPaint(hWnd, &ps);
 		EndPaint(hWnd, &ps);
-		return 0;
+		rtrn 0;
 
 	case WM_SIZE:
 		reshape(LOWORD(lParam), HIWORD(lParam));
 		PostMessage(hWnd, WM_PAINT, 0, 0);
-		return 0;
+		rtrn 0;
 
 	case WM_CHAR:
 		switch (wParam) {
@@ -106,7 +106,7 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 			PostQuitMessage(0);
 			break;
 		}
-	return 0;
+	rtrn 0;
 
 	case WM_LBUTTONDOWN:
 	case WM_RBUTTONDOWN:
@@ -119,14 +119,14 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 		state |= PAN;
 	if (uMsg == WM_RBUTTONDOWN)
 		state |= ROTATE;
-	return 0;
+	rtrn 0;
 
 	case WM_LBUTTONUP:
 	case WM_RBUTTONUP:
 		/* remember to release the capture when we are finished. */
 		ReleaseCapture();
 		state = 0;
-		return 0;
+		rtrn 0;
 
 	case WM_MOUSEMOVE:
 	if (state) {
@@ -144,7 +144,7 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 		update(state, omx, mx, omy, my);
 		PostMessage(hWnd, WM_PAINT, 0, 0);
 	}
-	return 0;
+	rtrn 0;
 
 	case WM_PALETTECHANGED:
 	if (hWnd == (HWND)wParam)
@@ -158,16 +158,16 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 		SelectPalette(hDC, hPalette, FALSE);
 		RealizePalette(hDC);
 		ReleaseDC(hWnd, hDC);
-		return TRUE;
+		rtrn TRUE;
 	}
-	return FALSE;
+	rtrn FALSE;
 
 	case WM_CLOSE:
 	PostQuitMessage(0);
-	return 0;
+	rtrn 0;
 	}
 
-	return DefWindowProc(hWnd, uMsg, wParam, lParam); 
+	rtrn DefWindowProc(hWnd, uMsg, wParam, lParam); 
 } 
 
 HWND IntiOpenGLForWindow(HWND hWnd, BYTE type, DWORD flags) {
@@ -185,17 +185,17 @@ HWND IntiOpenGLForWindow(HWND hWnd, BYTE type, DWORD flags) {
 	::gpk::s2_t							pf = ChoosePixelFormat(hDC, &pfd);
 	if (pf == 0) {
 		MessageBox(NULL, TEXT("ChoosePixelFormat() failed: Cannot find a suitable pixel format."), TEXT("Error"), MB_OK); 
-		return 0;
+		rtrn 0;
 	} 
  
 	if (SetPixelFormat(hDC, pf, &pfd) == FALSE) {
 		MessageBox(NULL, TEXT("SetPixelFormat() failed: Cannot set format specified."), TEXT("Error"), MB_OK);
-		return 0;
+		rtrn 0;
 	} 
 
 	DescribePixelFormat(hDC, pf, sizeof(PIXELFORMATDESCRIPTOR), &pfd);
 	ReleaseDC(hWnd, hDC);
-	return hWnd;
+	rtrn hWnd;
 }    
 
 #include "gpk_bitmap_target.h"
@@ -207,30 +207,30 @@ HWND IntiOpenGLForWindow(HWND hWnd, BYTE type, DWORD flags) {
 
 #include "gpk_app_impl.h"
 
-stacxpr	const ::gpk::u2_t										ASCII_SCREEN_WIDTH							= 132	;
-stacxpr	const ::gpk::u2_t										ASCII_SCREEN_HEIGHT							= 50	;
+stxp	cnst ::gpk::u2_t										ASCII_SCREEN_WIDTH							= 132	;
+stxp	cnst ::gpk::u2_t										ASCII_SCREEN_HEIGHT							= 50	;
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "Title");
 
 					::SApplication										* g_app						= 0;
 
-static				::gpk::error_t										updateSizeDependentResources				(::SApplication& app)											{
-	const ::gpk::n2<::gpk::u1_t>													newSize										= app.Framework.RootWindow.Size;
+sttc				::gpk::err_t										updateSizeDependentResources				(::SApplication& app)											{
+	cnst ::gpk::n2<::gpk::u1_t>													newSize										= app.Framework.RootWindow.Size;
 	//::gpk::updateSizeDependentTarget(app.Framework.MainDisplayOffscreen->Color, newSize);
 	//::gpk::updateSizeDependentTarget(app.Framework.MainDisplayOffscreen->DepthStencil, newSize);
 
-	return 0;
+	rtrn 0;
 }
 
 // --- Cleanup application resources.
-::gpk::error_t			cleanup		(::SApplication& app)											{
+::gpk::err_t			cleanup		(::SApplication& app)											{
 	::gpk::mainWindowDestroy(app.Framework.RootWindow);
 	g_app													= 0;
-	return 0;
+	rtrn 0;
 }
 
 // Vertex coordinates for cube faces
-stacxpr const ::gpk::tri3<::gpk::f2_t>						geometryCube	[12]						=
+stxp cnst ::gpk::tri3<::gpk::f2_t>						geometryCube	[12]						=
 	{ {{1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}}	// Right	- first			?? I have no idea if this is correct lol
 	, {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {1.0f, 1.0f, 0.0f}}	// Right	- second		?? I have no idea if this is correct lol
 
@@ -250,14 +250,14 @@ stacxpr const ::gpk::tri3<::gpk::f2_t>						geometryCube	[12]						=
 	, {{1.0f, 1.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 1.0f, 1.0f}}	// Top		- second
 	};
 
-::gpk::error_t			setup		(::SApplication& app)											{
+::gpk::err_t			setup		(::SApplication& app)											{
 	g_app												= &app;
 	::gpk::SFramework				& framework									= app.Framework;
 	::gpk::SWindow					& mainWindow								= framework.RootWindow;
 	mainWindow.Size										= {640, 480};
 	es_if(errored(::gpk::mainWindowCreate(mainWindow, framework.RuntimeValues.PlatformDetail, mainWindow.Input)));
 
-	stacxpr ::gpk::n3f2_t										cubeCenter									= {0.5f, 0.5f, 0.5f};
+	stxp ::gpk::n3f2_t										cubeCenter									= {0.5f, 0.5f, 0.5f};
 	for(::gpk::u2_t iTriangle = 0; iTriangle < 12; ++iTriangle) {
 		::gpk::tri3<::gpk::f2_t>													& transformedTriangle						= app.CubePositions[iTriangle];
 		transformedTriangle														= geometryCube[iTriangle];
@@ -280,12 +280,12 @@ stacxpr const ::gpk::tri3<::gpk::f2_t>						geometryCube	[12]						=
 	//GLuint VertexArrayID;
 	//glGenVertexArrays(1, &VertexArrayID);
 	//glBindVertexArray(VertexArrayID);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update		(::SApplication& app, ::gpk::b8_t systemRequestedExit)					{
+::gpk::err_t			update		(::SApplication& app, ::gpk::b8_t systemRequestedExit)					{
 	retval_ginfo_if(1, systemRequestedExit, "Exiting because the runtime asked for close. We could also ignore this value and just continue execution if we don't want to exit.");
-	::gpk::error_t																frameworkResult								= ::gpk::updateFramework(app.Framework);
+	::gpk::err_t																frameworkResult								= ::gpk::updateFramework(app.Framework);
 	ree_if(errored(frameworkResult), "Unknown error.");
 	rvi_if(1, frameworkResult == 1, "Framework requested close. Terminating execution.");
 	ree_if(errored(::updateSizeDependentResources(app)), "Cannot update offscreen and this could cause an invalid memory access later on.");
@@ -297,10 +297,10 @@ stacxpr const ::gpk::tri3<::gpk::f2_t>						geometryCube	[12]						=
 	::HWND																		windowHandle								= mainWindow.PlatformDetail.WindowHandle;
 	SetWindowTextA(windowHandle, buffer);
 
-	return 0;
+	rtrn 0;
 }
 
-stacxpr const ::gpk::n3f2_t						geometryCubeNormals	[12]						=
+stxp cnst ::gpk::n3f2_t						geometryCubeNormals	[12]						=
 	{ {0.0f, 0.0f, -1.0f}	// Right	- first			?? I have no idea if this is correct lol
 	, {0.0f, 0.0f, -1.0f}	// Right	- second		?? I have no idea if this is correct lol
 
@@ -320,11 +320,11 @@ stacxpr const ::gpk::n3f2_t						geometryCubeNormals	[12]						=
 	, {0.0f, 1.0f, 0.0f}	// Top		- second
 	};
 
-struct SCamera {
+stct SCamera {
 						::gpk::n3f2_t								Position, Target;
 };
 
-::gpk::error_t			draw		(::SApplication& app)											{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
+::gpk::err_t			draw		(::SApplication& app)											{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
 	
 	//glVertexAttribPointer();
 	::gpk::SWindow					& mainWindow								= app.Framework.RootWindow;
@@ -426,6 +426,6 @@ struct SCamera {
 	//::gpk::grid_mirror_y(framework.MainDisplayOffscreen->Color.View, backBuffer->Color.View);
 	////framework.MainDisplayOffscreen = backBuffer;
 	////------------------------------------------------
-	return 0;
+	rtrn 0;
 }
 

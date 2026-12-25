@@ -10,21 +10,21 @@
 #ifndef APPLICATION_H_23627
 #define APPLICATION_H_23627
 
-namespace gme // I'm gonna use a different namespace in order to test a few things about the macros.
+nmsp gme // I'm gonna use a different namespace in order to test a few things about the macros.
 {
-	struct SVertexCache {
+	stct SVertexCache {
 		::gpk::apod<::gpk::tri3<::gpk::f2_t>>	Triangle3dTransformed			= {};
 		::gpk::apod<::gpk::bgra>		Triangle3dColorList				= {};
 	};
 
-	struct SCamera {
+	stct SCamera {
 		::gpk::n3f2_t					Position;
 		::gpk::n3f2_t					Target;
 		::gpk::minmaxf2_t				NearFar							= {0.01f , 1000.0f};
 	};
 
-	struct SViewportScene {
-		stacxpr	const ::gpk::n3f2_t		CameraUp						= {0, 1, 0};	// ? cam't remember what is this. Radians? Eulers?
+	stct SViewportScene {
+		stxp	cnst ::gpk::n3f2_t		CameraUp						= {0, 1, 0};	// ? cam't remember what is this. Radians? Eulers?
 		::gme::SCamera					Camera							= {{10, 5, 0}, {}};
 
 		::gpk::n3f2_t					LightPos						= {10, 5, 0};
@@ -33,7 +33,7 @@ namespace gme // I'm gonna use a different namespace in order to test a few thin
 		::gpk::m4<::gpk::f2_t>				ViewMatrix						= {};
 	};
 
-	struct SApplication {
+	stct SApplication {
 		::std::mutex					LockRender						;
 
 		::gpk::SFramework				Framework;

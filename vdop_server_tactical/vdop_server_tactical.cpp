@@ -10,12 +10,12 @@
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 
-::gpk::error_t			cleanup		(::SApplication & app)						{
+::gpk::err_t			cleanup		(::SApplication & app)						{
 	::klib::shutdownASCIIScreen();
-	return ::gpk::mainWindowDestroy(app.Framework.RootWindow);
+	rtrn ::gpk::mainWindowDestroy(app.Framework.RootWindow);
 }
 
-::gpk::error_t			setup		(::SApplication & app)						{
+::gpk::err_t			setup		(::SApplication & app)						{
 	::gpk::SFramework				& framework						= app.Framework;
 	::gpk::SWindow					& mainWindow					= framework.RootWindow;
 	mainWindow.Size														= {1280, 720};
@@ -43,27 +43,27 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 	}
 	srand((::gpk::u2_t)time(0));
 
-	const ::gpk::n2u2_t							metricsMap						= app.TextOverlay.MetricsMap;
-	const ::gpk::n2u2_t							metricsLetter					= app.TextOverlay.MetricsLetter;
+	cnst ::gpk::n2u2_t							metricsMap						= app.TextOverlay.MetricsMap;
+	cnst ::gpk::n2u2_t							metricsLetter					= app.TextOverlay.MetricsLetter;
 	::gpk::img8bgra								fontImage;
 	::gpk::pngFileLoad(::gpk::vcs{"../gpk_data/images/Codepage_437_24_12x12.png"}, fontImage);
 	::gpk::grid<::gpk::SGeometryQuads>		viewGeometries					= {app.TextOverlay.GeometryLetters, {16, 16}};
-	const ::gpk::u2_t								imagePitch						= metricsLetter.x * metricsMap.x;
+	cnst ::gpk::u2_t								imagePitch						= metricsLetter.x * metricsMap.x;
 
 	::gpk::apod<::gpk::STile>					tiles;
 	for(::gpk::u2_t y = 0; y < metricsMap.y; ++y)
 	for(::gpk::u2_t x = 0; x < metricsMap.x; ++x) {
 		tiles.clear();
-		const ::gpk::u2_t								asciiCode			= y * app.TextOverlay.MetricsMap.x + x;
-		const ::gpk::n2u2_t							asciiCoords			= {asciiCode %		metricsMap.x, asciiCode / app.TextOverlay.MetricsMap.x};
-		const ::gpk::u2_t								offsetPixelCoord	= (asciiCoords.y *	metricsLetter.y) * imagePitch + (asciiCoords.x * app.TextOverlay.MetricsLetter.x);
+		cnst ::gpk::u2_t								asciiCode			= y * app.TextOverlay.MetricsMap.x + x;
+		cnst ::gpk::n2u2_t							asciiCoords			= {asciiCode %		metricsMap.x, asciiCode / app.TextOverlay.MetricsMap.x};
+		cnst ::gpk::u2_t								offsetPixelCoord	= (asciiCoords.y *	metricsLetter.y) * imagePitch + (asciiCoords.x * app.TextOverlay.MetricsLetter.x);
 		::gpk::geometryBuildTileListFromImage({&fontImage.Texels[offsetPixelCoord], app.TextOverlay.MetricsLetter}, tiles, app.TextOverlay.MetricsLetter.x * app.TextOverlay.MetricsMap.x);
 		::gpk::geometryBuildGridFromTileList(app.TextOverlay.GeometryLetters[asciiCode], {tiles.begin(), app.TextOverlay.MetricsLetter}, {}, {1, 6.0f, 1});
 	}
 
 
-	stacxpr ::gpk::u2_t		DEFAULT_ASCII_DISPLAY_HEIGHT	= 70;
-	stacxpr ::gpk::u2_t		DEFAULT_ASCII_DISPLAY_WIDTH		= (::gpk::u2_t)(DEFAULT_ASCII_DISPLAY_HEIGHT * 2.666666f);
+	stxp ::gpk::u2_t		DEFAULT_ASCII_DISPLAY_HEIGHT	= 70;
+	stxp ::gpk::u2_t		DEFAULT_ASCII_DISPLAY_WIDTH		= (::gpk::u2_t)(DEFAULT_ASCII_DISPLAY_HEIGHT * 2.666666f);
 	::klib::initASCIIScreen(DEFAULT_ASCII_DISPLAY_WIDTH, DEFAULT_ASCII_DISPLAY_HEIGHT);
 
 	app.Game.push_back({});
@@ -74,10 +74,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 	::klib::initGame(*instanceGame);
 	::gpk::tcpipInitialize();
 	::gpk::serverStart(app.TacticalServer, 51515, 0);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update		(SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::err_t			update		(SApplication & app, ::gpk::b8_t exitSignal)	{
 	::gpk::SFramework				& framework	= app.Framework;
 	//::gpk::STimer															timer;
 	(void)exitSignal;
@@ -90,8 +90,8 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 
 	::gpk::SGUI					& gui			= *framework.GUI;
 	::gpk::acid					toProcess		= {};
-	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { return one_if(iControl == app.IdExit); }))
-		return 1;
+	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { rtrn one_if(iControl == app.IdExit); }))
+		rtrn 1;
 
 	if(framework.RootWindow.Resized) {
 		::gpk::m4<::gpk::f2_t>					& matrixProjection	= app.TextOverlay.MatrixProjection;
@@ -131,10 +131,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 		::gpk::sleep(10);
 	}
 
-	static	::gpk::u2_t							currentMessage;
+	sttc	::gpk::u2_t							currentMessage;
 	::gpk::sc_t										messageToSend	[256]		= {};
 	for(::gpk::u2_t iClient = 0; iClient < app.MessagesToProcess.size(); ++iClient) {
-		const ::gpk::apobj<::gpk::SUDPMessage>		& clientQueue				= app.MessagesToProcess[iClient];
+		cnst ::gpk::apobj<::gpk::SUDPMessage>		& clientQueue				= app.MessagesToProcess[iClient];
 		for(::gpk::u2_t iMessage = 0; iMessage < clientQueue.size(); ++iMessage) {
 			::gpk::pobj<::gpk::SUDPMessage>				messageReceived				= clientQueue[iMessage];
 			::gpk::vcu0_t									viewPayload					= messageReceived->Payload;
@@ -160,7 +160,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 
 
 	Sleep(1);
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t													draw					(SApplication & app) {
@@ -177,5 +177,5 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 		app.Offscreen														= target;
 	}
 
-	return 0;
+	rtrn 0;
 }

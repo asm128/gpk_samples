@@ -11,14 +11,14 @@
 #ifndef CED_DEMO_08_H_23627
 #define CED_DEMO_08_H_23627
 
-struct SDrawCache {
+stct SDrawCache {
 	::gpk::array_pod<::gpk::n2s1_t>	PixelCoords				= {};
 	::gpk::array_pod<::gpk::trif32>	PixelVertexWeights		= {};
 	::gpk::array_pod<::gpk::n3f2_t>	LightPointsModel		= {};
 	::gpk::array_pod<::gpk::bgra>	LightColorsModel		= {};
 };
 
-struct STextOverlay {
+stct STextOverlay {
 	::gpk::n3f2_t					LightVector0			= {-15, 50, -15};
 
 	::gpk::n3f2_t					CameraTarget			= {0, 0, 0};
@@ -28,12 +28,12 @@ struct STextOverlay {
 	::gpk::m4<::gpk::f2_t>				MatrixProjection		= {};
 	::SDrawCache					DrawCache				= {};
 
-	stacxpr	const ::gpk::n3f2_t		ControlTranslation		= {0, 0, 20.0f};
-	stacxpr	const ::gpk::n2u2_t		MetricsLetter			= {12, 12};
-	stacxpr	const ::gpk::n2u2_t		MetricsMap				= {16, 16};
+	stxp	cnst ::gpk::n3f2_t		ControlTranslation		= {0, 0, 20.0f};
+	stxp	cnst ::gpk::n2u2_t		MetricsLetter			= {12, 12};
+	stxp	cnst ::gpk::n2u2_t		MetricsMap				= {16, 16};
 };
 
-struct SApplication {
+stct SApplication {
 	::gpk::SFramework				Framework;
 	::gpk::pobj<::gpk::rtbgra8d32>	Offscreen					= {};
 

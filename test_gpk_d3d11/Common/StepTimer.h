@@ -1,13 +1,14 @@
-﻿#pragma once
+﻿#include "../../../gpk/llc/gpk_platform_globals.h"
+#pragma once
 
 #include <wrl.h>
 
-namespace DX
+nmsp DX
 {
 	// Helper class for animation and simulation timing.
-	class StepTimer
+	clss StepTimer
 	{
-	public:
+	pblc:
 		StepTimer() : 
 			m_elapsedTicks(0),
 			m_totalTicks(0),
@@ -34,18 +35,18 @@ namespace DX
 		}
 
 		// Get elapsed time since the previous Update call.
-		uint64 GetElapsedTicks() const						{ return m_elapsedTicks; }
-		::gpk::f3_t GetElapsedSeconds() const					{ return TicksToSeconds(m_elapsedTicks); }
+		uint64 GetElapsedTicks() cnst						{ rtrn m_elapsedTicks; }
+		::gpk::f3_t GetElapsedSeconds() cnst					{ rtrn TicksToSeconds(m_elapsedTicks); }
 
 		// Get total time since the start of the program.
-		uint64 GetTotalTicks() const						{ return m_totalTicks; }
-		::gpk::f3_t GetTotalSeconds() const						{ return TicksToSeconds(m_totalTicks); }
+		uint64 GetTotalTicks() cnst						{ rtrn m_totalTicks; }
+		::gpk::f3_t GetTotalSeconds() cnst						{ rtrn TicksToSeconds(m_totalTicks); }
 
 		// Get total number of updates since start of the program.
-		uint32 GetFrameCount() const						{ return m_frameCount; }
+		uint32 GetFrameCount() cnst						{ rtrn m_frameCount; }
 
 		// Get the current framerate.
-		uint32 GetFramesPerSecond() const					{ return m_framesPerSecond; }
+		uint32 GetFramesPerSecond() cnst					{ rtrn m_framesPerSecond; }
 
 		// Set whether to use fixed or variable timestep mode.
 		void SetFixedTimeStep(::gpk::b8_t isFixedTimestep)			{ m_isFixedTimeStep = isFixedTimestep; }
@@ -55,10 +56,10 @@ namespace DX
 		void SetTargetElapsedSeconds(::gpk::f3_t targetElapsed)	{ m_targetElapsedTicks = SecondsToTicks(targetElapsed); }
 
 		// Integer format represents time using 10,000,000 ticks per second.
-		static const uint64 TicksPerSecond = 10000000;
+		stcs uint64 TicksPerSecond = 10000000;
 
-		static ::gpk::f3_t TicksToSeconds(uint64 ticks)			{ return static_cast<::gpk::f3_t>(ticks) / TicksPerSecond; }
-		static uint64 SecondsToTicks(::gpk::f3_t seconds)		{ return static_cast<uint64>(seconds * TicksPerSecond); }
+		sttc ::gpk::f3_t TicksToSeconds(uint64 ticks)			{ rtrn static_cast<::gpk::f3_t>(ticks) / TicksPerSecond; }
+		sttc uint64 SecondsToTicks(::gpk::f3_t seconds)		{ rtrn static_cast<uint64>(seconds * TicksPerSecond); }
 
 		// After an intentional timing discontinuity (for instance a blocking IO operation)
 		// call this to avoid having the fixed timestep logic attempt a set of catch-up 
@@ -79,7 +80,7 @@ namespace DX
 
 		// Update timer state, calling the specified Update function the appropriate number of times.
 		template<typename TUpdate>
-		void Tick(const TUpdate& update)
+		void Tick(cnst TUpdate& update)
 		{
 			// Query the current time.
 			LARGE_INTEGER currentTime;
@@ -159,7 +160,7 @@ namespace DX
 			}
 		}
 
-	private:
+	prvt:
 		// Source timing data uses QPC units.
 		LARGE_INTEGER m_qpcFrequency;
 		LARGE_INTEGER m_qpcLastTime;

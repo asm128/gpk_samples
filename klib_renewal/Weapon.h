@@ -4,7 +4,7 @@
 #ifndef __WEAPON_H__928364890236498716349825347895236__
 #define __WEAPON_H__928364890236498716349825347895236__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
@@ -16,7 +16,7 @@ namespace klib
 #define THERMAL_STATUS					{	::klib::COMBAT_STATUS_NONE, ::klib::COMBAT_STATUS_FREEZING}
 
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SWeapon> modifiersWeapon[] =
+stcs SEntityRecord<SWeapon> modifiersWeapon[] =
 //
 {	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,   1,    1}	,{{},{}									, {ENTITY_TECHNOLOGY_BASIC						, ENTITY_GRADE_LIGHT, ATTACK_TYPE_NONE	, PROJECTILE_CLASS_NONE	, AMMO_EFFECT_NONE }},	"%s"					}
 ,	{{{1,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,1000, 1000}	,{{},{}									, {ENTITY_TECHNOLOGY_BASIC						, ENTITY_GRADE_LIGHT, ATTACK_TYPE_NONE	, PROJECTILE_CLASS_NONE	, AMMO_EFFECT_NONE }},	"%s of Resistance"		}
@@ -63,7 +63,7 @@ static const SEntityRecord<SWeapon> modifiersWeapon[] =
 #define TIAMAT_STATUS_INFLICT			((::klib::COMBAT_STATUS)(::klib::COMBAT_STATUS_WEAKNESS	|::klib::COMBAT_STATUS_STUN))
 
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SWeapon> definitionsWeapon[] =
+stcs SEntityRecord<SWeapon> definitionsWeapon[] =
 // 6th grade	No weapon: five points of hit chance.
 {	{{{0,0,0},{0,0,0}	,{ 5, 1, {0,0,0},0,	   0},{0,0,0,0}, 0	,  0	,   10	},{{},{COMBAT_STATUS_NONE				},	{ENTITY_TECHNOLOGY_BASIC		, ENTITY_GRADE_LIGHT,	ATTACK_TYPE_MELEE	, PROJECTILE_CLASS_NONE			}},	"Glove"						}
 // 5th grade five points	 1				  								 0

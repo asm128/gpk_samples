@@ -4,16 +4,16 @@
 #define ENTITYDETAIL_H_23627
 
 //
-namespace klib {
+nmsp klib {
 	template <typename _TEntity>
 	void									drawEntityDetail
 		( ::gpk::gchar									display
 		, ::gpk::gu16								textAttributes
 		, ::gpk::s2_t													offsetY
 		, ::gpk::s2_t													offsetX
-		, const SEntity												& entity
-		, const SEntityTable<_TEntity>								& table
-		, const ::gpk::vcc								& entityTypeName
+		, cnst SEntity												& entity
+		, cnst SEntityTable<_TEntity>								& table
+		, cnst ::gpk::vcc								& entityTypeName
 		) {
 		::gpk::apod<::gpk::sc_t>					nameAndLevelText					= ::gpk::view_const_string{"-- "};
 		nameAndLevelText.append(entityTypeName);
@@ -27,9 +27,9 @@ namespace klib {
 
 		lineToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_YELLOW, ++offsetY, offsetX, ::klib::SCREEN_LEFT, nameAndLevelText.begin(), (::gpk::u2_t)nameAndLevelText.size());
 
-		const SEntityPoints							entityPoints						= ::klib::getEntityPoints(table, entity);
-		stacxpr	const ::gpk::sc_t				formatPoints	[]					= "%-21.21s: %-10.10s";
-		stacxpr	const ::gpk::sc_t				formatCoins		[]					= "%-21.21s: %-11.11s";
+		cnst SEntityPoints							entityPoints						= ::klib::getEntityPoints(table, entity);
+		stxp	cnst ::gpk::sc_t				formatPoints	[]					= "%-21.21s: %-10.10s";
+		stxp	cnst ::gpk::sc_t				formatCoins		[]					= "%-21.21s: %-11.11s";
 		::gpk::sc_t										formattedGauge	[32]				= {};
 		offsetY									+= 2;
 		::gpk::b8_t										blankLine							= false;

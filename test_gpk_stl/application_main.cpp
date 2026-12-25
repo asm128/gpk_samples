@@ -13,29 +13,29 @@
 
 #include "gpk_app_impl.h"
 
-stacxpr	const ::gpk::u2_t										ASCII_SCREEN_WIDTH							= 132	;
-stacxpr	const ::gpk::u2_t										ASCII_SCREEN_HEIGHT							= 50	;
+stxp	cnst ::gpk::u2_t										ASCII_SCREEN_WIDTH							= 132	;
+stxp	cnst ::gpk::u2_t										ASCII_SCREEN_HEIGHT							= 50	;
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "Title");
 
 					::SApplication										* g_ApplicationInstance						= 0;
 
-static				::gpk::error_t										updateSizeDependentResources				(::SApplication& app)											{
-	const ::gpk::n2<::gpk::u1_t>												newSize										= app.Framework.RootWindow.Size;
+sttc				::gpk::err_t										updateSizeDependentResources				(::SApplication& app)											{
+	cnst ::gpk::n2<::gpk::u1_t>												newSize										= app.Framework.RootWindow.Size;
 	::gpk::updateSizeDependentTarget(app.Framework.RootWindow.BackBuffer->Color, newSize);
 	::gpk::updateSizeDependentTarget(app.Framework.RootWindow.BackBuffer->DepthStencil, newSize);
-	return 0;
+	rtrn 0;
 }
 
 // --- Cleanup application resources.
-::gpk::error_t			cleanup		(::SApplication& app)											{
+::gpk::err_t			cleanup		(::SApplication& app)											{
 	::gpk::mainWindowDestroy(app.Framework.RootWindow);
 	g_ApplicationInstance													= 0;
-	return 0;
+	rtrn 0;
 }
 
 
-::gpk::error_t			setup		(::SApplication& app)											{
+::gpk::err_t			setup		(::SApplication& app)											{
 	g_ApplicationInstance													= &app;
 	::gpk::SFramework				& framework									= app.Framework;
 	::gpk::SWindow					& mainWindow								= framework.RootWindow;
@@ -46,7 +46,7 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 	::gpk::stlFileLoad("Base Flat v5.stl", stlFile);
 	app.CubePositions.resize(stlFile.Triangles.size());
 
-	stacxpr const ::gpk::n3f2_t								cubeCenter									= {0.5f, 0.5f, 0.5f};
+	stxp cnst ::gpk::n3f2_t								cubeCenter									= {0.5f, 0.5f, 0.5f};
 	for(::gpk::u2_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
 		::gpk::tri3<::gpk::f2_t>													& transformedTriangle						= app.CubePositions[iTriangle];
 		transformedTriangle														= stlFile.Triangles[iTriangle].Triangle;
@@ -74,12 +74,12 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 		//transformedTriangle.C.Scale(.05);
 	}
 	ree_if	(errored(::updateSizeDependentResources	(app)), "Cannot update offscreen and textures and this could cause an invalid memory access later on.");
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update		(::SApplication& app, ::gpk::b8_t systemRequestedExit)					{
+::gpk::err_t			update		(::SApplication& app, ::gpk::b8_t systemRequestedExit)					{
 	retval_ginfo_if(1, systemRequestedExit, "Exiting because the runtime asked for close. We could also ignore this value and just continue execution if we don't want to exit.");
-	::gpk::error_t																frameworkResult								= ::gpk::updateFramework(app.Framework);
+	::gpk::err_t																frameworkResult								= ::gpk::updateFramework(app.Framework);
 	ree_if(errored(frameworkResult), "Unknown error.");
 	rvi_if(1, frameworkResult == 1, "Framework requested close. Terminating execution.");
 	ree_if(errored(::updateSizeDependentResources(app)), "Cannot update offscreen and this could cause an invalid memory access later on.");
@@ -90,15 +90,15 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 	sprintf_s(buffer, "[%u x %u]. FPS: %g. Last frame seconds: %g.", mainWindow.Size.x, mainWindow.Size.y, 1 / timer.LastTimeSeconds, timer.LastTimeSeconds);
 	::HWND																		windowHandle								= mainWindow.PlatformDetail.WindowHandle;
 	SetWindowText(windowHandle, buffer);
-	return 0;
+	rtrn 0;
 }
 
 
-struct SCamera {
+stct SCamera {
 	::gpk::n3f2_t		Position, Target;
 };
 
-::gpk::error_t			draw		(::SApplication& app)											{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
+::gpk::err_t			draw		(::SApplication& app)											{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
 	::gpk::SFramework			& framework									= app.Framework;
 	::gpk::SWindow				& mainWindow								= framework.RootWindow;
 
@@ -116,21 +116,21 @@ struct SCamera {
 	::gpk::m4<::gpk::f2_t>			viewMatrix									= {};
 	projection.Identity();
 	::gpk::SFrameInfo			& frameInfo									= framework.FrameInfo;
-	const ::gpk::n3f2_t			tilt										= {10, };	// ? cam't remember what is this. Radians? Eulers?
-	const ::gpk::n3f2_t			rotation									= {0, (::gpk::f2_t)frameInfo.FrameMeter.FrameNumber / 100, 0};
+	cnst ::gpk::n3f2_t			tilt										= {10, };	// ? cam't remember what is this. Radians? Eulers?
+	cnst ::gpk::n3f2_t			rotation									= {0, (::gpk::f2_t)frameInfo.FrameMeter.FrameNumber / 100, 0};
 
 	::gpk::minmaxf2_t											nearFar										= {0.01f , 1000.0f};
 
-	stacxpr const ::gpk::n3f2_t			cameraUp									= {0, 1, 0};	// ? cam't remember what is this. Radians? Eulers?
+	stxp cnst ::gpk::n3f2_t			cameraUp									= {0, 1, 0};	// ? cam't remember what is this. Radians? Eulers?
 	::SCamera												camera										= {{150, 75, 0}, {}};
 	::gpk::n3f2_t									lightPos									= {150, 75, 0};
-	static ::gpk::f2_t											cameraRotation								= 0;
+	sttc ::gpk::f2_t											cameraRotation								= 0;
 	cameraRotation										+= (::gpk::f2_t)mainWindow.Input->MouseCurrent.Deltas.x / 5.0f;
 	//camera.Position	.RotateY(cameraRotation);
 	camera.Position	.RotateY(frameInfo.Microseconds.Total / 1000000.0f);
 	lightPos		.RotateY(frameInfo.Microseconds.Total /  500000.0f * -2);
 	viewMatrix.LookAt(camera.Position, camera.Target, cameraUp);
-	const ::gpk::n2<::gpk::u2_t>												& offscreenMetrics							= backBuffer->Color.View.metrics();
+	cnst ::gpk::n2<::gpk::u2_t>												& offscreenMetrics							= backBuffer->Color.View.metrics();
 	projection.FieldOfView(.25 * ::gpk::math_pi, offscreenMetrics.x / (::gpk::f3_t)offscreenMetrics.y, nearFar);
 	projection																= viewMatrix * projection;
 	lightPos.Normalize();
@@ -149,7 +149,7 @@ struct SCamera {
 	}
 	::gpk::array_pod<::gpk::tri2<::gpk::s2_t>>								triangle2dList								= {};
 	triangle2dList.resize(app.CubePositions.size());
-	const ::gpk::n2<::gpk::s2_t>												screenCenter								= {(::gpk::s2_t)offscreenMetrics.x / 2, (::gpk::s2_t)offscreenMetrics.y / 2};
+	cnst ::gpk::n2<::gpk::s2_t>												screenCenter								= {(::gpk::s2_t)offscreenMetrics.x / 2, (::gpk::s2_t)offscreenMetrics.y / 2};
 	for(::gpk::u2_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) { // Maybe the scale
 		::gpk::tri3<::gpk::f2_t>													& transformedTriangle3D						= triangle3dList[iTriangle];
 		::gpk::tri2<::gpk::s2_t>													& transformedTriangle2D						= triangle2dList[iTriangle];
@@ -197,6 +197,6 @@ struct SCamera {
 	::gpk::grid_mirror_y(mainWindow.BackBuffer->Color.View, backBuffer->Color.View);
 	//framework.MainDisplayOffscreen = backBuffer;
 	//------------------------------------------------
-	return 0;
+	rtrn 0;
 }
 

@@ -12,9 +12,9 @@
 #ifndef __GAME_H__91827309126391263192312312354__
 #define __GAME_H__91827309126391263192312312354__
 
-namespace klib
+nmsp klib
 {
-	static	::gpk::f3_t	getFinalSight	(::gpk::f3_t initialSight, const CCharacter& playerAgent)						{
+	sttc	::gpk::f3_t	getFinalSight	(::gpk::f3_t initialSight, cnst CCharacter& playerAgent)						{
 		::gpk::f3_t				finalSight		= initialSight;
 		if(::gpk::bit_true(playerAgent.ActiveBonus.Status.Status, COMBAT_STATUS_SHOCK	))	finalSight *= 1.5	;
 		if(::gpk::bit_true(playerAgent.ActiveBonus.Status.Status, COMBAT_STATUS_BURN	))	finalSight *= 1.3	;
@@ -26,30 +26,30 @@ namespace klib
 		if(::gpk::bit_true(playerAgent.ActiveBonus.Status.Status, COMBAT_STATUS_BLIND	))	finalSight *= 0.3	;
 		if(::gpk::bit_true(playerAgent.ActiveBonus.Status.Status, COMBAT_STATUS_SLEEP	))	finalSight *= 0.2	;
 		if(::gpk::bit_true(playerAgent.ActiveBonus.Status.Status, COMBAT_STATUS_STUN	))	finalSight *= 0.1	;
-		return finalSight;
+		rtrn finalSight;
 	}
 
 #define SIGHT_OFFSET	1.7
 #define RANGE_OFFSET	1.7
 
-	stainli	::gpk::f3_t	getFinalSight	(const CCharacter & playerAgent, const SEntityPoints & playerAgentPoints)	{ return getFinalSight(playerAgentPoints.Fitness.Sight + SIGHT_OFFSET, playerAgent); }
-	stainli	::gpk::f3_t	getFinalRange	(const CCharacter & playerAgent, const SEntityPoints & playerAgentPoints)	{ return getFinalSight(playerAgentPoints.Attack .Range + RANGE_OFFSET, playerAgent); }
+	stin	::gpk::f3_t	getFinalSight	(cnst CCharacter & playerAgent, cnst SEntityPoints & playerAgentPoints)	{ rtrn getFinalSight(playerAgentPoints.Fitness.Sight + SIGHT_OFFSET, playerAgent); }
+	stin	::gpk::f3_t	getFinalRange	(cnst CCharacter & playerAgent, cnst SEntityPoints & playerAgentPoints)	{ rtrn getFinalSight(playerAgentPoints.Attack .Range + RANGE_OFFSET, playerAgent); }
 
-	struct SWeightedDisplay {
+	stct SWeightedDisplay {
 		::gpk::rt<::gpk::sc_t, ::gpk::u1_t>	Screen					= {};
 		::gpk::imgf32				DisplayWeights			= {};
 		::gpk::imgf32				Speed					= {};
 		::gpk::imgf32				SpeedTarget				= {};
 
-		inline	::gpk::error_t		Resize					(::gpk::n2u2_t newSize) {
+		inln	::gpk::err_t		Resize					(::gpk::n2u2_t newSize) {
 			Screen			.resize(newSize, ' ', (::gpk::u1_t)::klib::ASCII_COLOR_INDEX_WHITE);
 			DisplayWeights	.resize(newSize, 0.0f);
 			Speed			.resize(newSize, 0.0f);
 			Speed			.resize(newSize, 0.0f);
 			SpeedTarget		.resize(newSize, 0.0f);
-			return 0;
+			rtrn 0;
 		}
-		inline	void				Clear					() {
+		inln	void				Clear					() {
 			::klib::clearGrid(Screen.Color			.View, ' ');
 			::klib::clearGrid(Screen.DepthStencil	.View, (::gpk::u1_t)::klib::ASCII_COLOR_INDEX_WHITE);
 			::klib::clearGrid(DisplayWeights		.View, 0.0f);
@@ -104,7 +104,7 @@ namespace klib
 	GDEFINE_ENUM_VALUE(GAME_CHEAT, IMWINNER	, 0x8000);	// Win the tactical game.
 
 #define MAX_PLAYER_TYPES 16
-	struct SGameMenus {
+	stct SGameMenus {
 	};
 #pragma pack(push, 1)
 	GDEFINE_ENUM_TYPE (GAME_EVENT, ::gpk::u0_t);
@@ -112,7 +112,7 @@ namespace klib
 	GDEFINE_ENUM_VALUE(GAME_EVENT, CONFIRM	, 0x01);
 	GDEFINE_ENUM_VALUE(GAME_EVENT, CANCEL	, 0x02);
 
-	struct SGameEvent {
+	stct SGameEvent {
 		::klib::GAME_EVENT		Event;
 		::klib::SGameState		GameState;
 		//::klib::ENTITY_TYPE	EntityType;
@@ -121,9 +121,9 @@ namespace klib
 		::gpk::s3_t					Value;
 	};
 #pragma pack(pop)
-	stacxpr	::gpk::u2_t		SHOP_EXIT_VALUE				= 0x7FFF;
+	stxp	::gpk::u2_t		SHOP_EXIT_VALUE				= 0x7FFF;
 
-	struct SBuyable {
+	stct SBuyable {
 		::gpk::s1_t					Definition;
 		::gpk::s1_t					Grade;
 		::gpk::s3_t					Price;
@@ -131,7 +131,7 @@ namespace klib
 		::gpk::apod<::gpk::sc_t>		Name;
 	};
 
-	struct SShopMenus {
+	stct SShopMenus {
 		::klib::SMenuItem<::klib::SBuyable>		MenuItemsAccessory	[256]	= {};
 		::klib::SMenuItem<::klib::SBuyable>		MenuItemsStageProp	[256]	= {};
 		::klib::SMenuItem<::klib::SBuyable>		MenuItemsFacility	[256]	= {};
@@ -163,11 +163,11 @@ namespace klib
 		::gpk::apod<::gpk::sc_t>				NamesAgent			[256]	= {};
 	};
 
-	::gpk::error_t					initBuyMenus		(const ::klib::SEntityTables & entityTables, ::klib::SShopMenus& menus);
-	::gpk::error_t					reinitBuyMenus		(const ::klib::SEntityTables & entityTables, ::klib::SCharacterInventory & playerInventory, ::klib::SShopMenus& menus);
+	::gpk::err_t					initBuyMenus		(cnst ::klib::SEntityTables & entityTables, ::klib::SShopMenus& menus);
+	::gpk::err_t					reinitBuyMenus		(cnst ::klib::SEntityTables & entityTables, ::klib::SCharacterInventory & playerInventory, ::klib::SShopMenus& menus);
 
 	//----------------------------------------------------------------------------------------------------------------------------------------------
-	struct SGame {
+	stct SGame {
 		// Game Flags tell us about the			current state of the application.
 		::klib::GAME_FLAGS						Flags							= (::klib::GAME_FLAGS)(::klib::GAME_FLAGS_NETWORK_ENABLED | ::klib::GAME_FLAGS_TURN_BUSY);
 		::klib::GAME_MODE						Mode							= ::klib::GAME_MODE_CAMPAIGN;	// This is the default because it's the only available mode at the moment
@@ -205,30 +205,30 @@ namespace klib
 			GlobalDisplay	.Clear();
 		}
 
-		inline	void		LogAuxStateMessage				()	{ Messages.LogAuxStateMessage	(); }
-		inline	void		LogAuxMessage					()	{ Messages.LogAuxMessage		(); }
-		inline	void		LogAuxSuccess					()	{ Messages.LogAuxSuccess		(); }
-		inline	void		LogAuxError						()	{ Messages.LogAuxError			(); }
-		inline	void		LogAuxMiss						()	{ Messages.LogAuxMiss			(); }
+		inln	void		LogAuxStateMessage				()	{ Messages.LogAuxStateMessage	(); }
+		inln	void		LogAuxMessage					()	{ Messages.LogAuxMessage		(); }
+		inln	void		LogAuxSuccess					()	{ Messages.LogAuxSuccess		(); }
+		inln	void		LogAuxError						()	{ Messages.LogAuxError			(); }
+		inln	void		LogAuxMiss						()	{ Messages.LogAuxMiss			(); }
 
-		inline	void		LogStateMessage					()	{ Messages.LogStateMessage	(); }
-		inline	void		LogMessage						()	{ Messages.LogMessage		(); }
-		inline	void		LogSuccess						()	{ Messages.LogSuccess		(); }
-		inline	void		LogError						()	{ Messages.LogError			(); }
-		inline	void		LogMiss							()	{ Messages.LogMiss			(); }
-		inline	void		ClearMessages					()	{ Messages.ClearMessages	(); }
+		inln	void		LogStateMessage					()	{ Messages.LogStateMessage	(); }
+		inln	void		LogMessage						()	{ Messages.LogMessage		(); }
+		inln	void		LogSuccess						()	{ Messages.LogSuccess		(); }
+		inln	void		LogError						()	{ Messages.LogError			(); }
+		inln	void		LogMiss							()	{ Messages.LogMiss			(); }
+		inln	void		ClearMessages					()	{ Messages.ClearMessages	(); }
 	};	// struct
 
 	//----------------------------------------------------------------------------------------------------------------------------------------------
 	// functions
-	::gpk::error_t							initGame						(::klib::SGame & instanceGame);
-	::gpk::error_t							resetGame						(::klib::SGame & instanceGame);
-	::gpk::error_t							eventProcess					(::klib::SGame & instanceGame);
-	::gpk::error_t							initTacticalMap					(::klib::SGame & instanceGame);
-	::gpk::error_t							handleMissionEnd				(::klib::SGame & instanceGame);
-	::gpk::error_t							showMenu						(::klib::SGame & instanceGame);
-	stainli	::klib::PLAYER_INDEX			getCurrentPlayerIndex			(const ::klib::STacticalInfo& tacticalInfo)				{ return ( tacticalInfo.CurrentPlayer == -1) ? (::klib::PLAYER_INDEX)-1 : tacticalInfo.Setup.Players[tacticalInfo.CurrentPlayer]; }
-	::gpk::s3_t									missionCost						(const ::klib::SGamePlayer& player, const SSquad& squadSetup, ::gpk::u2_t maxAgents = ::klib::MAX_AGENT_SQUAD_SLOTS);
+	::gpk::err_t							initGame						(::klib::SGame & instanceGame);
+	::gpk::err_t							resetGame						(::klib::SGame & instanceGame);
+	::gpk::err_t							eventProcess					(::klib::SGame & instanceGame);
+	::gpk::err_t							initTacticalMap					(::klib::SGame & instanceGame);
+	::gpk::err_t							handleMissionEnd				(::klib::SGame & instanceGame);
+	::gpk::err_t							showMenu						(::klib::SGame & instanceGame);
+	stin	::klib::PLAYER_INDEX			getCurrentPlayerIndex			(cnst ::klib::STacticalInfo& tacticalInfo)				{ rtrn ( tacticalInfo.CurrentPlayer == -1) ? (::klib::PLAYER_INDEX)-1 : tacticalInfo.Setup.Players[tacticalInfo.CurrentPlayer]; }
+	::gpk::s3_t									missionCost						(cnst ::klib::SGamePlayer& player, cnst SSquad& squadSetup, ::gpk::u2_t maxAgents = ::klib::MAX_AGENT_SQUAD_SLOTS);
 } // namespace
 
 #endif // __GAME_H__91827309126391263192312312354__

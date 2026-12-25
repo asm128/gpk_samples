@@ -12,26 +12,26 @@
 
 #include <string>
 
-static ::gpk::error_t								phex						(::gpk::u0_t* str, ::gpk::AES_LEVEL level);
-static ::gpk::error_t								test_encrypt_cbc			(::gpk::AES_LEVEL level);
-static ::gpk::error_t								test_decrypt_cbc			(::gpk::AES_LEVEL level);
-static ::gpk::error_t								test_encrypt_ctr			(::gpk::AES_LEVEL level);
-static ::gpk::error_t								test_decrypt_ctr			(::gpk::AES_LEVEL level);
-static ::gpk::error_t								test_encrypt_ecb			(::gpk::AES_LEVEL level);
-static ::gpk::error_t								test_decrypt_ecb			(::gpk::AES_LEVEL level);
-static ::gpk::error_t								test_encrypt_ecb_verbose	(::gpk::AES_LEVEL level);
+sttc ::gpk::err_t								phex						(::gpk::u0_t* str, ::gpk::AES_LEVEL level);
+sttc ::gpk::err_t								test_encrypt_cbc			(::gpk::AES_LEVEL level);
+sttc ::gpk::err_t								test_decrypt_cbc			(::gpk::AES_LEVEL level);
+sttc ::gpk::err_t								test_encrypt_ctr			(::gpk::AES_LEVEL level);
+sttc ::gpk::err_t								test_decrypt_ctr			(::gpk::AES_LEVEL level);
+sttc ::gpk::err_t								test_encrypt_ecb			(::gpk::AES_LEVEL level);
+sttc ::gpk::err_t								test_decrypt_ecb			(::gpk::AES_LEVEL level);
+sttc ::gpk::err_t								test_encrypt_ecb_verbose	(::gpk::AES_LEVEL level);
 
-static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
-	const ::gpk::u3_t											j									= (::gpk::u3_t)sqrt((::gpk::f3_t)number);
+sttc	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
+	cnst ::gpk::u3_t											j									= (::gpk::u3_t)sqrt((::gpk::f3_t)number);
 	if(0 == (number & 1))
-		return 0;
+		rtrn 0;
 	if(number > 1 && number < 9)
-		return 1;
+		rtrn 1;
 	for(::gpk::u3_t i = 3; i <= j; ++i) {
 		if(0 == (number % i))
-			return 0;
+			rtrn 0;
 	}
-	return 1;
+	rtrn 1;
 }
 
 ::gpk::s2_t							main						()			{
@@ -42,7 +42,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 		::gpk::au0_t						testBytes;
 		::gpk::au0_t						loadedBytes;
 		::gpk::vcs						fileName					= "test_secure.bin";
-		::gpk::vcu0_t						key							= {(const ::gpk::u0_t*)signatureToEncode->begin(), 32};
+		::gpk::vcu0_t						key							= {(cnst ::gpk::u0_t*)signatureToEncode->begin(), 32};
 		gpk_necs(::gpk::fileToMemory("klib_renewal.lib", testBytes));
 		es_if(errored(::gpk::fileFromMemorySecure	(fileName, key, true, testBytes)));
 		es_if(errored(::gpk::fileToMemorySecure		(fileName, key, true, loadedBytes)));
@@ -68,7 +68,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 	}
 
 	{
-		const ::gpk::sc_t textTest[] = //"a"
+		cnst ::gpk::sc_t textTest[] = //"a"
 			"bb"
 			"ccc"
 			"dddd"
@@ -98,7 +98,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 		ef_if(0 != memcmp(decoded.begin(), textTest, decoded.size()), "RLE test failed.");
 	}
 
-	const ::gpk::vcs							testStrings	[]				=
+	cnst ::gpk::vcs							testStrings	[]				=
 		{ "0Some string to test 0"
 		//,
 		, "1Some string to test 01"
@@ -116,7 +116,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 		, "DSome string to test 0000000000000E"
 		, "ESome string to test 00000000000000F"
 		};
-	const ::gpk::u2_t											rounds						= 10;
+	cnst ::gpk::u2_t											rounds						= 10;
 	::gpk::array_pod<::gpk::s2_t>								encodingCache;
 	//{
 	//	::gpk::STimer											timer;
@@ -257,7 +257,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 			for(::gpk::u2_t iTest=0; iTest < ::gpk::size(testStrings); ++iTest) {
 				::gpk::s2_t													indexBuffer					= iRound * ::gpk::size(testStrings) + iTest;
 				::gpk::ac												& encoded					= encodedList[indexBuffer];
-				ce_if(errored(::gpk::hexEncode({(const ::gpk::u0_t*)testStrings[iTest].begin(), testStrings[iTest].size()}, encoded)));
+				ce_if(errored(::gpk::hexEncode({(cnst ::gpk::u0_t*)testStrings[iTest].begin(), testStrings[iTest].size()}, encoded)));
 				timer.Frame();
 				timeTotal											+= timer.LastTimeSeconds;
 			}
@@ -382,7 +382,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 		timer.Frame();
 		always_printf("------ RSA Key generation time: %g seconds. Key count: %u.", timer.LastTimeSeconds, rsaKeys.size());
 	}
-	const ::gpk::u2_t											rsaRounds					= (rsaKeys[rsaKeys.size() - 1].Public == rsaKeys[rsaKeys.size() - 1].Private) ? rsaKeys.size() - 1 : rsaKeys.size();
+	cnst ::gpk::u2_t											rsaRounds					= (rsaKeys[rsaKeys.size() - 1].Public == rsaKeys[rsaKeys.size() - 1].Private) ? rsaKeys.size() - 1 : rsaKeys.size();
 	{
 		::gpk::f3_t													timeTotal					= 0;
 		::gpk::au3_t												encoded;
@@ -390,7 +390,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 		::gpk::STimer											timer;
 		for(::gpk::u2_t iRound=0; iRound < rsaRounds; ++iRound) {
 			::gpk::f3_t													timeRoundStart				= timeTotal;
-			const ::gpk::u2_t											pair						= iRound; //rand() % rsaKeys.size();
+			cnst ::gpk::u2_t											pair						= iRound; //rand() % rsaKeys.size();
 			always_printf("------ RSA (cacheless)\nStarting round of %u tests. Public: %llu, Private: %llu.", ::gpk::size(testStrings), rsaKeys[pair].Public, rsaKeys[pair].Private);
 			for(::gpk::u2_t iTest=0; iTest < ::gpk::size(testStrings); ++iTest) {
 				encoded.clear();
@@ -427,7 +427,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 			for(::gpk::u2_t iTest=0; iTest < ::gpk::size(testStrings); ++iTest) {
 				encoded.clear();
 				decoded.clear();
-				const ::gpk::u2_t											pair						= iRound; //rand() % rsaKeys.size();
+				cnst ::gpk::u2_t											pair						= iRound; //rand() % rsaKeys.size();
 				ce_if(errored(::gpk::rsaEncode(testStrings[iTest]	, rsa_n, rsaKeys[pair].Public	, 0, encoded)));
 				ce_if(errored(::gpk::rsaDecode(encoded				, rsa_n, rsaKeys[pair].Private	, decoded)));
 				ef_if(::memcmp(testStrings[iTest].begin(), decoded.begin(), decoded.size()), "Failed to encode/decode! \nOriginal: %s\nDecoded: %s.", testStrings[iTest].begin(), decoded.begin());
@@ -445,7 +445,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 			for(::gpk::u2_t iTest=0; iTest < ::gpk::size(testStrings); ++iTest) {
 				encoded.clear();
 				decoded.clear();
-				const ::gpk::s2_t											pair						= iRound; //rand() % ::gpk::max(0, ((int32_t)rsaKeys.size() - 1));
+				cnst ::gpk::s2_t											pair						= iRound; //rand() % ::gpk::max(0, ((int32_t)rsaKeys.size() - 1));
 				ce_if(errored(::gpk::gpcEncode(testStrings[iTest]	, rsa_n, rsaKeys[pair].Public	, 0, false, encoded)));
 				ce_if(errored(::gpk::gpcDecode(encoded				, rsa_n, rsaKeys[pair].Private	, false, decoded)));
 				//always_printf("RSA:"
@@ -469,7 +469,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 			for(::gpk::u2_t iTest=0; iTest < ::gpk::size(testStrings); ++iTest) {
 				encoded.clear();
 				decoded.clear();
-				const ::gpk::s2_t											pair						= 0; //rand() % rsaKeys.size();
+				cnst ::gpk::s2_t											pair						= 0; //rand() % rsaKeys.size();
 				ce_if(errored(::gpk::gpcEncode(testStrings[iTest]	, rsa_n, rsaKeys[pair].Public	, 0, true, encoded)));
 				ce_if(errored(::gpk::gpcDecode(encoded				, rsa_n, rsaKeys[pair].Private	, true, decoded)));
 				ef_if(::memcmp(testStrings[iTest].begin(), decoded.begin(), decoded.size()), "Failed to encode/decode! \nOriginal: %s\nDecoded: %s.", testStrings[iTest].begin(), decoded.begin());
@@ -487,7 +487,7 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 			for(::gpk::u2_t iTest=0; iTest < ::gpk::size(testStrings); ++iTest) {
 				encoded.clear();
 				decoded.clear();
-				const ::gpk::s2_t											pair						= iRound; //rand() % rsaKeys.size();
+				cnst ::gpk::s2_t											pair						= iRound; //rand() % rsaKeys.size();
 				ce_if(errored(::gpk::gpcEncodeWithHash(testStrings[iTest]	, rsa_n, rsaKeys[pair].Public	, 0, false, encoded)));
 				e_if(errored(::gpk::gpcDecodeWithHash(encoded				, rsa_n, rsaKeys[pair].Private	, false, decoded)));
 				ef_if(::memcmp(testStrings[iTest].begin(), decoded.begin(), decoded.size()), "Failed to encode/decode! \nOriginal: %s\nDecoded: %s.", testStrings[iTest].begin(), decoded.begin());
@@ -509,20 +509,20 @@ static	::gpk::s2_t											primalityTest						(::gpk::u3_t number)						{
 	}
 	always_printf("Primes found: %u (%f%%).", primes.size(), (primes.size() / (::gpk::f2_t)maxPrime) * 100);
 
-	return 0;
+	rtrn 0;
 }
 
 // prints string as hex
-static	::gpk::error_t				phex							(::gpk::u0_t* str, ::gpk::AES_LEVEL level)			{
+sttc	::gpk::err_t				phex							(::gpk::u0_t* str, ::gpk::AES_LEVEL level)			{
     ::gpk::u0_t									len								= (::gpk::u0_t)::gpk::AES_LEVEL_PROPERTIES[level].KeyLength;
     ::gpk::uc_t							i;
     for (i = 0; i < len; ++i)
         printf("%.2x", str[i]);
     printf("\n");
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::error_t				test_encrypt_ecb_verbose		(::gpk::AES_LEVEL level)						{
+sttc	::gpk::err_t				test_encrypt_ecb_verbose		(::gpk::AES_LEVEL level)						{
     ::gpk::u0_t i, buf[64], buf2[64];	    // Example of more verbose verification
     // 128bit key
     ::gpk::u0_t key[16] =        { (::gpk::u0_t) 0x2b, (::gpk::u0_t) 0x7e, (::gpk::u0_t) 0x15, (::gpk::u0_t) 0x16, (::gpk::u0_t) 0x28, (::gpk::u0_t) 0xae, (::gpk::u0_t) 0xd2, (::gpk::u0_t) 0xa6, (::gpk::u0_t) 0xab, (::gpk::u0_t) 0xf7, (::gpk::u0_t) 0x15, (::gpk::u0_t) 0x88, (::gpk::u0_t) 0x09, (::gpk::u0_t) 0xcf, (::gpk::u0_t) 0x4f, (::gpk::u0_t) 0x3c };
@@ -549,10 +549,10 @@ static	::gpk::error_t				test_encrypt_ecb_verbose		(::gpk::AES_LEVEL level)					
 		phex(plain_text + (i * 16), level);
     }
     printf("\n");
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::error_t				test_encrypt_ecb				(::gpk::AES_LEVEL level)						{
+sttc	::gpk::err_t				test_encrypt_ecb				(::gpk::AES_LEVEL level)						{
     ::gpk::u0_t									key_128[16]						= { 0x2b, 0x7e, 0x15, 0x16, 0x28, 0xae, 0xd2, 0xa6, 0xab, 0xf7, 0x15, 0x88, 0x09, 0xcf, 0x4f, 0x3c };
     ::gpk::u0_t									out_128[::gpk::AES_SIZEBLOCK]	= { 0x3a, 0xd7, 0x7b, 0xb4, 0x0d, 0x7a, 0x36, 0x60, 0xa8, 0x9e, 0xca, 0xf3, 0x24, 0x66, 0xef, 0x97 };
     ::gpk::u0_t									key_192[24]						= { 0x8e, 0x73, 0xb0, 0xf7, 0xda, 0x0e, 0x64, 0x52, 0xc8, 0x10, 0xf3, 0x2b, 0x80, 0x90, 0x79, 0xe5,
@@ -571,16 +571,16 @@ static	::gpk::error_t				test_encrypt_ecb				(::gpk::AES_LEVEL level)						{
 	case ::gpk::AES_LEVEL_128: key = key_128; out = out_128; break;
 	case ::gpk::AES_LEVEL_192: key = key_192; out = out_192; break;
 	case ::gpk::AES_LEVEL_256: key = key_256; out = out_256; break;
-	default:
+	dflt:
 		error_printf("Invalid AES level: %u.", (::gpk::u2_t)level);
-		return -1;
+		rtrn -1;
 	}
     ::gpk::aesInitCtx(&ctx, key, level);
     ::gpk::aesECBEncrypt(&ctx, in);
-	return (0 == memcmp((::gpk::sc_t*) out, (::gpk::sc_t*) in, 16)) ? 0 : -1;
+	rtrn (0 == memcmp((::gpk::sc_t*) out, (::gpk::sc_t*) in, 16)) ? 0 : -1;
 }
 
-static	::gpk::error_t				test_decrypt_cbc				(::gpk::AES_LEVEL level)						{
+sttc	::gpk::err_t				test_decrypt_cbc				(::gpk::AES_LEVEL level)						{
     ::gpk::u0_t									key_128[16]						= { 0x2b, 0x7e, 0x15, 0x16, 0x28, 0xae, 0xd2, 0xa6, 0xab, 0xf7, 0x15, 0x88, 0x09, 0xcf, 0x4f, 0x3c };
     ::gpk::u0_t									in_128[64]						= { 0x76, 0x49, 0xab, 0xac, 0x81, 0x19, 0xb2, 0x46, 0xce, 0xe9, 0x8e, 0x9b, 0x12, 0xe9, 0x19, 0x7d,
 																				0x50, 0x86, 0xcb, 0x9b, 0x50, 0x72, 0x19, 0xee, 0x95, 0xdb, 0x11, 0x3a, 0x91, 0x76, 0x78, 0xb2,
@@ -614,10 +614,10 @@ static	::gpk::error_t				test_decrypt_cbc				(::gpk::AES_LEVEL level)						{
     ::gpk::aesInitCtxIV(&ctx, key, level, iv);
     ::gpk::aesCBCDecryptBuffer(&ctx, in, 64);
     //printf("CBC decrypt: ");
-	return (0 == memcmp((::gpk::sc_t*) out, (::gpk::sc_t*) in, 64)) ? 0 : -1;
+	rtrn (0 == memcmp((::gpk::sc_t*) out, (::gpk::sc_t*) in, 64)) ? 0 : -1;
 }
 
-static	::gpk::error_t				test_encrypt_cbc				(::gpk::AES_LEVEL level)						{
+sttc	::gpk::err_t				test_encrypt_cbc				(::gpk::AES_LEVEL level)						{
     ::gpk::u0_t									key_128[16]						= { 0x2b, 0x7e, 0x15, 0x16, 0x28, 0xae, 0xd2, 0xa6, 0xab, 0xf7, 0x15, 0x88, 0x09, 0xcf, 0x4f, 0x3c };
     ::gpk::u0_t									out_128[64]						= { 0x76, 0x49, 0xab, 0xac, 0x81, 0x19, 0xb2, 0x46, 0xce, 0xe9, 0x8e, 0x9b, 0x12, 0xe9, 0x19, 0x7d,
 																				0x50, 0x86, 0xcb, 0x9b, 0x50, 0x72, 0x19, 0xee, 0x95, 0xdb, 0x11, 0x3a, 0x91, 0x76, 0x78, 0xb2,
@@ -651,13 +651,13 @@ static	::gpk::error_t				test_encrypt_cbc				(::gpk::AES_LEVEL level)						{
     ::gpk::aesInitCtxIV(&ctx, key, level, iv);
     ::gpk::aesCBCEncryptBuffer(&ctx, in, 64);
     //printf("CBC encrypt: ");
-	return (0 == memcmp((::gpk::sc_t*)out, (::gpk::sc_t*)in, 64)) ? 0 : -1;
+	rtrn (0 == memcmp((::gpk::sc_t*)out, (::gpk::sc_t*)in, 64)) ? 0 : -1;
 }
 
-static	::gpk::error_t				test_xcrypt_ctr					(const ::gpk::sc_t* xcrypt, ::gpk::AES_LEVEL level);
-static	::gpk::error_t				test_encrypt_ctr				(::gpk::AES_LEVEL level)						{ return test_xcrypt_ctr("encrypt", level); }
-static	::gpk::error_t				test_decrypt_ctr				(::gpk::AES_LEVEL level)						{ return test_xcrypt_ctr("decrypt", level); }
-static	::gpk::error_t				test_xcrypt_ctr					(const ::gpk::sc_t* xcrypt, ::gpk::AES_LEVEL level)	{
+sttc	::gpk::err_t				test_xcrypt_ctr					(cnst ::gpk::sc_t* xcrypt, ::gpk::AES_LEVEL level);
+sttc	::gpk::err_t				test_encrypt_ctr				(::gpk::AES_LEVEL level)						{ rtrn test_xcrypt_ctr("encrypt", level); }
+sttc	::gpk::err_t				test_decrypt_ctr				(::gpk::AES_LEVEL level)						{ rtrn test_xcrypt_ctr("decrypt", level); }
+sttc	::gpk::err_t				test_xcrypt_ctr					(cnst ::gpk::sc_t* xcrypt, ::gpk::AES_LEVEL level)	{
     ::gpk::u0_t									key_128	[16]					= { 0x2b, 0x7e, 0x15, 0x16, 0x28, 0xae, 0xd2, 0xa6, 0xab, 0xf7, 0x15, 0x88, 0x09, 0xcf, 0x4f, 0x3c };
     ::gpk::u0_t									in_128	[64]					= { 0x87, 0x4d, 0x61, 0x91, 0xb6, 0x20, 0xe3, 0x26, 0x1b, 0xef, 0x68, 0x64, 0x99, 0x0d, 0xb6, 0xce,
 																				0x98, 0x06, 0xf6, 0x6b, 0x79, 0x70, 0xfd, 0xff, 0x86, 0x17, 0x18, 0x7b, 0xb9, 0xff, 0xfd, 0xff,
@@ -694,10 +694,10 @@ static	::gpk::error_t				test_xcrypt_ctr					(const ::gpk::sc_t* xcrypt, ::gpk::
     ::gpk::aesCTRXCryptBuffer(&ctx, in, 64);
 	xcrypt;
     //printf("CTR %s: ", xcrypt);
-    return (0 == memcmp((::gpk::sc_t *) out, (::gpk::sc_t *) in, 64)) ? 0 : -1;
+    rtrn (0 == memcmp((::gpk::sc_t *) out, (::gpk::sc_t *) in, 64)) ? 0 : -1;
 }
 
-static	::gpk::error_t				test_decrypt_ecb							(::gpk::AES_LEVEL level) {
+sttc	::gpk::err_t				test_decrypt_ecb							(::gpk::AES_LEVEL level) {
 	::gpk::u0_t									key_128	[16]								= { 0x2b, 0x7e, 0x15, 0x16, 0x28, 0xae, 0xd2, 0xa6, 0xab, 0xf7, 0x15, 0x88, 0x09, 0xcf, 0x4f, 0x3c };
 	::gpk::u0_t									in_128	[::gpk::AES_SIZEBLOCK]				= { 0x3a, 0xd7, 0x7b, 0xb4, 0x0d, 0x7a, 0x36, 0x60, 0xa8, 0x9e, 0xca, 0xf3, 0x24, 0x66, 0xef, 0x97 };
 	::gpk::u0_t									key_192	[24]								= { 0x8e, 0x73, 0xb0, 0xf7, 0xda, 0x0e, 0x64, 0x52, 0xc8, 0x10, 0xf3, 0x2b, 0x80, 0x90, 0x79, 0xe5,
@@ -719,11 +719,11 @@ static	::gpk::error_t				test_decrypt_ecb							(::gpk::AES_LEVEL level) {
 	}
 	::gpk::aesInitCtx	(&ctx, key, level);
 	::gpk::aesECBDecrypt(&ctx, in);
-	return (0 == memcmp((::gpk::sc_t*) out, (::gpk::sc_t*) in, 16)) ? 0 : -1;
+	rtrn (0 == memcmp((::gpk::sc_t*) out, (::gpk::sc_t*) in, 16)) ? 0 : -1;
 }
 
 
-struct SCity {
+stct SCity {
 	::gpk::view_const_string			City
 		,								CityASCII
 		,								Lat

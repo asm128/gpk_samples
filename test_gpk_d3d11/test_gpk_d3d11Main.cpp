@@ -2,13 +2,13 @@
 #include "test_gpk_d3d11Main.h"
 #include "Common\DirectXHelper.h"
 
-using namespace test_gpk_d3d11;
-using namespace Windows::Foundation;
-using namespace Windows::System::Threading;
-using namespace Concurrency;
+usns test_gpk_d3d11;
+usns Windows::Foundation;
+usns Windows::System::Threading;
+usns Concurrency;
 
 // Loads and initializes application assets when the application is loaded.
-test_gpk_d3d11Main::test_gpk_d3d11Main(const std::shared_ptr<DX::DeviceResources>& deviceResources) :
+test_gpk_d3d11Main::test_gpk_d3d11Main(cnst std::shared_ptr<DX::DeviceResources>& deviceResources) :
 	m_deviceResources(deviceResources)
 {
 	// Register to be notified if the Device is lost or recreated
@@ -59,7 +59,7 @@ void test_gpk_d3d11Main::Update()
 	// Don't try to render anything before the first Update.
 	if (m_timer.GetFrameCount() == 0)
 	{
-		return false;
+		rtrn false;
 	}
 
 	auto context = m_deviceResources->GetD3DDeviceContext();
@@ -69,7 +69,7 @@ void test_gpk_d3d11Main::Update()
 	context->RSSetViewports(1, &viewport);
 
 	// Reset render targets to the screen.
-	ID3D11RenderTargetView *const targets[1] = { m_deviceResources->GetBackBufferRenderTargetView() };
+	ID3D11RenderTargetView *cnst targets[1] = { m_deviceResources->GetBackBufferRenderTargetView() };
 	context->OMSetRenderTargets(1, targets, m_deviceResources->GetDepthStencilView());
 
 	// Clear the back buffer and depth stencil view.
@@ -81,7 +81,7 @@ void test_gpk_d3d11Main::Update()
 	m_sceneRenderer->Render();
 	m_fpsTextRenderer->Render();
 
-	return true;
+	rtrn true;
 }
 
 // Notifies renderers that device resources need to be released.

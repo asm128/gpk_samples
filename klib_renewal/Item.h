@@ -6,7 +6,7 @@
 #ifndef __ITEM_H__98214809271346928734293846__
 #define __ITEM_H__98214809271346928734293846__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 	enum ITEM_TYPE : ::gpk::u1_t
@@ -49,14 +49,14 @@ namespace klib
 		,	PROPERTY_TYPE_REVIVE			= 0x10000000
 		};
 
-	struct CItem {
+	stct CItem {
 		ITEM_TYPE											Type;
 		PROPERTY_TYPE										Property;
 		::gpk::s3_t												Price;
 		::gpk::vcc								Name;
 	};
 
-	static	const CItem									itemDescriptions[]			=
+	stcs CItem									itemDescriptions[]			=
 		// Type					// Property														// Price// Name
 	{	CItem{ITEM_TYPE_GRENADE	,	PROPERTY_TYPE_NONE											,	 0, ::gpk::view_const_string{"Rock"						}}
 	,	CItem{ITEM_TYPE_POTION	,	PROPERTY_TYPE_HEALTH										,	10, ::gpk::view_const_string{"Potion of Healing"		}}
@@ -86,11 +86,11 @@ namespace klib
 	,	CItem{ITEM_TYPE_GRENADE	,	PROPERTY_TYPE_FREEZE										,	10, ::gpk::view_const_string{"Freeze Grenade"			}}
 	,	CItem{ITEM_TYPE_GRENADE	,	PROPERTY_TYPE_EMP											,	10, ::gpk::view_const_string{"EMP Grenade"				}}
 	};
-	struct CItemGrade {
+	stct CItemGrade {
 		::gpk::vcc								Name;
 	};
 
-	static	const ::gpk::array_static<CItemGrade, 5>	itemGrades				=
+	stcs ::gpk::array_static<CItemGrade, 5>	itemGrades				=
 		{ CItemGrade{::gpk::view_const_string{"%s (Prop)"	}}
 		, CItemGrade{::gpk::view_const_string{"%s (Small)"	}}
 		, CItemGrade{::gpk::view_const_string{"%s (Regular)"}}
@@ -98,17 +98,17 @@ namespace klib
 		, CItemGrade{::gpk::view_const_string{"%s (Huge)"	}}
 		};
 
-	static inline constexpr	::gpk::s2_t						getFinalItemCount					()													{ return (::gpk::s2_t)((::gpk::size(itemDescriptions) - 1) * itemGrades.size()); }
-	static inline			::gpk::s2_t						getItemPrice						(const SItem& item, ::gpk::b8_t bSellPrice=false)			{ return (::gpk::s2_t)( bSellPrice ? (itemDescriptions[item.Definition].Price*item.Level)*.5 : itemDescriptions[item.Definition].Price*item.Level ); }
-							::gpk::array_pod<::gpk::sc_t>	getItemName							(const SItem& item);
-	struct CItemV2 {
+	sinx	::gpk::s2_t						getFinalItemCount					()													{ rtrn (::gpk::s2_t)((::gpk::size(itemDescriptions) - 1) * itemGrades.size()); }
+	stin			::gpk::s2_t						getItemPrice						(cnst SItem& item, ::gpk::b8_t bSellPrice=false)			{ rtrn (::gpk::s2_t)( bSellPrice ? (itemDescriptions[item.Definition].Price*item.Level)*.5 : itemDescriptions[item.Definition].Price*item.Level ); }
+							::gpk::array_pod<::gpk::sc_t>	getItemName							(cnst SItem& item);
+	stct CItemV2 {
 		ITEM_TYPE											Type;
 		::gpk::s3_t												Price;
 		::gpk::vcc								Name;
 	};
 
 
-	static const SEntityRecord<SItem>					itemModifiers[]						=
+	stcs SEntityRecord<SItem>					itemModifiers[]						=
 		{ {{{},{},{},{},0,	 0, 0},{}, ::gpk::view_const_string{"%s"				}}
 		, {{{},{},{},{},0,	 0, 0},{}, ::gpk::view_const_string{"%s of Healing"		}}
 		, {{{},{},{},{},0,	 5, 0},{}, ::gpk::view_const_string{"%s of Mana"		}}

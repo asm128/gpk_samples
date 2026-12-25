@@ -1,12 +1,12 @@
 #include "tactical_draw.h"
 
-void									klib::boardToDisplay			(::klib::SGame& instanceGame, const STacticalBoard& board, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s0_t indexBoardPlayer, TEAM_TYPE teamId, const SPlayerSelection& selection, ::gpk::b8_t bFogOfWar)	{
-	const STacticalInfo							& tacticalInfo			= instanceGame.TacticalInfo;
-	const STacticalSetup						& tacticalSetup			= tacticalInfo.Setup;
+void									klib::boardToDisplay			(::klib::SGame& instanceGame, cnst STacticalBoard& board, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s0_t indexBoardPlayer, TEAM_TYPE teamId, cnst SPlayerSelection& selection, ::gpk::b8_t bFogOfWar)	{
+	cnst STacticalInfo							& tacticalInfo			= instanceGame.TacticalInfo;
+	cnst STacticalSetup						& tacticalSetup			= tacticalInfo.Setup;
 
-	static const ::gpk::s2_t						maxSwaps				= 32;
-	static ::gpk::b8_t									bSwaps[maxSwaps]		= {false};
-	static ::gpk::s0_t								swapCounter				= 0;
+	stcs ::gpk::s2_t						maxSwaps				= 32;
+	sttc ::gpk::b8_t									bSwaps[maxSwaps]		= {false};
+	sttc ::gpk::s0_t								swapCounter				= 0;
 
 	::gpk::u2_t									y						= 0;
 	for(::gpk::u2_t z = 0; z < board.Tiles.Terrain.Geometry.metrics().y; ++z) {
@@ -75,8 +75,8 @@ void									klib::boardToDisplay			(::klib::SGame& instanceGame, const STactica
 				=  (cellPlayerIndex == indexBoardPlayer			&& board.Tiles.Entities.Agents[z][x].AgentIndex == selection.PlayerUnit)
 				|| (cellPlayerIndex == selection.TargetPlayer	&& board.Tiles.Entities.Agents[z][x].AgentIndex == selection.TargetUnit)
 				;
-			const STacticalPlayer							& boardPlayer				= instanceGame.Players[tacticalInfo.Setup.Players[cellPlayerIndex]].Tactical;
-			const SCharacter								& agent						= *boardPlayer.Army[boardPlayer.Squad.Agents[agentIndex]];
+			cnst STacticalPlayer							& boardPlayer				= instanceGame.Players[tacticalInfo.Setup.Players[cellPlayerIndex]].Tactical;
+			cnst SCharacter								& agent						= *boardPlayer.Army[boardPlayer.Squad.Agents[agentIndex]];
 			::gpk::u1_t										color						= ::klib::ASCII_COLOR_INDEX_BLACK;
 			if(agent.IsAlive()) {
 				::gpk::f3_t fractionLife		= agent.Points.LifeCurrent.Health / (::gpk::f3_t)agent.FinalPoints.LifeMax.Health;
@@ -104,18 +104,18 @@ void									klib::boardToDisplay			(::klib::SGame& instanceGame, const STactica
 			textAttributes[z][x] |= color;
 		}
 		else if( board.Shots.Coords.find(currentCoord) != -1) {
-			static const ::gpk::f2_t GAME_EPSILON = 0.000001f;
+			stcs ::gpk::f2_t GAME_EPSILON = 0.000001f;
 			::gpk::sc_t						bulletAscii		= '*';
 			::gpk::u1_t					bulletColor		= bSwaps[2] ? ::klib::ASCII_COLOR_INDEX_DARKGREY : ::klib::ASCII_COLOR_INDEX_DARKGREY;
 			for(::gpk::u2_t iBullet=0, bulletCount = board.Shots.Bullet.size(); iBullet < bulletCount; ++iBullet) {
-				const SBullet				& bullet		= board.Shots.Bullet[iBullet];
+				cnst SBullet				& bullet		= board.Shots.Bullet[iBullet];
 				if(bullet.Points.StatusInflict)
 					bulletColor = getStatusColor(bullet.Points.StatusInflict, bSwaps[2], bulletColor);
 
 				if(::gpk::bit_true(bullet.Points.Tech.ProjectileClass, PROJECTILE_CLASS_ROCKET))
 					bulletAscii = 0x0F; // bigger asterisk
 				else if(::gpk::bit_false(bullet.Points.Tech.ProjectileClass, PROJECTILE_CLASS_SHELL)) {
-					const ::gpk::n2<::gpk::f2_t> dirVector = {bullet.Direction.x, bullet.Direction.z};
+					cnst ::gpk::n2<::gpk::f2_t> dirVector = {bullet.Direction.x, bullet.Direction.z};
 					if( ( dirVector.x < (-GAME_EPSILON) && dirVector.y < (-GAME_EPSILON) )
 						|| ( dirVector.x > GAME_EPSILON && dirVector.y > GAME_EPSILON )
 						)
@@ -138,8 +138,8 @@ void									klib::boardToDisplay			(::klib::SGame& instanceGame, const STactica
 			textAttributes	[z][x] |= bSwaps[6] ? ::klib::ASCII_COLOR_INDEX_DARKYELLOW : ::klib::ASCII_COLOR_INDEX_ORANGE;
 		}
 		else if(board.Tiles.Entities.Props[z][x].Definition != -1) {
-			static const ::gpk::view_const_string chestLabel	= "Chest";
-			static const ::gpk::view_const_string wallLabel		= "Wall";
+			stcs ::gpk::view_const_string chestLabel	= "Chest";
+			stcs ::gpk::view_const_string wallLabel		= "Wall";
 			if(chestLabel == instanceGame.EntityTables.StageProp.Definitions[board.Tiles.Entities.Props[z][x].Definition].Name) {
 				display			[z][x] = ::klib::ascii_cards[DECK_CLUBS];
 				textAttributes	[z][x] |= bSwaps[10] ? ::klib::ASCII_COLOR_INDEX_YELLOW : ::klib::ASCII_COLOR_INDEX_BLACK;
@@ -241,8 +241,8 @@ void									klib::boardToDisplay			(::klib::SGame& instanceGame, const STactica
 			textAttributes[z][x]		= (textAttributes[z][x] & 0xF) | (::klib::ASCII_COLOR_INDEX_WHITE << 4);
 
 		for(::gpk::u2_t iAOE = 0, countAOE = board.AreaOfEffect.AOE.size(); iAOE <countAOE; ++iAOE) {
-			const ::klib::SAOE						& aoeInstance			= board.AreaOfEffect.AOE[iAOE];
-			const ::gpk::n3<::gpk::s2_t>& aoeCell = aoeInstance.Position.Cell;
+			cnst ::klib::SAOE						& aoeInstance			= board.AreaOfEffect.AOE[iAOE];
+			cnst ::gpk::n3<::gpk::s2_t>& aoeCell = aoeInstance.Position.Cell;
 			::gpk::n3f2_t aoePos = {(::gpk::f2_t)aoeCell.x, (::gpk::f2_t)aoeCell.y, (::gpk::f2_t)aoeCell.z};
 			aoePos += aoeInstance.Position.Offset;
 
@@ -269,8 +269,8 @@ void									klib::boardToDisplay			(::klib::SGame& instanceGame, const STactica
 		}
 	}
 
-	static ::klib::STimer						animationTimer					= {};
-	static ::klib::SAccumulator<::gpk::f3_t>			animationAccum					= {0.0, 0.20};
+	sttc ::klib::STimer						animationTimer					= {};
+	sttc ::klib::SAccumulator<::gpk::f3_t>			animationAccum					= {0.0, 0.20};
 
 	animationTimer.Frame();
 
@@ -284,7 +284,7 @@ void									klib::boardToDisplay			(::klib::SGame& instanceGame, const STactica
 	}
 }
 
-void									klib::drawTacticalBoard				(::klib::SGame& instanceGame, STacticalInfo& tacticalInfo, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s0_t playerIndex, TEAM_TYPE teamId, const SPlayerSelection& selection, ::gpk::b8_t bFogOfWar)			{
+void									klib::drawTacticalBoard				(::klib::SGame& instanceGame, STacticalInfo& tacticalInfo, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s0_t playerIndex, TEAM_TYPE teamId, cnst SPlayerSelection& selection, ::gpk::b8_t bFogOfWar)			{
 	::gpk::sc_t										hiddenTile						= 0;//-78;
 	memset(display.begin(), hiddenTile, display.area());
 

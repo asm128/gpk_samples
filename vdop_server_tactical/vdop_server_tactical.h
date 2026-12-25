@@ -11,14 +11,14 @@
 #ifndef CED_DEMO_08_H_23627
 #define CED_DEMO_08_H_23627
 
-struct SDrawCache {
+stct SDrawCache {
 	::gpk::apod<::gpk::n2<::gpk::s2_t>>			PixelCoords				= {};
 	::gpk::apod<::gpk::tri<::gpk::f2_t>>	PixelVertexWeights		= {};
 	::gpk::apod<::gpk::n3f2_t>			LightPointsModel		= {};
 	::gpk::apod<::gpk::bgra>				LightColorsModel		= {};
 };
 
-struct STextOverlay {
+stct STextOverlay {
 	::gpk::n3f2_t						LightVector0			= {-15, 50, -15};
 	::gpk::n3f2_t						CameraTarget			= {0, 0, 0};
 	::gpk::n3f2_t						CameraPosition			= {.0001f, 1000.1f, -0.00001f};
@@ -27,15 +27,15 @@ struct STextOverlay {
 	::gpk::m4<::gpk::f2_t>						MatrixProjection		= {};
 	::SDrawCache							DrawCache				= {};
 
-	stacxpr	::gpk::n3f2_t				ControlTranslation		= {0, 0, 20.0f};
-	stacxpr	::gpk::n2<::gpk::u2_t>				MetricsLetter			= {12, 12};
-	stacxpr	::gpk::n2<::gpk::u2_t>				MetricsMap				= {16, 16};
+	stxp	::gpk::n3f2_t				ControlTranslation		= {0, 0, 20.0f};
+	stxp	::gpk::n2<::gpk::u2_t>				MetricsLetter			= {12, 12};
+	stxp	::gpk::n2<::gpk::u2_t>				MetricsMap				= {16, 16};
 };
 
-namespace klib
+nmsp klib
 {
 	//----------------------------------------------------------------------------------------------------------------------------------------------
-	struct STacticalGame {
+	stct STacticalGame {
 		// Game Flags tell us about the				current state of the application.
 		::klib::GAME_FLAGS							Flags							= (::klib::GAME_FLAGS)(::klib::GAME_FLAGS_NETWORK_ENABLED | ::klib::GAME_FLAGS_TURN_BUSY);
 		::klib::GAME_MODE							Mode							= ::klib::GAME_MODE_CAMPAIGN;	// This is the default because it's the only available mode at the moment
@@ -70,22 +70,22 @@ namespace klib
 			GlobalDisplay	.Clear();
 		}
 
-		inline	void								LogAuxStateMessage				()	{ Messages.LogAuxStateMessage	(); }
-		inline	void								LogAuxMessage					()	{ Messages.LogAuxMessage		(); }
-		inline	void								LogAuxSuccess					()	{ Messages.LogAuxSuccess		(); }
-		inline	void								LogAuxError						()	{ Messages.LogAuxError			(); }
-		inline	void								LogAuxMiss						()	{ Messages.LogAuxMiss			(); }
+		inln	void								LogAuxStateMessage				()	{ Messages.LogAuxStateMessage	(); }
+		inln	void								LogAuxMessage					()	{ Messages.LogAuxMessage		(); }
+		inln	void								LogAuxSuccess					()	{ Messages.LogAuxSuccess		(); }
+		inln	void								LogAuxError						()	{ Messages.LogAuxError			(); }
+		inln	void								LogAuxMiss						()	{ Messages.LogAuxMiss			(); }
 
-		inline	void								LogStateMessage					()	{ Messages.LogStateMessage	(); }
-		inline	void								LogMessage						()	{ Messages.LogMessage		(); }
-		inline	void								LogSuccess						()	{ Messages.LogSuccess		(); }
-		inline	void								LogError						()	{ Messages.LogError			(); }
-		inline	void								LogMiss							()	{ Messages.LogMiss			(); }
-		inline	void								ClearMessages					()	{ Messages.ClearMessages	(); }
+		inln	void								LogStateMessage					()	{ Messages.LogStateMessage	(); }
+		inln	void								LogMessage						()	{ Messages.LogMessage		(); }
+		inln	void								LogSuccess						()	{ Messages.LogSuccess		(); }
+		inln	void								LogError						()	{ Messages.LogError			(); }
+		inln	void								LogMiss							()	{ Messages.LogMiss			(); }
+		inln	void								ClearMessages					()	{ Messages.ClearMessages	(); }
 	};	// struct
 } // namespace
 
-struct SApplication {
+stct SApplication {
 	::gpk::SFramework								Framework;
 	::gpk::pobj<::gpk::rt<::gpk::bgra, ::gpk::u2_t>>	Offscreen			= {};
 
@@ -99,7 +99,7 @@ struct SApplication {
 
 	::gpk::SUDPServer								TacticalServer;
 
-	typedef ::gpk::apobj<::gpk::SUDPMessage>		TClientQueue;
+	tydf ::gpk::apobj<::gpk::SUDPMessage>		TClientQueue;
 	::gpk::aobj<TClientQueue>						MessagesToProcess;
 
 													SApplication		(::gpk::SRuntimeValues & runtimeValues)	: Framework(runtimeValues)		{}

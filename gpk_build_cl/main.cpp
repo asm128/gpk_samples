@@ -9,36 +9,36 @@
 #include "gpk_path.h"
 #include "gpk_file.h"
 
-struct SConfigBuild {
+stct SConfigBuild {
 	::gpk::avcc							LibFile;
 };
 
-struct SBuildConfig {
+stct SBuildConfig {
 	::gpk::vcs			PathConfig						= {};
 	::gpk::vcs			FilenameConfig					= {};
 	::gpk::apod<::gpk::sc_t>	JsonConfigOfBuild				= {};
 	::gpk::SJSONReader	TreeConfigOfBuild				= {};
 };
 
-static	::gpk::error_t					buildSources					(const ::SBuildConfig & app, const ::gpk::view<::gpk::array_pod<::gpk::sc_t>> & listOfSourceFileNames) {
+sttc	::gpk::err_t					buildSources					(cnst ::SBuildConfig & app, cnst ::gpk::view<::gpk::array_pod<::gpk::sc_t>> & listOfSourceFileNames) {
 	(void)app;
 	::gpk::sc_t										bufferFormat [4096]				= {};
 	for(::gpk::u2_t iFile = 0; iFile < listOfSourceFileNames.size(); ++iFile) {
-		const ::gpk::apod<::gpk::sc_t>						& sourceFileName				= listOfSourceFileNames[iFile];
+		cnst ::gpk::apod<::gpk::sc_t>						& sourceFileName				= listOfSourceFileNames[iFile];
 		sprintf_s(bufferFormat, "Source to build: %%.%us.", sourceFileName.size());
 		info_printf(bufferFormat, sourceFileName.begin());
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::error_t					buildProjects					(const ::SBuildConfig & app, ::gpk::s2_t indexOfBuildObject, const ::gpk::vcs & projectCollection, const ::gpk::view_const_string & extension) {
+sttc	::gpk::err_t					buildProjects					(cnst ::SBuildConfig & app, ::gpk::s2_t indexOfBuildObject, cnst ::gpk::vcs & projectCollection, cnst ::gpk::view_const_string & extension) {
 	::gpk::SPathContents						treeOfSolution;
 	::gpk::s2_t										indexLibNode					= ::gpk::jsonObjectValueGet(*app.TreeConfigOfBuild[indexOfBuildObject], app.TreeConfigOfBuild.View, projectCollection);
 	if(-1 == indexLibNode)
 		info_printf("No projects found for this configuration.");
 	else {
 		info_printf("- * -- Building %s sources with %s extension -- * -", projectCollection.begin(), extension.begin());
-		const ::gpk::SJSONNode						& collectionNode				= *app.TreeConfigOfBuild[indexLibNode];
+		cnst ::gpk::SJSONNode						& collectionNode				= *app.TreeConfigOfBuild[indexLibNode];
 		::gpk::aobj<::gpk::apod<::gpk::sc_t>>				listOfSourceFileNames			= {};
 		::gpk::apod<::gpk::sc_t>							pathToLibSources				= {};
 		for(::gpk::u2_t iChild = 0, countChild = collectionNode.Children.size(); iChild < countChild; ++iChild) {
@@ -61,22 +61,22 @@ static	::gpk::error_t					buildProjects					(const ::SBuildConfig & app, ::gpk::
 			e_if(::buildSources(app, listOfSourceFileNames));
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::error_t	buildConfig						(const SBuildConfig & app) {
-	const ::gpk::vcs			extension						= ".cpp";
+sttc	::gpk::err_t	buildConfig						(cnst SBuildConfig & app) {
+	cnst ::gpk::vcs			extension						= ".cpp";
 	::gpk::pnco<::gpk::SJSONNode>	rootJSONArray				= app.TreeConfigOfBuild[0];
 	for(::gpk::u2_t iBuild = 0, countBuilds = ::gpk::jsonArraySize(*rootJSONArray); iBuild < countBuilds; ++iBuild) {
-		const ::gpk::s2_t				indexOfBuildObject				= ::gpk::jsonArrayValueGet(*rootJSONArray, iBuild);
+		cnst ::gpk::s2_t				indexOfBuildObject				= ::gpk::jsonArrayValueGet(*rootJSONArray, iBuild);
 		e_if(::gpk::failed(::buildProjects(app, indexOfBuildObject, "libs", extension)));
 		e_if(::gpk::failed(::buildProjects(app, indexOfBuildObject, "dlls", extension)));
 		e_if(::gpk::failed(::buildProjects(app, indexOfBuildObject, "exes", extension)));
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t				appMain			(::gpk::vcs filenameConfig)			{
+sttc	::gpk::s2_t				appMain			(::gpk::vcs filenameConfig)			{
 	{ // Build single configuration
 		SBuildConfig				configBuild					= {};
 		configBuild.FilenameConfig	= filenameConfig;
@@ -107,10 +107,10 @@ static	::gpk::s2_t				appMain			(::gpk::vcs filenameConfig)			{
 			);
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t						main			(::gpk::s2_t argc, ::gpk::sc_t** argv)			{
 	ree_if(argc < 2, "USAGE: \n\t%s [path/to/solution]", argv[0]);
-	return ::appMain({argv[1], (::gpk::u2_t)-1});
+	rtrn ::appMain({argv[1], (::gpk::u2_t)-1});
 }

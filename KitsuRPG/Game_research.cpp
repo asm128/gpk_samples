@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-void				researchWeaponDefinition			(const ::klib::SEntityTable<::klib::SWeapon> & table, ::klib::CCharacter& adventurer)										{
+void				researchWeaponDefinition			(cnst ::klib::SEntityTable<::klib::SWeapon> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Weapon, adventurer.Goods.CompletedResearch.Weapon.Definitions, table.Definitions, adventurer.Goods.CompletedResearch.Weapon.MaxResearch, false	, true
 		, "%s Blueprint"
@@ -17,7 +17,7 @@ void				researchWeaponDefinition			(const ::klib::SEntityTable<::klib::SWeapon> 
 	);
 }
 
-void				researchWeaponModifier				(const ::klib::SEntityTable<::klib::SWeapon> & table, ::klib::CCharacter& adventurer)										{
+void				researchWeaponModifier				(cnst ::klib::SEntityTable<::klib::SWeapon> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Weapon, adventurer.Goods.CompletedResearch.Weapon.Modifiers, table.Modifiers, adventurer.Goods.CompletedResearch.Weapon.MaxResearch, true	, true
 		, "Science"
@@ -30,7 +30,7 @@ void				researchWeaponModifier				(const ::klib::SEntityTable<::klib::SWeapon> &
 }
 
 
-void				researchArmorDefinition				(const ::klib::SEntityTable<::klib::SArmor> & table, ::klib::CCharacter& adventurer)										{
+void				researchArmorDefinition				(cnst ::klib::SEntityTable<::klib::SArmor> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Armor, adventurer.Goods.CompletedResearch.Armor.Definitions, table.Definitions, adventurer.Goods.CompletedResearch.Armor.MaxResearch, false	, true
 		, "%s Design"
@@ -42,7 +42,7 @@ void				researchArmorDefinition				(const ::klib::SEntityTable<::klib::SArmor> &
 	);
 }
 
-void				researchArmorModifier				(const ::klib::SEntityTable<::klib::SArmor> & table, ::klib::CCharacter& adventurer)										{
+void				researchArmorModifier				(cnst ::klib::SEntityTable<::klib::SArmor> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Armor, adventurer.Goods.CompletedResearch.Armor.Modifiers, table.Modifiers, adventurer.Goods.CompletedResearch.Armor.MaxResearch, true	, true
 		, "Technology"
@@ -54,7 +54,7 @@ void				researchArmorModifier				(const ::klib::SEntityTable<::klib::SArmor> & t
 	);
 }
 
-void				researchAccessoryDefinition			(const ::klib::SEntityTable<::klib::SAccessory> & table, ::klib::CCharacter& adventurer)										{
+void				researchAccessoryDefinition			(cnst ::klib::SEntityTable<::klib::SAccessory> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Accessory, adventurer.Goods.CompletedResearch.Accessory.Definitions, table.Definitions, adventurer.Goods.CompletedResearch.Accessory.MaxResearch, false	, true
 		, "%s Accessory"
@@ -66,7 +66,7 @@ void				researchAccessoryDefinition			(const ::klib::SEntityTable<::klib::SAcces
 	);
 }
 
-void				researchAccessoryModifier			(const ::klib::SEntityTable<::klib::SAccessory> & table, ::klib::CCharacter& adventurer)										{
+void				researchAccessoryModifier			(cnst ::klib::SEntityTable<::klib::SAccessory> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Accessory, adventurer.Goods.CompletedResearch.Accessory.Modifiers, table.Modifiers, adventurer.Goods.CompletedResearch.Accessory.MaxResearch, true	, true
 		, "Crafting"
@@ -78,7 +78,7 @@ void				researchAccessoryModifier			(const ::klib::SEntityTable<::klib::SAccesso
 	);
 }
 
-void				researchProfessionDefinition		(const ::klib::SEntityTable<::klib::SProfession> & table, ::klib::CCharacter& adventurer)										{
+void				researchProfessionDefinition		(cnst ::klib::SEntityTable<::klib::SProfession> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Profession, adventurer.Goods.CompletedResearch.Profession.Definitions, table.Definitions, adventurer.Goods.CompletedResearch.Profession.MaxResearch, false	, true
 		, "%s Mastery"
@@ -90,7 +90,7 @@ void				researchProfessionDefinition		(const ::klib::SEntityTable<::klib::SProfe
 	);
 }
 
-void				researchProfessionModifier			(const ::klib::SEntityTable<::klib::SProfession> & table, ::klib::CCharacter& adventurer)										{
+void				researchProfessionModifier			(cnst ::klib::SEntityTable<::klib::SProfession> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Profession, adventurer.Goods.CompletedResearch.Profession.Modifiers, table.Modifiers, adventurer.Goods.CompletedResearch.Profession.MaxResearch, true	, true
 		, "Rank"
@@ -102,7 +102,7 @@ void				researchProfessionModifier			(const ::klib::SEntityTable<::klib::SProfes
 	);
 }
 
-void				researchVehicleDefinition			(const ::klib::SEntityTable<::klib::SVehicle> & table, ::klib::CCharacter& adventurer)										{
+void				researchVehicleDefinition			(cnst ::klib::SEntityTable<::klib::SVehicle> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Vehicle, adventurer.Goods.CompletedResearch.Vehicle.Definitions, table.Definitions, adventurer.Goods.CompletedResearch.Vehicle.MaxResearch, false	, true
 		, "%s Prototype"
@@ -114,7 +114,7 @@ void				researchVehicleDefinition			(const ::klib::SEntityTable<::klib::SVehicle
 	);
 }
 
-void				researchVehicleModifier				(const ::klib::SEntityTable<::klib::SVehicle> & table, ::klib::CCharacter& adventurer)										{
+void				researchVehicleModifier				(cnst ::klib::SEntityTable<::klib::SVehicle> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Vehicle, adventurer.Goods.CompletedResearch.Vehicle.Modifiers, table.Modifiers, adventurer.Goods.CompletedResearch.Vehicle.MaxResearch, true	, true
 		, "Mechanics"
@@ -126,7 +126,7 @@ void				researchVehicleModifier				(const ::klib::SEntityTable<::klib::SVehicle>
 	);
 }
 
-void				researchFacilityDefinition			(const ::klib::SEntityTable<::klib::SFacility> & table, ::klib::CCharacter& adventurer)										{
+void				researchFacilityDefinition			(cnst ::klib::SEntityTable<::klib::SFacility> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Facility, adventurer.Goods.CompletedResearch.Facility.Definitions, table.Definitions, adventurer.Goods.CompletedResearch.Facility.MaxResearch, false	, true
 		, "%s Architecture"
@@ -138,7 +138,7 @@ void				researchFacilityDefinition			(const ::klib::SEntityTable<::klib::SFacili
 	);
 }
 
-void				researchFacilityModifier			(const ::klib::SEntityTable<::klib::SFacility> & table, ::klib::CCharacter& adventurer)										{
+void				researchFacilityModifier			(cnst ::klib::SEntityTable<::klib::SFacility> & table, ::klib::CCharacter& adventurer)										{
 	::research
 	(adventurer.Goods.Inventory.Facility, adventurer.Goods.CompletedResearch.Facility.Modifiers, table.Modifiers, adventurer.Goods.CompletedResearch.Facility.MaxResearch, true	, true
 		, "Construction"

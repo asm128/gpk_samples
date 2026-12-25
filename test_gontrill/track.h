@@ -15,7 +15,7 @@ enum TRACK_EVENT_TYPE : ::gpk::s2_t
 	, TRACK_EVENT_TYPE_INVALID			= -1
 	};
 
-struct STrackEvent {
+stct STrackEvent {
 						::gpk::f2_t										TimeStart							;
 						::gpk::f2_t										Duration							;
 						::gpk::s2_t										PayloadId							;
@@ -23,24 +23,24 @@ struct STrackEvent {
 };
 #pragma pack(pop)
 
-struct STrackEventTable {
+stct STrackEventTable {
 						::gpk::array_pod<::gpk::f2_t				>		EventTimeStart						;
 						::gpk::array_pod<::gpk::f2_t				>		EventDuration						;
 						::gpk::array_pod<::gpk::s2_t			>		EventPayloadId						;
 						::gpk::array_pod<TRACK_EVENT_TYPE	>		EventType							;
 
-						void										Clear								()									noexcept		{ ::gpk::clear(EventTimeStart, EventDuration, EventPayloadId, EventType); }
-						::gpk::error_t								PushEvent							(const STrackEvent& eventToPush)					{
-		if(-1 == EventTimeStart	.push_back(eventToPush.TimeStart	)) { ::gpk::resize(EventType.size(), EventTimeStart, EventDuration, EventPayloadId, EventType); error_printf("Out of memory?"); return -1; }
-		if(-1 == EventDuration	.push_back(eventToPush.Duration		)) { ::gpk::resize(EventType.size(), EventTimeStart, EventDuration, EventPayloadId, EventType); error_printf("Out of memory?"); return -1; }
-		if(-1 == EventPayloadId	.push_back(eventToPush.PayloadId	)) { ::gpk::resize(EventType.size(), EventTimeStart, EventDuration, EventPayloadId, EventType); error_printf("Out of memory?"); return -1; }
-		if(-1 == EventType		.push_back(eventToPush.Type			)) { ::gpk::resize(EventType.size(), EventTimeStart, EventDuration, EventPayloadId, EventType); error_printf("Out of memory?"); return -1; }
-		return 0;
+						void										Clear								()									nxpt		{ ::gpk::clear(EventTimeStart, EventDuration, EventPayloadId, EventType); }
+						::gpk::err_t								PushEvent							(cnst STrackEvent& eventToPush)					{
+		if(-1 == EventTimeStart	.push_back(eventToPush.TimeStart	)) { ::gpk::resize(EventType.size(), EventTimeStart, EventDuration, EventPayloadId, EventType); error_printf("Out of memory?"); rtrn -1; }
+		if(-1 == EventDuration	.push_back(eventToPush.Duration		)) { ::gpk::resize(EventType.size(), EventTimeStart, EventDuration, EventPayloadId, EventType); error_printf("Out of memory?"); rtrn -1; }
+		if(-1 == EventPayloadId	.push_back(eventToPush.PayloadId	)) { ::gpk::resize(EventType.size(), EventTimeStart, EventDuration, EventPayloadId, EventType); error_printf("Out of memory?"); rtrn -1; }
+		if(-1 == EventType		.push_back(eventToPush.Type			)) { ::gpk::resize(EventType.size(), EventTimeStart, EventDuration, EventPayloadId, EventType); error_printf("Out of memory?"); rtrn -1; }
+		rtrn 0;
 	}
 };
 
 #pragma pack(push, 1)
-struct STrackState {
+stct STrackState {
 						::gpk::f2_t										TimeElapsed;
 						::gpk::s2_t										LastEvent;
 };

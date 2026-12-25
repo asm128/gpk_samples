@@ -57,17 +57,17 @@ enum GAME_ELEMENT : ::gpk::s0_t
 	, GAME_ELEMENT_INVALID				= -1
 	};
 
-struct SPowerup {
+stct SPowerup {
 						BUFF_TYPE																TypeBuff															= BUFF_TYPE_INVALID;
 						HEALTH_TYPE																TypeHealth															= HEALTH_TYPE_INVALID;
 						WEAPON_TYPE																TypeWeapon															= WEAPON_TYPE_INVALID;
 };
 
-struct SWeapon {
+stct SWeapon {
 						::gpk::s2_t																	IndexProperties;
 };
 
-struct SProjectile {
+stct SProjectile {
 						::gpk::f2_t																	Speed;
 						::gpk::f3_t																	TimeLived;
 						WEAPON_TYPE																TypeWeapon;
@@ -75,15 +75,15 @@ struct SProjectile {
 						::gpk::s2_t																	ShipIndex;
 };
 
-stacxpr	const ::gpk::s2_t															MAX_PLAYERS															= 4;
-stacxpr	const ::gpk::s2_t															MAX_POWERUP															= 64;
-stacxpr	const ::gpk::s2_t															MAX_ENEMIES															= 128;
-stacxpr	const ::gpk::s2_t															MAX_PROJECTILES														= 512;
+stxp	cnst ::gpk::s2_t															MAX_PLAYERS															= 4;
+stxp	cnst ::gpk::s2_t															MAX_POWERUP															= 64;
+stxp	cnst ::gpk::s2_t															MAX_ENEMIES															= 128;
+stxp	cnst ::gpk::s2_t															MAX_PROJECTILES														= 512;
 
 template<::gpk::uP_t _sizeArray>
-struct SArrayElementState : public ::gpk::view_bit<::gpk::u3_t> {
-public:
-	typedef				::gpk::u3_t																TStorage;
+stct SArrayElementState : pblc ::gpk::view_bit<::gpk::u3_t> {
+pblc:
+	tydf				::gpk::u3_t																TStorage;
 						TStorage																Data				[(_sizeArray / (8 * sizeof(TStorage))) + 1]		= {};
 
 																								SArrayElementState													()						: view_bit(Data, _sizeArray) {}
@@ -91,17 +91,17 @@ public:
 #pragma pack(pop)
 
 template<::gpk::uP_t _sizeArray>
-					::gpk::error_t															firstUnused															(const ::SArrayElementState<_sizeArray>& container)			{
+					::gpk::err_t															firstUnused															(cnst ::SArrayElementState<_sizeArray>& container)			{
 	for(::gpk::u2_t iObject = 0; iObject < _sizeArray; ++iObject)
 		if(0 == container[iObject])
-			return iObject;
-	return -1;
+			rtrn iObject;
+	rtrn -1;
 }
 
-stacxpr	const ::gpk::u2_t															MAGIC_NUMBER														= 1397704771;
+stxp	cnst ::gpk::u2_t															MAGIC_NUMBER														= 1397704771;
 
 template<::gpk::u2_t _sizeArray>
-struct SPropertiesPowerup		{
+stct SPropertiesPowerup		{
 						::SArrayElementState						< _sizeArray>				Alive																= {};
 						::gpk::array_static<::gpk::n2<::gpk::f2_t>	, _sizeArray>				Position															= {};
 						::gpk::array_static<POWERUP_FAMILY			, _sizeArray>				Family																= {};
@@ -109,14 +109,14 @@ struct SPropertiesPowerup		{
 };
 
 template<::gpk::u2_t _sizeArray>
-struct SPropertiesProjectile	{
+stct SPropertiesProjectile	{
 						::SArrayElementState						< _sizeArray>				Alive																= {};
 						::gpk::array_static<::SProjectile			, _sizeArray>				Projectiles															= {};
 						::gpk::array_static<::SHealthPoints			, _sizeArray>				Health																= {};
 };
 
 template<::gpk::u2_t _sizeArray>
-struct SPropertiesEnemy			{
+stct SPropertiesEnemy			{
 						::SArrayElementState						< _sizeArray>				Alive																= {};
 						::gpk::array_static<::SShipState			, _sizeArray>				States																= {};
 						::gpk::array_static<::gpk::n2<::gpk::f2_t>	, _sizeArray>				Position															= {};
@@ -132,7 +132,7 @@ struct SPropertiesEnemy			{
 };
 
 template<::gpk::u2_t _sizeArray>
-struct SPropertiesShip			{
+stct SPropertiesShip			{
 						::SArrayElementState						< _sizeArray>				Alive																= {};
 						::gpk::array_static<::SShipState			, _sizeArray>				States																= {};
 						::gpk::array_static<::SHealthPoints			, _sizeArray>				Health																= {};
@@ -143,7 +143,7 @@ struct SPropertiesShip			{
 						::gpk::array_static<::gpk::f3_t					, _sizeArray>				WeaponDelay															= {};
 };
 
-struct SGame {
+stct SGame {
 						::gpk::u2_t																ShipsPlaying														= 2;
 						::SPropertiesShip		<MAX_PLAYERS>									Ships																= {};
 						::SPropertiesEnemy		<MAX_ENEMIES>									Enemies																= {};

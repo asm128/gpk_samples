@@ -5,7 +5,7 @@
 #ifndef APPLICATION_H_23627
 #define APPLICATION_H_23627
 
-struct SApplication {
+stct SApplication {
 	::gpk::SFramework													Framework									;
 
 	::gpk::array_obj<::gpk::SVoxelGeometry>								VOXModels									= {};
@@ -18,10 +18,10 @@ struct SApplication {
 	HDC																	DrawingContext								= {};
 	HGLRC																GLRenderContext								= {}; 
  
-																		SApplication								(::gpk::SRuntimeValues& runtimeValues)			noexcept	: Framework(runtimeValues) {}
+																		SApplication								(::gpk::SRuntimeValues& runtimeValues)			nxpt	: Framework(runtimeValues) {}
 };
 
-static const ::gpk::vcs								fileNames []								= 
+stcs ::gpk::vcs								fileNames []								= 
 	{ "alien_bot1.vox"
 	, "alien_bot1.vox"
 	, "alien_bot2.vox"

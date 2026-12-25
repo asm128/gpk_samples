@@ -3,11 +3,11 @@
 
 #include "Common/DirectXHelper.h"
 
-using namespace test_gpk_d3d11;
-using namespace Microsoft::WRL;
+usns test_gpk_d3d11;
+usns Microsoft::WRL;
 
 // Initializes D2D resources used for text rendering.
-SampleFpsTextRenderer::SampleFpsTextRenderer(const std::shared_ptr<DX::DeviceResources>& deviceResources) : 
+SampleFpsTextRenderer::SampleFpsTextRenderer(cnst std::shared_ptr<DX::DeviceResources>& deviceResources) : 
 	m_text(L""),
 	m_deviceResources(deviceResources)
 {
@@ -44,7 +44,7 @@ SampleFpsTextRenderer::SampleFpsTextRenderer(const std::shared_ptr<DX::DeviceRes
 }
 
 // Updates the text to be displayed.
-void SampleFpsTextRenderer::Update(DX::StepTimer const& timer)
+void SampleFpsTextRenderer::Update(DX::StepTimer cnst& timer)
 {
 	// Update display text.
 	uint32 fps = timer.GetFramesPerSecond();

@@ -2,7 +2,7 @@
 #include "gpk_array.h"
 #include "gpk_label.h"
 
-struct STable {
+stct STable {
 	::gpk::label							Name		;
 	::gpk::array_obj<::gpk::label>			RowNames	;
 	::gpk::array_pod<::gpk::DATA_TYPE>		RowTypes	;
@@ -26,12 +26,12 @@ enum GPK_SQL_OP
 	,	GPK_SQL_OP_COUNT	
 	};
 
-struct SSQLOperator {
+stct SSQLOperator {
 	::GPK_SQL_OP					OpCode;
 	::gpk::view_const_string		Name;
 };
 
-static const ::SSQLOperator		table_operators	[]	= 
+stcs ::SSQLOperator		table_operators	[]	= 
 	{ {GPK_SQL_OP_NOP		, "NOP"		}
 	, {GPK_SQL_OP_SELECT	, "SELECT"	}
 	, {GPK_SQL_OP_DELETE	, "DELETE"	}
@@ -48,19 +48,19 @@ static const ::SSQLOperator		table_operators	[]	=
 	, {GPK_SQL_OP_COUNT		, "COUNT"	}
 	};
 
-struct SUserAccess {
+stct SUserAccess {
 	::gpk::s2_t									User;
 	::gpk::array_obj<::gpk::s2_t>				Tables;
 	::GPK_SQL_OP							AccessOperation;
 
 };
 
-struct SUser {
+stct SUser {
 	::gpk::array_obj<::gpk::s2_t>				Tables;
 };
 #pragma pack(pop)
 
-struct SDatabase {
+stct SDatabase {
 	::gpk::array_obj<::STable>				Tables		;
 	::gpk::array_obj<::SUser>				Users		;
 	::gpk::array_obj<::SUserAccess>			UserAccess	;
@@ -69,5 +69,5 @@ struct SDatabase {
 ::gpk::s2_t										main					() {
 	::gpk::view_const_string					query					= "SELECT * from databases;";
 	::SDatabase									database				= {};
-	return 0;
+	rtrn 0;
 }

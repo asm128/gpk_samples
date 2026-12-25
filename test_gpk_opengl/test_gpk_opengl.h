@@ -5,7 +5,7 @@
 #ifndef TEST_GPK_OPENGL_H_23627
 #define TEST_GPK_OPENGL_H_23627
 
-struct SApplication {
+stct SApplication {
 	::gpk::SFramework	Framework				;
 
 	::gpk::img8bgra		TextureFont				= {};
@@ -17,7 +17,7 @@ struct SApplication {
 	HDC					DrawingContext			= {};
 	HGLRC				GLRenderContext			= {}; 
 
-						SApplication			(::gpk::SRuntimeValues & runtimeValues)			noexcept	: Framework(runtimeValues) {}
+						SApplication			(::gpk::SRuntimeValues & runtimeValues)			nxpt	: Framework(runtimeValues) {}
 };
 
 

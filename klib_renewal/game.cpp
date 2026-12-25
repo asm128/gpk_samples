@@ -19,14 +19,14 @@
 #include <algorithm>
 #include <string>
 
-::gpk::apod<::gpk::sc_t>			klib::getItemName					(const ::klib::SItem& item)									{
+::gpk::apod<::gpk::sc_t>			klib::getItemName					(cnst ::klib::SItem& item)									{
 	::gpk::sc_t									formattedName[128]					= {};
 	sprintf_s(formattedName, ::klib::itemGrades[item.Level].Name.begin(), ::klib::itemDescriptions[item.Definition].Name.begin());
-	return ::gpk::view_const_string(formattedName);
+	rtrn ::gpk::view_const_string(formattedName);
 }
 
 // Set up a nice prompt
-static	::gpk::error_t					prompt					(::gpk::apod<::gpk::sc_t>& userInput, const ::gpk::vcc& displayText, ::klib::SASCIITarget& asciiTarget) {
+sttc	::gpk::err_t					prompt					(::gpk::apod<::gpk::sc_t>& userInput, cnst ::gpk::vcc& displayText, ::klib::SASCIITarget& asciiTarget) {
 	::klib::asciiTargetClear(asciiTarget, ' ', ::klib::ASCII_COLOR_INDEX_GREEN);
 	::gpk::u2_t									screenWidth				=	asciiTarget.Width()
 		,										screenHeight			=	asciiTarget.Height()
@@ -34,27 +34,27 @@ static	::gpk::error_t					prompt					(::gpk::apod<::gpk::sc_t>& userInput, const
 	::klib::lineToRect((::gpk::sc_t*)asciiTarget.Characters.begin(), screenWidth, screenHeight, (screenHeight>>1)-1, 0, ::klib::SCREEN_CENTER, displayText.begin());
 	::klib::presentASCIIBackBuffer();
 
-	static const HANDLE							hConsoleOut				= ::GetStdHandle( STD_OUTPUT_HANDLE );
+	stcs HANDLE							hConsoleOut				= ::GetStdHandle( STD_OUTPUT_HANDLE );
 	COORD										cursorPos				= {((SHORT)screenWidth>>1)-5, (SHORT)screenHeight>>1};
 	::SetConsoleCursorPosition	(hConsoleOut, cursorPos);
 	::SetConsoleTextAttribute	(hConsoleOut, ::klib::ASCII_COLOR_INDEX_GREEN);
 	::SetConsoleDisplayMode		(hConsoleOut, CONSOLE_FULLSCREEN_MODE, 0);
-	static const HANDLE							hConsoleIn				= ::GetStdHandle( STD_INPUT_HANDLE );
+	stcs HANDLE							hConsoleIn				= ::GetStdHandle( STD_INPUT_HANDLE );
 	::FlushConsoleInputBuffer	(hConsoleIn);
 	::std::string								consoleInput;
 	::std::getline(::std::cin, consoleInput);
 	userInput								= {consoleInput.data(), (::gpk::u2_t)consoleInput.size()};
-	return 0;
+	rtrn 0;
 }
 
-::gpk::s3_t								klib::missionCost				(const SGamePlayer& player, const SSquad& squadSetup, ::gpk::u2_t maxAgents)	{
+::gpk::s3_t								klib::missionCost				(cnst SGamePlayer& player, cnst SSquad& squadSetup, ::gpk::u2_t maxAgents)	{
 	::gpk::s3_t									totalCost						= 0;
 	for(::gpk::u2_t iAgent=0, agentCount= maxAgents < squadSetup.Agents.size() ? maxAgents : squadSetup.Agents.size(); iAgent<agentCount; ++iAgent) {
 		if(squadSetup.Agents[iAgent] == -1)
 			continue;
 
-		const ::klib::CCharacter				& agent							= *player.Tactical.Army[squadSetup.Agents[iAgent]];
-		const ::klib::SEntityPoints				& finalPoints					= agent.FinalPoints;
+		cnst ::klib::CCharacter				& agent							= *player.Tactical.Army[squadSetup.Agents[iAgent]];
+		cnst ::klib::SEntityPoints				& finalPoints					= agent.FinalPoints;
 		::gpk::s2_t									healthCurrent					= agent.Points.LifeCurrent.Health;
 		if(healthCurrent <= 0) {
 			healthCurrent						= 0;
@@ -64,10 +64,10 @@ static	::gpk::error_t					prompt					(::gpk::apod<::gpk::sc_t>& userInput, const
 		totalCost							+= finalPoints.CostMaintenance  +  (::gpk::s3_t)((1.0 - penaltyFromHealth) * agent.Points.CostMaintenance);
 		//totalCost							+= agent.Points.CostMaintenance + (int32_t)((penaltyFromHealth-1.0)*agent.Points.CostMaintenance);
 	}
-	return totalCost;
+	rtrn totalCost;
 }
 
-::gpk::error_t						klib::handleMissionEnd			(::klib::SGame& instanceGame) {
+::gpk::err_t						klib::handleMissionEnd			(::klib::SGame& instanceGame) {
 	::klib::SGamePlayer						& player						= instanceGame.Players[::klib::PLAYER_INDEX_USER];
 	::klib::SPlayerProjects					& playerProjects				= player.Projects;
 
@@ -79,10 +79,10 @@ static	::gpk::error_t					prompt					(::gpk::apod<::gpk::sc_t>& userInput, const
 
 	::klib::playerUpdateResearchLists(instanceGame.EntityTables, player);
 	::klib::reinitBuyMenus(instanceGame.EntityTables, player.Inventory, instanceGame.ShopMenus);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			klib::resetGame(SGame& instanceGame) {
+::gpk::err_t			klib::resetGame(SGame& instanceGame) {
 	instanceGame.Messages.UserLog.clear();
 	::klib::initGame(instanceGame);
 
@@ -99,10 +99,10 @@ static	::gpk::error_t					prompt					(::gpk::apod<::gpk::sc_t>& userInput, const
 	instanceGame.Flags		= ::gpk::bit_set  (instanceGame.Flags, ::klib::GAME_FLAGS_STARTED);
 	instanceGame.Flags		= ::gpk::bit_clear(instanceGame.Flags, ::klib::GAME_FLAGS_TACTICAL);	// Tell the system that the tactical mode is over.
 	instanceGame.Flags		= ::gpk::bit_clear(instanceGame.Flags, ::klib::GAME_FLAGS_TACTICAL_REMOTE);
-	return 0;
+	rtrn 0;
 }
 
-struct SWearables {
+stct SWearables {
 	::klib::SProfession		Profession			= {0, 0, 1, -1};
 	::klib::SWeapon			Weapon				= {0, 0, 1, -1};
 	::klib::SArmor			Armor				= {0, 0, 1, -1};
@@ -110,7 +110,7 @@ struct SWearables {
 };
 
 // Sets up initial equipment and items for the player to carry or wear.
-::gpk::error_t			klib::initGame		(SGame& instanceGame) {
+::gpk::err_t			klib::initGame		(SGame& instanceGame) {
 	instanceGame.EntityTables.Profession	= {definitionsProfession, modifiersProfession	};
 	instanceGame.EntityTables.Weapon		= {definitionsWeapon	, modifiersWeapon		};
 	instanceGame.EntityTables.Armor			= {definitionsArmor		, modifiersArmor		};
@@ -144,7 +144,7 @@ struct SWearables {
 	instanceGame.Flags = ::gpk::bit_clear(instanceGame.Flags, GAME_FLAGS_TACTICAL_REMOTE	);
 	instanceGame.Seed										= time(0);
 	::srand((::gpk::u2_t)instanceGame.Seed);
-	static ::klib::SMessageSlow					slowMessage						= {};
+	sttc ::klib::SMessageSlow					slowMessage						= {};
 	::klib::resetCursorString(slowMessage);
 	instanceGame.ClearDisplays();
 	instanceGame.TacticalInfo.Clear();
@@ -307,7 +307,7 @@ struct SWearables {
 				//wearablesSelected.Armor			.Level	= 5;
 				//wearablesSelected.Profession	.Level	= 5;
 				switch(iAgent) {
-				default: break;
+				dflt: break;
 				case 12:
 				case 13:
 				case 14:
@@ -354,5 +354,5 @@ struct SWearables {
 
 	::klib::initTacticalMap(instanceGame);
 	instanceGame.Flags = ::gpk::bit_set(instanceGame.Flags, GAME_FLAGS_RUNNING);
-	return 0;
+	rtrn 0;
 }

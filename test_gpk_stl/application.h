@@ -5,7 +5,7 @@
 #ifndef APPLICATION_H_23627
 #define APPLICATION_H_23627
 
-struct SApplication {
+stct SApplication {
 	::gpk::SFramework			Framework				;
 
 	::gpk::img8bgra				TextureFont				= {};
@@ -15,7 +15,7 @@ struct SApplication {
 	::gpk::SSTLFile				STLFile					= {};
 	::gpk::s2_t						IdViewport				= -1;
 
-								SApplication			(::gpk::SRuntimeValues& runtimeValues)			noexcept	: Framework(runtimeValues) {}
+								SApplication			(::gpk::SRuntimeValues& runtimeValues)			nxpt	: Framework(runtimeValues) {}
 };
 
 #endif // APPLICATION_H_23627

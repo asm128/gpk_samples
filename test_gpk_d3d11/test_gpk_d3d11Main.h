@@ -1,4 +1,5 @@
-﻿#pragma once
+﻿#include "../../gpk/llc/gpk_platform_globals.h"
+#pragma once
 
 #include "Common\StepTimer.h"
 #include "Common\DeviceResources.h"
@@ -6,12 +7,12 @@
 #include "Content\SampleFpsTextRenderer.h"
 
 // Renders Direct2D and 3D content on the screen.
-namespace test_gpk_d3d11
+nmsp test_gpk_d3d11
 {
-	class test_gpk_d3d11Main : public DX::IDeviceNotify
+	clss test_gpk_d3d11Main : pblc DX::IDeviceNotify
 	{
-	public:
-		test_gpk_d3d11Main(const std::shared_ptr<DX::DeviceResources>& deviceResources);
+	pblc:
+		test_gpk_d3d11Main(cnst std::shared_ptr<DX::DeviceResources>& deviceResources);
 		~test_gpk_d3d11Main();
 		void CreateWindowSizeDependentResources();
 		void Update();
@@ -21,7 +22,7 @@ namespace test_gpk_d3d11
 		virtual void OnDeviceLost();
 		virtual void OnDeviceRestored();
 
-	private:
+	prvt:
 		// Cached pointer to device resources.
 		std::shared_ptr<DX::DeviceResources> m_deviceResources;
 

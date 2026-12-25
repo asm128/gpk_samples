@@ -6,7 +6,7 @@
 #ifndef __TACTICAL_DRAW_H__2309748209346029374609821764__
 #define __TACTICAL_DRAW_H__2309748209346029374609821764__
 
-namespace klib
+nmsp klib
 {
 	GDEFINE_ENUM_TYPE (TILE_SIDE, ::gpk::u0_t)
 	GDEFINE_ENUM_VALUE(TILE_SIDE, LEFT	, 0x01);
@@ -19,7 +19,7 @@ namespace klib
 #define TILE_SIDE_BOTTOM				TILE_SIDE_DOWN
 #define TILE_SIDE_TOP					TILE_SIDE_UP
 
-	struct STileASCIIWalls {
+	stct STileASCIIWalls {
 		::gpk::sc_t								Vertical					;
 		::gpk::sc_t								Horizontal					;
 		::gpk::sc_t								CornerTopLeft				;
@@ -33,7 +33,7 @@ namespace klib
 		::gpk::sc_t								ConnectionCross				;
 	};
 
-	struct STileASCIITopology {
+	stct STileASCIITopology {
 		::gpk::sc_t								HeightNonBlockingSmooth		;
 		::gpk::sc_t								HeightNonBlockingSharp		;
 		::gpk::sc_t								HeightNonBlockingCombined	;
@@ -45,13 +45,13 @@ namespace klib
 		::gpk::sc_t								HeightFullCombined 			;
 	};
 
-	struct STileASCIIGender {
+	stct STileASCIIGender {
 		::gpk::sc_t								Male						;
 		::gpk::sc_t								Female						;
 		::gpk::sc_t								Hermaphrodite				;
 	};
 
-	struct STileASCII {
+	stct STileASCII {
 		::gpk::sc_t								Unexplored					;
 		::gpk::sc_t								Ally						;
 		::gpk::sc_t								Enemy						;
@@ -63,9 +63,9 @@ namespace klib
 		::klib::STileASCIITopology			Topology					;
 	};
 
-	::gpk::u1_t							getPlayerColor				( const ::klib::STacticalInfo& tacticalInfo, const ::klib::STacticalPlayer& boardPlayer, ::gpk::s0_t indexBoardPlayer, ::gpk::s0_t indexPlayerViewer, ::gpk::b8_t bIsSelected );
+	::gpk::u1_t							getPlayerColor				( cnst ::klib::STacticalInfo& tacticalInfo, cnst ::klib::STacticalPlayer& boardPlayer, ::gpk::s0_t indexBoardPlayer, ::gpk::s0_t indexPlayerViewer, ::gpk::b8_t bIsSelected );
 
-	struct SStatusColor {
+	stct SStatusColor {
 		::gpk::s0_t								Bright	;//: 4;
 		::gpk::s0_t								Dark	;//: 4;
 
@@ -79,13 +79,13 @@ namespace klib
 	};
 
 	template<typename _T>
-	::gpk::s2_t									getBitIndex				(const _T& bitToFind, ::gpk::s2_t maxCount)																																						{
-		static const ::gpk::s2_t						typeSizeInBits			= sizeof(_T)*8;
+	::gpk::s2_t									getBitIndex				(cnst _T& bitToFind, ::gpk::s2_t maxCount)																																						{
+		stcs ::gpk::s2_t						typeSizeInBits			= sizeof(_T)*8;
 		maxCount = (maxCount > typeSizeInBits) ? typeSizeInBits : maxCount;
 		for(::gpk::s2_t i = 0; i < maxCount; ++i)
 			if( ::gpk::bit_true(bitToFind, (_T)(1ULL << i)) )
-				return i;
-		return -1;
+				rtrn i;
+		rtrn -1;
 	}
 
 	template<::gpk::uP_t _StatusCount>
@@ -117,12 +117,12 @@ namespace klib
 		nBitIndex			= ::klib::getBitIndex(COMBAT_STATUS_INVISIBLE	, MAX_COMBAT_STATUS_COUNT); statusColors[nBitIndex] = {(::gpk::s0_t)::klib::ASCII_COLOR_INDEX_ORANGE			, ::klib::ASCII_COLOR_INDEX_WHITE		};
 
 		nBitIndex			= ::klib::getBitIndex(COMBAT_STATUS_BLACKOUT	, MAX_COMBAT_STATUS_COUNT); statusColors[nBitIndex] = {::klib::ASCII_COLOR_INDEX_WHITE			, ::klib::ASCII_COLOR_INDEX_BLACK		};
-		return 0;
+		rtrn 0;
 	}
 
 	::gpk::u1_t								getStatusColor			(::klib::COMBAT_STATUS status, ::gpk::b8_t bSwap, ::gpk::u1_t defaultColor);
-	void									boardToDisplay			(::klib::SGame& instanceGame, const STacticalBoard& board, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s0_t indexBoardPlayer	, TEAM_TYPE teamId, const SPlayerSelection & selection, ::gpk::b8_t bFogOfWar);
-	void									drawTacticalBoard		(::klib::SGame& instanceGame, STacticalInfo& tacticalInfo, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s0_t playerIndex		, TEAM_TYPE teamId, const SPlayerSelection & selection, ::gpk::b8_t bFogOfWar);
+	void									boardToDisplay			(::klib::SGame& instanceGame, cnst STacticalBoard& board, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s0_t indexBoardPlayer	, TEAM_TYPE teamId, cnst SPlayerSelection & selection, ::gpk::b8_t bFogOfWar);
+	void									drawTacticalBoard		(::klib::SGame& instanceGame, STacticalInfo& tacticalInfo, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s0_t playerIndex		, TEAM_TYPE teamId, cnst SPlayerSelection & selection, ::gpk::b8_t bFogOfWar);
 }
 
 #endif // __TACTICAL_DRAW_H__2309748209346029374609821764__

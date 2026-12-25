@@ -7,30 +7,30 @@
 #include "Item.h"
 #include "Enemy.h"
 
-static const ::gpk::view_const_string		labelAccessory		= "Accessory"		;
-static const ::gpk::view_const_string		labelStageProp		= "Stage Prop"		;
-static const ::gpk::view_const_string		labelFacility		= "Facility"		;
-static const ::gpk::view_const_string		labelVehicle		= "Vehicle"			;
-static const ::gpk::view_const_string		labelJob			= "Job License"		;
-static const ::gpk::view_const_string		labelWeapon			= "Weapon"			;
-static const ::gpk::view_const_string		labelArmor			= "Armor"			;
-static const ::gpk::view_const_string		labelItem			= "Item"			;
+stcs ::gpk::view_const_string		labelAccessory		= "Accessory"		;
+stcs ::gpk::view_const_string		labelStageProp		= "Stage Prop"		;
+stcs ::gpk::view_const_string		labelFacility		= "Facility"		;
+stcs ::gpk::view_const_string		labelVehicle		= "Vehicle"			;
+stcs ::gpk::view_const_string		labelJob			= "Job License"		;
+stcs ::gpk::view_const_string		labelWeapon			= "Weapon"			;
+stcs ::gpk::view_const_string		labelArmor			= "Armor"			;
+stcs ::gpk::view_const_string		labelItem			= "Item"			;
 
-::gpk::b8_t	klib::equipIfResearchedProfession	(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { static const ::gpk::view_const_string modifierTypeName = "Rank"		; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent];	::gpk::b8_t bResult = equipIfResearched(entityTables, selectedChoice, playerAgent, player.Inventory.Profession	, playerAgent.CurrentEquip.Profession	, player.Tactical.Research.Profession	, playerAgent.Goods.CompletedResearch.Profession, entityTables.Profession	, modifierTypeName, messages); return bResult;};
-::gpk::b8_t	klib::equipIfResearchedWeapon		(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { static const ::gpk::view_const_string modifierTypeName = "Science"		; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent];	::gpk::b8_t bResult = equipIfResearched(entityTables, selectedChoice, playerAgent, player.Inventory.Weapon		, playerAgent.CurrentEquip.Weapon		, player.Tactical.Research.Weapon		, playerAgent.Goods.CompletedResearch.Weapon	, entityTables.Weapon		, modifierTypeName, messages); return bResult;};
-::gpk::b8_t	klib::equipIfResearchedArmor		(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { static const ::gpk::view_const_string modifierTypeName = "Technology"	; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent];	::gpk::b8_t bResult = equipIfResearched(entityTables, selectedChoice, playerAgent, player.Inventory.Armor		, playerAgent.CurrentEquip.Armor		, player.Tactical.Research.Armor		, playerAgent.Goods.CompletedResearch.Armor		, entityTables.Armor		, modifierTypeName, messages); return bResult;};
-::gpk::b8_t	klib::equipIfResearchedAccessory	(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { static const ::gpk::view_const_string modifierTypeName = "Crafting"	; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent];	::gpk::b8_t bResult = equipIfResearched(entityTables, selectedChoice, playerAgent, player.Inventory.Accessory	, playerAgent.CurrentEquip.Accessory	, player.Tactical.Research.Accessory	, playerAgent.Goods.CompletedResearch.Accessory	, entityTables.Accessory	, modifierTypeName, messages); return bResult;};
+::gpk::b8_t	klib::equipIfResearchedProfession	(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { stcs ::gpk::view_const_string modifierTypeName = "Rank"		; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent];	::gpk::b8_t bResult = equipIfResearched(entityTables, selectedChoice, playerAgent, player.Inventory.Profession	, playerAgent.CurrentEquip.Profession	, player.Tactical.Research.Profession	, playerAgent.Goods.CompletedResearch.Profession, entityTables.Profession	, modifierTypeName, messages); rtrn bResult;};
+::gpk::b8_t	klib::equipIfResearchedWeapon		(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { stcs ::gpk::view_const_string modifierTypeName = "Science"		; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent];	::gpk::b8_t bResult = equipIfResearched(entityTables, selectedChoice, playerAgent, player.Inventory.Weapon		, playerAgent.CurrentEquip.Weapon		, player.Tactical.Research.Weapon		, playerAgent.Goods.CompletedResearch.Weapon	, entityTables.Weapon		, modifierTypeName, messages); rtrn bResult;};
+::gpk::b8_t	klib::equipIfResearchedArmor		(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { stcs ::gpk::view_const_string modifierTypeName = "Technology"	; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent];	::gpk::b8_t bResult = equipIfResearched(entityTables, selectedChoice, playerAgent, player.Inventory.Armor		, playerAgent.CurrentEquip.Armor		, player.Tactical.Research.Armor		, playerAgent.Goods.CompletedResearch.Armor		, entityTables.Armor		, modifierTypeName, messages); rtrn bResult;};
+::gpk::b8_t	klib::equipIfResearchedAccessory	(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { stcs ::gpk::view_const_string modifierTypeName = "Crafting"	; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent];	::gpk::b8_t bResult = equipIfResearched(entityTables, selectedChoice, playerAgent, player.Inventory.Accessory	, playerAgent.CurrentEquip.Accessory	, player.Tactical.Research.Accessory	, playerAgent.Goods.CompletedResearch.Accessory	, entityTables.Accessory	, modifierTypeName, messages); rtrn bResult;};
 
-::gpk::b8_t	klib::restrictedProfession			(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { static const ::gpk::view_const_string modifierTypeName = "Rank"		; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent]; return ::klib::equipRestriction(messages, player.Inventory.Profession	, selectedChoice, tables.Profession	, player.Tactical.Research.Profession	, playerAgent.Goods.CompletedResearch.Profession, modifierTypeName); };
-::gpk::b8_t	klib::restrictedWeapon				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { static const ::gpk::view_const_string modifierTypeName = "Science"	; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent]; return ::klib::equipRestriction(messages, player.Inventory.Weapon		, selectedChoice, tables.Weapon		, player.Tactical.Research.Weapon		, playerAgent.Goods.CompletedResearch.Weapon	, modifierTypeName); };
-::gpk::b8_t	klib::restrictedArmor				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { static const ::gpk::view_const_string modifierTypeName = "Technology"; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent]; return ::klib::equipRestriction(messages, player.Inventory.Armor			, selectedChoice, tables.Armor		, player.Tactical.Research.Armor		, playerAgent.Goods.CompletedResearch.Armor		, modifierTypeName); };
-::gpk::b8_t	klib::restrictedAccessory			(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { static const ::gpk::view_const_string modifierTypeName = "Crafting"	; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent]; return ::klib::equipRestriction(messages, player.Inventory.Accessory		, selectedChoice, tables.Accessory	, player.Tactical.Research.Accessory	, playerAgent.Goods.CompletedResearch.Accessory	, modifierTypeName); };
+::gpk::b8_t	klib::restrictedProfession			(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { stcs ::gpk::view_const_string modifierTypeName = "Rank"		; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent]; rtrn ::klib::equipRestriction(messages, player.Inventory.Profession	, selectedChoice, tables.Profession	, player.Tactical.Research.Profession	, playerAgent.Goods.CompletedResearch.Profession, modifierTypeName); };
+::gpk::b8_t	klib::restrictedWeapon				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { stcs ::gpk::view_const_string modifierTypeName = "Science"	; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent]; rtrn ::klib::equipRestriction(messages, player.Inventory.Weapon		, selectedChoice, tables.Weapon		, player.Tactical.Research.Weapon		, playerAgent.Goods.CompletedResearch.Weapon	, modifierTypeName); };
+::gpk::b8_t	klib::restrictedArmor				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { stcs ::gpk::view_const_string modifierTypeName = "Technology"; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent]; rtrn ::klib::equipRestriction(messages, player.Inventory.Armor			, selectedChoice, tables.Armor		, player.Tactical.Research.Armor		, playerAgent.Goods.CompletedResearch.Armor		, modifierTypeName); };
+::gpk::b8_t	klib::restrictedAccessory			(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice) { stcs ::gpk::view_const_string modifierTypeName = "Crafting"	; ::klib::CCharacter& playerAgent = *player.Tactical.Army[indexAgent]; rtrn ::klib::equipRestriction(messages, player.Inventory.Accessory		, selectedChoice, tables.Accessory	, player.Tactical.Research.Accessory	, playerAgent.Goods.CompletedResearch.Accessory	, modifierTypeName); };
 
-static	::klib::SGameState					drawEquipMenu						(::klib::SGame& instanceGame, const ::klib::SGameState& returnState) {
+sttc	::klib::SGameState					drawEquipMenu						(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState) {
 	//stacxpr const uint32_t					MAX_BUY_ITEMS						= 1024;
 	//stacxpr const uint32_t					SHOP_EXIT_VALUE						= ((MAX_BUY_ITEMS)*2);
 #define MAX_BUY_ITEMS							1024
-	static klib::SMenuItem<::gpk::s2_t>					menuItems[MAX_BUY_ITEMS+1]			= {};
+	sttc klib::SMenuItem<::gpk::s2_t>					menuItems[MAX_BUY_ITEMS+1]			= {};
 
 	::gpk::u2_t										itemCount							= 0
 		,											iCharacter							= 0
@@ -57,16 +57,16 @@ static	::klib::SGameState					drawEquipMenu						(::klib::SGame& instanceGame, c
 	::gpk::sc_t											strCount [32];
 	::gpk::sc_t											formatted[128]						= {};
 	switch(instanceGame.State.Substate) {
-	case ::klib::GAME_SUBSTATE_ACCESSORY	: { menuTitle.append(labelAccessory	); static ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Accessory	.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Accessory	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Accessory	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Accessory	, playerInventory.Accessory		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
-	case ::klib::GAME_SUBSTATE_STAGEPROP	: { menuTitle.append(labelStageProp	); static ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.StageProp	.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.StageProp	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.StageProp	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.StageProp	, playerInventory.StageProp		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
-	case ::klib::GAME_SUBSTATE_FACILITY		: { menuTitle.append(labelFacility	); static ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Facility		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Facility	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Facility	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Facility	, playerInventory.Facility		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
-	case ::klib::GAME_SUBSTATE_VEHICLE		: { menuTitle.append(labelVehicle	); static ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Vehicle		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Vehicle	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Vehicle	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Vehicle		, playerInventory.Vehicle		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
-	case ::klib::GAME_SUBSTATE_PROFESSION	: { menuTitle.append(labelJob		); static ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Profession	.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Profession	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Profession[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Profession	, playerInventory.Profession	[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
-	case ::klib::GAME_SUBSTATE_WEAPON		: { menuTitle.append(labelWeapon	); static ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Weapon		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Weapon		[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Weapon	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Weapon		, playerInventory.Weapon		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
-	case ::klib::GAME_SUBSTATE_ARMOR		: { menuTitle.append(labelArmor		); static ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Armor		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Armor		[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Armor		[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Armor		, playerInventory.Armor			[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
-	case ::klib::GAME_SUBSTATE_ITEM			: { menuTitle.append(labelItem		); static ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Items		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Items		[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Items		[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getItemName(playerInventory.Items[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false); } break;
+	case ::klib::GAME_SUBSTATE_ACCESSORY	: { menuTitle.append(labelAccessory	); sttc ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Accessory	.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Accessory	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Accessory	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Accessory	, playerInventory.Accessory		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
+	case ::klib::GAME_SUBSTATE_STAGEPROP	: { menuTitle.append(labelStageProp	); sttc ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.StageProp	.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.StageProp	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.StageProp	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.StageProp	, playerInventory.StageProp		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
+	case ::klib::GAME_SUBSTATE_FACILITY		: { menuTitle.append(labelFacility	); sttc ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Facility		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Facility	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Facility	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Facility	, playerInventory.Facility		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
+	case ::klib::GAME_SUBSTATE_VEHICLE		: { menuTitle.append(labelVehicle	); sttc ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Vehicle		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Vehicle	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Vehicle	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Vehicle		, playerInventory.Vehicle		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
+	case ::klib::GAME_SUBSTATE_PROFESSION	: { menuTitle.append(labelJob		); sttc ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Profession	.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Profession	[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Profession[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Profession	, playerInventory.Profession	[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
+	case ::klib::GAME_SUBSTATE_WEAPON		: { menuTitle.append(labelWeapon	); sttc ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Weapon		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Weapon		[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Weapon	[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Weapon		, playerInventory.Weapon		[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
+	case ::klib::GAME_SUBSTATE_ARMOR		: { menuTitle.append(labelArmor		); sttc ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Armor		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Armor		[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Armor		[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getEntityName(instanceGame.EntityTables.Armor		, playerInventory.Armor			[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false);} break;
+	case ::klib::GAME_SUBSTATE_ITEM			: { menuTitle.append(labelItem		); sttc ::klib::SDrawMenuState menuState; for(iSlot=0, itemCount=playerInventory.Items		.Slots.size(); iSlot<itemCount; ++iSlot) { ::gpk::sc_t strLevel [32]; sprintf_s(strCount, "%i", playerInventory.Items		[iSlot].Count); sprintf_s(strLevel, "%i", playerInventory.Items		[iSlot].Entity.Level); sprintf_s(formatted, "x%2.2s - Lv.%3.3s %s", strCount, strLevel, getItemName(playerInventory.Items[iSlot].Entity).begin()); menuItems[iSlot] = { (::gpk::s2_t)iSlot, formatted }; } selectedChoice = (::gpk::s1_t)drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 50U, false); } break;
 	case ::klib::GAME_SUBSTATE_CHARACTER	: {
-		static ::klib::SDrawMenuState					menuState;
+		sttc ::klib::SDrawMenuState					menuState;
 		for(iCharacter = 0, count = player.Tactical.Army.size(); iCharacter < count; ++iCharacter) {
 			if(0 == player.Tactical.Army[iCharacter].get_ref())
 				continue;
@@ -79,24 +79,24 @@ static	::klib::SGameState					drawEquipMenu						(::klib::SGame& instanceGame, c
 		selectedChoice				= (::gpk::s1_t)::klib::drawMenu(menuState, display.Color.View, display.DepthStencil.begin(), menuTitle, {menuItems, itemCount}, instanceGame.FrameInput, (::gpk::s2_t)itemCount, -1, 40U, false);
 	}
 		break;
-	default:
+	dflt:
 		break;
 	}
 
 	if( selectedChoice == -1 )
-		return returnState;
+		rtrn returnState;
 
 	else if(selectedChoice == (::gpk::s2_t)itemCount) {
 		if( player.Tactical.Selection.PlayerUnit == -1 || player.Tactical.Squad.Agents[player.Tactical.Selection.PlayerUnit] == -1)
-			return { ::klib::GAME_STATE_MENU_SQUAD_SETUP };
+			rtrn { ::klib::GAME_STATE_MENU_SQUAD_SETUP };
 		else
-			return { ::klib::GAME_STATE_MENU_EQUIPMENT };
+			rtrn { ::klib::GAME_STATE_MENU_EQUIPMENT };
 	}
 	::klib::SGameState							retVal								= returnState;
 	::klib::SEntity								selectedItem						= {0,0,0};
 	instanceGame.Messages.ClearMessages();
 	::gpk::apod<::gpk::sc_t>					itemName							= "Invalid item?";
-	const ::gpk::s2_t								iAgent								= (-1 == player.Tactical.Selection.PlayerUnit) ? -1 : player.Tactical.Squad.Agents[player.Tactical.Selection.PlayerUnit];
+	cnst ::gpk::s2_t								iAgent								= (-1 == player.Tactical.Selection.PlayerUnit) ? -1 : player.Tactical.Squad.Agents[player.Tactical.Selection.PlayerUnit];
 	switch(instanceGame.State.Substate) {
 	case ::klib::GAME_SUBSTATE_PROFESSION	:	if(0 == ::klib::restrictedProfession	(instanceGame.Messages, player, instanceGame.EntityTables, iAgent, selectedChoice)) { instanceGame.Events.push_back({::klib::GAME_EVENT_CONFIRM, instanceGame.State, (::gpk::u3_t)iAgent | (((::gpk::u3_t)selectedChoice) << 32)}); retVal = { ::klib::GAME_STATE_MENU_EQUIPMENT }; } else { } break;
  	case ::klib::GAME_SUBSTATE_WEAPON		:	if(0 == ::klib::restrictedWeapon		(instanceGame.Messages, player, instanceGame.EntityTables, iAgent, selectedChoice)) { instanceGame.Events.push_back({::klib::GAME_EVENT_CONFIRM, instanceGame.State, (::gpk::u3_t)iAgent | (((::gpk::u3_t)selectedChoice) << 32)}); retVal = { ::klib::GAME_STATE_MENU_EQUIPMENT }; } else { } break;
@@ -129,17 +129,17 @@ static	::klib::SGameState					drawEquipMenu						(::klib::SGame& instanceGame, c
 		instanceGame.Events.push_back({::klib::GAME_EVENT_CONFIRM, instanceGame.State, (::gpk::u3_t)player.Tactical.Selection.PlayerUnit | (((::gpk::u3_t)selectedChoice) << 32)});
 		retVal											= { ::klib::GAME_STATE_MENU_EQUIPMENT };
 		break;
-	default:
+	dflt:
 		break;
 	}
 
-	return retVal;
+	rtrn retVal;
 }
 
-static void								drawScore						(::gpk::gchar display, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, const ::klib::SCharacterScore& score)																{
+sttc void								drawScore						(::gpk::gchar display, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, cnst ::klib::SCharacterScore& score)																{
 	//char										buffer[128]						= {};
 	::gpk::sc_t										bufferValues	[64]			= {};
-	const ::gpk::sc_t									format			[]				= "- %-21.21s: %-12.12s";
+	cnst ::gpk::sc_t									format			[]				= "- %-21.21s: %-12.12s";
 	sprintf_s(bufferValues, "%lli", (::gpk::s3_t)score.MoneyEarned			); ::klib::printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, format, "Money Earned"			, bufferValues);
 	sprintf_s(bufferValues, "%lli", (::gpk::s3_t)score.MoneySpent			); ::klib::printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, format, "Money Spent"				, bufferValues);
 	sprintf_s(bufferValues, "%lli", (::gpk::s3_t)score.DamageDealt			); ::klib::printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, format, "Damage Dealt"			, bufferValues);
@@ -161,8 +161,8 @@ static void								drawScore						(::gpk::gchar display, ::gpk::s2_t offsetY, ::
 	sprintf_s(bufferValues, "%lli", (::gpk::s3_t)score.CompletedUpgrade		); ::klib::printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, format, "Completed Upgrades"		, bufferValues);
 }
 
-::klib::SGameState						drawEquip				(::klib::SGame& instanceGame, const ::klib::SGameState& returnState) {
-	stacxpr	const ::gpk::u2_t		MAX_ENTITY_COLUMNS		= 4;
+::klib::SGameState						drawEquip				(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState) {
+	stxp	cnst ::gpk::u2_t		MAX_ENTITY_COLUMNS		= 4;
 	::klib::SGamePlayer						& player				= instanceGame.Players[::klib::PLAYER_INDEX_USER];
 	::gpk::gchar					display					= instanceGame.GlobalDisplay.Screen.Color;
 	::gpk::gu16				textAttributes			= instanceGame.GlobalDisplay.Screen.DepthStencil;
@@ -172,8 +172,8 @@ static void								drawScore						(::gpk::gchar display, ::gpk::s2_t offsetY, ::
 	::gpk::sc_t 									playerUnitPlusOne[32];
 	sprintf_s(playerUnitPlusOne, "%i", player.Tactical.Selection.PlayerUnit+1);
 	if( player.Tactical.Selection.PlayerUnit != -1 && player.Tactical.Squad.Agents[player.Tactical.Selection.PlayerUnit] != -1) {
-		const ::gpk::s2_t							slotWidth				= display.metrics().x / MAX_ENTITY_COLUMNS;
-		const ::gpk::s2_t							slotRowSpace			= 24;// display.Depth / (MAX_AGENT_ROWS);
+		cnst ::gpk::s2_t							slotWidth				= display.metrics().x / MAX_ENTITY_COLUMNS;
+		cnst ::gpk::s2_t							slotRowSpace			= 24;// display.Depth / (MAX_AGENT_ROWS);
 		::klib::CCharacter						& playerAgent			= *player.Tactical.Army[player.Tactical.Squad.Agents[player.Tactical.Selection.PlayerUnit]];
 		menuTitle							= ::gpk::view_const_string{"Agent #"};
 		menuTitle.append_string(playerUnitPlusOne);
@@ -201,9 +201,9 @@ static void								drawScore						(::gpk::gchar display, ::gpk::s2_t offsetY, ::
 		menuTitle.append_string(": Open position.");
 	}
 
-	static ::klib::SDrawMenuState				menuState;
+	sttc ::klib::SDrawMenuState				menuState;
 	if(::klib::GAME_SUBSTATE_MAIN == instanceGame.State.Substate)
-		actualReturnState = ::klib::drawMenu(menuState, instanceGame.GlobalDisplay.Screen.Color.View, instanceGame.GlobalDisplay.Screen.DepthStencil.begin(), menuTitle, ::gpk::view<const ::klib::SMenuItem<::klib::SGameState>>{::klib::optionsEquip}, instanceGame.FrameInput, {::klib::GAME_STATE_MENU_SQUAD_SETUP}, instanceGame.State, 30);
+		actualReturnState = ::klib::drawMenu(menuState, instanceGame.GlobalDisplay.Screen.Color.View, instanceGame.GlobalDisplay.Screen.DepthStencil.begin(), menuTitle, ::gpk::view<cnst ::klib::SMenuItem<::klib::SGameState>>{::klib::optionsEquip}, instanceGame.FrameInput, {::klib::GAME_STATE_MENU_SQUAD_SETUP}, instanceGame.State, 30);
 	else {
 		if( player.Tactical.Selection.PlayerUnit >= (::gpk::s1_t)player.Tactical.Squad.Agents.size())
 			player.Tactical.Selection.PlayerUnit = -1;
@@ -211,7 +211,7 @@ static void								drawScore						(::gpk::gchar display, ::gpk::s2_t offsetY, ::
 		actualReturnState = ::drawEquipMenu(instanceGame, returnState);
 	}
 
-	return actualReturnState;
+	rtrn actualReturnState;
 };
 
 

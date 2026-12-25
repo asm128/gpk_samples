@@ -3,8 +3,8 @@
 #include <mmsystem.h>
 
 ::gpk::s2_t													ssg::setupStars			(::ssg::SStars & stars, ::gpk::SCoord2<::gpk::u2_t> targetSize)	{
-	if(0 == targetSize.y) return 0;
-	if(0 == targetSize.x) return 0;
+	if(0 == targetSize.y) rtrn 0;
+	if(0 == targetSize.x) rtrn 0;
 	stars.Speed		.resize(128);
 	stars.Brightness.resize(128);
 	stars.Position	.resize(128);
@@ -14,12 +14,12 @@
 		stars.Position		[iStar].y						= ::gpk::f2_t(rand() % targetSize.y);
 		stars.Position		[iStar].x						= ::gpk::f2_t(rand() % targetSize.x);
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t											shipCreate			(::ssg::SSolarSystem & solarSystem, ::gpk::s2_t teamId, ::gpk::s2_t iGeometry, ::gpk::s2_t iImage)	{
+sttc	::gpk::s2_t											shipCreate			(::ssg::SSolarSystem & solarSystem, ::gpk::s2_t teamId, ::gpk::s2_t iGeometry, ::gpk::s2_t iImage)	{
 	::ssg::SShipScene										& scene				= solarSystem.Scene;
-	const ::gpk::u2_t											countParts			= 6;
+	cnst ::gpk::u2_t											countParts			= 6;
 
 	::ssg::SShip											ship				= {};
 	{	// Create main ship entity
@@ -31,9 +31,9 @@ static	::gpk::s2_t											shipCreate			(::ssg::SSolarSystem & solarSystem, ::
 		entity.Body											= solarSystem.ShipPhysics.Spawn();
 		ship.Entity											= solarSystem.Entities.push_back(entity);
 		ship.Team											= teamId;
-		const ::gpk::s2_t											indexBody			= solarSystem.ShipPhysics.Spawn(); (void)indexBody;
+		cnst ::gpk::s2_t											indexBody			= solarSystem.ShipPhysics.Spawn(); (void)indexBody;
 	}
-	const ::gpk::s2_t											indexShip			= solarSystem.Ships.push_back(ship);
+	cnst ::gpk::s2_t											indexShip			= solarSystem.Ships.push_back(ship);
 	//ship.Parts.reserve(countParts);
 	for(::gpk::u2_t iPart = 0; iPart < countParts; ++iPart) {	// Create child parts
 		::ssg::SEntity											entityOrbit				= {ship.Entity};
@@ -71,48 +71,48 @@ static	::gpk::s2_t											shipCreate			(::ssg::SSolarSystem & solarSystem, ::
 		::ssg::SShip											& parentShip			= solarSystem.Ships[indexShip];
 		parentShip.Parts.push_back(shipPart);
 	}
-	return indexShip;
+	rtrn indexShip;
 }
 
 //static	int											engineCreate		(::ssg::SSolarSystem & solarSystem, int32_t iImage)	{
 //	return 0;
 //}
 
-static	::gpk::s2_t											shipGeometryBuildEngine	(::gpk::SGeometryQuads & geometry)			{
+sttc	::gpk::s2_t											shipGeometryBuildEngine	(::gpk::SGeometryQuads & geometry)			{
 	::gpk::geometryBuildHelix(geometry, 8U, 8U, 0.15f, {0, 1.1f, 0}, {1, 1, 1});
 	::gpk::geometryBuildCylinder(geometry, 1U, 6U, .05f, {0, 1, 0}, {1, 1, 1});
 	::gpk::geometryBuildCylinder(geometry, 1U, 8U, .35f, {0, 1, 0}, {1, 1, 1});
 	::gpk::geometryBuildCylinder(geometry, 1U, 8U, .35f, {0, 1, 0}, {-1, 1, 1});
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t											shipGeometryBuildWafer	(::gpk::SGeometryQuads & geometry)			{
+sttc	::gpk::s2_t											shipGeometryBuildWafer	(::gpk::SGeometryQuads & geometry)			{
 	::shipGeometryBuildEngine(geometry);
 	::gpk::geometryBuildCube(geometry, {1.2f, 0.5f, 1.2f});
 	::gpk::geometryBuildGrid(geometry, {1U, 1U}, { 0.75f, .75f}, { 1.5, 1, 1.5});
 	::gpk::geometryBuildGrid(geometry, {1U, 1U}, {-0.75f, .75f}, {-1.5, 1, 1.5});
-	return 0;
+	rtrn 0;
 }
-static	::gpk::s2_t											shipGeometryBuildGun	(::gpk::SGeometryQuads & geometry)						{
+sttc	::gpk::s2_t											shipGeometryBuildGun	(::gpk::SGeometryQuads & geometry)						{
 	::shipGeometryBuildEngine(geometry);
 	::gpk::geometryBuildSphere	(geometry, 8U, 5U, .7f, {0, 0});
 	::gpk::geometryBuildFigure0	(geometry, 2U, 8U, 1, {});
 	::gpk::geometryBuildCylinder(geometry, 2U, 8U, .25f, {0, 0}, {1, 1, 1});
 	::gpk::geometryBuildCylinder(geometry, 2U, 8U, .25f, {0, 0}, {-1, 1, 1});
-	return 0;
+	rtrn 0;
 }
-static	::gpk::s2_t											shipGeometryBuildCannon	(::gpk::SGeometryQuads & geometry)			{
+sttc	::gpk::s2_t											shipGeometryBuildCannon	(::gpk::SGeometryQuads & geometry)			{
 	::shipGeometryBuildEngine(geometry);
 	::gpk::geometryBuildSphere	(geometry, 8U, 5U, .8f, {0, 0});
 	::gpk::geometryBuildTender	(geometry, 8U, 8U, .75f, {0, -.5, 0}, { .25, .8f, .25});
 	::gpk::geometryBuildTender	(geometry, 8U, 8U, .75f, {0, -.5, 0}, {-.25, .8f, .25});
-	return 0;
+	rtrn 0;
 }
 
 //static	int											shipGeometryBuildSilo	(::gpk::SGeometryQuads & geometry)			{ return 0; }
 //static	int											shipGeometryBuildShield	(::gpk::SGeometryQuads & geometry)			{ return 0; }
 
-static	::gpk::s2_t											modelsSetup				(::ssg::SShipScene & scene)			{
+sttc	::gpk::s2_t											modelsSetup				(::ssg::SShipScene & scene)			{
 	scene.Geometry.resize(6);
 
 	::shipGeometryBuildEngine	(scene.Geometry[0]);
@@ -156,23 +156,23 @@ static	::gpk::s2_t											modelsSetup				(::ssg::SShipScene & scene)			{
 			}
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t													ssg::solarSystemSetupBackgroundImage	(::gpk::SImage<::gpk::SColorBGRA> & backgroundImage, ::gpk::SCoord2<::gpk::u2_t> windowSize)	{
 	backgroundImage.resize(windowSize);
-	const ::gpk::SColorBGRA									colorBackground							= {0x20, 0x8, 0x4};
+	cnst ::gpk::SColorBGRA									colorBackground							= {0x20, 0x8, 0x4};
 	//colorBackground									+= (colorBackground * (0.5 + (0.5 / 65535 * rand())) * ((rand() % 2) ? -1 : 1)) ;
 	for(::gpk::u2_t y = 0; y < windowSize.y; ++y) // Generate noise color for planet texture
 	for(::gpk::u2_t x = 0; x < windowSize.x; ++x)
 		backgroundImage.Texels[y * windowSize.x + x]		= colorBackground;
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t													ssg::stageSetup							(::ssg::SSolarSystem & solarSystem)	{	// Set up enemy ships
-	static constexpr	const ::gpk::u2_t						partHealth								= 10;
+	stxp	cnst ::gpk::u2_t						partHealth								= 10;
 
-	struct SShipPartSetup {
+	stct SShipPartSetup {
 		::ssg::SHIP_PART_TYPE	Type	;
 		::ssg::WEAPON_TYPE		Weapon	;
 		::ssg::MUNITION_TYPE	Munition;
@@ -180,7 +180,7 @@ static	::gpk::s2_t											modelsSetup				(::ssg::SShipScene & scene)			{
 		::gpk::s2_t					Damage	;
 	};
 
-	static constexpr const SShipPartSetup					weaponDefinitions		[]				=
+	stxp cnst SShipPartSetup					weaponDefinitions		[]				=
 		{ {::ssg::SHIP_PART_TYPE_GUN	, ::ssg::WEAPON_TYPE_GUN		, ::ssg::MUNITION_TYPE_BULLET	, .1,  1}
 		, {::ssg::SHIP_PART_TYPE_GUN	, ::ssg::WEAPON_TYPE_SHOTGUN	, ::ssg::MUNITION_TYPE_BULLET	, .3,  1}
 		, {::ssg::SHIP_PART_TYPE_WAFER	, ::ssg::WEAPON_TYPE_GUN		, ::ssg::MUNITION_TYPE_RAY		, .3,  3}
@@ -194,7 +194,7 @@ static	::gpk::s2_t											modelsSetup				(::ssg::SShipScene & scene)			{
 		};
 
 	if(0 == solarSystem.Ships.size()) { // Create player ship
-		const ::gpk::s2_t											indexShip						= ::shipCreate(solarSystem, 0, 0, 0);
+		cnst ::gpk::s2_t											indexShip						= ::shipCreate(solarSystem, 0, 0, 0);
 		::ssg::SShip											& playerShip					= solarSystem.Ships[indexShip];
 		::gpk::STransform3										& shipPivot						= solarSystem.ShipPhysics.Transforms[solarSystem.Entities[playerShip.Entity].Body];
 		shipPivot.Orientation.MakeFromEulerTaitBryan({0, 0, (::gpk::f2_t)(-::gpk::math_pi_2)});
@@ -252,7 +252,7 @@ static	::gpk::s2_t											modelsSetup				(::ssg::SShipScene & scene)			{
 #if defined(GPK_WINDOWS)
 	PlaySoundA((LPCSTR)SND_ALIAS_SYSTEMSTART, GetModuleHandle(0), SND_ALIAS_ID | SND_ASYNC);
 #endif
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t													ssg::solarSystemSetup	(::ssg::SSolarSystem & solarSystem, ::gpk::SCoord2<::gpk::u2_t> windowSize)	{
@@ -271,5 +271,5 @@ static	::gpk::s2_t											modelsSetup				(::ssg::SShipScene & scene)			{
 	solarSystem.Scene.Camera[CAMERA_MODE_PERSPECTIVE].Position		= {-0.000001f, 135, 0};
 	solarSystem.Scene.Camera[CAMERA_MODE_PERSPECTIVE].Up			= {0, 1, 0};
 	solarSystem.Scene.Camera[CAMERA_MODE_PERSPECTIVE].Position.RotateZ(::gpk::math_pi * .25);
-	return 0;
+	rtrn 0;
 }

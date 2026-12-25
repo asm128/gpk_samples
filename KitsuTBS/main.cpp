@@ -8,8 +8,8 @@
 	// Set the new bits
 	_CrtSetDbgFlag(tmp);
 #endif
-	stacxpr	const ::gpk::u2_t				ASCII_DISPLAY_HEIGHT			= 64;
-	stacxpr	const ::gpk::u2_t				ASCII_DISPLAY_WIDTH				= ((::gpk::u2_t)(ASCII_DISPLAY_HEIGHT * 2.666666f));
+	stxp	cnst ::gpk::u2_t				ASCII_DISPLAY_HEIGHT			= 64;
+	stxp	cnst ::gpk::u2_t				ASCII_DISPLAY_WIDTH				= ((::gpk::u2_t)(ASCII_DISPLAY_HEIGHT * 2.666666f));
 	::klib::initASCIIScreen(ASCII_DISPLAY_WIDTH, ASCII_DISPLAY_HEIGHT);
 
 	::gpk::pobj<::klib::SGame>					pInstancedGame					= {};
@@ -32,7 +32,7 @@
 	pInstancedGame								= {};
 
 	::klib::shutdownASCIIScreen();
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t WINAPI									WinMain
@@ -42,7 +42,7 @@
 	,	_In_		::gpk::s2_t			// nShowCmd
 	) {
 	if(0 > ::main(__argc, __argv))
-		return EXIT_FAILURE;
+		rtrn EXIT_FAILURE;
 
-	return EXIT_SUCCESS;
+	rtrn EXIT_SUCCESS;
 }

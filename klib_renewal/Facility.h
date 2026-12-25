@@ -4,11 +4,11 @@
 #ifndef __FACILITIES_H__986349827346982734__
 #define __FACILITIES_H__986349827346982734__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SFacility> modifiersFacility[] =
+stcs SEntityRecord<SFacility> modifiersFacility[] =
 {	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,	    0	,    0}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Small %s"		}
 ,	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,	10000	, 1000}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Large %s"		}
 ,	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,	20000	,10000}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Advanced %s"	}
@@ -19,7 +19,7 @@ static const SEntityRecord<SFacility> modifiersFacility[] =
 
 // Currently the amount of points available for a single character is 14.
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SFacility> definitionsFacility[] =
+stcs SEntityRecord<SFacility> definitionsFacility[] =
 {	{{{00,0,00},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,     100	, 100}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Dog House"			}
 ,	{{{10,0,10},{1,0,1}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,   10000	,   10}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Training Room"		}
 ,	{{{10,0,10},{1,0,1}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,   20000	,   20}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Cult Center"		}

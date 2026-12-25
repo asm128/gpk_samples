@@ -26,7 +26,7 @@ enum SHOT_TYPE
 	, SHOT_TYPE_COUNT
 	};
 
-struct SWeaponProperties {
+stct SWeaponProperties {
 			::gpk::view_const_string				Name;		
 			WEAPON_TYPE								TypeWeapon;
 			SHOT_TYPE								TypeShot;
@@ -35,8 +35,8 @@ struct SWeaponProperties {
 			::gpk::s2_t									Damage;
 };
 
-static	const ::gpk::s2_t								MAX_PLAYER_WEAPONS					= 100;
-static	const SWeaponProperties					weaponProperties	[]				=   
+stcs ::gpk::s2_t								MAX_PLAYER_WEAPONS					= 100;
+stcs SWeaponProperties					weaponProperties	[]				=   
 	{	{"Bow"				, WEAPON_TYPE_ARROW		, SHOT_TYPE_SINGLE,  800.f, 0.4f / 2, 2500}
 	,	{"Gun"				, WEAPON_TYPE_BULLET	, SHOT_TYPE_SINGLE,  900.f, 0.2f / 2, 2000}
 	,	{"Laser Gun"		, WEAPON_TYPE_LASER		, SHOT_TYPE_SINGLE,10000.f, 0.2f / 2, 2000}

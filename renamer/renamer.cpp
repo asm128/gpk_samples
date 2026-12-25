@@ -4,9 +4,9 @@
 #include "gpk_path.h"
 #include "gpk_array_static.h"
 
-using namespace gpk;
+usns gpk;
 
-::gpk::error_t	replace(::gpk::vcc tokenToReplace, ::gpk::vcc tokenTarget, ::gpk::achar & modified) {
+::gpk::err_t	replace(::gpk::vcc tokenToReplace, ::gpk::vcc tokenTarget, ::gpk::achar & modified) {
 	::gpk::s2_t					index;
 	while(-1 != (index = ::gpk::find_sequence_pod(tokenToReplace, {modified})))
 		if(index >= 0 && index < (::gpk::s2_t)modified.size()) {
@@ -21,19 +21,19 @@ using namespace gpk;
 			modified.resize(modified.size() - tokenToReplace.size());
 		}
 
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t	replace(::gpk::vcc tokenToReplace, ::gpk::vcc tokenTarget, ::gpk::au0_t & modified) {
-	return ::replace(tokenToReplace, tokenTarget, *(::gpk::achar*)&modified);
+::gpk::err_t	replace(::gpk::vcc tokenToReplace, ::gpk::vcc tokenTarget, ::gpk::au0_t & modified) {
+	rtrn ::replace(tokenToReplace, tokenTarget, *(::gpk::achar*)&modified);
 }
 
 
 ::gpk::s2_t main() {
-	const ::gpk::vcc		skip[]			= {".git", ".vs", ".obj", ".pdb", ".idb", "/obj", "obj/", "intermediate", "resfiles", "x64", "Win32", "Debug", "Release", "pch"};
+	cnst ::gpk::vcc		skip[]			= {".git", ".vs", ".obj", ".pdb", ".idb", "/obj", "obj/", "intermediate", "resfiles", "x64", "Win32", "Debug", "Release", "pch"};
 
-	const ::gpk::vcc		tokensToReplace	[]	= {"d1", "d1p", "pool_game", "pool_shader", "p\0o\0o\0l\0_\0s\0h\0a\0d\0e\0r", "P\0O\0O\0L\0_\0S\0H\0A\0D\0E\0R", "P\0o\0o\0l\0S\0h\0a\0d\0e\0r", "p\0o\0o\0l\0_\0g\0a\0m\0e", "P\0O\0O\0L\0_\0G\0A\0M\0E", "P\0o\0o\0l\0G\0a\0m\0e"};
-	const ::gpk::vcc		tokensTarget	[]	= {"test_engine", "test_engine", "test_game", "test_shader", "t\0e\0s\0t\0_\0s\0h\0a\0d\0e\0r", "T\0E\0S\0T\0_\0S\0H\0A\0D\0E\0R", "T\0e\0s\0t\0S\0h\0a\0d\0e\0r", "t\0e\0s\0t\0_\0g\0a\0m\0e", "T\0E\0S\0T\0_\0G\0A\0M\0E", "T\0e\0s\0t\0G\0a\0m\0e"};
+	cnst ::gpk::vcc		tokensToReplace	[]	= {"d1", "d1p", "pool_game", "pool_shader", "p\0o\0o\0l\0_\0s\0h\0a\0d\0e\0r", "P\0O\0O\0L\0_\0S\0H\0A\0D\0E\0R", "P\0o\0o\0l\0S\0h\0a\0d\0e\0r", "p\0o\0o\0l\0_\0g\0a\0m\0e", "P\0O\0O\0L\0_\0G\0A\0M\0E", "P\0o\0o\0l\0G\0a\0m\0e"};
+	cnst ::gpk::vcc		tokensTarget	[]	= {"test_engine", "test_engine", "test_game", "test_shader", "t\0e\0s\0t\0_\0s\0h\0a\0d\0e\0r", "T\0E\0S\0T\0_\0S\0H\0A\0D\0E\0R", "T\0e\0s\0t\0S\0h\0a\0d\0e\0r", "t\0e\0s\0t\0_\0g\0a\0m\0e", "T\0E\0S\0T\0_\0G\0A\0M\0E", "T\0e\0s\0t\0G\0a\0m\0e"};
 
 	::gpk::SPathContents	pathContents;
 	gpk_necs(::gpk::pathList("../gpk_games/test_engine", pathContents));
@@ -60,7 +60,7 @@ using namespace gpk;
 		}
 	}
 	for(::gpk::u2_t iPath = 0; iPath < indicesToSource.size(); ++iPath) {
-		const ::gpk::vcc		modified		= pathsModified[iPath];
+		cnst ::gpk::vcc		modified		= pathsModified[iPath];
 		if(-1 == ::gpk::find_sequence_pod(tokensTarget[0], {modified}))
 			continue;
 
@@ -74,14 +74,14 @@ using namespace gpk;
 		if(noprocess)
 			continue;
 
-		const ::gpk::s2_t			iLastSlash		= ::gpk::findLastSlash(modified);
+		cnst ::gpk::s2_t			iLastSlash		= ::gpk::findLastSlash(modified);
 		if(-1 != iLastSlash) {
 			::gpk::vcc				folderName;
 			if(-1 != modified.slice(folderName, 0, iLastSlash) && folderName.size())
 				wf_if(::gpk::pathCreate(folderName), "'%s'.", folderName.begin());
 		}
 
-		const ::gpk::vcc		original		= pathsOriginal[indicesToSource[iPath]];
+		cnst ::gpk::vcc		original		= pathsOriginal[indicesToSource[iPath]];
 
 		{
 			::gpk::au0_t				fileContents;
@@ -94,5 +94,5 @@ using namespace gpk;
 			always_printf("\n'%s' -> '%s'.", original.begin(), modified.begin());
 		}
 	}
-	return 0;
+	rtrn 0;
 }

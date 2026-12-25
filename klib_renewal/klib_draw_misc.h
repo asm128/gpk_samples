@@ -4,7 +4,7 @@
 #ifndef KLIB_MISC_H_23627
 #define KLIB_MISC_H_23627
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 	enum AXIS_3D : ::gpk::u0_t
@@ -39,22 +39,22 @@ namespace klib
 	// This function copies an amount of _tCell values into a rectangle of _tCells
 	// with rectangleTopLeft specifying the origin of the rectangle
 	// and width and height specifying the sizes from there (with Y axis being up to down most likely)
-	template<typename _tCell>	::gpk::s2_t		valueToRect				( _tCell* rectangleTopLeft, ::gpk::u2_t width, ::gpk::u2_t height, ::gpk::s2_t offsetLine, ::gpk::s2_t offsetColumn, ::klib::ALIGN_SCREEN align, const _tCell* values, ::gpk::s2_t valueCount, ::gpk::s2_t repeat=0 )		{
+	template<typename _tCell>	::gpk::s2_t		valueToRect				( _tCell* rectangleTopLeft, ::gpk::u2_t width, ::gpk::u2_t height, ::gpk::s2_t offsetLine, ::gpk::s2_t offsetColumn, ::klib::ALIGN_SCREEN align, cnst _tCell* values, ::gpk::s2_t valueCount, ::gpk::s2_t repeat=0 )		{
 		if(align & SCREEN_RIGHT) {	// testing for RIGHT bit would tell us that this might be aligned to either RIGHT or CENTER.
 			::gpk::s2_t										offsetX					= (::gpk::s2_t) ((align == SCREEN_CENTER) ? (width>>1)-(valueCount>>1)+offsetColumn : (::gpk::s2_t)(width)-(valueCount)-offsetColumn);
-			return valueToRect(rectangleTopLeft, width, height, offsetLine, offsetX, SCREEN_LEFT, values, valueCount, repeat);
+			rtrn valueToRect(rectangleTopLeft, width, height, offsetLine, offsetX, SCREEN_LEFT, values, valueCount, repeat);
 		}
 		else if(offsetLine < (::gpk::s2_t)height) {
 			::gpk::s2_t										linearCellOffset		= (::gpk::s2_t)(offsetLine * width + offsetColumn);
 			::gpk::s2_t										remainingColumns		= (::gpk::s2_t)width - offsetColumn;
 			if(remainingColumns <= 0)
-				return offsetColumn;
-			const ::gpk::s2_t								maxPrintSize			= (valueCount < remainingColumns) ? valueCount : remainingColumns;
+				rtrn offsetColumn;
+			cnst ::gpk::s2_t								maxPrintSize			= (valueCount < remainingColumns) ? valueCount : remainingColumns;
 			memcpy(&rectangleTopLeft[linearCellOffset], values, maxPrintSize * sizeof(_tCell));
 			if(repeat > 0)
 				valueToRect( rectangleTopLeft, width, height, offsetLine, offsetColumn+valueCount, align, values, valueCount, --repeat );
 		}
-		return offsetColumn;
+		rtrn offsetColumn;
 	}
 
 #pragma pack(pop)

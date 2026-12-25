@@ -1,7 +1,7 @@
 #include "tactical_draw.h"
 #include "Combat.h"
 
-static	::gpk::b8_t							isRelevantPlayer										(::klib::STacticalInfo& tacticalInfo, ::gpk::s2_t currentPlayer, ::gpk::s2_t otherPlayer)			{
+sttc	::gpk::b8_t							isRelevantPlayer										(::klib::STacticalInfo& tacticalInfo, ::gpk::s2_t currentPlayer, ::gpk::s2_t otherPlayer)			{
 	::gpk::b8_t										bResult													= true;
 
 	if( tacticalInfo.CurrentPlayer						== otherPlayer
@@ -11,22 +11,22 @@ static	::gpk::b8_t							isRelevantPlayer										(::klib::STacticalInfo& tacti
 	)
 		bResult													= false;
 
-	return bResult;
+	rtrn bResult;
 };
 
-static	void							selectAITarget											(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players)																{
+sttc	void							selectAITarget											(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players)																{
 	::klib::SGamePlayer							& currentPlayer											= players[tacticalInfo.Setup.Players[tacticalInfo.CurrentPlayer]];
 	::klib::SPlayerControl						& playerControl											= currentPlayer.Tactical.Control;
 
 	if(playerControl.AIMode == ::klib::PLAYER_AI_ASSISTS)
-		return;
+		rtrn;
 	else if( (!::gpk::bit_true(playerControl.AIMode, ::klib::PLAYER_AI_TEAMERS))		// Here we check if the AI has an aggressive flag. If it doesn't just cancel the turn.
 		  && (!::gpk::bit_true(playerControl.AIMode, ::klib::PLAYER_AI_RIOTERS))
 		  && (!::gpk::bit_true(playerControl.AIMode, ::klib::PLAYER_AI_VIOLENT))
 		  && (!::gpk::bit_true(playerControl.AIMode, ::klib::PLAYER_AI_REVENGE))
 		)
 	{
-		return;
+		rtrn;
 	}
 
 	//CCharacter								& playerCharacter										= *currentPlayer.Army[currentPlayer.Squad.Agents[currentPlayer.Selection.PlayerUnit]];
@@ -47,7 +47,7 @@ static	void							selectAITarget											(::klib::STacticalInfo & tacticalInfo
 
 			targetPlayerIndex						= tacticalInfo.Setup.Players[playerSelection.TargetPlayer];
 			::klib::SGamePlayer							& targetPlayer											= players[targetPlayerIndex];
-			const ::klib::CCharacter					& targetAgent											= *targetPlayer.Tactical.Army[targetPlayer.Tactical.Squad.Agents[playerSelection.TargetUnit]];
+			cnst ::klib::CCharacter					& targetAgent											= *targetPlayer.Tactical.Army[targetPlayer.Tactical.Squad.Agents[playerSelection.TargetUnit]];
 			if(false == targetAgent.IsAlive())
 				continue;
 
@@ -57,7 +57,7 @@ static	void							selectAITarget											(::klib::STacticalInfo & tacticalInfo
 	}
 }
 
-static	void											selectAvailableTile										(const ::klib::STacticalBoard& tacticalBoard, ::gpk::n3<::gpk::s2_t>& targetPosition)		{
+sttc	void											selectAvailableTile										(cnst ::klib::STacticalBoard& tacticalBoard, ::gpk::n3<::gpk::s2_t>& targetPosition)		{
 	do {
 		targetPosition.x										= (rand() % tacticalBoard.Tiles.Terrain.Geometry.metrics().x);
 		targetPosition.z										= (rand() % tacticalBoard.Tiles.Terrain.Geometry.metrics().y);
@@ -69,7 +69,7 @@ static	void											selectAvailableTile										(const ::klib::STacticalBoard
 	);
 }
 
-static	void											getValidCoordForAgentDestination						(::gpk::n3<::gpk::s2_t>& targetPositionAgent, const ::klib::STacticalBoard& tacticalBoard)	{
+sttc	void											getValidCoordForAgentDestination						(::gpk::n3<::gpk::s2_t>& targetPositionAgent, cnst ::klib::STacticalBoard& tacticalBoard)	{
 	do {
 			 if( rand()%2 )	targetPositionAgent.x = (rand()%tacticalBoard.Tiles.Terrain.Geometry.metrics().x);
 		else if( rand()%2 )	targetPositionAgent.z = (rand()%tacticalBoard.Tiles.Terrain.Geometry.metrics().y);
@@ -79,7 +79,7 @@ static	void											getValidCoordForAgentDestination						(::gpk::n3<::gpk::s2
 		}
 	}
 	while(!tacticalBoard.Tiles.IsTileAvailable(targetPositionAgent.x, targetPositionAgent.z));
-	return;
+	rtrn;
 }
 
 void													selectAIDestination										(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players)	{
@@ -89,7 +89,7 @@ void													selectAIDestination										(::klib::STacticalInfo & tacticalI
 
 	if(currentPlayer.Tactical.Control.AIMode == ::klib::PLAYER_AI_ASSISTS) {
 		::selectAvailableTile(tacticalInfo.Board, targetPositionAgent);
-		return;
+		rtrn;
 	}
 	else if( (!::gpk::bit_true(currentPlayer.Tactical.Control.AIMode, ::klib::PLAYER_AI_TEAMERS))
 		  && (!::gpk::bit_true(currentPlayer.Tactical.Control.AIMode, ::klib::PLAYER_AI_RIOTERS))
@@ -97,29 +97,29 @@ void													selectAIDestination										(::klib::STacticalInfo & tacticalI
 		  && (!::gpk::bit_true(currentPlayer.Tactical.Control.AIMode, ::klib::PLAYER_AI_REVENGE))
 		) {
 		::selectAvailableTile(tacticalInfo.Board, targetPositionAgent);
-		return;
+		rtrn;
 	}
 
 	if(currentPlayer.Tactical.Selection.TargetPlayer == -1 || tacticalInfo.Setup.Players[currentPlayer.Tactical.Selection.TargetPlayer] == -1) {
 		::getValidCoordForAgentDestination(targetPositionAgent, tacticalInfo.Board);
-		return;
+		rtrn;
 	}
 
 	::klib::SGamePlayer											& playerTarget											= players[tacticalInfo.Setup.Players[currentPlayer.Tactical.Selection.TargetPlayer]];
 
 	if(currentPlayer.Tactical.Selection.TargetUnit == -1 || playerTarget.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.TargetUnit] == -1) {
 		::getValidCoordForAgentDestination(targetPositionAgent, tacticalInfo.Board);
-		return;
+		rtrn;
 	}
 
 
-	const ::klib::SEntityFlags									& playerAgentFlags										= currentPlayer.Tactical.Army[currentPlayer.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.PlayerUnit]]->FinalFlags;
+	cnst ::klib::SEntityFlags									& playerAgentFlags										= currentPlayer.Tactical.Army[currentPlayer.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.PlayerUnit]]->FinalFlags;
 	targetPositionAgent										= playerTarget.Tactical.Army[playerTarget.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.TargetUnit]]->Position;
 	::gpk::n3<::gpk::s2_t>										vectorToAgent											= targetPositionAgent-currentPlayer.Tactical.Army[currentPlayer.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.PlayerUnit]]->Position;
 	::gpk::n3f2_t										vec														= vectorToAgent.Cast<::gpk::f2_t>();
 	if(::gpk::bit_false(playerAgentFlags.Tech.AttackType, ::klib::ATTACK_TYPE_MELEE) && vec.Length() <= 18) {
 		::getValidCoordForAgentDestination(targetPositionAgent, tacticalInfo.Board);
-		return;
+		rtrn;
 	}
 
 	while(!tacticalInfo.Board.Tiles.IsTileAvailable(targetPositionAgent.x, targetPositionAgent.z)) {
@@ -155,20 +155,20 @@ void													selectAIDestination										(::klib::STacticalInfo & tacticalI
 		else {
 			selectAITarget(tacticalInfo, players);
 			if(currentPlayer.Tactical.Selection.TargetPlayer != -1 && tacticalInfo.Setup.Players[currentPlayer.Tactical.Selection.TargetPlayer] != -1) {
-				const ::klib::SGamePlayer									& targetPlayer											= players[tacticalInfo.Setup.Players[currentPlayer.Tactical.Selection.TargetPlayer]];
+				cnst ::klib::SGamePlayer									& targetPlayer											= players[tacticalInfo.Setup.Players[currentPlayer.Tactical.Selection.TargetPlayer]];
 				if((currentAgent.ActiveBonus.Status.Status & ::klib::COMBAT_STATUS_BLACKOUT) && (currentAgent.FinalFlags.Tech.Tech & ::klib::ENTITY_TECHNOLOGY_DIGITAL))
 					result													= ::klib::TURN_ACTION_CANCEL;	// currently there is no better handling for this situation.
 				else if(currentPlayer.Tactical.Selection.TargetUnit != -1 && targetPlayer.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.TargetUnit] != -1) {
-					const ::klib::CCharacter									& targetCharacter										= *targetPlayer.Tactical.Army[targetPlayer.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.TargetUnit]];
+					cnst ::klib::CCharacter									& targetCharacter										= *targetPlayer.Tactical.Army[targetPlayer.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.TargetUnit]];
 					if(targetCharacter.IsAlive())  {
 						::klib::CCharacter											& playerAgent											= *currentPlayer.Tactical.Army[currentPlayer.Tactical.Squad.Agents[currentPlayer.Tactical.Selection.PlayerUnit]];
 
-						const ::gpk::n3<::gpk::s2_t>								& coordPlayer											= playerAgent.Position;
-						const ::gpk::n3<::gpk::s2_t>								& coordTarget											= targetCharacter.Position;
-						const ::gpk::n3f2_t									distance												= (coordTarget-coordPlayer).Cast<::gpk::f2_t>();
+						cnst ::gpk::n3<::gpk::s2_t>								& coordPlayer											= playerAgent.Position;
+						cnst ::gpk::n3<::gpk::s2_t>								& coordTarget											= targetCharacter.Position;
+						cnst ::gpk::n3f2_t									distance												= (coordTarget-coordPlayer).Cast<::gpk::f2_t>();
 
-						const ::klib::SEntityPoints									& playerAgentPoints										= playerAgent.FinalPoints;
-						const ::klib::SEntityFlags									& playerAgentFlags										= playerAgent.FinalFlags;
+						cnst ::klib::SEntityPoints									& playerAgentPoints										= playerAgent.FinalPoints;
+						cnst ::klib::SEntityFlags									& playerAgentFlags										= playerAgent.FinalFlags;
 
 						if(::gpk::bit_true(playerAgentFlags.Tech.AttackType, ::klib::ATTACK_TYPE_RANGED)) {
 							::gpk::b8_t														bInSight												= false;
@@ -178,7 +178,7 @@ void													selectAIDestination										(::klib::STacticalInfo & tacticalI
 								iAgentInSight < agentsInSightCount; ++iAgentInSight
 								)
 							{
-								const ::klib::SAgentReference								& targetAgentTile										= tacticalInfo.AgentsInTeamSight[tacticalSetup.TeamPerPlayer[tacticalInfo.CurrentPlayer]].Agents[iAgentInSight];
+								cnst ::klib::SAgentReference								& targetAgentTile										= tacticalInfo.AgentsInTeamSight[tacticalSetup.TeamPerPlayer[tacticalInfo.CurrentPlayer]].Agents[iAgentInSight];
 								if( targetAgentTile.Agent.TeamId == tacticalSetup.TeamPerPlayer[tacticalInfo.CurrentPlayer] )
 									continue;
 
@@ -211,5 +211,5 @@ void													selectAIDestination										(::klib::STacticalInfo & tacticalI
 	else if(0 < currentPlayer.Tactical.Squad.ActionsLeft[currentPlayer.Tactical.Selection.PlayerUnit].Moves)
 		currentPlayer.Tactical.Squad.AgentStates[currentPlayer.Tactical.Selection.PlayerUnit] = ::gpk::bit_set(currentPlayer.Tactical.Squad.AgentStates[currentPlayer.Tactical.Selection.PlayerUnit], ::klib::AGENT_STATE_MOVE);
 
-	return result;
+	rtrn result;
 }

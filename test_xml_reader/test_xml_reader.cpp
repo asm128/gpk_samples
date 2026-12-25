@@ -16,7 +16,7 @@
 	printf("\nTokens:");
 	for(::gpk::u2_t iToken = 0; iToken < reader.Token.size(); ++iToken) {
 		printf("\n-------------------");
-		const ::gpk::SXMLToken	& token = reader.Token[iToken];
+		cnst ::gpk::SXMLToken	& token = reader.Token[iToken];
 		printf("\nType: %i (%s)"		, token.Type, ::gpk::get_value_label(token.Type).begin());
 		printf("\nValue: '%s'"			, ::gpk::toString({&xmlDoc[token.Range.Offset], token.Range.Count}).begin());
 		printf("\nOffset: %i"			, token.Range.Offset);
@@ -27,22 +27,22 @@
 			, (-1 != token.Parent) ? ::gpk::get_value_label(reader.Token[token.Parent].Type).begin() : ""
 			);
 	}
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t xmlTestFile(::gpk::vcs xmlFilename) {
 	::gpk::apod<::gpk::sc_t> testXmlFile = {};
 	printf("\ntesting file '%s'", ::gpk::toString(xmlFilename).begin());
 	::gpk::fileToMemory(xmlFilename, testXmlFile);
-	return xmlTestDoc(testXmlFile);
+	rtrn xmlTestDoc(testXmlFile);
 }
 
 ::gpk::s2_t main(::gpk::s2_t argc, ::gpk::sc_t** argv) {
 	if(argc > 1) {
-		const ::gpk::vcs testXmlFilename = ::gpk::vcs{argv[1], (::gpk::u2_t)strlen(argv[1])};
+		cnst ::gpk::vcs testXmlFilename = ::gpk::vcs{argv[1], (::gpk::u2_t)strlen(argv[1])};
 	}
 	else {
-		const ::gpk::vcs testXmlFilenames[] =
+		cnst ::gpk::vcs testXmlFilenames[] =
 			{ "emptynode.xml"
 			, "simplenode.xml"
 			, "simpleattr.xml"
@@ -57,5 +57,5 @@
 		}
 	}
 
-	return 0;
+	rtrn 0;
 }

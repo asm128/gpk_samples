@@ -1,11 +1,11 @@
 #include "Item.h"
 #include "Combat.h"
 
-static	::gpk::b8_t							potionRestore						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& potionDrinker, const ::gpk::s2_t potionGrade, const ::gpk::s2_t maxPoints, ::gpk::s2_t& currentPoints, const ::gpk::vcc& pointName)				{
+sttc	::gpk::b8_t							potionRestore						(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& potionDrinker, cnst ::gpk::s2_t potionGrade, cnst ::gpk::s2_t maxPoints, ::gpk::s2_t& currentPoints, cnst ::gpk::vcc& pointName)				{
 	if(maxPoints <= currentPoints) {
 		sprintf_s(messages.Aux, "Your %s is full!", pointName.begin());
 		messages.LogAuxMessage();
-		return false;
+		rtrn false;
 	}
 	::gpk::s2_t										lifeFractionBase					= (maxPoints>>3)+1;
 	::gpk::s2_t										lifeFractionExtra					= (maxPoints>>4);
@@ -20,10 +20,10 @@ static	::gpk::b8_t							potionRestore						(const ::klib::SEntityTables & table
 
 	sprintf_s(messages.Aux, "The potion restores %u %s to %s! %s now has %u %s.", itemEffectValue, pointName.begin(), potionDrinker.Name.begin(), potionDrinker.Name.begin(), currentPoints, pointName.begin());
 	messages.LogAuxMessage();
-	return true;
+	rtrn true;
 }
 
-static	::gpk::b8_t							potionAttackBonus					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& potionDrinker, const ::gpk::s2_t potionGrade, ::gpk::s2_t& currentPoints, ::gpk::s2_t& turnsLeft, const ::gpk::vcc& pointName)					{
+sttc	::gpk::b8_t							potionAttackBonus					(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& potionDrinker, cnst ::gpk::s2_t potionGrade, ::gpk::s2_t& currentPoints, ::gpk::s2_t& turnsLeft, cnst ::gpk::vcc& pointName)					{
 	::gpk::s2_t										pointsGainedBase					= 5*potionGrade;
 	::gpk::s2_t										pointsGainedExtra					= pointsGainedBase>>2;
 
@@ -36,26 +36,26 @@ static	::gpk::b8_t							potionAttackBonus					(const ::klib::SEntityTables & ta
 
 	potionDrinker.Recalculate(tables);
 
-	const ::klib::SEntityPoints					& finalPoints						= potionDrinker.FinalPoints;
+	cnst ::klib::SEntityPoints					& finalPoints						= potionDrinker.FinalPoints;
 	sprintf_s(messages.Aux, "The potion gives %s %u %s points for %u turns. %s now has %u %s points for the next %u turns.", potionDrinker.Name.begin(), itemEffectValue, pointName.begin(), potionGrade, potionDrinker.Name.begin(), finalPoints.Attack.Damage, pointName.begin(), turnsLeft-1);
 	messages.LogAuxMessage();
-	return true;
+	rtrn true;
 }
 
-::gpk::b8_t									klib::usePotion						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, const ::klib::SItem& itemPotion, CCharacter& potionDrinker)																								{
+::gpk::b8_t									klib::usePotion						(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, cnst ::klib::SItem& itemPotion, CCharacter& potionDrinker)																								{
 	if(0 == itemPotion.Level) {
 		sprintf_s(messages.Aux, "The prop potion drank by %s doesn't seem to taste very well...", potionDrinker.Name.begin());
 		messages.LogAuxMessage();
-		return true;
+		rtrn true;
 	}
 
-	const CItem									& itemDescription					= itemDescriptions[itemPotion.Definition];
+	cnst CItem									& itemDescription					= itemDescriptions[itemPotion.Definition];
 
 	::gpk::b8_t										bUsedItem							= false;
 
 	::klib::SLifePoints							& currentPoints						= potionDrinker.Points.LifeCurrent;
 	::klib::SCombatBonus						& drinkerBonus						= potionDrinker.ActiveBonus.Points;
-	const ::klib::SLifePoints					maxPoints							= potionDrinker.FinalPoints.LifeMax;
+	cnst ::klib::SLifePoints					maxPoints							= potionDrinker.FinalPoints.LifeMax;
 
 	if(itemDescription.Property & PROPERTY_TYPE_HEALTH			) bUsedItem = bUsedItem || potionRestore		(tables, messages, potionDrinker, itemPotion.Level,	maxPoints.Health								, currentPoints.Health										, ::gpk::view_const_string{"Health"			});
 	if(itemDescription.Property & PROPERTY_TYPE_MANA			) bUsedItem = bUsedItem || potionRestore		(tables, messages, potionDrinker, itemPotion.Level,	maxPoints.Mana									, currentPoints.Mana										, ::gpk::view_const_string{"Mana"			});
@@ -77,5 +77,5 @@ static	::gpk::b8_t							potionAttackBonus					(const ::klib::SEntityTables & ta
 		++potionDrinker.Score.UsedPotions;
 	}
 
-	return bUsedItem;
+	rtrn bUsedItem;
 }

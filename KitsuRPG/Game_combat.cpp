@@ -5,22 +5,22 @@
 
 #include "GameMenu.h"
 
-::gpk::b8_t																	useItems					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & message, ::klib::CCharacter& user, ::klib::CCharacter& target, ::gpk::b8_t bIsAIControlled);	// While in combat, displays a list of the available items to use.
+::gpk::b8_t																	useItems					(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & message, ::klib::CCharacter& user, ::klib::CCharacter& target, ::gpk::b8_t bIsAIControlled);	// While in combat, displays a list of the available items to use.
 
-::gpk::b8_t																	escape						(const ::gpk::vcc & escaperName, ::klib::SCharacterScore& escaperScore)									{
+::gpk::b8_t																	escape						(cnst ::gpk::vcc & escaperName, ::klib::SCharacterScore& escaperScore)									{
 	printf("%s tries to escape!\n", escaperName.begin());
 	if ((rand() % 100) < 30) {
 		++escaperScore.EscapesSucceeded;
 		printf("%s fled from the battle!", escaperName.begin());
-		return true;
+		rtrn true;
 	}
 
 	++escaperScore.EscapesFailed;
 	printf("%s failed to escape!\n\n", escaperName.begin());
-	return false;
+	rtrn false;
 }
 
-void																	assignDrops					(const ::klib::SEntityTables & tables, ::klib::CCharacter& winner, ::klib::CCharacter& loser, ::gpk::b8_t bIsAIControlled)								{
+void																	assignDrops					(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& winner, ::klib::CCharacter& loser, ::gpk::b8_t bIsAIControlled)								{
 	printf("%s is dead!\n", loser.Name.begin());
 	::gpk::s3_t																		drop						= rand() % ::gpk::max(1LL, loser.Points.Coins >> 2);
 
@@ -32,7 +32,7 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 	loser	.Points.Coins													-= drop;
 	for(::gpk::u2_t i=0; i<loser.Goods.Inventory.Items.Slots.size(); i++)
 		if( 0 == (rand()%2) ) {
-			const ::klib::SEntitySlot<klib::SItem>										& itemDrop					= loser.Goods.Inventory.Items[i];
+			cnst ::klib::SEntitySlot<klib::SItem>										& itemDrop					= loser.Goods.Inventory.Items[i];
 			::gpk::array_pod<::gpk::sc_t>													itemDropName				= klib::getItemName(itemDrop.Entity);
 			if(winner.Goods.Inventory.Items.AddElement(itemDrop.Entity)) {
 				printf("\n%s dropped %s!!\n", loser.Name.begin(), itemDropName.begin());
@@ -179,7 +179,7 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 
 }
 
-static	void															determineOutcome			(const ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer, klib::CCharacter& enemy)								{
+sttc	void															determineOutcome			(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer, klib::CCharacter& enemy)								{
 		// Determine the outcome of the battle and give rewards if applicable.
 	if (adventurer.Points.LifeCurrent.Health <= 0)
 		assignDrops(tables, enemy, adventurer, false);
@@ -206,12 +206,12 @@ enum TURN_OUTCOME
 	printf("\n");
 	printf("Skills are not implemented yet.\n");
 	(void)attacker; (void)target;
-	return false;
+	rtrn false;
 }
 
-void																	senseMenu					(const ::klib::SEntityTables & tables, ::klib::CCharacter& enemy)																				{
+void																	senseMenu					(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& enemy)																				{
 	// This is the main loop of the game and queries for user input until the exit option is selected.
-	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]				=
+	stcs ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]				=
 		{ {  1,	"Inspect enemy weapon"		}
 		, {  2,	"Inspect enemy accessory"	}
 		, {  3,	"Inspect enemy armor"		}
@@ -223,7 +223,7 @@ void																	senseMenu					(const ::klib::SEntityTables & tables, ::klib
 		};
 
 	while (true) { // Wait for exit request
-		::gpk::s2_t																			tavernChoice				= displayMenu(::gpk::view_const_string{"You wonder about what to do next.."}, ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
+		::gpk::s2_t																			tavernChoice				= displayMenu(::gpk::view_const_string{"You wonder about what to do next.."}, ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 		// Interpret user input.
 			 if( 1 == tavernChoice )	{	displayWeapon					(tables, enemy);									}	//
@@ -240,7 +240,7 @@ void																	senseMenu					(const ::klib::SEntityTables & tables, ::klib
 	}
 }
 
-TURN_OUTCOME															characterTurn				(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::TURN_ACTION combatOption, klib::CCharacter& attacker, klib::CCharacter& target, ::gpk::b8_t bIsAIControlled)	{
+TURN_OUTCOME															characterTurn				(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::TURN_ACTION combatOption, klib::CCharacter& attacker, klib::CCharacter& target, ::gpk::b8_t bIsAIControlled)	{
 	// If the action is valid then we execute it and break the current while() so the attack turn executes.
 	TURN_OUTCOME																outcome						= TURN_OUTCOME_CANCEL;
 	if(TURN_ACTION_ATTACK == combatOption) {
@@ -271,22 +271,22 @@ TURN_OUTCOME															characterTurn				(const ::klib::SEntityTables & table
 	if(outcome == TURN_OUTCOME_CANCEL && target.Points.LifeCurrent.Health > 0 && attacker.Points.LifeCurrent.Health > 0)
 		::klib::applyTurnStatusAndBonusesAndSkipTurn(tables, messages, attacker);
 
-	return outcome;
+	rtrn outcome;
 }
 
-static	void															printStatuses				(const ::klib::CCharacter& character, ::klib::SGameMessages & messages)																	{
+sttc	void															printStatuses				(cnst ::klib::CCharacter& character, ::klib::SGameMessages & messages)																	{
 	for(::gpk::u2_t iStatus = 0, statusCount = character.ActiveBonus.Status.MaxStatus; iStatus < statusCount; ++iStatus) {
 		::klib::COMBAT_STATUS														statusBit					= (::klib::COMBAT_STATUS)(1 << iStatus);
 		if(0 == (statusBit & character.ActiveBonus.Status.Status))
 			continue;
 
-		const ::gpk::vcc												statusLabel					= ::gpk::get_value_label(statusBit);
+		cnst ::gpk::vcc												statusLabel					= ::gpk::get_value_label(statusBit);
 		sprintf_s(messages.Aux, "%s is affected by \"%s\" for the next %u turn(s).\n", character.Name.begin(), statusLabel.begin(), character.ActiveBonus.Status.TurnsLeft[iStatus]);
 	}
 }
 
 
-static	void															printBonuses				(const klib::CCharacter& character, ::klib::SGameMessages & messages)																		{
+sttc	void															printBonuses				(cnst klib::CCharacter& character, ::klib::SGameMessages & messages)																		{
 	if( character.ActiveBonus.Points.TurnsLeftPoints.Attack.Hit					> 0 ) sprintf_s(messages.Aux, "%s has an additional bonus for the next %u turns: %i Hit.\n"						, character.Name.begin(),	character.ActiveBonus.Points.TurnsLeftPoints.Attack.Hit					,	character.ActiveBonus.Points.Points.Attack.Hit					);
 	if( character.ActiveBonus.Points.TurnsLeftPoints.Attack.Damage				> 0 ) sprintf_s(messages.Aux, "%s has an additional bonus for the next %u turns: %i Damage.\n"					, character.Name.begin(),	character.ActiveBonus.Points.TurnsLeftPoints.Attack.Damage				,	character.ActiveBonus.Points.Points.Attack.Damage				);
 	if( character.ActiveBonus.Points.TurnsLeftPoints.Attack.DirectDamage.Health	> 0 ) sprintf_s(messages.Aux, "%s has an additional bonus for the next %u turns: %i Health Damage.\n"			, character.Name.begin(),	character.ActiveBonus.Points.TurnsLeftPoints.Attack.DirectDamage.Health	,	character.ActiveBonus.Points.Points.Attack.DirectDamage.Health	);
@@ -316,8 +316,8 @@ static	void															printBonuses				(const klib::CCharacter& character, ::
 	if( character.ActiveBonus.Points.TurnsLeftFlags.Tech.Grade					> 0 ) sprintf_s(messages.Aux, "%s has additional level for the next %u turn(s): Level           (%.05i).\n"		, character.Name.begin(),	character.ActiveBonus.Points.TurnsLeftFlags.Tech.Grade					,	character.ActiveBonus.Points.Flags.Tech.Grade					);
 }
 
-void																	printCharacterShortInfo		(const ::klib::SEntityTables & tables, ::klib::CCharacter& character)																			{
-	const ::klib::SEntityPoints													& characterPoints			= character.FinalPoints;
+void																	printCharacterShortInfo		(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& character)																			{
+	cnst ::klib::SEntityPoints													& characterPoints			= character.FinalPoints;
 	printf("\n----------------------- %s is a %s level %u.\nWeapon: %s level %u.\nArmor: %s level %u.\n"
 		, character.Name.begin()
 		, ::klib::getEntityName	(tables.Profession	, character.CurrentEquip.Profession	).begin(),	character.CurrentEquip.Profession.Level
@@ -332,8 +332,8 @@ void																	printCharacterShortInfo		(const ::klib::SEntityTables & tab
 	characterPoints.Attack.Print();
 }
 
-TURN_OUTCOME															playerTurn					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& adventurer, ::klib::CCharacter& currentEnemy)										{
-	static const ::klib::SMenuItem<TURN_ACTION>									combatOptions[]				=
+TURN_OUTCOME															playerTurn					(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& adventurer, ::klib::CCharacter& currentEnemy)										{
+	stcs ::klib::SMenuItem<TURN_ACTION>									combatOptions[]				=
 		{ { TURN_ACTION_ATTACK		, "Attack"		}
 		, { TURN_ACTION_INVENTORY	, "Inventory"	}
 		, { TURN_ACTION_SKILL		, "Skills"		}
@@ -353,10 +353,10 @@ TURN_OUTCOME															playerTurn					(const ::klib::SEntityTables & tables,
 		printStatuses			(currentEnemy, messages);
 		printBonuses			(currentEnemy, messages);
 
-		const TURN_ACTION															actionChoice				= displayMenu("It's your turn to make a move", ::gpk::view<const ::klib::SMenuItem<TURN_ACTION>>{combatOptions});
+		cnst TURN_ACTION															actionChoice				= displayMenu("It's your turn to make a move", ::gpk::view<cnst ::klib::SMenuItem<TURN_ACTION>>{combatOptions});
 		turnOutcome																= characterTurn(tables, messages, actionChoice, adventurer, currentEnemy, false);
 	}
-	return turnOutcome;
+	rtrn turnOutcome;
 }
 
 TURN_ACTION																resolveAI					(klib::CCharacter& enemy)													{
@@ -366,27 +366,27 @@ TURN_ACTION																resolveAI					(klib::CCharacter& enemy)													{
 	else if(enemy.Points.LifeCurrent.Health <= (enemy.Points.LifeMax.Health/9) && 0 == (rand()%7))	// chance of escape attempt if health is less than 11%.
 		action																	= TURN_ACTION_RUN;
 
-	return action;
+	rtrn action;
 }
 
-TURN_OUTCOME															enemyTurn					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& enemy, klib::CCharacter& adventurer)													{
+TURN_OUTCOME															enemyTurn					(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& enemy, klib::CCharacter& adventurer)													{
 	TURN_OUTCOME																turnOutcome					= TURN_OUTCOME_CONTINUE;
 	while (turnOutcome == TURN_OUTCOME_CONTINUE) {	// this while() process the input for this turn until the user enters a valid choice and then exits to the outer loop for executing the attack turn.
-		const TURN_ACTION															actionChoice				= (TURN_ACTION)resolveAI(enemy);
+		cnst TURN_ACTION															actionChoice				= (TURN_ACTION)resolveAI(enemy);
 		turnOutcome																= characterTurn(tables, messages, actionChoice, enemy, adventurer, true);
 	}
-	return turnOutcome;
+	rtrn turnOutcome;
 }
 
 ::gpk::b8_t																	combatContinues				(TURN_OUTCOME turnOutcome, ::gpk::s2_t adventurerHP, ::gpk::s2_t enemyHP)												{
-	return !( TURN_OUTCOME_ESCAPE == turnOutcome || 0 >= adventurerHP || 0 >= enemyHP );
+	rtrn !( TURN_OUTCOME_ESCAPE == turnOutcome || 0 >= adventurerHP || 0 >= enemyHP );
 }
 
 //5736	// gasty.bellino@gmail.com
-void																	combat						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& adventurer, ::gpk::s2_t enemyType)														{
+void																	combat						(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& adventurer, ::gpk::s2_t enemyType)														{
 	if(adventurer.Points.LifeCurrent.Health <= 1) {
 		printf("You don't have enough health to engage in combat. Please go rest and come back later.\n");
-		return;
+		rtrn;
 	}
 
 	::klib::CCharacter															* pEnemy					= new ::klib::CCharacter(::klib::enemyDefinitions[enemyType]);
@@ -439,14 +439,14 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 	::klib::SMenuItem<::gpk::s2_t>													itemOptions[4096]						= {};
 	::gpk::sc_t																		itemOption[128]							= {};
 	for(::gpk::u2_t i = 0; i < user.Goods.Inventory.Items.size(); ++i) {
-		const ::gpk::array_pod<::gpk::sc_t>												itemName								= ::klib::getItemName(user.Goods.Inventory.Items[i].Entity);
+		cnst ::gpk::array_pod<::gpk::sc_t>												itemName								= ::klib::getItemName(user.Goods.Inventory.Items[i].Entity);
 		sprintf_s(itemOption, "- x%.2u %s", user.Goods.Inventory.Items[i].Count, itemName.begin());
 		itemOptions[i].ReturnValue												= i;
  		itemOptions[i].Text														= itemOption;
 	}
 	itemOptions[user.Goods.Inventory.Items.size()].ReturnValue				= user.Goods.Inventory.Items.size();
 	itemOptions[user.Goods.Inventory.Items.size()].Text						= "Back to combat options";
-	indexInventory															= displayMenu(user.Goods.Inventory.Items.size() + 1, "Select an item to use", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{itemOptions});
+	indexInventory															= displayMenu(user.Goods.Inventory.Items.size() + 1, "Select an item to use", ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{itemOptions});
 
 	if(indexInventory == (::gpk::s2_t)user.Goods.Inventory.Items.Slots.size())	// exit option
 		indexInventory															= user.Goods.Inventory.Items.size();	// Exit menu
@@ -456,9 +456,9 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 	}
 	else {
 		// Only use potions if we have less than Max HP
-		const ::klib::SItem															& entityItem		= user.Goods.Inventory.Items[indexInventory].Entity;
-		const ::klib::CItem															& itemDescription	= ::klib::itemDescriptions[entityItem.Definition];
-		const ::klib::SEntityPoints													& userFinalPoints	= user.FinalPoints;
+		cnst ::klib::SItem															& entityItem		= user.Goods.Inventory.Items[indexInventory].Entity;
+		cnst ::klib::CItem															& itemDescription	= ::klib::itemDescriptions[entityItem.Definition];
+		cnst ::klib::SEntityPoints													& userFinalPoints	= user.FinalPoints;
 		if( ::klib::ITEM_TYPE_POTION == itemDescription.Type
 			&&  (	(::klib::PROPERTY_TYPE_HEALTH	== itemDescription.Property && user.Points.LifeCurrent.Health	>= (userFinalPoints.LifeMax.Health	))
 				||	(::klib::PROPERTY_TYPE_SHIELD	== itemDescription.Property && user.Points.LifeCurrent.Shield	>= (userFinalPoints.LifeMax.Shield	))
@@ -467,22 +467,22 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 		)
 		{
 			// if we reached here it means that the input was valid so we select the description and exit the loop
-			const ::gpk::view_const_string												userMessage			= "You don't need to use %s!\n";
-			const ::gpk::array_pod<::gpk::sc_t>												itemName			= ::klib::getItemName(user.Goods.Inventory.Items[indexInventory].Entity);
+			cnst ::gpk::view_const_string												userMessage			= "You don't need to use %s!\n";
+			cnst ::gpk::array_pod<::gpk::sc_t>												itemName			= ::klib::getItemName(user.Goods.Inventory.Items[indexInventory].Entity);
 			printf(userMessage.begin(), itemName.begin());
 			indexInventory															= user.Goods.Inventory.Items.size();
 		}
 	}
-	return indexInventory;
+	rtrn indexInventory;
 }
 
 
 ::gpk::s2_t																	selectItemsAI				(::klib::CCharacter& user)														{
 	::gpk::s2_t																		indexInventory				= (::gpk::s2_t)(rand() % user.Goods.Inventory.Items.size());
 
-	const ::klib::SItem															& entityItem				= user.Goods.Inventory.Items[indexInventory].Entity;
-	const ::klib::CItem															& itemDescription			= klib::itemDescriptions[entityItem.Definition];
-	const ::klib::SEntityPoints													& userFinalPoints			= user.FinalPoints;
+	cnst ::klib::SItem															& entityItem				= user.Goods.Inventory.Items[indexInventory].Entity;
+	cnst ::klib::CItem															& itemDescription			= klib::itemDescriptions[entityItem.Definition];
+	cnst ::klib::SEntityPoints													& userFinalPoints			= user.FinalPoints;
 	// Only use potions if we have less than 60% HP
 	if( ::klib::ITEM_TYPE_POTION == itemDescription.Type
 		&&  (	(::klib::PROPERTY_TYPE_HEALTH	== itemDescription.Property && user.Points.LifeCurrent.Health	> (userFinalPoints.LifeMax.Health	*.60))
@@ -491,23 +491,23 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 			)
 	)
 	{
-		const ::gpk::view_const_string												userMessage											= "The enemy changes his mind about consuming %s because it doens't seem to be necessary!\n\n";
-		const ::gpk::array_pod<::gpk::sc_t>												itemName											= klib::getItemName(user.Goods.Inventory.Items[indexInventory].Entity);
+		cnst ::gpk::view_const_string												userMessage											= "The enemy changes his mind about consuming %s because it doens't seem to be necessary!\n\n";
+		cnst ::gpk::array_pod<::gpk::sc_t>												itemName											= klib::getItemName(user.Goods.Inventory.Items[indexInventory].Entity);
 		printf(userMessage.begin(), itemName.begin());
 		indexInventory															= user.Goods.Inventory.Items.size();
 	}
 
-	return indexInventory;
+	rtrn indexInventory;
 }
 
 
 // This function returns true if an item was used or false if the menu was exited without doing anything.
-::gpk::b8_t																	useItems					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& user, klib::CCharacter& target, ::gpk::b8_t bIsAIControlled)								{
+::gpk::b8_t																	useItems					(cnst ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& user, klib::CCharacter& target, ::gpk::b8_t bIsAIControlled)								{
 	::gpk::u2_t																	indexInventory				= ~0U;
-	static const ::gpk::uP_t															inventorySize				= user.Goods.Inventory.Items.Slots.size();
+	stcs ::gpk::uP_t															inventorySize				= user.Goods.Inventory.Items.Slots.size();
 	if(0 == user.Goods.Inventory.Items.size()) {
 		printf("%s has no items in the inventory.\n", user.Name.begin());
-		return false;
+		rtrn false;
 	}
 
 	::gpk::b8_t																		bUsedItem					= false;
@@ -523,9 +523,9 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 	}
 
 	if(bUsedItem) {
-		const ::klib::SItem															& entityItem				= user.Goods.Inventory.Items[indexInventory].Entity;
-		const ::klib::CItem															& itemDescription			= klib::itemDescriptions[entityItem.Definition];
-		const ::klib::SEntityPoints													& userFinalPoints			= user.FinalPoints;
+		cnst ::klib::SItem															& entityItem				= user.Goods.Inventory.Items[indexInventory].Entity;
+		cnst ::klib::CItem															& itemDescription			= klib::itemDescriptions[entityItem.Definition];
+		cnst ::klib::SEntityPoints													& userFinalPoints			= user.FinalPoints;
 		// Only use potions if we have less than 60% HP
 		if( ::klib::ITEM_TYPE_POTION == itemDescription.Type
 			&&  (	(::klib::PROPERTY_TYPE_HEALTH	== itemDescription.Property && user.Points.LifeCurrent.Health	>= userFinalPoints.LifeMax.Health	)
@@ -543,5 +543,5 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 	if(bUsedItem)
 		bUsedItem																= klib::executeItem(tables, messages, indexInventory, user, target);
 
-	return bUsedItem;
+	rtrn bUsedItem;
 }

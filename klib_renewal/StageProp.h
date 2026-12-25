@@ -5,15 +5,15 @@
 #ifndef __STAGEPROP_H__98723409213640987236498273__
 #define __STAGEPROP_H__98723409213640987236498273__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
-static const SEntityRecord<SStageProp> modifiersStageProp	[]	=
+stcs SEntityRecord<SStageProp> modifiersStageProp	[]	=
 {	{{{0,0,0},	{0,0,0}	,{0,0,{0,0,0},0,0}, {0,0,0,0}	,0,0	, 1},{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}},	"%s"			}
 ,	{{{0,0,0},	{0,0,0}	,{0,0,{0,0,0},0,0}, {0,0,0,0}	,0,0	, 1},{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}},	"Reinforced %s"	}
 };
 
-static const SEntityRecord<SStageProp> definitionsStageProp	[]	=
+stcs SEntityRecord<SStageProp> definitionsStageProp	[]	=
 {	{{{0,0,0},	{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0}	,0,0	, 1},{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}},	"Mailbox"		}
 //,	{{{0,0,0},	{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0}	,0,0	, 1},{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}},	"Pot"			}
 //,	{{{0,0,0},	{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0}	,0,0	, 1},{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}},	"Lamp"			}

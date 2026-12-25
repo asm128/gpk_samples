@@ -12,12 +12,12 @@
 
 #define MENU_ROFFSET 6
 
-namespace klib
+nmsp klib
 {
-	stincxp	::gpk::b8_t	mouseOver			(::gpk::n2<::gpk::s2_t> mousePos, ::gpk::n2<::gpk::s2_t> targetPos, ::gpk::s2_t width)		{ return (mousePos.y == targetPos.y) && (mousePos.x >= targetPos.x) && (mousePos.x < targetPos.x + width); }
+	sinx	::gpk::b8_t	mouseOver			(::gpk::n2<::gpk::s2_t> mousePos, ::gpk::n2<::gpk::s2_t> targetPos, ::gpk::s2_t width)		{ rtrn (mousePos.y == targetPos.y) && (mousePos.x >= targetPos.x) && (mousePos.x < targetPos.x + width); }
 
 #pragma pack(push, 1)
-	struct SDrawMenuState {
+	stct SDrawMenuState {
 		SMessageSlow		SlowTitle				= {};
 		::gpk::u2_t			MenuItemAccum			= 0;
 		::gpk::u2_t			CurrentPage				= 0;
@@ -28,40 +28,40 @@ namespace klib
 	void				printMultipageHelp		(::gpk::sc_t * targetASCII, ::gpk::u2_t targetWidth, ::gpk::u2_t targetHeight, ::gpk::u2_t currentPage, ::gpk::u2_t pageCount, ::gpk::u2_t posXOffset);
 
 	template <::gpk::uP_t _FormatLen>
-	static	::gpk::s2_t		drawExitOption			(::gpk::sc_t * targetASCII, ::gpk::u1_t * targetAttributes, ::gpk::u2_t targetWidth, ::gpk::u2_t targetHeight, ::gpk::u2_t posXOffset, ::klib::ALIGN_SCREEN align, const ::gpk::sc_t (&formatString)[_FormatLen], const ::gpk::vcc& exitText, ::gpk::b8_t bSelected )		{
+	sttc	::gpk::s2_t		drawExitOption			(::gpk::sc_t * targetASCII, ::gpk::u1_t * targetAttributes, ::gpk::u2_t targetWidth, ::gpk::u2_t targetHeight, ::gpk::u2_t posXOffset, ::klib::ALIGN_SCREEN align, cnst ::gpk::sc_t (&formatString)[_FormatLen], cnst ::gpk::vcc& exitText, ::gpk::b8_t bSelected )		{
 		::gpk::s2_t					offsetY					= (::gpk::s2_t)targetHeight-MENU_ROFFSET-1;
 		::gpk::s2_t					actualOffsetX			= ::klib::printfToRect(targetASCII, targetWidth, targetHeight, offsetY, posXOffset, align, formatString, "0", exitText.begin());
 
 		::gpk::u1_t				colorBkg				= bSelected ? ::klib::ASCII_COLOR_INDEX_GREEN << 4 : ::klib::ASCII_COLOR_INDEX_GREEN;
-		return ::klib::valueToRect(targetAttributes, targetWidth, targetHeight,  offsetY, actualOffsetX, ::klib::SCREEN_LEFT, &colorBkg, 1, (::gpk::s2_t)exitText.size()+3);
+		rtrn ::klib::valueToRect(targetAttributes, targetWidth, targetHeight,  offsetY, actualOffsetX, ::klib::SCREEN_LEFT, &colorBkg, 1, (::gpk::s2_t)exitText.size()+3);
 	}
 
-	::gpk::s2_t				drawMenu				(SDrawMenuState	& localPersistentState, ::gpk::gchar display, ::gpk::u1_t * targetAttributes, const ::gpk::vcc & title, const ::gpk::view<const ::gpk::vcc> & menuItems, const ::klib::SInput& frameInput, const ::gpk::s2_t noActionValue=-1, ::gpk::u2_t rowWidth=20, ::gpk::b8_t disableEscKeyClose=false, const ::gpk::vcc& exitText=::gpk::vcs{"Exit this menu"});
+	::gpk::s2_t				drawMenu				(SDrawMenuState	& localPersistentState, ::gpk::gchar display, ::gpk::u1_t * targetAttributes, cnst ::gpk::vcc & title, cnst ::gpk::view<cnst ::gpk::vcc> & menuItems, cnst ::klib::SInput& frameInput, cnst ::gpk::s2_t noActionValue=-1, ::gpk::u2_t rowWidth=20, ::gpk::b8_t disableEscKeyClose=false, cnst ::gpk::vcc& exitText=::gpk::vcs{"Exit this menu"});
 	template <typename _ReturnType>
-	const _ReturnType&	drawMenu				(SDrawMenuState	& localPersistentState, ::gpk::gchar display, ::gpk::u1_t * targetAttributes, const ::gpk::vcc & title, const ::gpk::view<const _ReturnType> & menuItems, const ::gpk::view<const ::gpk::vcc>& menuItemsText, const ::klib::SInput& frameInput, const _ReturnType& exitValue, const _ReturnType& noActionValue=-1, ::gpk::u2_t rowWidth=20, ::gpk::b8_t disableEscKeyClose=false, const ::gpk::vcc& exitText=::gpk::vcs{"Exit this menu"}) {
-		const ::gpk::s2_t			exitValueInt			= ::klib::drawMenu(localPersistentState, display, targetAttributes, title, menuItemsText, frameInput, -1, rowWidth, disableEscKeyClose, exitText);
-			 if(exitValueInt == (::gpk::s2_t)menuItemsText.size())	return exitValue;
-		else if(exitValueInt == -1)								return noActionValue;
-		else 													return menuItems[exitValueInt];
+	cnst _ReturnType&	drawMenu				(SDrawMenuState	& localPersistentState, ::gpk::gchar display, ::gpk::u1_t * targetAttributes, cnst ::gpk::vcc & title, cnst ::gpk::view<cnst _ReturnType> & menuItems, cnst ::gpk::view<cnst ::gpk::vcc>& menuItemsText, cnst ::klib::SInput& frameInput, cnst _ReturnType& exitValue, cnst _ReturnType& noActionValue=-1, ::gpk::u2_t rowWidth=20, ::gpk::b8_t disableEscKeyClose=false, cnst ::gpk::vcc& exitText=::gpk::vcs{"Exit this menu"}) {
+		cnst ::gpk::s2_t			exitValueInt			= ::klib::drawMenu(localPersistentState, display, targetAttributes, title, menuItemsText, frameInput, -1, rowWidth, disableEscKeyClose, exitText);
+			 if(exitValueInt == (::gpk::s2_t)menuItemsText.size())	rtrn exitValue;
+		else if(exitValueInt == -1)								rtrn noActionValue;
+		else 													rtrn menuItems[exitValueInt];
 	}
 	template <typename _ReturnType>
-	const _ReturnType	&									drawMenu						(SDrawMenuState	& localPersistentState, ::gpk::gchar display, ::gpk::u1_t * targetAttributes, const ::gpk::vcc & title, const ::gpk::view<const ::klib::SMenuItem<_ReturnType>> & menuItems, const ::klib::SInput& frameInput, const _ReturnType& exitValue, const _ReturnType& noActionValue=-1, ::gpk::u2_t rowWidth=20, ::gpk::b8_t disableEscKeyClose=false, const ::gpk::vcc& exitText=::gpk::vcs{"Exit this menu"}) {
+	cnst _ReturnType	&									drawMenu						(SDrawMenuState	& localPersistentState, ::gpk::gchar display, ::gpk::u1_t * targetAttributes, cnst ::gpk::vcc & title, cnst ::gpk::view<cnst ::klib::SMenuItem<_ReturnType>> & menuItems, cnst ::klib::SInput& frameInput, cnst _ReturnType& exitValue, cnst _ReturnType& noActionValue=-1, ::gpk::u2_t rowWidth=20, ::gpk::b8_t disableEscKeyClose=false, cnst ::gpk::vcc& exitText=::gpk::vcs{"Exit this menu"}) {
 		::gpk::array_obj<::gpk::vcc>					items;
 		items.reserve(menuItems.size());
 		for(::gpk::u2_t iItem = 0; iItem < menuItems.size(); ++iItem) {
-			const ::gpk::vcc								menuText						= menuItems[iItem].Text;
+			cnst ::gpk::vcc								menuText						= menuItems[iItem].Text;
 			if(0 == menuText.size())
 				break;
 			items.push_back(menuText);
 		}
-		const ::gpk::s2_t												exitValueInt					= ::klib::drawMenu(localPersistentState, display, targetAttributes, title, items, frameInput, -1, rowWidth, disableEscKeyClose, exitText);
-			 if(exitValueInt == (::gpk::s2_t)items.size())	return exitValue;
-		else if(exitValueInt == -1)						return noActionValue;
-		else 											return menuItems[exitValueInt].ReturnValue;
+		cnst ::gpk::s2_t												exitValueInt					= ::klib::drawMenu(localPersistentState, display, targetAttributes, title, items, frameInput, -1, rowWidth, disableEscKeyClose, exitText);
+			 if(exitValueInt == (::gpk::s2_t)items.size())	rtrn exitValue;
+		else if(exitValueInt == -1)						rtrn noActionValue;
+		else 											rtrn menuItems[exitValueInt].ReturnValue;
 	}
 
 	template <typename _ReturnType>
-	struct SMenuHeader {
+	stct SMenuHeader {
 		::gpk::vcs		Title;
 		::gpk::u2_t		RowWidth;
 		_ReturnType		ValueExit;
@@ -69,7 +69,7 @@ namespace klib
 		::gpk::vcc		TextExit;
 		SDrawMenuState	MenuState;
 
-		constexpr		SMenuHeader				(_ReturnType exitValue, const ::gpk::vcs & title, ::gpk::u2_t rowWidth=24, ::gpk::b8_t disableEscapeKey=false, const ::gpk::vcc & exitText = ::gpk::vcs{"Exit this menu"})
+		cxpr		SMenuHeader				(_ReturnType exitValue, cnst ::gpk::vcs & title, ::gpk::u2_t rowWidth=24, ::gpk::b8_t disableEscapeKey=false, cnst ::gpk::vcc & exitText = ::gpk::vcs{"Exit this menu"})
 			: Title				(title)
 			, RowWidth			(rowWidth)
 			, ValueExit			(exitValue)
@@ -80,8 +80,8 @@ namespace klib
 	};
 
 	template <typename _ReturnType>
-	const _ReturnType&	drawMenu				(::gpk::gchar & display, ::gpk::u1_t * targetAttributes, SMenuHeader<_ReturnType> & menuInstance, const ::gpk::view<const ::klib::SMenuItem<_ReturnType>> & menuItems, const ::klib::SInput& frameInput, _ReturnType noActionValue = -1) {
-		return ::klib::drawMenu(menuInstance.MenuState, display, targetAttributes, menuInstance.Title, menuItems, frameInput, menuInstance.ValueExit, noActionValue, menuInstance.RowWidth, menuInstance.bDisableEscapeKey, menuInstance.TextExit);
+	cnst _ReturnType&	drawMenu				(::gpk::gchar & display, ::gpk::u1_t * targetAttributes, SMenuHeader<_ReturnType> & menuInstance, cnst ::gpk::view<cnst ::klib::SMenuItem<_ReturnType>> & menuItems, cnst ::klib::SInput& frameInput, _ReturnType noActionValue = -1) {
+		rtrn ::klib::drawMenu(menuInstance.MenuState, display, targetAttributes, menuInstance.Title, menuItems, frameInput, menuInstance.ValueExit, noActionValue, menuInstance.RowWidth, menuInstance.bDisableEscapeKey, menuInstance.TextExit);
 	}
 } // namespace
 

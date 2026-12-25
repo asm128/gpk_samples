@@ -24,7 +24,7 @@
 #	include <arpa/inet.h>
 #endif
 
-static	::gpk::error_t			httpRequestChunkedJoin			(const ::gpk::vcc & body, ::gpk::apod<::gpk::sc_t> & joined)		{
+sttc	::gpk::err_t			httpRequestChunkedJoin			(cnst ::gpk::vcc & body, ::gpk::apod<::gpk::sc_t> & joined)		{
 	::gpk::u2_t							iBegin							= 0;
 	::gpk::u2_t							iStop							= 0;
 	while(iBegin < (::gpk::s2_t)body.size()) {
@@ -44,11 +44,11 @@ static	::gpk::error_t			httpRequestChunkedJoin			(const ::gpk::vcc & body, ::gpk
 		iStop							+= (::gpk::u2_t)sizeChunk;
 		iStop							+= 2;	// skip \n
 	}
-	return 0;
+	rtrn 0;
 }
 
 // get sockaddr, IPv4 or IPv6:
-void *							get_in_addr						(sockaddr *sa)			{ return (sa->sa_family == AF_INET) ? &(((struct sockaddr_in*)sa)->sin_addr) : (void*)&(((struct sockaddr_in6*)sa)->sin6_addr); }
+void *							get_in_addr						(sockaddr *sa)			{ rtrn (sa->sa_family == AF_INET) ? &(((stct sockaddr_in*)sa)->sin_addr) : (void*)&(((stct sockaddr_in6*)sa)->sin6_addr); }
 ::gpk::s2_t								main							()						{
 	::gpk::tcpipInitialize();
 	::gpk::SIPv4Endpoint						address							= {{192,168,0,2}, 80};
@@ -80,11 +80,11 @@ void *							get_in_addr						(sockaddr *sa)			{ return (sa->sa_family == AF_INE
 
     ree_if(currentServinfo == NULL, "%s", "client: failed to connect\n");
 	::gpk::sc_t								strAddress	[INET6_ADDRSTRLEN]	= {};
-    inet_ntop(currentServinfo->ai_family, get_in_addr((struct sockaddr *)currentServinfo->ai_addr), strAddress, ::gpk::size(strAddress));
+    inet_ntop(currentServinfo->ai_family, get_in_addr((stct sockaddr *)currentServinfo->ai_addr), strAddress, ::gpk::size(strAddress));
     printf("client: connecting to %s\n", strAddress);
     freeaddrinfo(servinfo); // all done with this structure
 
-	const ::gpk::sc_t							http_request	[]				=
+	cnst ::gpk::sc_t							http_request	[]				=
 		"GET /users.exe HTTP/1.1"
 		"\r\nUser-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)"
 		"\r\nHost: 192.168.0.2"//www.tutorialspoint.com"
@@ -146,5 +146,5 @@ void *							get_in_addr						(sockaddr *sa)			{ return (sa->sa_family == AF_INE
 
    gpk_safe_closesocket(sockfd);
  	::gpk::tcpipShutdown();
-   return 0;
+   rtrn 0;
 }

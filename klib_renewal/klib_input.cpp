@@ -4,9 +4,9 @@
 #	include <Windows.h>
 #endif
 
-::gpk::error_t												klib::pollInput									(::klib::SInput& input)		{
-	stacxpr	const ::gpk::u2_t								keyCount										= ::klib::SInput::KeyCount;
-	stacxpr	const ::gpk::u2_t								buttonCount										= ::klib::SInput::ButtonCount;
+::gpk::err_t												klib::pollInput									(::klib::SInput& input)		{
+	stxp	cnst ::gpk::u2_t								keyCount										= ::klib::SInput::KeyCount;
+	stxp	cnst ::gpk::u2_t								buttonCount										= ::klib::SInput::ButtonCount;
 	memcpy(input.PreviousKeys, input.Keys, keyCount);
 #if defined(GPK_WINDOWS)
 	for(::gpk::u2_t i=0; i<keyCount; i++)
@@ -24,7 +24,7 @@
 
 	::GetNumberOfConsoleInputEvents(handleIn, &eventCount);
 	if( 0 == eventCount )
-		return 0;
+		rtrn 0;
 
 	ReadConsoleInput(handleIn, &recordIn, 1, &NumRead);
 
@@ -46,5 +46,5 @@
 #else
 #	error "Not implemented."
 #endif
-	return 0;
+	rtrn 0;
 }

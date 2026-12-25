@@ -4,7 +4,7 @@
 #ifndef __ARMOR_H__928364982734698273462834__
 #define __ARMOR_H__928364982734698273462834__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
@@ -14,7 +14,7 @@ namespace klib
 #define POLARIZED_STATUS			{::klib::COMBAT_STATUS_BLIND, ::klib::COMBAT_STATUS_BLIND}
 
 	//	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SArmor> modifiersArmor[] =
+stcs SEntityRecord<SArmor> modifiersArmor[] =
 {	{{{0,0,0},	{0,0,0}	,{0,0,{},0,0},{0,0,0,0}	,0,    00	,  0},{{},{}												,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}},	"%s"					}
 ,	{{{0,0,0},	{2,1,0}	,{0,0,{},0,0},{0,0,0,0}	,0,  10000	,  1},{{},{}												,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}},	"%s of Regeneration"	}
 ,	{{{0,0,1},	{0,0,0}	,{0,0,{},2,0},{0,0,0,0}	,0,  20000	,  2},{{}, {COMBAT_STATUS_NONE,COMBAT_STATUS_STUN		}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}},	"Tough %s"				}
@@ -34,7 +34,7 @@ static const SEntityRecord<SArmor> modifiersArmor[] =
 #define FORCE_FIELD_EFFECTS			{::klib::ATTACK_EFFECT_NONE,::klib::DEFEND_EFFECT_IMPENETRABLE,	::klib::PASSIVE_EFFECT_SHIELD_REPAIR}
 
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SArmor> definitionsArmor[] =
+stcs SEntityRecord<SArmor> definitionsArmor[] =
 {	::klib::SEntityRecord<SArmor>{::klib::SEntityPoints{{0,0,0/2},	{0,0,0}	,SAttackPoints{1,0,SLifePoints{0,0,0}, 00,0},{1,1,1,0} 	,0,  100*3,   10},		SEntityFlags{{},{}												,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"Underwear"				}
 ,	::klib::SEntityRecord<SArmor>{::klib::SEntityPoints{{0,0,10/2},	{0,0,0}	,SAttackPoints{1,0,SLifePoints{0,0,0}, 10,0},{0,1,1,0} 	,0, 1000*3,  100},		SEntityFlags{{},{}												,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"Robe"					}
 //,	::klib::SEntityRecord<SArmor>{::klib::SEntityPoints{{0,0,10/2},	{0,0,0}	,SAttackPoints{1,0,SLifePoints{0,0,0}, 10,0},{0,1,1,0} 	,0, 1000*3,  100},		SEntityFlags{{},{}												,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"Cloak"					}

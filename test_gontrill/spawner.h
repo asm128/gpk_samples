@@ -5,7 +5,7 @@
 #ifndef LEVEL_H_23627
 #define LEVEL_H_23627
 
-struct SSpawnerConfig {
+stct SSpawnerConfig {
 			::gpk::view_const_string					Name;
 			::gpk::f2_t										DelaySpawn;
 			::gpk::f2_t										DelayWave;
@@ -15,7 +15,7 @@ struct SSpawnerConfig {
 			SHIP_CLASS									TypeShip;
 };
 
-static	const SSpawnerConfig						spawners[]					=
+stcs SSpawnerConfig						spawners[]					=
 	{	{"00_00", 0.5f, 10, 10, false, WEAPON_TYPE_INVALID, SHIP_CLASS_INVALID}
 	,	{"00_01", 0.5f, 10, 10, false, WEAPON_TYPE_INVALID, SHIP_CLASS_INVALID}
 	,	{"00_02", 0.5f, 10, 10, false, WEAPON_TYPE_INVALID, SHIP_CLASS_INVALID}
