@@ -34,15 +34,15 @@ namespace DX
 	}
 
 	// Converts a length in device-independent pixels (DIPs) to a length in physical pixels.
-	inline float ConvertDipsToPixels(float dips, float dpi)
+	inline ::gpk::f2_t ConvertDipsToPixels(::gpk::f2_t dips, ::gpk::f2_t dpi)
 	{
-		static const float dipsPerInch = 96.0f;
+		static const ::gpk::f2_t dipsPerInch = 96.0f;
 		return floorf(dips * dpi / dipsPerInch + 0.5f); // Round to nearest integer.
 	}
 
 #if defined(_DEBUG)
 	// Check for SDK Layer support.
-	inline bool SdkLayersAvailable()
+	inline ::gpk::b8_t SdkLayersAvailable()
 	{
 		HRESULT hr = D3D11CreateDevice(
 			nullptr,

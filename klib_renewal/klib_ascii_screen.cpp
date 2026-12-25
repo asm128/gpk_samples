@@ -5,7 +5,7 @@
 static struct SASCIIDisplayBuffered {
 	::klib::SASCIITarget		BackBuffer						= {};
 	::klib::SASCIITarget		FrontBuffer						= {};
-	bool						bCreated						= false;
+	::gpk::b8_t						bCreated						= false;
 
 								~SASCIIDisplayBuffered			()																		{
 		if( bCreated )
@@ -15,8 +15,8 @@ static struct SASCIIDisplayBuffered {
 
 ::gpk::error_t				klib::getASCIIBackBuffer		(::klib::SASCIITarget& target)		{ target = __g_ASCIIScreen.BackBuffer	; return 0; }
 ::gpk::error_t				klib::getASCIIFrontBuffer		(::klib::SASCIITarget& target)		{ target = __g_ASCIIScreen.FrontBuffer	; return 0; }
-::gpk::error_t				klib::setASCIIScreenTitle		(const char* title)					{ return ::klib::asciiDisplayTitleSet({title, (uint32_t)strlen(title)}); }
-::gpk::error_t				klib::clearASCIIBackBuffer		(char value, uint16_t colorValue)	{ return ::klib::asciiTargetClear(__g_ASCIIScreen.BackBuffer, value, colorValue); }
+::gpk::error_t				klib::setASCIIScreenTitle		(const ::gpk::sc_t* title)					{ return ::klib::asciiDisplayTitleSet({title, (::gpk::u2_t)strlen(title)}); }
+::gpk::error_t				klib::clearASCIIBackBuffer		(::gpk::sc_t value, ::gpk::u1_t colorValue)	{ return ::klib::asciiTargetClear(__g_ASCIIScreen.BackBuffer, value, colorValue); }
 ::gpk::error_t				klib::presentASCIIFrontBuffer	()									{ return ::klib::asciiDisplayPresent(__g_ASCIIScreen.FrontBuffer); }
 ::gpk::error_t				klib::presentASCIIBackBuffer	()									{
 	es_if(errored(::klib::swapASCIIBuffers()));
@@ -40,7 +40,7 @@ static struct SASCIIDisplayBuffered {
 	return 0;
 }
 
-::gpk::error_t				klib::initASCIIScreen			(uint32_t width, uint32_t height)										{
+::gpk::error_t				klib::initASCIIScreen			(::gpk::u2_t width, ::gpk::u2_t height)										{
 	if(false == __g_ASCIIScreen.bCreated) {
 		gpk_necall(::klib::asciiTargetCreate(__g_ASCIIScreen.BackBuffer	, width, height), "Out of memory or something weird is going on.");
 		gpk_necall(::klib::asciiTargetCreate(__g_ASCIIScreen.FrontBuffer	, width, height), "Out of memory or something weird is going on.");

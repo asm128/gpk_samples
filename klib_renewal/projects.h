@@ -6,19 +6,19 @@
 namespace klib
 {
 	struct SEntityResearch  {
-		::gpk::apod<char>					Name;
-		int32_t										ResearchIndex;
-		int64_t										PriceUnit;
-		int64_t										PricePaid;
+		::gpk::apod<::gpk::sc_t>					Name;
+		::gpk::s2_t										ResearchIndex;
+		::gpk::s3_t										PriceUnit;
+		::gpk::s3_t										PricePaid;
 		::klib::SEntity								Entity;
-		bool										IsModifier;
+		::gpk::b8_t										IsModifier;
 		::klib::ENTITY_TYPE							Type;
 	};
 
 #pragma pack(push, 1)
 	struct SProjectBudget {
-		bool										bIsRatio	;
-		int64_t										Money		;
+		::gpk::b8_t										bIsRatio	;
+		::gpk::s3_t										Money		;
 	};
 #pragma pack(pop)
 
@@ -31,17 +31,17 @@ namespace klib
 		::gpk::array_obj<::klib::SEntityResearch>	QueuedResearch				= {};
 		::gpk::array_obj<::klib::SEntityResearch>	QueuedUpgrade				= {};
 
-		int64_t										CostProduction				= 0;
-		int64_t										CostResearch				= 0;
-		int64_t										CostUpgrade					= 0;
+		::gpk::s3_t										CostProduction				= 0;
+		::gpk::s3_t										CostResearch				= 0;
+		::gpk::s3_t										CostUpgrade					= 0;
 
 		void										EnqueueProduction			( const SEntityResearch&	production	)	{ QueuedProduction	.push_back(	production	); CostProduction	 +=	production	.PriceUnit -	production	.PricePaid; };
 		void										EnqueueResearch				( const SEntityResearch&	research	)	{ QueuedResearch	.push_back(	research	); CostResearch		 +=	research	.PriceUnit -	research	.PricePaid; };
 		void										EnqueueUpgrade				( const SEntityResearch&	upgrade		)	{ QueuedUpgrade		.push_back(	upgrade		); CostUpgrade		 +=	upgrade		.PriceUnit -	upgrade		.PricePaid; };
 
-		void										DequeueProduction			( int32_t index	)							{ const SEntityResearch & production	= QueuedProduction	[index]; CostProduction	 -=	production	.PriceUnit -	production	.PricePaid; QueuedProduction	.remove(index); }
-		void										DequeueResearch				( int32_t index	)							{ const SEntityResearch & research		= QueuedResearch	[index]; CostResearch	 -=	research	.PriceUnit -	research	.PricePaid; QueuedResearch		.remove(index); }
-		void										DequeueUpgrade				( int32_t index	)							{ const SEntityResearch & upgrade		= QueuedUpgrade		[index]; CostUpgrade	 -=	upgrade		.PriceUnit -	upgrade		.PricePaid; QueuedUpgrade		.remove(index); }
+		void										DequeueProduction			( ::gpk::s2_t index	)							{ const SEntityResearch & production	= QueuedProduction	[index]; CostProduction	 -=	production	.PriceUnit -	production	.PricePaid; QueuedProduction	.remove(index); }
+		void										DequeueResearch				( ::gpk::s2_t index	)							{ const SEntityResearch & research		= QueuedResearch	[index]; CostResearch	 -=	research	.PriceUnit -	research	.PricePaid; QueuedResearch		.remove(index); }
+		void										DequeueUpgrade				( ::gpk::s2_t index	)							{ const SEntityResearch & upgrade		= QueuedUpgrade		[index]; CostUpgrade	 -=	upgrade		.PriceUnit -	upgrade		.PricePaid; QueuedUpgrade		.remove(index); }
 	};
 
 	::gpk::error_t								getResearchableItems
@@ -51,7 +51,7 @@ namespace klib
 		,	const ::gpk::view_array<const ::klib::SEntityResearch>	& queuedResearch
 		,	const ::gpk::view_array<const ::klib::CCharacter*>		& playerArmy
 		,	::gpk::array_obj<::klib::SEntityResearch>				& menuItemsValue
-		,	::gpk::array_obj<::gpk::apod<char>>				& menuItemsText
+		,	::gpk::array_obj<::gpk::apod<::gpk::sc_t>>				& menuItemsText
 		);
 
 	::gpk::error_t								getResearchedItems
@@ -60,21 +60,21 @@ namespace klib
 		,	const ::klib::SCharacterResearch						& researchCompleted
 		,	const ::gpk::view_array<const ::klib::CCharacter*>		& playerArmy
 		,	::gpk::array_obj<::klib::SEntityResearch>				& menuItemsValue
-		,	::gpk::array_obj<::gpk::apod<char>>				& menuItemsText
+		,	::gpk::array_obj<::gpk::apod<::gpk::sc_t>>				& menuItemsText
 		);
 
 	void										handleProductionStep
 		( const ::klib::SEntityTables	& entityTables
 		, ::klib::SCharacterInventory	& playerInventory
 		, ::klib::SPlayerProjects		& playerProjects
-		, int64_t						& playerMoney
+		, ::gpk::s3_t						& playerMoney
 		, ::klib::SCharacterScore		& playerScore
 		, ::klib::SGameMessages			& messages
 		);
 	void										handleResearchStep
 		( ::klib::SCharacterResearch	& playerResearch
 		, ::klib::SPlayerProjects		& playerProjects
-		, int64_t						& playerMoney
+		, ::gpk::s3_t						& playerMoney
 		, ::klib::SCharacterScore		& playerScore
 		, ::klib::SGameMessages			& messages
 		);

@@ -19,10 +19,10 @@ namespace gme // I'm gonna use a different namespace in order to test a few thin
 		::std::mutex					LockRender;
 
 		::gpk::SDialog					DialogMain;
-		int32_t							Slider;
-		int32_t							NumericTuner;
-		int32_t							CheckBox;
-		int32_t							Viewport;
+		::gpk::s2_t							Slider;
+		::gpk::s2_t							NumericTuner;
+		::gpk::s2_t							CheckBox;
+		::gpk::s2_t							Viewport;
 
 										SApplication				(::gpk::SRuntimeValues& runtimeValues)	: Framework(runtimeValues)		{}
 	};

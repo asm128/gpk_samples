@@ -2,24 +2,24 @@
 #include <windows.h>
 #include <mmsystem.h>
 
-int													ssg::setupStars			(::ssg::SStars & stars, ::gpk::SCoord2<uint32_t> targetSize)	{
+::gpk::s2_t													ssg::setupStars			(::ssg::SStars & stars, ::gpk::SCoord2<::gpk::u2_t> targetSize)	{
 	if(0 == targetSize.y) return 0;
 	if(0 == targetSize.x) return 0;
 	stars.Speed		.resize(128);
 	stars.Brightness.resize(128);
 	stars.Position	.resize(128);
-	for(uint32_t iStar = 0; iStar < stars.Brightness.size(); ++iStar) {
-		stars.Speed			[iStar]							= float(16 + (rand() % 64));
-		stars.Brightness	[iStar]							= float(1.0 / RAND_MAX * rand());
-		stars.Position		[iStar].y						= float(rand() % targetSize.y);
-		stars.Position		[iStar].x						= float(rand() % targetSize.x);
+	for(::gpk::u2_t iStar = 0; iStar < stars.Brightness.size(); ++iStar) {
+		stars.Speed			[iStar]							= ::gpk::f2_t(16 + (rand() % 64));
+		stars.Brightness	[iStar]							= ::gpk::f2_t(1.0 / RAND_MAX * rand());
+		stars.Position		[iStar].y						= ::gpk::f2_t(rand() % targetSize.y);
+		stars.Position		[iStar].x						= ::gpk::f2_t(rand() % targetSize.x);
 	}
 	return 0;
 }
 
-static	int											shipCreate			(::ssg::SSolarSystem & solarSystem, int32_t teamId, int32_t iGeometry, int32_t iImage)	{
+static	::gpk::s2_t											shipCreate			(::ssg::SSolarSystem & solarSystem, ::gpk::s2_t teamId, ::gpk::s2_t iGeometry, ::gpk::s2_t iImage)	{
 	::ssg::SShipScene										& scene				= solarSystem.Scene;
-	const uint32_t											countParts			= 6;
+	const ::gpk::u2_t											countParts			= 6;
 
 	::ssg::SShip											ship				= {};
 	{	// Create main ship entity
@@ -31,11 +31,11 @@ static	int											shipCreate			(::ssg::SSolarSystem & solarSystem, int32_t te
 		entity.Body											= solarSystem.ShipPhysics.Spawn();
 		ship.Entity											= solarSystem.Entities.push_back(entity);
 		ship.Team											= teamId;
-		const int32_t											indexBody			= solarSystem.ShipPhysics.Spawn(); (void)indexBody;
+		const ::gpk::s2_t											indexBody			= solarSystem.ShipPhysics.Spawn(); (void)indexBody;
 	}
-	const int32_t											indexShip			= solarSystem.Ships.push_back(ship);
+	const ::gpk::s2_t											indexShip			= solarSystem.Ships.push_back(ship);
 	//ship.Parts.reserve(countParts);
-	for(uint32_t iPart = 0; iPart < countParts; ++iPart) {	// Create child parts
+	for(::gpk::u2_t iPart = 0; iPart < countParts; ++iPart) {	// Create child parts
 		::ssg::SEntity											entityOrbit				= {ship.Entity};
 		::ssg::SEntity											entityPart				= {-1};
 		entityOrbit.Parent									= ship.Entity;
@@ -57,10 +57,10 @@ static	int											shipCreate			(::ssg::SSolarSystem & solarSystem, int32_t te
 		entityPart.Transform								= scene.ModelMatricesGlobal.push_back(solarSystem.ShipPhysics.MatrixIdentity4);
 		entityPart.Image									= (4 + iImage - (iPart % 2)) % 32;
 		entityPart.Body										= entityOrbit.Body + 1;
-		int32_t													indexEntityPart				= solarSystem.Entities.push_back(entityPart);
+		::gpk::s2_t													indexEntityPart				= solarSystem.Entities.push_back(entityPart);
 		solarSystem.Entities[entityPart.Parent].Children.push_back(indexEntityPart);
 		solarSystem.ShipPhysics.Transforms[entityOrbit.Body].Orientation	= {};
-		solarSystem.ShipPhysics.Transforms[entityOrbit.Body].Orientation.MakeFromEulerTaitBryan(0, (float)(::gpk::math_2pi / countParts * iPart), 0);
+		solarSystem.ShipPhysics.Transforms[entityOrbit.Body].Orientation.MakeFromEulerTaitBryan(0, (::gpk::f2_t)(::gpk::math_2pi / countParts * iPart), 0);
 		//solarSystem.ShipPhysics.Transforms[entityOrbit.Body].Orientation.Normalize();
 
 		::ssg::SShipPart										shipPart				= {};
@@ -78,7 +78,7 @@ static	int											shipCreate			(::ssg::SSolarSystem & solarSystem, int32_t te
 //	return 0;
 //}
 
-static	int											shipGeometryBuildEngine	(::gpk::SGeometryQuads & geometry)			{
+static	::gpk::s2_t											shipGeometryBuildEngine	(::gpk::SGeometryQuads & geometry)			{
 	::gpk::geometryBuildHelix(geometry, 8U, 8U, 0.15f, {0, 1.1f, 0}, {1, 1, 1});
 	::gpk::geometryBuildCylinder(geometry, 1U, 6U, .05f, {0, 1, 0}, {1, 1, 1});
 	::gpk::geometryBuildCylinder(geometry, 1U, 8U, .35f, {0, 1, 0}, {1, 1, 1});
@@ -86,14 +86,14 @@ static	int											shipGeometryBuildEngine	(::gpk::SGeometryQuads & geometry)	
 	return 0;
 }
 
-static	int											shipGeometryBuildWafer	(::gpk::SGeometryQuads & geometry)			{
+static	::gpk::s2_t											shipGeometryBuildWafer	(::gpk::SGeometryQuads & geometry)			{
 	::shipGeometryBuildEngine(geometry);
 	::gpk::geometryBuildCube(geometry, {1.2f, 0.5f, 1.2f});
 	::gpk::geometryBuildGrid(geometry, {1U, 1U}, { 0.75f, .75f}, { 1.5, 1, 1.5});
 	::gpk::geometryBuildGrid(geometry, {1U, 1U}, {-0.75f, .75f}, {-1.5, 1, 1.5});
 	return 0;
 }
-static	int											shipGeometryBuildGun	(::gpk::SGeometryQuads & geometry)						{
+static	::gpk::s2_t											shipGeometryBuildGun	(::gpk::SGeometryQuads & geometry)						{
 	::shipGeometryBuildEngine(geometry);
 	::gpk::geometryBuildSphere	(geometry, 8U, 5U, .7f, {0, 0});
 	::gpk::geometryBuildFigure0	(geometry, 2U, 8U, 1, {});
@@ -101,7 +101,7 @@ static	int											shipGeometryBuildGun	(::gpk::SGeometryQuads & geometry)				
 	::gpk::geometryBuildCylinder(geometry, 2U, 8U, .25f, {0, 0}, {-1, 1, 1});
 	return 0;
 }
-static	int											shipGeometryBuildCannon	(::gpk::SGeometryQuads & geometry)			{
+static	::gpk::s2_t											shipGeometryBuildCannon	(::gpk::SGeometryQuads & geometry)			{
 	::shipGeometryBuildEngine(geometry);
 	::gpk::geometryBuildSphere	(geometry, 8U, 5U, .8f, {0, 0});
 	::gpk::geometryBuildTender	(geometry, 8U, 8U, .75f, {0, -.5, 0}, { .25, .8f, .25});
@@ -112,7 +112,7 @@ static	int											shipGeometryBuildCannon	(::gpk::SGeometryQuads & geometry)	
 //static	int											shipGeometryBuildSilo	(::gpk::SGeometryQuads & geometry)			{ return 0; }
 //static	int											shipGeometryBuildShield	(::gpk::SGeometryQuads & geometry)			{ return 0; }
 
-static	int											modelsSetup				(::ssg::SShipScene & scene)			{
+static	::gpk::s2_t											modelsSetup				(::ssg::SShipScene & scene)			{
 	scene.Geometry.resize(6);
 
 	::shipGeometryBuildEngine	(scene.Geometry[0]);
@@ -142,15 +142,15 @@ static	int											modelsSetup				(::ssg::SShipScene & scene)			{
 			};
 
 		scene.Image.resize(32);
-		for(uint32_t iImage = 0; iImage < scene.Image.size(); ++iImage) {
+		for(::gpk::u2_t iImage = 0; iImage < scene.Image.size(); ++iImage) {
 			::gpk::SImage<::gpk::SColorBGRA>						& image							= scene.Image[iImage];
 			if(image.Texels.size())
 				continue;
 			image.resize(32, 5);
-			for(uint32_t y = 0; y < image.metrics().y; ++y) {// Generate noise color for planet texture
-				bool													xAffect						= (y % 2);
+			for(::gpk::u2_t y = 0; y < image.metrics().y; ++y) {// Generate noise color for planet texture
+				::gpk::b8_t													xAffect						= (y % 2);
 				::gpk::SColorFloat										lineColor					= baseColor[(iImage + (rand() % 4)) % (::gpk::size(baseColor) - 4)];
-				for(uint32_t x = 0; x < image.metrics().x; ++x) {
+				for(::gpk::u2_t x = 0; x < image.metrics().x; ++x) {
 					image.Texels[y * image.metrics().x + x]				= (lineColor * (xAffect ? ::gpk::max(.25, ::gpk::sin(x * (1.0 / image.metrics().x * ::gpk::math_pi))) : 1)).Clamp();
 				}
 			}
@@ -159,25 +159,25 @@ static	int											modelsSetup				(::ssg::SShipScene & scene)			{
 	return 0;
 }
 
-int													ssg::solarSystemSetupBackgroundImage	(::gpk::SImage<::gpk::SColorBGRA> & backgroundImage, ::gpk::SCoord2<uint32_t> windowSize)	{
+::gpk::s2_t													ssg::solarSystemSetupBackgroundImage	(::gpk::SImage<::gpk::SColorBGRA> & backgroundImage, ::gpk::SCoord2<::gpk::u2_t> windowSize)	{
 	backgroundImage.resize(windowSize);
 	const ::gpk::SColorBGRA									colorBackground							= {0x20, 0x8, 0x4};
 	//colorBackground									+= (colorBackground * (0.5 + (0.5 / 65535 * rand())) * ((rand() % 2) ? -1 : 1)) ;
-	for(uint32_t y = 0; y < windowSize.y; ++y) // Generate noise color for planet texture
-	for(uint32_t x = 0; x < windowSize.x; ++x)
+	for(::gpk::u2_t y = 0; y < windowSize.y; ++y) // Generate noise color for planet texture
+	for(::gpk::u2_t x = 0; x < windowSize.x; ++x)
 		backgroundImage.Texels[y * windowSize.x + x]		= colorBackground;
 	return 0;
 }
 
-int													ssg::stageSetup							(::ssg::SSolarSystem & solarSystem)	{	// Set up enemy ships
-	static constexpr	const uint32_t						partHealth								= 10;
+::gpk::s2_t													ssg::stageSetup							(::ssg::SSolarSystem & solarSystem)	{	// Set up enemy ships
+	static constexpr	const ::gpk::u2_t						partHealth								= 10;
 
 	struct SShipPartSetup {
 		::ssg::SHIP_PART_TYPE	Type	;
 		::ssg::WEAPON_TYPE		Weapon	;
 		::ssg::MUNITION_TYPE	Munition;
-		double					MaxDelay;
-		int32_t					Damage	;
+		::gpk::f3_t					MaxDelay;
+		::gpk::s2_t					Damage	;
 	};
 
 	static constexpr const SShipPartSetup					weaponDefinitions		[]				=
@@ -194,30 +194,30 @@ int													ssg::stageSetup							(::ssg::SSolarSystem & solarSystem)	{	// S
 		};
 
 	if(0 == solarSystem.Ships.size()) { // Create player ship
-		const int32_t											indexShip						= ::shipCreate(solarSystem, 0, 0, 0);
+		const ::gpk::s2_t											indexShip						= ::shipCreate(solarSystem, 0, 0, 0);
 		::ssg::SShip											& playerShip					= solarSystem.Ships[indexShip];
 		::gpk::STransform3										& shipPivot						= solarSystem.ShipPhysics.Transforms[solarSystem.Entities[playerShip.Entity].Body];
-		shipPivot.Orientation.MakeFromEulerTaitBryan({0, 0, (float)(-::gpk::math_pi_2)});
+		shipPivot.Orientation.MakeFromEulerTaitBryan({0, 0, (::gpk::f2_t)(-::gpk::math_pi_2)});
 		shipPivot.Position									= {-30};
 	}
-	while(((int)solarSystem.Ships.size() - 2) < (int)solarSystem.Stage) {	// Create enemy ships depending on stage.
-		int32_t													indexShip						= ::shipCreate(solarSystem, 1, solarSystem.Stage + solarSystem.Ships.size(), solarSystem.Stage + solarSystem.Ships.size());
+	while(((::gpk::s2_t)solarSystem.Ships.size() - 2) < (::gpk::s2_t)solarSystem.Stage) {	// Create enemy ships depending on stage.
+		::gpk::s2_t													indexShip						= ::shipCreate(solarSystem, 1, solarSystem.Stage + solarSystem.Ships.size(), solarSystem.Stage + solarSystem.Ships.size());
 		::ssg::SShip											& enemyShip						= solarSystem.Ships[indexShip];
 		::gpk::STransform3										& shipTransform					= solarSystem.ShipPhysics.Transforms[solarSystem.Entities[enemyShip.Entity].Body];
-		shipTransform.Orientation.MakeFromEulerTaitBryan({0, 0, (float)(::gpk::math_pi_2)});
+		shipTransform.Orientation.MakeFromEulerTaitBryan({0, 0, (::gpk::f2_t)(::gpk::math_pi_2)});
 		shipTransform.Position								= {5.0f + 5 * solarSystem.Ships.size()};
-		for(uint32_t iPart = 0; iPart < enemyShip.Parts.size(); ++iPart)
-			solarSystem.ShipPhysics.Forces[solarSystem.Entities[enemyShip.Parts[iPart].Entity].Body].Rotation.y	*= float(1 + indexShip * .35);
+		for(::gpk::u2_t iPart = 0; iPart < enemyShip.Parts.size(); ++iPart)
+			solarSystem.ShipPhysics.Forces[solarSystem.Entities[enemyShip.Parts[iPart].Entity].Body].Rotation.y	*= ::gpk::f2_t(1 + indexShip * .35);
 	}
 
-	for(uint32_t iShip = 0; iShip < solarSystem.Ships.size(); ++iShip) {
+	for(::gpk::u2_t iShip = 0; iShip < solarSystem.Ships.size(); ++iShip) {
 		::ssg::SShip										& ship							= solarSystem.Ships[iShip];
 		ship.Health										= 0;
-		for(uint32_t iPart = 0; iPart < ship.Parts.size(); ++iPart) {
+		for(::gpk::u2_t iPart = 0; iPart < ship.Parts.size(); ++iPart) {
 			::ssg::SShipPart									& shipPart						= ship.Parts[iPart];
 			shipPart.Health									= partHealth;
 			//ship.Team										= iShip ? 1 : 0;
-			int32_t												weapon							= 0;
+			::gpk::s2_t												weapon							= 0;
 			if(0 == ship.Team)
 				weapon											= (iPart % 5);
 			else {
@@ -255,7 +255,7 @@ int													ssg::stageSetup							(::ssg::SSolarSystem & solarSystem)	{	// S
 	return 0;
 }
 
-int													ssg::solarSystemSetup	(::ssg::SSolarSystem & solarSystem, ::gpk::SCoord2<uint32_t> windowSize)	{
+::gpk::s2_t													ssg::solarSystemSetup	(::ssg::SSolarSystem & solarSystem, ::gpk::SCoord2<::gpk::u2_t> windowSize)	{
 	::ssg::solarSystemSetupBackgroundImage(solarSystem.BackgroundImage, windowSize);
 	::ssg::setupStars(solarSystem.Stars, windowSize);
 	::ssg::SShipScene										& scene				= solarSystem.Scene;

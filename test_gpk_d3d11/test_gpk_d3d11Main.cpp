@@ -54,7 +54,7 @@ void test_gpk_d3d11Main::Update()
 
 // Renders the current frame according to the current application state.
 // Returns true if the frame was rendered and is ready to be displayed.
-bool test_gpk_d3d11Main::Render() 
+::gpk::b8_t test_gpk_d3d11Main::Render() 
 {
 	// Don't try to render anything before the first Update.
 	if (m_timer.GetFrameCount() == 0)

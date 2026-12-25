@@ -7,22 +7,22 @@ namespace klib
 {
 #pragma pack(push, 1)
 	struct SPlayerSelection	{
-		int16_t							PlayerSquad			;
-		int16_t							PlayerUnit			;
-		int16_t							TargetPlayer		;
-		int16_t							TargetSquad			;
-		int16_t							TargetUnit			;
+		::gpk::s1_t							PlayerSquad			;
+		::gpk::s1_t							PlayerUnit			;
+		::gpk::s1_t							TargetPlayer		;
+		::gpk::s1_t							TargetSquad			;
+		::gpk::s1_t							TargetUnit			;
 
 		inline void						ClearTarget			()			noexcept	{ TargetPlayer = TargetSquad = TargetUnit = -1; }
 	};
 
-	GDEFINE_ENUM_TYPE(PLAYER_CONTROL, uint8_t);	// I added these so network messages can talk about the player members
+	GDEFINE_ENUM_TYPE(PLAYER_CONTROL, ::gpk::u0_t);	// I added these so network messages can talk about the player members
 	GDEFINE_ENUM_VALUE(PLAYER_CONTROL,	NONE				, 0);	// I added these so network messages can talk about the player members
 	GDEFINE_ENUM_VALUE(PLAYER_CONTROL,	LOCAL				, 1);	// I added these so network messages can talk about the player members
 	GDEFINE_ENUM_VALUE(PLAYER_CONTROL,	AI					, 2);	// I added these so network messages can talk about the player members
 	GDEFINE_ENUM_VALUE(PLAYER_CONTROL,	REMOTE				, 4);	// I added these so network messages can talk about the player members
 
-	GDEFINE_ENUM_TYPE(PLAYER_AI, uint8_t);	// I added these so network messages can talk about the player members
+	GDEFINE_ENUM_TYPE(PLAYER_AI, ::gpk::u0_t);	// I added these so network messages can talk about the player members
 	GDEFINE_ENUM_VALUE(PLAYER_AI,		NEUTRAL				, 0x00);	// Neutral AI is passive AI which doesn't really care much about anything until she is attacked.
 	GDEFINE_ENUM_VALUE(PLAYER_AI,		TEAMERS				, 0x01);	// Teamers AI emulates a human player for a human team. Her priority is to kill the opposite teams and defend her allies.
 	GDEFINE_ENUM_VALUE(PLAYER_AI,		VIOLENT				, 0x02);	// Violent AI attacks every character in sight and breaks stuff.
@@ -32,7 +32,7 @@ namespace klib
 	GDEFINE_ENUM_VALUE(PLAYER_AI,		FEARFUL				, 0x20);	// Fearful AI tries to escape to places where no eye contact can be made with her.
 	GDEFINE_ENUM_VALUE(PLAYER_AI,		ASSISTS				, 0x40);	// Assists AI aids characters which are in trouble by healing them or other support that the AI-controlled character can provide (probably depending on her current equipment?).
 
-	GDEFINE_ENUM_TYPE(PLAYER_PROPERTY, uint8_t);	// I added these so network messages can talk about the player members.
+	GDEFINE_ENUM_TYPE(PLAYER_PROPERTY, ::gpk::u0_t);	// I added these so network messages can talk about the player members.
 	GDEFINE_ENUM_VALUE(PLAYER_PROPERTY,	DETAIL				, 0);
 	GDEFINE_ENUM_VALUE(PLAYER_PROPERTY,	MONEY				, 1);
 	GDEFINE_ENUM_VALUE(PLAYER_PROPERTY,	RESEARCH_COMPLETED	, 2);

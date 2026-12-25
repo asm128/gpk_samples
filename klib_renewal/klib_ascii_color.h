@@ -7,14 +7,14 @@
 namespace klib
 {
 	struct STextColorASCII {
-							uint8_t													Foreground			: 4;
-							uint8_t													Background			: 4;
+							::gpk::u0_t													Foreground			: 4;
+							::gpk::u0_t													Background			: 4;
 
 		//inline				operator												uint8_t				()	const	noexcept	{ return *(const uint8_t*)this;				}
-		inline	constexpr	operator												uint8_t				()	const	noexcept	{ return Foreground | (Background << 4);	}
+		inline	constexpr	operator												::gpk::u0_t				()	const	noexcept	{ return Foreground | (Background << 4);	}
 	};
 
-	enum ASCII_COLOR : uint32_t
+	enum ASCII_COLOR : ::gpk::u2_t
 		{ ASCII_COLOR_0					= 0x000000
 		, ASCII_COLOR_1 				= 0x800000
 		, ASCII_COLOR_2 				= 0x008000
@@ -33,7 +33,7 @@ namespace klib
 		, ASCII_COLOR_15				= 0xFFFFFF
 		};
 
-	enum ASCII_COLOR_INDEX : uint16_t
+	enum ASCII_COLOR_INDEX : ::gpk::u1_t
 		{ ASCII_COLOR_INDEX_BLACK		= 0
 		, ASCII_COLOR_INDEX_DARKBLUE	= 1
 		, ASCII_COLOR_INDEX_DARKGREEN	= 2
@@ -52,7 +52,7 @@ namespace klib
 		, ASCII_COLOR_INDEX_WHITE		= 15
 		};
 
-	stacxpr	const uint32_t			ASCII_COLOR_INDEX_ORANGE		= ::klib::ASCII_COLOR_INDEX_LIGHTGREY;
+	stacxpr	const ::gpk::u2_t			ASCII_COLOR_INDEX_ORANGE		= ::klib::ASCII_COLOR_INDEX_LIGHTGREY;
 
 } // namespace
 

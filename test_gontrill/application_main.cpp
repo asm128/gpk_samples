@@ -54,9 +54,9 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 	return 0;
 }
 
-static				::gpk::error_t										setupSprite									(::gpk::img<::gpk::bgra> & textureToProcess, ::gpk::img<::gpk::bgra>& processed, ::gpk::n2<int32_t>& textureCenter, const ::gpk::view_const_string& filename)	{
+static				::gpk::error_t										setupSprite									(::gpk::img<::gpk::bgra> & textureToProcess, ::gpk::img<::gpk::bgra>& processed, ::gpk::n2<::gpk::s2_t>& textureCenter, const ::gpk::view_const_string& filename)	{
 	gpk_necall(::gpk::pngFileLoad(filename, textureToProcess), "%s", "Failed to load sprite image.");
-	textureCenter															= (textureToProcess.View.metrics() / 2).Cast<int32_t>();
+	textureCenter															= (textureToProcess.View.metrics() / 2).Cast<::gpk::s2_t>();
 	processed.View															= textureToProcess.View;
 	return 0;
 }
@@ -68,13 +68,13 @@ static				::gpk::error_t										setupSprites								(::SApplication& app)					
 		gpk_necall(::gpk::jsonExpressionResolve(::gpk::vcs{"assets.images.path"}, jsonReader, 0, pathPNGSuite), "Failed to get path of image files! Last contents found: %s.", pathPNGSuite.begin());
 		info_printf("Path to PNG test files: %s.", ::gpk::toString(pathPNGSuite).begin());
 		::gpk::view_const_string												fileNamePNG										= {};
-		const int32_t															indexJSONNodeArrayPNGFileNames					= ::gpk::jsonExpressionResolve(::gpk::vcs{"application.test_gontrill.images"}, jsonReader, 0, fileNamePNG);
-		const uint32_t															countFilesToLoad								= (uint32_t)::gpk::jsonArraySize(*jsonReader.Tree[indexJSONNodeArrayPNGFileNames]);
+		const ::gpk::s2_t															indexJSONNodeArrayPNGFileNames					= ::gpk::jsonExpressionResolve(::gpk::vcs{"application.test_gontrill.images"}, jsonReader, 0, fileNamePNG);
+		const ::gpk::u2_t															countFilesToLoad								= (::gpk::u2_t)::gpk::jsonArraySize(*jsonReader.Tree[indexJSONNodeArrayPNGFileNames]);
 		::gpk::SPNGData															pngDataCacheForFasterLoad;
-		::gpk::apod<char>												fullPathPNG										= {};
-		char																	subscriptExpression	[64]						= {};
-		for(uint32_t iFile = 0; iFile < ::gpk::min(countFilesToLoad, (uint32_t)GAME_TEXTURE_COUNT); ++iFile) {
-			const uint32_t															lenExpression									= sprintf_s(subscriptExpression, "['%u']", iFile);	//application.test_gontrill.images[%u]
+		::gpk::apod<::gpk::sc_t>												fullPathPNG										= {};
+		::gpk::sc_t																	subscriptExpression	[64]						= {};
+		for(::gpk::u2_t iFile = 0; iFile < ::gpk::min(countFilesToLoad, (::gpk::u2_t)GAME_TEXTURE_COUNT); ++iFile) {
+			const ::gpk::u2_t															lenExpression									= sprintf_s(subscriptExpression, "['%u']", iFile);	//application.test_gontrill.images[%u]
 			::gpk::jsonExpressionResolve({subscriptExpression, lenExpression}, jsonReader, indexJSONNodeArrayPNGFileNames, fileNamePNG);
 			fullPathPNG.clear();
 			::gpk::pathNameCompose(pathPNGSuite, fileNamePNG, fullPathPNG);
@@ -83,10 +83,10 @@ static				::gpk::error_t										setupSprites								(::SApplication& app)					
 	}
 
 	const ::gpk::g8bgra									& fontAtlas									= app.Processed[GAME_TEXTURE_FONT_ATLAS].View;
-	const ::gpk::n2<uint32_t>												& textureFontMetrics						= fontAtlas.metrics();
+	const ::gpk::n2<::gpk::u2_t>												& textureFontMetrics						= fontAtlas.metrics();
 	app.TextureFontMonochrome.resize(textureFontMetrics);
-	for(uint32_t y = 0, yMax = textureFontMetrics.y; y < yMax; ++y)
-	for(uint32_t x = 0, xMax = textureFontMetrics.x; x < xMax; ++x) {
+	for(::gpk::u2_t y = 0, yMax = textureFontMetrics.y; y < yMax; ++y)
+	for(::gpk::u2_t x = 0, xMax = textureFontMetrics.x; x < xMax; ++x) {
 		const ::gpk::bgra														& pixelToTest								= fontAtlas[y][x];
 		app.TextureFontMonochrome.View[y * textureFontMetrics.x + x]
 		=	0 != pixelToTest.r
@@ -111,25 +111,25 @@ static				::gpk::error_t										setupSprites								(::SApplication& app)					
 	ree_if	(errored(::updateSizeDependentResources	(app)), "Cannot update offscreen and textures and this could cause an invalid memory access later on.");
 	ree_if	(errored(::setupSprites					(app)), "Cannot update offscreen and textures and this could cause an invalid memory access later on.");
 	::gpk::g8bgra											& fontAtlasView								= app.Processed[GAME_TEXTURE_FONT_ATLAS].View;
-	const ::gpk::n2<uint32_t>													& fontAtlasMetrics							= fontAtlasView.metrics();
-	for(uint32_t y = 0, yMax = fontAtlasMetrics.y; y < yMax; ++y)
-	for(uint32_t x = 0, xMax = fontAtlasMetrics.x; x < xMax; ++x) {
+	const ::gpk::n2<::gpk::u2_t>													& fontAtlasMetrics							= fontAtlasView.metrics();
+	for(::gpk::u2_t y = 0, yMax = fontAtlasMetrics.y; y < yMax; ++y)
+	for(::gpk::u2_t x = 0, xMax = fontAtlasMetrics.x; x < xMax; ++x) {
 		::gpk::bgra															& curTexel									= fontAtlasView[y][x];
 		if(curTexel.r == 0x00 && curTexel.g == 0x00 && curTexel.b == 0x00)
 			curTexel																= {0xFF, 0x00, 0xFF, 0xFF};
 	}
 
-	::gpk::n2<uint32_t>															metricsScreen								= framework.RootWindow.BackBuffer->Color.View.metrics();
+	::gpk::n2<::gpk::u2_t>															metricsScreen								= framework.RootWindow.BackBuffer->Color.View.metrics();
 	::SGame																		& gameInstance								= app.Game;
-	for(uint32_t iShip = 0, shipCount = app.Game.ShipsPlaying; iShip < shipCount; ++iShip) {
+	for(::gpk::u2_t iShip = 0, shipCount = app.Game.ShipsPlaying; iShip < shipCount; ++iShip) {
 		gameInstance.Ships.Alive		[iShip]									= 1;
-		gameInstance.Ships.Position		[iShip]									= metricsScreen.Cast<float>() / 4 + ::gpk::n2<float>{0, (float)iShip * 64};
-		gameInstance.Ships.Weapon		[iShip]									= {(int32_t)iShip};
+		gameInstance.Ships.Position		[iShip]									= metricsScreen.Cast<::gpk::f2_t>() / 4 + ::gpk::n2<::gpk::f2_t>{0, (::gpk::f2_t)iShip * 64};
+		gameInstance.Ships.Weapon		[iShip]									= {(::gpk::s2_t)iShip};
 		gameInstance.Ships.Health		[iShip].Health							= 5000;
 		gameInstance.Ships.Health		[iShip].Shield							= 5000;
-		gameInstance.PositionCrosshair	[iShip]									= gameInstance.Ships.Position[iShip] + ::gpk::n2<float>{96, };
+		gameInstance.PositionCrosshair	[iShip]									= gameInstance.Ships.Position[iShip] + ::gpk::n2<::gpk::f2_t>{96, };
 		gameInstance.Powerups.Alive		[iShip]									= 1;
-		gameInstance.Powerups.Position	[iShip]									= metricsScreen.Cast<float>() / 4 * 3 + ::gpk::n2<float>{0, (float)iShip * 64};
+		gameInstance.Powerups.Position	[iShip]									= metricsScreen.Cast<::gpk::f2_t>() / 4 * 3 + ::gpk::n2<::gpk::f2_t>{0, (::gpk::f2_t)iShip * 64};
 		gameInstance.Powerups.Family	[iShip]									= (POWERUP_FAMILY)iShip;
 		if(gameInstance.Powerups.Family	[iShip] == POWERUP_FAMILY_WEAPON)
 			gameInstance.Powerups.Type		[iShip].TypeWeapon						= (WEAPON_TYPE)(rand() % WEAPON_TYPE_COUNT);
@@ -159,41 +159,41 @@ static				::gpk::error_t										setupSprites								(::SApplication& app)					
 	es_if(errored(::drawShots		(target, app)));	// --- Draw lasers
 	es_if(errored(::drawCollisions	(target, app)));	// --- Draw debris particles
 
-	stacxpr	const ::gpk::n2u8					sizeCharCell								= {9, 16};
-	uint16_t									lineOffset									= 0;
+	stacxpr	const ::gpk::n2u0_t					sizeCharCell								= {9, 16};
+	::gpk::u1_t									lineOffset									= 0;
 	static	const ::gpk::vcs					textLine0									= "W: Up, S: Down, A: Left, D: Right";
 	static	const ::gpk::vcs					textLine1									= "T: Shoot. Y: Thrust. U: Handbrake.";
 	static	const ::gpk::vcs					textLine2									= "Press ESC to exit or P to (un)pause.";
 	::gpk::SFramework				& framework									= app.Framework;
 	::gpk::g8bgra						& fontAtlasView								= app.Processed[GAME_TEXTURE_FONT_ATLAS].View;
-	const ::gpk::n2u16							& offscreenMetrics							= target.metrics().Cast<uint16_t>();
+	const ::gpk::n2u1_t							& offscreenMetrics							= target.metrics().Cast<::gpk::u1_t>();
 	::gpk::textLineDrawAlignedFixedSizeLit(target, app.TextureFontMonochrome.View, fontAtlasView.metrics(), lineOffset++, offscreenMetrics, sizeCharCell, textLine0, ::gpk::bgra{0, app.Framework.FrameInfo.FrameMeter.FrameNumber % 0xFF, 0xFFU, 0xFFU});
 	::gpk::textLineDrawAlignedFixedSizeLit(target, app.TextureFontMonochrome.View, fontAtlasView.metrics(), lineOffset++, offscreenMetrics, sizeCharCell, textLine1, ::gpk::bgra{app.Framework.FrameInfo.FrameMeter.FrameNumber % 0xFFU, 0xFFU, 0, 0xFFU});
 	::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, lineOffset = offscreenMetrics.y / 16 - 1, offscreenMetrics, sizeCharCell, textLine2);
 	::gpk::textLineDrawAlignedFixedSizeLit(target, app.TextureFontMonochrome.View, fontAtlasView.metrics(), --lineOffset, offscreenMetrics, sizeCharCell, weaponProperties[app.Game.Ships.Weapon[0].IndexProperties].Name, ::gpk::bgra{app.Framework.FrameInfo.FrameMeter.FrameNumber % 0xFFU, 0xFFU, 0, 0xFFU});
 	if(app.Debugging) {
 		::gpk::STimer							& timer										= framework.Timer;
-		char									buffer		[512]							= {};
-		int32_t									lineLen										= sprintf_s(buffer, "[%u x %u]. Projecitle fx count: %u. Thrust fx count: %u."
+		::gpk::sc_t									buffer		[512]							= {};
+		::gpk::s2_t									lineLen										= sprintf_s(buffer, "[%u x %u]. Projecitle fx count: %u. Thrust fx count: %u."
 			, offscreenMetrics.x, offscreenMetrics.y
 			, app.ParticleSystemProjectiles	.Instances.size()
 			, app.ParticleSystemThrust		.Instances.size()
 			);
-		::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, --lineOffset, offscreenMetrics, sizeCharCell, {buffer, (uint32_t)lineLen});
+		::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, --lineOffset, offscreenMetrics, sizeCharCell, {buffer, (::gpk::u2_t)lineLen});
 		lineLen								= sprintf_s(buffer, "Stars fx count: %u. Debris fx count: %u. Projectiles fx count: %u."
 			, app.ParticleSystemStars		.Instances.size()
 			, app.ParticleSystemDebris		.Instances.size()
 			, app.ParticleSystemProjectiles	.Instances.size()
 			);
-		::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, --lineOffset, offscreenMetrics, sizeCharCell, {buffer, (uint32_t)lineLen});
+		::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, --lineOffset, offscreenMetrics, sizeCharCell, {buffer, (::gpk::u2_t)lineLen});
 		lineLen								= sprintf_s(buffer, "Enemy count: %u. Projectile count: %u. Powerup count: %u."
 			, app.Game.CountEnemies
 			, app.Game.CountProjectiles
 			, app.Game.CountPowerups
 			);
-		::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, --lineOffset, offscreenMetrics, sizeCharCell, {buffer, (uint32_t)lineLen});
+		::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, --lineOffset, offscreenMetrics, sizeCharCell, {buffer, (::gpk::u2_t)lineLen});
 		lineLen																	= sprintf_s(buffer, "FPS: %g. Last frame seconds: %g.", 1 / timer.LastTimeSeconds, timer.LastTimeSeconds);
-		::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, --lineOffset, offscreenMetrics, sizeCharCell, {buffer, (uint32_t)lineLen});
+		::gpk::textLineDrawAlignedFixedSize(target, fontAtlasView, --lineOffset, offscreenMetrics, sizeCharCell, {buffer, (::gpk::u2_t)lineLen});
 	}
 	return 0;
 }
@@ -206,7 +206,7 @@ static				::gpk::error_t										setupSprites								(::SApplication& app)					
 ::gpk::error_t				updateEnemies	(::SApplication & app);
 ::gpk::error_t				updateParticles	(::SApplication & app);
 ::gpk::error_t				updateGUI		(::SApplication & app);
-::gpk::error_t			update			(::SApplication & app, bool systemRequestedExit)					{
+::gpk::error_t			update			(::SApplication & app, ::gpk::b8_t systemRequestedExit)					{
 	retval_ginfo_if(1, systemRequestedExit, "Exiting because the runtime asked for close. We could also ignore this value and just continue execution if we don't want to exit.");
 	::gpk::SFramework				& framework		= app.Framework;
 	::gpk::error_t					frameworkResult	= ::gpk::updateFramework(framework);
@@ -219,9 +219,9 @@ static				::gpk::error_t										setupSprites								(::SApplication& app)					
 		return 0;
 
 	// update background
-	const float						windDirection	= float(sin(framework.FrameInfo.Seconds.Total / 10.0) * .5 + .5);
-	app.ColorBackground.g		= (uint8_t)(windDirection * (app.ColorBackground.b / 3.0));
-	app.ColorBackground.r		= (uint8_t)(windDirection * (app.ColorBackground.b / 3.0));
+	const ::gpk::f2_t						windDirection	= ::gpk::f2_t(sin(framework.FrameInfo.Seconds.Total / 10.0) * .5 + .5);
+	app.ColorBackground.g		= (::gpk::u0_t)(windDirection * (app.ColorBackground.b / 3.0));
+	app.ColorBackground.r		= (::gpk::u0_t)(windDirection * (app.ColorBackground.b / 3.0));
 
 	es_if(errored(::removeDeadStuff	(app)));
 	es_if(errored(::updateParticles	(app)));

@@ -8,7 +8,7 @@ namespace klib
 #pragma pack(push, 1)
 
 #define MAX_COMBAT_STATUS_COUNT 20
-	GDEFINE_ENUM_TYPE(COMBAT_STATUS, int32_t);
+	GDEFINE_ENUM_TYPE(COMBAT_STATUS, ::gpk::s2_t);
 	GDEFINE_ENUM_VALUE(COMBAT_STATUS, NONE			, 0x00000);
 
 	GDEFINE_ENUM_VALUE(COMBAT_STATUS, BLIND			, 0x00001);
@@ -36,7 +36,7 @@ namespace klib
 	GDEFINE_ENUM_VALUE(COMBAT_STATUS, BULLIED		, 0x80000);
 
 #define MAX_ATTACK_EFFECT_COUNT 4
-	GDEFINE_ENUM_TYPE(ATTACK_EFFECT, uint16_t);
+	GDEFINE_ENUM_TYPE(ATTACK_EFFECT, ::gpk::u1_t);
 	GDEFINE_ENUM_VALUE(ATTACK_EFFECT, NONE			, 0x00	);
 	GDEFINE_ENUM_VALUE(ATTACK_EFFECT, LEECH_HEALTH	, 0x01	);
 	GDEFINE_ENUM_VALUE(ATTACK_EFFECT, LEECH_MANA	, 0x02	);
@@ -44,7 +44,7 @@ namespace klib
 	GDEFINE_ENUM_VALUE(ATTACK_EFFECT, STEAL			, 0x08	);
 
 #define MAX_DEFEND_EFFECT_COUNT 4
-	GDEFINE_ENUM_TYPE(DEFEND_EFFECT, uint16_t);
+	GDEFINE_ENUM_TYPE(DEFEND_EFFECT, ::gpk::u1_t);
 	GDEFINE_ENUM_VALUE(DEFEND_EFFECT, NONE			, 0x00	);
 	GDEFINE_ENUM_VALUE(DEFEND_EFFECT, REFLECT		, 0x01	); 	// Reflects damage to the attacker
 	GDEFINE_ENUM_VALUE(DEFEND_EFFECT, BLIND			, 0x02	); 	// Blinds the attacker when inflicting 1 to 1 damage.
@@ -52,7 +52,7 @@ namespace klib
 	GDEFINE_ENUM_VALUE(DEFEND_EFFECT, DEFLECT		, 0x08	); 	// Reflects damage to the attacker
 
 #define MAX_PASSIVE_EFFECT_COUNT 3
-	GDEFINE_ENUM_TYPE(PASSIVE_EFFECT, uint16_t);
+	GDEFINE_ENUM_TYPE(PASSIVE_EFFECT, ::gpk::u1_t);
 	GDEFINE_ENUM_VALUE(PASSIVE_EFFECT, NONE				, 0x00);
 	GDEFINE_ENUM_VALUE(PASSIVE_EFFECT, LIFE_REGEN		, 0x01);
 	GDEFINE_ENUM_VALUE(PASSIVE_EFFECT, MANA_REGEN		, 0x02);
@@ -60,7 +60,7 @@ namespace klib
 
 #define MAX_ENTITY_TECHNOLOGY_COUNT 15
 	#define ENTITY_TECHNOLOGY_ALL	((::klib::ENTITY_TECHNOLOGY)	0xFFFF)
-	GDEFINE_ENUM_TYPE(ENTITY_TECHNOLOGY, uint16_t);
+	GDEFINE_ENUM_TYPE(ENTITY_TECHNOLOGY, ::gpk::u1_t);
 	GDEFINE_ENUM_VALUE(ENTITY_TECHNOLOGY, UNKNOWN		, 0x0000);
 
 	GDEFINE_ENUM_VALUE(ENTITY_TECHNOLOGY, BASIC			, 0x0001);
@@ -83,7 +83,7 @@ namespace klib
 
 	// ------------------------------------ PROJECTILE_CLASS: Declares values for representing ammunition categories -------------------------------------------------
 #define MAX_PROJECTILE_CLASS_COUNT 20
-	GDEFINE_FLAG_TYPE(PROJECTILE_CLASS, int32_t);
+	GDEFINE_FLAG_TYPE(PROJECTILE_CLASS, ::gpk::s2_t);
 	// these are the ammo classes that I can think of right now
 	GDEFINE_FLAG_VALUE(PROJECTILE_CLASS,	NONE		,	0x00000UL);	// 0000 0000 0000 0000
 
@@ -114,7 +114,7 @@ namespace klib
 
 	// ------------------------------------ AMMO_EFFECT: Declares values for representing properties of ammunition -------------------------------------------------
 #define MAX_AMMO_EFFECT_COUNT 17
-	GDEFINE_FLAG_TYPE(AMMO_EFFECT, int32_t);
+	GDEFINE_FLAG_TYPE(AMMO_EFFECT, ::gpk::s2_t);
 	GDEFINE_FLAG_VALUE(AMMO_EFFECT,	NONE		,	0x00000UL);// 0000 0000 0000 0000
 
 	//GDEFINE_FLAG_VALUE(AMMO_EFFECT,	0x00001UL,	FRAGMENTARY	);// This kind of ammo explodes on impact and release its dangerous fragments to fly around the impact point.
@@ -142,7 +142,7 @@ namespace klib
 
 #define MAX_ENTITY_GRADE_COUNT 3
 #define ENTITY_GRADE_ALL		((::klib::ENTITY_GRADE)			0xFF)
-	GDEFINE_ENUM_TYPE(ENTITY_GRADE, uint8_t);
+	GDEFINE_ENUM_TYPE(ENTITY_GRADE, ::gpk::u0_t);
 	GDEFINE_ENUM_VALUE(ENTITY_GRADE, ILLUSION	, 0x00);
 	GDEFINE_ENUM_VALUE(ENTITY_GRADE, LIGHT		, 0x01);
 	GDEFINE_ENUM_VALUE(ENTITY_GRADE, MEDIUM		, 0x02);
@@ -150,7 +150,7 @@ namespace klib
 
 #define MAX_ATTACK_TYPE_COUNT 13
 #define ATTACK_TYPE_ALL			((::klib::ATTACK_TYPE)			0xFFFF)
-	GDEFINE_ENUM_TYPE(ATTACK_TYPE, uint16_t);
+	GDEFINE_ENUM_TYPE(ATTACK_TYPE, ::gpk::u1_t);
 	GDEFINE_ENUM_VALUE(ATTACK_TYPE, NONE			, 0x0000);
 
 	GDEFINE_ENUM_VALUE(ATTACK_TYPE, MELEE			, 0x0001);
@@ -174,7 +174,7 @@ namespace klib
 #define AMMO_EFFECT_ALL			((::klib::AMMO_EFFECT)			0xFFFFFFFF)
 
 #define MAX_EQUIP_MATERIAL_COUNT 16
-	enum EQUIP_MATERIAL : uint16_t
+	enum EQUIP_MATERIAL : ::gpk::u1_t
 		{	EQUIP_MATERIAL_UNKNOWN				= 0x000
 		,	EQUIP_MATERIAL_WOOD					= 0x001
 		,	EQUIP_MATERIAL_METAL				= 0x002
@@ -188,12 +188,12 @@ namespace klib
 							DEFEND_EFFECT		Defend;
 							PASSIVE_EFFECT		Passive;
 
-		inline constexpr	bool				operator ==	(const SEntityEffect& other)	const	noexcept	{ return	Attack == other.Attack && Defend == other.Defend && Passive == other.Passive; }
+		inline constexpr	::gpk::b8_t				operator ==	(const SEntityEffect& other)	const	noexcept	{ return	Attack == other.Attack && Defend == other.Defend && Passive == other.Passive; }
 		inline constexpr	SEntityEffect		operator |	(const SEntityEffect& other)	const	noexcept	{ return{ (ATTACK_EFFECT)(Attack | other.Attack), (DEFEND_EFFECT)(Defend | other.Defend), (PASSIVE_EFFECT)(Passive | other.Passive) }; }
 							void				Print		()								const				{
-			printf("- Flags for Attack Effect ...: 0x%.08x.\n"	, (int32_t)	Attack	);
-			printf("- Flags for Defend Effect ---: 0x%.08x.\n"	, (int32_t)	Defend	);
-			printf("- Flags for Passive Effect ..: 0x%.08x.\n"	, (int32_t)	Passive	);
+			printf("- Flags for Attack Effect ...: 0x%.08x.\n"	, (::gpk::s2_t)	Attack	);
+			printf("- Flags for Defend Effect ---: 0x%.08x.\n"	, (::gpk::s2_t)	Defend	);
+			printf("- Flags for Passive Effect ..: 0x%.08x.\n"	, (::gpk::s2_t)	Passive	);
 		}
 	};
 
@@ -201,17 +201,17 @@ namespace klib
 							COMBAT_STATUS		Inflict;
 							COMBAT_STATUS		Immunity;
 
-		inline constexpr	bool				operator ==	(const SEntityStatus& other)	const	noexcept	{ return Inflict == other.Inflict && Immunity == other.Immunity;	};
+		inline constexpr	::gpk::b8_t				operator ==	(const SEntityStatus& other)	const	noexcept	{ return Inflict == other.Inflict && Immunity == other.Immunity;	};
 		inline constexpr	SEntityStatus		operator |	(const SEntityStatus& other)	const	noexcept	{ return { (COMBAT_STATUS)(Inflict | other.Inflict), (COMBAT_STATUS)(Immunity | other.Immunity) }; };
 							void				Print		()								const
 		{
-			printf("- Flags for Status Inflict ..: 0x%.08x.\n"	, (int32_t)	Inflict		);
-			printf("- Flags for Status Immunity -: 0x%.08x.\n"	, (int32_t)	Immunity	);
+			printf("- Flags for Status Inflict ..: 0x%.08x.\n"	, (::gpk::s2_t)	Inflict		);
+			printf("- Flags for Status Immunity -: 0x%.08x.\n"	, (::gpk::s2_t)	Immunity	);
 		}
 	};
 
 	// ------------------------------------ GENDER: Defines values for character gender and sexual orientation (!!) ------------------------------------
-	GDEFINE_FLAG_TYPE(GENDER, int8_t);	// 2 bits for gender and 2 bits for sexual orientation, everything else for padding
+	GDEFINE_FLAG_TYPE(GENDER, ::gpk::s0_t);	// 2 bits for gender and 2 bits for sexual orientation, everything else for padding
 	GDEFINE_FLAG_VALUE(GENDER,	HYBRID			,	0x00UL);
 	GDEFINE_FLAG_VALUE(GENDER,	FEMALE			,	0x01UL);
 	GDEFINE_FLAG_VALUE(GENDER,	MALE			,	0x02UL);
@@ -225,33 +225,33 @@ namespace klib
 							AMMO_EFFECT			AmmoEffect		;
 							GENDER				Gender			;
 
-		inline constexpr	bool				operator ==	(const SEntityGrade& other)		const	noexcept	{ return Tech == other.Tech && Grade == other.Grade && AttackType == other.AttackType && ProjectileClass == other.ProjectileClass && AmmoEffect == other.AmmoEffect && Gender == other.Gender; }
+		inline constexpr	::gpk::b8_t				operator ==	(const SEntityGrade& other)		const	noexcept	{ return Tech == other.Tech && Grade == other.Grade && AttackType == other.AttackType && ProjectileClass == other.ProjectileClass && AmmoEffect == other.AmmoEffect && Gender == other.Gender; }
 		inline constexpr	SEntityGrade		operator |	(const SEntityGrade& other)		const	noexcept	{ return{ (ENTITY_TECHNOLOGY)(Tech | other.Tech), (Grade > other.Grade) ? Grade : other.Grade, (ATTACK_TYPE)(AttackType | other.AttackType), (PROJECTILE_CLASS)(ProjectileClass|other.ProjectileClass), (AMMO_EFFECT)(AmmoEffect|other.AmmoEffect), (GENDER)(Gender|other.Gender)}; }
 							void				Print		()								const	{
-			printf("- Flags for Tech ............: 0x%.08x.\n"	, (int32_t)	Tech		);
-			printf("- Grade ---------------------: 0x%.08x.\n"	, (int32_t)	Grade		);
-			printf("- Flags for Attack Type .....: 0x%.08x.\n"	, (int32_t)	AttackType	);
-			printf("- Flags for Gender ----------: 0x%.08x.\n"	, (int32_t)	Gender		);
+			printf("- Flags for Tech ............: 0x%.08x.\n"	, (::gpk::s2_t)	Tech		);
+			printf("- Grade ---------------------: 0x%.08x.\n"	, (::gpk::s2_t)	Grade		);
+			printf("- Flags for Attack Type .....: 0x%.08x.\n"	, (::gpk::s2_t)	AttackType	);
+			printf("- Flags for Gender ----------: 0x%.08x.\n"	, (::gpk::s2_t)	Gender		);
 		}
 	};
 
 #define ENTITY_GRADE_STRUCT_ALL	{ENTITY_TECHNOLOGY_ALL	, ENTITY_GRADE_ALL	,	ATTACK_TYPE_ALL, PROJECTILE_CLASS_ALL, AMMO_EFFECT_ALL, ::klib::GENDER_HERMAPHRODITE}
 
 	struct SEntityEffectTurns {
-							int32_t				Attack;
-							int32_t				Defend;
-							int32_t				Passive;
+							::gpk::s2_t				Attack;
+							::gpk::s2_t				Defend;
+							::gpk::s2_t				Passive;
 	};
 
 	struct SEntityStatusTurns {
-							int32_t				Inflict;
-							int32_t				Immunity;
+							::gpk::s2_t				Inflict;
+							::gpk::s2_t				Immunity;
 	};
 
 	struct SEntityTechTurns {
-							int32_t				Tech;
-							int32_t				Grade;
-							int32_t				AttackType;
+							::gpk::s2_t				Tech;
+							::gpk::s2_t				Grade;
+							::gpk::s2_t				AttackType;
 	};
 
 	struct SEntityFlagsTurns {

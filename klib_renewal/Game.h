@@ -14,8 +14,8 @@
 
 namespace klib
 {
-	static	double	getFinalSight	(double initialSight, const CCharacter& playerAgent)						{
-		double				finalSight		= initialSight;
+	static	::gpk::f3_t	getFinalSight	(::gpk::f3_t initialSight, const CCharacter& playerAgent)						{
+		::gpk::f3_t				finalSight		= initialSight;
 		if(::gpk::bit_true(playerAgent.ActiveBonus.Status.Status, COMBAT_STATUS_SHOCK	))	finalSight *= 1.5	;
 		if(::gpk::bit_true(playerAgent.ActiveBonus.Status.Status, COMBAT_STATUS_BURN	))	finalSight *= 1.3	;
 		if(::gpk::bit_true(playerAgent.ActiveBonus.Status.Status, COMBAT_STATUS_RAGE	))	finalSight *= 1.2	;
@@ -32,17 +32,17 @@ namespace klib
 #define SIGHT_OFFSET	1.7
 #define RANGE_OFFSET	1.7
 
-	stainli	double	getFinalSight	(const CCharacter & playerAgent, const SEntityPoints & playerAgentPoints)	{ return getFinalSight(playerAgentPoints.Fitness.Sight + SIGHT_OFFSET, playerAgent); }
-	stainli	double	getFinalRange	(const CCharacter & playerAgent, const SEntityPoints & playerAgentPoints)	{ return getFinalSight(playerAgentPoints.Attack .Range + RANGE_OFFSET, playerAgent); }
+	stainli	::gpk::f3_t	getFinalSight	(const CCharacter & playerAgent, const SEntityPoints & playerAgentPoints)	{ return getFinalSight(playerAgentPoints.Fitness.Sight + SIGHT_OFFSET, playerAgent); }
+	stainli	::gpk::f3_t	getFinalRange	(const CCharacter & playerAgent, const SEntityPoints & playerAgentPoints)	{ return getFinalSight(playerAgentPoints.Attack .Range + RANGE_OFFSET, playerAgent); }
 
 	struct SWeightedDisplay {
-		::gpk::rt<char, uint16_t>	Screen					= {};
+		::gpk::rt<::gpk::sc_t, ::gpk::u1_t>	Screen					= {};
 		::gpk::imgf32				DisplayWeights			= {};
 		::gpk::imgf32				Speed					= {};
 		::gpk::imgf32				SpeedTarget				= {};
 
-		inline	::gpk::error_t		Resize					(::gpk::n2u32 newSize) {
-			Screen			.resize(newSize, ' ', (uint16_t)::klib::ASCII_COLOR_INDEX_WHITE);
+		inline	::gpk::error_t		Resize					(::gpk::n2u2_t newSize) {
+			Screen			.resize(newSize, ' ', (::gpk::u1_t)::klib::ASCII_COLOR_INDEX_WHITE);
 			DisplayWeights	.resize(newSize, 0.0f);
 			Speed			.resize(newSize, 0.0f);
 			Speed			.resize(newSize, 0.0f);
@@ -51,7 +51,7 @@ namespace klib
 		}
 		inline	void				Clear					() {
 			::klib::clearGrid(Screen.Color			.View, ' ');
-			::klib::clearGrid(Screen.DepthStencil	.View, (uint16_t)::klib::ASCII_COLOR_INDEX_WHITE);
+			::klib::clearGrid(Screen.DepthStencil	.View, (::gpk::u1_t)::klib::ASCII_COLOR_INDEX_WHITE);
 			::klib::clearGrid(DisplayWeights		.View, 0.0f);
 			::klib::clearGrid(Speed					.View, 0.0f);
 			::klib::clearGrid(SpeedTarget			.View, 0.0f);
@@ -59,14 +59,14 @@ namespace klib
 	};
 
 	// Game Mode talks about the tactical mode mostly.
-	GDEFINE_ENUM_TYPE(GAME_MODE, uint8_t);
+	GDEFINE_ENUM_TYPE(GAME_MODE, ::gpk::u0_t);
 	GDEFINE_ENUM_VALUE(GAME_MODE, CAMPAIGN	, 0);
 	GDEFINE_ENUM_VALUE(GAME_MODE, SKIRMISH	, 1);
 	GDEFINE_ENUM_VALUE(GAME_MODE, LAN		, 2);
 	GDEFINE_ENUM_VALUE(GAME_MODE, ONLINE	, 3);
 
 	// Game Flags tell us about the current state of the application.
-	GDEFINE_ENUM_TYPE(GAME_FLAGS, uint16_t);
+	GDEFINE_ENUM_TYPE(GAME_FLAGS, ::gpk::u1_t);
 	GDEFINE_ENUM_VALUE(GAME_FLAGS, RUNNING			, 0x0001);
 	GDEFINE_ENUM_VALUE(GAME_FLAGS, STARTED			, 0x0002);
 	GDEFINE_ENUM_VALUE(GAME_FLAGS, CONNECTED		, 0x0004);
@@ -78,14 +78,14 @@ namespace klib
 	GDEFINE_ENUM_VALUE(GAME_FLAGS, HELPON			, 0x0100);
 
 	// Game Flags tell us about the current state of the application.
-	GDEFINE_ENUM_TYPE(GAME_EFFECT, uint8_t);
+	GDEFINE_ENUM_TYPE(GAME_EFFECT, ::gpk::u0_t);
 	GDEFINE_ENUM_VALUE(GAME_EFFECT, FOGOFWAR, 0x01);
 	GDEFINE_ENUM_VALUE(GAME_EFFECT, TEAMONLY, 0x02);
 	GDEFINE_ENUM_VALUE(GAME_EFFECT, AOEFFECT, 0x04);
 	GDEFINE_ENUM_VALUE(GAME_EFFECT, CHEATSON, 0x08);
 
 	// Game cheats.
-	GDEFINE_ENUM_TYPE(GAME_CHEAT, uint16_t);
+	GDEFINE_ENUM_TYPE(GAME_CHEAT, ::gpk::u1_t);
 	GDEFINE_ENUM_VALUE(GAME_CHEAT, IMMORTAL	, 0x0001);	// Player's agents can't be killed.
 	GDEFINE_ENUM_VALUE(GAME_CHEAT, LONGRUNS	, 0x0002);	// Give 127 movement points to the current character.
 	GDEFINE_ENUM_VALUE(GAME_CHEAT, RESEARCH	, 0x0004);	// Have everything researched in the game.
@@ -107,7 +107,7 @@ namespace klib
 	struct SGameMenus {
 	};
 #pragma pack(push, 1)
-	GDEFINE_ENUM_TYPE (GAME_EVENT, uint8_t);
+	GDEFINE_ENUM_TYPE (GAME_EVENT, ::gpk::u0_t);
 	GDEFINE_ENUM_VALUE(GAME_EVENT, NOOP		, 0x00);
 	GDEFINE_ENUM_VALUE(GAME_EVENT, CONFIRM	, 0x01);
 	GDEFINE_ENUM_VALUE(GAME_EVENT, CANCEL	, 0x02);
@@ -118,17 +118,17 @@ namespace klib
 		//::klib::ENTITY_TYPE	EntityType;
 		//::klib::ENTITY_GRADE	EntityGrade;
 		//::klib::SEntity		Entity;
-		int64_t					Value;
+		::gpk::s3_t					Value;
 	};
 #pragma pack(pop)
-	stacxpr	uint32_t		SHOP_EXIT_VALUE				= 0x7FFF;
+	stacxpr	::gpk::u2_t		SHOP_EXIT_VALUE				= 0x7FFF;
 
 	struct SBuyable {
-		int16_t					Definition;
-		int16_t					Grade;
-		int64_t					Price;
-		int64_t					MaintenanceCost;
-		::gpk::apod<char>		Name;
+		::gpk::s1_t					Definition;
+		::gpk::s1_t					Grade;
+		::gpk::s3_t					Price;
+		::gpk::s3_t					MaintenanceCost;
+		::gpk::apod<::gpk::sc_t>		Name;
 	};
 
 	struct SShopMenus {
@@ -152,15 +152,15 @@ namespace klib
 		::klib::SMenuHeader<::klib::SBuyable>	MenuItem					= {{::klib::SHOP_EXIT_VALUE},	::gpk::view_const_string{"Item"			" a la carte"}, 48};
 		::klib::SMenuHeader<::klib::SBuyable>	MenuAgent					= {{::klib::SHOP_EXIT_VALUE},	::gpk::view_const_string{"Agent"		" a la carte"}, 48};
 
-		::gpk::apod<char>				NamesAccessory		[256]	= {};
-		::gpk::apod<char>				NamesStageProp		[256]	= {};
-		::gpk::apod<char>				NamesFacility		[256]	= {};
-		::gpk::apod<char>				NamesVehicle		[256]	= {};
-		::gpk::apod<char>				NamesProfession		[256]	= {};
-		::gpk::apod<char>				NamesWeapon			[256]	= {};
-		::gpk::apod<char>				NamesArmor			[256]	= {};
-		::gpk::apod<char>				NamesItem			[256]	= {};
-		::gpk::apod<char>				NamesAgent			[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesAccessory		[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesStageProp		[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesFacility		[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesVehicle		[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesProfession		[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesWeapon			[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesArmor			[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesItem			[256]	= {};
+		::gpk::apod<::gpk::sc_t>				NamesAgent			[256]	= {};
 	};
 
 	::gpk::error_t					initBuyMenus		(const ::klib::SEntityTables & entityTables, ::klib::SShopMenus& menus);
@@ -173,8 +173,8 @@ namespace klib
 		::klib::GAME_MODE						Mode							= ::klib::GAME_MODE_CAMPAIGN;	// This is the default because it's the only available mode at the moment
 		::klib::SGameState						State							= {::klib::GAME_STATE_MENU_MAIN,};
 		::klib::SGameState						PreviousState					= {::klib::GAME_STATE_MENU_MAIN,};
-		uint64_t								ServerTime						= 0;
-		int64_t									Seed							= 0;
+		::gpk::u3_t								ServerTime						= 0;
+		::gpk::s3_t									Seed							= 0;
 
 		::klib::SGamePlayer						Players[MAX_PLAYER_TYPES]		= {};
 
@@ -228,7 +228,7 @@ namespace klib
 	::gpk::error_t							handleMissionEnd				(::klib::SGame & instanceGame);
 	::gpk::error_t							showMenu						(::klib::SGame & instanceGame);
 	stainli	::klib::PLAYER_INDEX			getCurrentPlayerIndex			(const ::klib::STacticalInfo& tacticalInfo)				{ return ( tacticalInfo.CurrentPlayer == -1) ? (::klib::PLAYER_INDEX)-1 : tacticalInfo.Setup.Players[tacticalInfo.CurrentPlayer]; }
-	int64_t									missionCost						(const ::klib::SGamePlayer& player, const SSquad& squadSetup, uint32_t maxAgents = ::klib::MAX_AGENT_SQUAD_SLOTS);
+	::gpk::s3_t									missionCost						(const ::klib::SGamePlayer& player, const SSquad& squadSetup, ::gpk::u2_t maxAgents = ::klib::MAX_AGENT_SQUAD_SLOTS);
 } // namespace
 
 #endif // __GAME_H__91827309126391263192312312354__

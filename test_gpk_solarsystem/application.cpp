@@ -39,7 +39,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Solar System Test");
 	return 0;
 }
 
-::gpk::error_t			update			(::gme::SApplication & app, bool exitSignal)	{
+::gpk::error_t			update			(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	//::gpk::STimer									timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -62,15 +62,15 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Solar System Test");
 ::gpk::error_t			draw		(::gme::SApplication & app)							{
 	//::gpk::STimer															timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
-	target->resize(app.Framework.RootWindow.Size, {}, (uint32_t)-1);
+	target->resize(app.Framework.RootWindow.Size, {}, (::gpk::u2_t)-1);
 
-	const ::gpk::n3f32	cameraPosition	= app.SolarSystemGame.Scene.Camera.Position;
-	const ::gpk::n3f32	cameraTarget	= app.SolarSystemGame.Scene.Camera.Target;
-	const ::gpk::n3f32	cameraUp		= {0, 1};
+	const ::gpk::n3f2_t	cameraPosition	= app.SolarSystemGame.Scene.Camera.Position;
+	const ::gpk::n3f2_t	cameraTarget	= app.SolarSystemGame.Scene.Camera.Target;
+	const ::gpk::n3f2_t	cameraUp		= {0, 1};
 
-	const ::gpk::n2u16			offscreenMetrics	= target->Color.View.metrics16();
+	const ::gpk::n2u1_t			offscreenMetrics	= target->Color.View.metrics16();
 
-	::gpk::n3f32				cameraFront			= (cameraTarget - cameraPosition).Normalized();
+	::gpk::n3f2_t				cameraFront			= (cameraTarget - cameraPosition).Normalized();
 
 	//::gpk::SEngineSceneConstants	constants		= {};
 	//constants.CameraPosition	= cameraPosition;

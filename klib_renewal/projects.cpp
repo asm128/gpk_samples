@@ -2,7 +2,7 @@
 #include "projects.h"
 #include "helper_projects.h"
 
-static	void							completeProduction			(const ::klib::SEntityTables & entityTables, ::klib::SCharacterInventory & playerInventory, const ::klib::SEntityResearch & product, ::gpk::apod<char>& messageSuccess) {
+static	void							completeProduction			(const ::klib::SEntityTables & entityTables, ::klib::SCharacterInventory & playerInventory, const ::klib::SEntityResearch & product, ::gpk::apod<::gpk::sc_t>& messageSuccess) {
 	switch(product.Type) {
 	case ::klib::ENTITY_TYPE_ACCESSORY	: ::klib::completeProduction(playerInventory.Accessory	, product.Entity, messageSuccess, entityTables.Accessory	);  break;
 	case ::klib::ENTITY_TYPE_ARMOR		: ::klib::completeProduction(playerInventory.Armor		, product.Entity, messageSuccess, entityTables.Armor		);  break;
@@ -13,28 +13,28 @@ static	void							completeProduction			(const ::klib::SEntityTables & entityTabl
 	case ::klib::ENTITY_TYPE_STAGE_PROP	: ::klib::completeProduction(playerInventory.StageProp	, product.Entity, messageSuccess, entityTables.StageProp	);  break;
 	//case ::klib::ENTITY_TYPE_ITEM		:
 	}
-	char										price		[64]			= {};
+	::gpk::sc_t										price		[64]			= {};
 	sprintf_s(price, "%lli", product.PricePaid);
 	messageSuccess.append_string(" Cost: ");
 	messageSuccess.append_string(price);
 }
 
-void									klib::handleProductionStep	(const ::klib::SEntityTables & entityTables, ::klib::SCharacterInventory & playerInventory, ::klib::SPlayerProjects & playerProjects, int64_t & playerMoney, ::klib::SCharacterScore & playerScore, ::klib::SGameMessages & messages) {
-	int64_t										budgetProduction			= playerProjects.BudgetProduction.bIsRatio ? int32_t(playerMoney*(playerProjects.BudgetProduction.Money/100.0)) : ::gpk::min(playerProjects.BudgetProduction.Money, playerMoney);
-	int64_t										actualCostProduction		= 0;
-	for(uint32_t iProduct=0, productCount = playerProjects.QueuedProduction.size(); iProduct < productCount; ++iProduct) {
+void									klib::handleProductionStep	(const ::klib::SEntityTables & entityTables, ::klib::SCharacterInventory & playerInventory, ::klib::SPlayerProjects & playerProjects, ::gpk::s3_t & playerMoney, ::klib::SCharacterScore & playerScore, ::klib::SGameMessages & messages) {
+	::gpk::s3_t										budgetProduction			= playerProjects.BudgetProduction.bIsRatio ? ::gpk::s2_t(playerMoney*(playerProjects.BudgetProduction.Money/100.0)) : ::gpk::min(playerProjects.BudgetProduction.Money, playerMoney);
+	::gpk::s3_t										actualCostProduction		= 0;
+	for(::gpk::u2_t iProduct=0, productCount = playerProjects.QueuedProduction.size(); iProduct < productCount; ++iProduct) {
 		if(actualCostProduction >= budgetProduction)
 			break;
 
 		::klib::SEntityResearch						& product					= playerProjects.QueuedProduction[iProduct];
 
-		int64_t										assignedFunds				= ::gpk::min(budgetProduction-actualCostProduction, product.PriceUnit - product.PricePaid);
+		::gpk::s3_t										assignedFunds				= ::gpk::min(budgetProduction-actualCostProduction, product.PriceUnit - product.PricePaid);
 		product.PricePaid						+= assignedFunds;
 		actualCostProduction					+= assignedFunds;
 	}
 
 	::gpk::array_obj<::klib::SEntityResearch>	remainingProduction;
-	for(uint32_t iProduct = 0, productCount = playerProjects.QueuedProduction.size(); iProduct < productCount; ++iProduct) {
+	for(::gpk::u2_t iProduct = 0, productCount = playerProjects.QueuedProduction.size(); iProduct < productCount; ++iProduct) {
 		const ::klib::SEntityResearch				& product					= playerProjects.QueuedProduction[iProduct];
 		if((product.PriceUnit - product.PricePaid) > 0) {
 			remainingProduction.push_back(product);
@@ -50,7 +50,7 @@ void									klib::handleProductionStep	(const ::klib::SEntityTables & entityTab
 	playerScore.MoneySpent					+= actualCostProduction;
 }
 
-static	void							completeResearch				(const ::klib::SEntityResearch& product, ::klib::SCharacterResearch& playerResearch, ::gpk::apod<char> & successMessage)		{
+static	void							completeResearch				(const ::klib::SEntityResearch& product, ::klib::SCharacterResearch& playerResearch, ::gpk::apod<::gpk::sc_t> & successMessage)		{
 	switch(product.Type) {
 	case ::klib::ENTITY_TYPE_ACCESSORY	: ::klib::completeResearch(product, playerResearch.Accessory	.MaxResearch, playerResearch.Accessory	, successMessage); break;
 	case ::klib::ENTITY_TYPE_ARMOR		: ::klib::completeResearch(product, playerResearch.Armor		.MaxResearch, playerResearch.Armor		, successMessage); break;
@@ -63,7 +63,7 @@ static	void							completeResearch				(const ::klib::SEntityResearch& product, :
 	}
 
 	successMessage.append_string(" Cost: ");
-	char										price	[64]							= {};
+	::gpk::sc_t										price	[64]							= {};
 	sprintf_s(price, "%lli", product.PricePaid);
 	successMessage.append_string(price);
 }
@@ -71,25 +71,25 @@ static	void							completeResearch				(const ::klib::SEntityResearch& product, :
 void									klib::handleResearchStep
 	( ::klib::SCharacterResearch	& playerResearch
 	, ::klib::SPlayerProjects		& playerProjects
-	, int64_t						& playerMoney
+	, ::gpk::s3_t						& playerMoney
 	, ::klib::SCharacterScore		& playerScore
 	, ::klib::SGameMessages			& messages
 	) {
-	int64_t										budgetResearch					= playerProjects.BudgetResearch.bIsRatio ? int64_t(playerMoney * (playerProjects.BudgetResearch.Money/100.0)) : ::gpk::min(playerProjects.BudgetResearch.Money, playerMoney);
-	int64_t										actualCostResearch				= 0;
-	for(uint32_t iProduct = 0, productCount = playerProjects.QueuedResearch.size(); iProduct < productCount; ++iProduct) {
+	::gpk::s3_t										budgetResearch					= playerProjects.BudgetResearch.bIsRatio ? ::gpk::s3_t(playerMoney * (playerProjects.BudgetResearch.Money/100.0)) : ::gpk::min(playerProjects.BudgetResearch.Money, playerMoney);
+	::gpk::s3_t										actualCostResearch				= 0;
+	for(::gpk::u2_t iProduct = 0, productCount = playerProjects.QueuedResearch.size(); iProduct < productCount; ++iProduct) {
 		if(actualCostResearch >= budgetResearch)
 			break;
 
 		::klib::SEntityResearch						& product						= playerProjects.QueuedResearch[iProduct];
-		int64_t										assignedFunds					= ::gpk::min(budgetResearch-actualCostResearch, product.PriceUnit - product.PricePaid);
+		::gpk::s3_t										assignedFunds					= ::gpk::min(budgetResearch-actualCostResearch, product.PriceUnit - product.PricePaid);
 		//product.PriceUnit						-= assignedFunds;
 		product.PricePaid						+= assignedFunds;
 		actualCostResearch						+= assignedFunds;
 	}
 
 	::gpk::array_obj<::klib::SEntityResearch>		remainingResearch;
-	for(uint32_t iProduct = 0, productCount = playerProjects.QueuedResearch.size(); iProduct < productCount; ++iProduct) {
+	for(::gpk::u2_t iProduct = 0, productCount = playerProjects.QueuedResearch.size(); iProduct < productCount; ++iProduct) {
 		const ::klib::SEntityResearch					& product						= playerProjects.QueuedResearch[iProduct];
 		if((product.PriceUnit-product.PricePaid) > 0) {
 			remainingResearch.push_back(product);
@@ -106,10 +106,10 @@ void									klib::handleResearchStep
 }
 
 template <typename _tEntity>
-static int32_t							setupMenuItem					(::klib::SEntityResearch & menuItemValue, bool bModifier, int32_t index, ::klib::ENTITY_TYPE type, ::gpk::vcc labelEntityType, const ::klib::SEntityContainer<int16_t> & place, const ::gpk::view<const ::klib::SEntityRecord<_tEntity>> & records, ::gpk::vcc text) {
-	char										composite	[256]				= {};
+static ::gpk::s2_t							setupMenuItem					(::klib::SEntityResearch & menuItemValue, ::gpk::b8_t bModifier, ::gpk::s2_t index, ::klib::ENTITY_TYPE type, ::gpk::vcc labelEntityType, const ::klib::SEntityContainer<::gpk::s1_t> & place, const ::gpk::view<const ::klib::SEntityRecord<_tEntity>> & records, ::gpk::vcc text) {
+	::gpk::sc_t										composite	[256]				= {};
 	menuItemValue.ResearchIndex				= index;
-	int64_t										priceUnit						= records[place[index].Entity].Points.PriceBuy / 2;
+	::gpk::s3_t										priceUnit						= records[place[index].Entity].Points.PriceBuy / 2;
 	menuItemValue.PriceUnit					= priceUnit;
 	menuItemValue.PricePaid					= 0;
 	menuItemValue.Entity					= {bModifier ? 0 : place[index].Entity, bModifier ? place[index].Entity : 0, 1, -1};
@@ -119,14 +119,14 @@ static int32_t							setupMenuItem					(::klib::SEntityResearch & menuItemValue,
 	return 0;
 }
 
-int32_t									klib::getResearchableItems
+::gpk::s2_t									klib::getResearchableItems
 	(	const ::klib::SEntityTables								& entityTables
 	,	const ::klib::SCharacterInventory						& playerInventory
 	,	const ::klib::SCharacterResearch						& researchCompleted
 	,	const ::gpk::view<const ::klib::SEntityResearch>	& queuedResearch
 	,	const ::gpk::view<const ::klib::CCharacter*>		& playerArmy
 	,	::gpk::array_obj<::klib::SEntityResearch>				& menuItemsValue
-	,	::gpk::array_obj<::gpk::apod<char>>				& menuItemsText
+	,	::gpk::array_obj<::gpk::apod<::gpk::sc_t>>				& menuItemsText
 	) {
 	::klib::SCharacterResearch					researchableItems				= {};
 
@@ -134,7 +134,7 @@ int32_t									klib::getResearchableItems
 		::klib::generateResearchableList(researchableItems.EntityToken_, playerInventory.EntityToken_, researchCompleted.EntityToken_	\
 			, queuedResearch																											\
 			, ProgressiveDefinitions_, ProgressiveModifiers_);																			\
-		for(uint32_t iAgent = 0; iAgent < armySize; ++iAgent) {											\
+		for(::gpk::u2_t iAgent = 0; iAgent < armySize; ++iAgent) {											\
 			if( 0 == playerArmy[iAgent] )																								\
 				continue;																												\
 			const ::klib::CCharacter				& playerAgent			= *playerArmy[iAgent];										\
@@ -145,14 +145,14 @@ int32_t									klib::getResearchableItems
 		::klib::generateResearchableList(researchableItems.EntityToken_, playerInventory.EntityToken_, researchCompleted.EntityToken_	\
 			, queuedResearch																											\
 			, ProgressiveDefinitions_, ProgressiveModifiers_);																			\
-		for(uint32_t iAgent=0; iAgent < armySize; ++iAgent) {												\
+		for(::gpk::u2_t iAgent=0; iAgent < armySize; ++iAgent) {												\
 			if( 0 == playerArmy[iAgent] )																								\
 				continue;																												\
 			const ::klib::CCharacter				& playerAgent			= *playerArmy[iAgent];										\
 			::klib::generateResearchableListFromAgentNoEquip(researchableItems.EntityToken_, playerAgent.Goods.Inventory.EntityToken_, researchCompleted.EntityToken_, queuedResearch, ProgressiveDefinitions_, ProgressiveModifiers_);									\
 		}
 
-	const uint32_t								armySize					= playerArmy.size();
+	const ::gpk::u2_t								armySize					= playerArmy.size();
 	GET_AVAILABLE_RESEARCH_FOR_ENTITY			(Accessory	, false, false);
 	GET_AVAILABLE_RESEARCH_FOR_ENTITY			(Profession	, true , false);
 	GET_AVAILABLE_RESEARCH_FOR_ENTITY			(Weapon		, false, false);
@@ -161,7 +161,7 @@ int32_t									klib::getResearchableItems
 	GET_AVAILABLE_RESEARCH_FOR_ENTITY_NO_EQUIP	(Facility	, false, false);
 	GET_AVAILABLE_RESEARCH_FOR_ENTITY_NO_EQUIP	(Vehicle	, false, false);
 
-	const uint32_t								MAX_RESEARCH_ITEMS
+	const ::gpk::u2_t								MAX_RESEARCH_ITEMS
 		= entityTables.Accessory	.Definitions.size()
 		+ entityTables.Weapon		.Definitions.size()
 		+ entityTables.Armor		.Definitions.size()
@@ -181,12 +181,12 @@ int32_t									klib::getResearchableItems
 	menuItemsValue	.reserve(MAX_RESEARCH_ITEMS);
 
 	::gpk::vcc						labelEntityType				= {};
-	char										precompose			[256]	= {};
+	::gpk::sc_t										precompose			[256]	= {};
 
 	::klib::SEntityResearch						menuItemValue				= {};
 #define ADD_RESEARCH_DEFINITIONS(place, type, records)																							\
 	labelEntityType							= ::gpk::get_value_label(type);																		\
-	for(uint32_t i = 0, count = place.Definitions.Slots.size(); i < count; ++i) {																\
+	for(::gpk::u2_t i = 0, count = place.Definitions.Slots.size(); i < count; ++i) {																\
 		menuItemValue.IsModifier				= false;																						\
 		::setupMenuItem(menuItemValue, false, i, type, labelEntityType, place.Definitions, records, records[place.Definitions[i].Entity].Name);	\
 		sprintf_s(precompose, "%-40.40s $%lli", menuItemValue.Name.begin(), menuItemValue.PriceUnit);											\
@@ -196,7 +196,7 @@ int32_t									klib::getResearchableItems
 
 #define ADD_RESEARCH_MODIFIERS(place, type, records, text)																					\
 	labelEntityType							= ::gpk::get_value_label(type);																	\
-	for(uint32_t i = 0, count = place.Modifiers.Slots.size(); i < count; ++i) {																\
+	for(::gpk::u2_t i = 0, count = place.Modifiers.Slots.size(); i < count; ++i) {																\
 		sprintf_s(precompose, records[place.Modifiers[i].Entity].Name.begin(), text);														\
 		menuItemValue.IsModifier				= true;																						\
 		::setupMenuItem(menuItemValue, true, i, type, labelEntityType, place.Modifiers, records, ::gpk::view_const_string{precompose});		\
@@ -229,7 +229,7 @@ int32_t									klib::getResearchableItems
 	,	const ::klib::SCharacterResearch						& researchCompleted
 	,	const ::gpk::view<const ::klib::CCharacter*>		& playerArmy
 	,	::gpk::array_obj<::klib::SEntityResearch>				& menuItemsValue
-	,	::gpk::array_obj<::gpk::apod<char>>				& menuItemsText
+	,	::gpk::array_obj<::gpk::apod<::gpk::sc_t>>				& menuItemsText
 	) {
 	::klib::SCharacterResearch					researchedItems										= {};
 
@@ -253,8 +253,8 @@ int32_t									klib::getResearchableItems
 			::klib::generateResearchedListFromAgentNoEquip(researchedItems.EntityToken_, playerAgent.Goods.Inventory.EntityToken_, researchCompleted.EntityToken_);	\
 		}																															\
 
-	int32_t										iAgent												= 0;
-	const int32_t								armySize											= (int32_t)playerArmy.size();
+	::gpk::s2_t										iAgent												= 0;
+	const ::gpk::s2_t								armySize											= (::gpk::s2_t)playerArmy.size();
 	GET_RESEARCHED_FOR_ENTITY			(Accessory	, false, false);
 	GET_RESEARCHED_FOR_ENTITY_NO_EQUIP	(StageProp	, true , false);
 	GET_RESEARCHED_FOR_ENTITY_NO_EQUIP	(Facility	, false, false);
@@ -263,7 +263,7 @@ int32_t									klib::getResearchableItems
 	GET_RESEARCHED_FOR_ENTITY			(Weapon		, false, false);
 	GET_RESEARCHED_FOR_ENTITY			(Armor		, false, false);
 
-	const uint32_t								MAX_RESEARCH_ITEMS
+	const ::gpk::u2_t								MAX_RESEARCH_ITEMS
 		= entityTables.Accessory	.Definitions.size()
 		+ entityTables.Weapon		.Definitions.size()
 		+ entityTables.Armor		.Definitions.size()
@@ -274,7 +274,7 @@ int32_t									klib::getResearchableItems
 		;
 	menuItemsText	.reserve(MAX_RESEARCH_ITEMS);
 	menuItemsValue	.reserve(MAX_RESEARCH_ITEMS);
-	char										precompose			[256]							= {};
+	::gpk::sc_t										precompose			[256]							= {};
 	::gpk::vcc						labelEntityType										= {};
 
 	::klib::SEntityResearch						menuItemValue										= {};

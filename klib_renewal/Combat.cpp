@@ -3,19 +3,19 @@
 
 #include <algorithm>
 
-::klib::SLifePoints		klib::applyShieldableDamage	(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, CCharacter& target, int32_t damageDealt, const ::gpk::vcc& sourceName) {
+::klib::SLifePoints		klib::applyShieldableDamage	(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, CCharacter& target, ::gpk::s2_t damageDealt, const ::gpk::vcc& sourceName) {
 	return applyShieldableDamage(tables, messages, target, damageDealt, getArmorAbsorption(tables.Armor, target.CurrentEquip.Armor), sourceName);
 }
 
 // Returns final passthrough damage (not blocked by shield) to use by vampire and reflect effects.
-::klib::SLifePoints		klib::applyShieldableDamage	(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, CCharacter& target, int32_t damageDealt, int32_t absorptionRate, const ::gpk::vcc& sourceName) {
+::klib::SLifePoints		klib::applyShieldableDamage	(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, CCharacter& target, ::gpk::s2_t damageDealt, ::gpk::s2_t absorptionRate, const ::gpk::vcc& sourceName) {
 	if(0 >= target.Points.LifeCurrent.Health)	// This character is already dead
 		return {};
 
-	const ::gpk::apod<char>		targetArmorName				= ::klib::getEntityName	(tables.Armor, target.CurrentEquip.Armor);
+	const ::gpk::apod<::gpk::sc_t>		targetArmorName				= ::klib::getEntityName	(tables.Armor, target.CurrentEquip.Armor);
 	const ::klib::SEntityPoints			& targetFinalPoints			= target.FinalPoints	;
 	const ::klib::SEntityFlags			& targetFinalFlags			= target.FinalFlags		;
-	const int32_t						targetArmorShield			= targetFinalPoints.LifeMax.Shield;
+	const ::gpk::s2_t						targetArmorShield			= targetFinalPoints.LifeMax.Shield;
 
 	// Impenetrable armors always have 60% extra absorption rate.
 	if(targetFinalFlags.Effect.Defend & DEFEND_EFFECT_IMPENETRABLE) {
@@ -29,11 +29,11 @@
 		// If the armor is not impenetrable, the absorption rate is affected by the shield damage.
 		sprintf_s(messages.Aux, "%s damage absorption rate for %s is %%%u.", targetArmorName.begin(), ::gpk::toString(sourceName).begin(), absorptionRate);
 		messages.LogAuxMessage();
-		double								shieldDivisor				= (targetArmorShield > 1) ? targetArmorShield : 1;
+		::gpk::f3_t								shieldDivisor				= (targetArmorShield > 1) ? targetArmorShield : 1;
 		if(target.Points.LifeCurrent.Shield) {
-			double possibleAbsorptionRate =  absorptionRate*(target.Points.LifeCurrent.Shield/shieldDivisor);
+			::gpk::f3_t possibleAbsorptionRate =  absorptionRate*(target.Points.LifeCurrent.Shield/shieldDivisor);
 			absorptionRate	= absorptionRate ?
-				((possibleAbsorptionRate > 1) ? (int32_t)possibleAbsorptionRate : 1) : 0;
+				((possibleAbsorptionRate > 1) ? (::gpk::s2_t)possibleAbsorptionRate : 1) : 0;
 		}
 		else
 			absorptionRate = 0;
@@ -43,15 +43,15 @@
 	}
 
 	absorptionRate = (absorptionRate < 100) ? absorptionRate : 100;
-	const double	absorptionFraction	= 0.01*absorptionRate;
-	int				shieldedDamage		= (int)(damageDealt * absorptionFraction);
-	int				passthroughDamage	= (int)(damageDealt * ((0.0 > 1.0-absorptionFraction) ? 0.0 : 1.0 - absorptionFraction ));
-	int				totalDamage			= shieldedDamage+passthroughDamage;
+	const ::gpk::f3_t	absorptionFraction	= 0.01*absorptionRate;
+	::gpk::s2_t				shieldedDamage		= (::gpk::s2_t)(damageDealt * absorptionFraction);
+	::gpk::s2_t				passthroughDamage	= (::gpk::s2_t)(damageDealt * ((0.0 > 1.0-absorptionFraction) ? 0.0 : 1.0 - absorptionFraction ));
+	::gpk::s2_t				totalDamage			= shieldedDamage+passthroughDamage;
 
 	sprintf_s(messages.Aux, "Shielded damage: %u. Passthrough damage: %u. Expected sum: %u. Actual sum: %u. Absorption ratio: %%%u.", shieldedDamage, passthroughDamage, damageDealt, totalDamage, absorptionRate);
 	messages.LogAuxMessage();
 	if( totalDamage < damageDealt )	{// because of the lack of rounding when casting to integer, a difference of one may be found after calculating the health-shield proportion.
-		int errorDamage = damageDealt-totalDamage;
+		::gpk::s2_t errorDamage = damageDealt-totalDamage;
 
 		// if we have no health or the absorption rate is disabled we apply that error to the health. Otherwise apply it to the shield
 		if(0 == absorptionRate || 0 == target.Points.LifeCurrent.Shield) {
@@ -65,13 +65,13 @@
 		messages.LogAuxMessage();
 	}
 
-	int finalPassthroughDamage = 0;
+	::gpk::s2_t finalPassthroughDamage = 0;
 
 	// if damage has been inflicted to the shield, apply the damage and redirect the difference to the health if the damage to the shield was higher than what it could resist.
 	if(shieldedDamage) {
-		int remainingShield = target.Points.LifeCurrent.Shield-shieldedDamage;
+		::gpk::s2_t remainingShield = target.Points.LifeCurrent.Shield-shieldedDamage;
 		if(target.Points.LifeCurrent.Shield) {
-			int32_t maxShieldedDamage = (target.Points.LifeCurrent.Shield < shieldedDamage) ? target.Points.LifeCurrent.Shield : shieldedDamage;
+			::gpk::s2_t maxShieldedDamage = (target.Points.LifeCurrent.Shield < shieldedDamage) ? target.Points.LifeCurrent.Shield : shieldedDamage;
 			sprintf_s(messages.Aux, "%s's shield absorbs %u damage from %s.", target.Name.begin(), maxShieldedDamage, ::gpk::toString(sourceName).begin());
 			messages.LogAuxMessage();
 			target.Points.LifeCurrent.Shield -= maxShieldedDamage;
@@ -104,11 +104,11 @@
 }
 
 
-::klib::COMBAT_STATUS			klib::applyAttackStatus			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& target, COMBAT_STATUS weaponStatus, int32_t absorbChance, int32_t turnCount, const ::gpk::vcc & sourceName)		{
+::klib::COMBAT_STATUS			klib::applyAttackStatus			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& target, COMBAT_STATUS weaponStatus, ::gpk::s2_t absorbChance, ::gpk::s2_t turnCount, const ::gpk::vcc & sourceName)		{
 	if(::klib::COMBAT_STATUS_NONE == weaponStatus || 0 >= target.Points.LifeCurrent.Health)
 		return ::klib::COMBAT_STATUS_NONE;
 
-	const ::gpk::apod<char>		targetArmorName					= ::klib::getEntityName(tables.Armor, target.CurrentEquip.Armor);
+	const ::gpk::apod<::gpk::sc_t>		targetArmorName					= ::klib::getEntityName(tables.Armor, target.CurrentEquip.Armor);
 	COMBAT_STATUS						appliedStatus					= ::klib::COMBAT_STATUS_NONE;
 
 	//target.Recalculate();
@@ -119,7 +119,7 @@
 		messages.LogAuxMessage();
 	}
 
-	for(int i = 0, statusCount = target.ActiveBonus.Status.MaxStatus; i < statusCount; ++i) {
+	for(::gpk::s2_t i = 0, statusCount = target.ActiveBonus.Status.MaxStatus; i < statusCount; ++i) {
 		COMBAT_STATUS						bitStatus						= (COMBAT_STATUS)(1 << i);
 		if(0 == (bitStatus & weaponStatus))
 			continue;
@@ -149,18 +149,18 @@
 	return appliedStatus;
 }
 
-::klib::COMBAT_STATUS		klib::applyAttackStatus			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& target, COMBAT_STATUS weaponStatus, int32_t turnCount, const ::gpk::vcc & sourceName) {
+::klib::COMBAT_STATUS		klib::applyAttackStatus			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& target, COMBAT_STATUS weaponStatus, ::gpk::s2_t turnCount, const ::gpk::vcc & sourceName) {
 	if(::klib::COMBAT_STATUS_NONE == weaponStatus || 0 >= target.Points.LifeCurrent.Health)
 		return ::klib::COMBAT_STATUS_NONE;
 
-	const int32_t					targetArmorAbsorption			= getArmorAbsorption(tables.Armor, target.CurrentEquip.Armor);
-	const ::gpk::apod<char>	targetArmorName					= getEntityName(tables.Armor, target.CurrentEquip.Armor);
+	const ::gpk::s2_t					targetArmorAbsorption			= getArmorAbsorption(tables.Armor, target.CurrentEquip.Armor);
+	const ::gpk::apod<::gpk::sc_t>	targetArmorName					= getEntityName(tables.Armor, target.CurrentEquip.Armor);
 	//target.Recalculate();
 	const SEntityPoints				& targetFinalPoints				= target.FinalPoints;
-	const int32_t					targetArmorShield				= targetFinalPoints.LifeMax.Shield;
+	const ::gpk::s2_t					targetArmorShield				= targetFinalPoints.LifeMax.Shield;
 
-	const double					absorptionRatio					= ::gpk::max(0.0, (target.Points.LifeCurrent.Shield/(double)targetArmorShield)) * .5;
-	int32_t							absorbChance					= 50 + (int32_t)(absorptionRatio * targetArmorAbsorption);
+	const ::gpk::f3_t					absorptionRatio					= ::gpk::max(0.0, (target.Points.LifeCurrent.Shield/(::gpk::f3_t)targetArmorShield)) * .5;
+	::gpk::s2_t							absorbChance					= 50 + (::gpk::s2_t)(absorptionRatio * targetArmorAbsorption);
 	absorbChance				= ::gpk::min(absorbChance, 100);
 
 	sprintf_s(messages.Aux, "%s status absorb chance after absorption calculation is %%%u.", target.Name.begin(), absorbChance);
@@ -169,7 +169,7 @@
 	return result;
 }
 
-int32_t						klib::applyArmorReflect			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, CCharacter& targetReflecting, int32_t damageDealt, const ::gpk::vcc & sourceName) {
+::gpk::s2_t						klib::applyArmorReflect			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, CCharacter& targetReflecting, ::gpk::s2_t damageDealt, const ::gpk::vcc & sourceName) {
 	const ::klib::SEntityFlags		& targetFinalFlags				= targetReflecting.FinalFlags	;
 	if( 0 == damageDealt
 	 ||	0 == (targetFinalFlags.Effect.Defend & DEFEND_EFFECT_REFLECT)
@@ -179,7 +179,7 @@ int32_t						klib::applyArmorReflect			(const ::klib::SEntityTables & tables, ::
 	 )
 		return 0;
 
-	const ::gpk::apod<char>			targetArmorName			= getEntityName(tables.Armor, targetReflecting.CurrentEquip.Armor);
+	const ::gpk::apod<::gpk::sc_t>			targetArmorName			= getEntityName(tables.Armor, targetReflecting.CurrentEquip.Armor);
 
 	if(damageDealt > 0)
 		sprintf_s(messages.Aux, "%s reflects %i damage from %s with %s.", targetReflecting.Name.begin(), damageDealt, ::gpk::toString(sourceName).begin(), targetArmorName.begin());
@@ -187,14 +187,14 @@ int32_t						klib::applyArmorReflect			(const ::klib::SEntityTables & tables, ::
 		sprintf_s(messages.Aux, "%s reflects %i health from %s with %s.", targetReflecting.Name.begin(), damageDealt, ::gpk::toString(sourceName).begin(), targetArmorName.begin());
 	messages.LogAuxMessage();
 
-	::klib::SLifePoints						finalDamage				= applyShieldableDamage(tables, messages, attacker, damageDealt, {targetArmorName.begin(), (uint32_t)targetArmorName.size()});
+	::klib::SLifePoints						finalDamage				= applyShieldableDamage(tables, messages, attacker, damageDealt, {targetArmorName.begin(), (::gpk::u2_t)targetArmorName.size()});
 	// If the attacker was killed by the reflect we need to avoid reflecting from her armor.
 	if(finalDamage.Shield && 0 < attacker.Points.LifeCurrent.Health) {
 		//attacker.Recalculate();
 		const SEntityFlags&						attackerFinalFlags		= attacker.FinalFlags;
 		DEFEND_EFFECT							attackerArmorEffect		= attackerFinalFlags.Effect.Defend;
 		if((attackerArmorEffect & ::klib::DEFEND_EFFECT_REFLECT) && attacker.Points.LifeCurrent.Shield) {
-			const ::gpk::apod<char>			attackerArmorName		= getEntityName(tables.Armor, attacker.CurrentEquip.Armor);
+			const ::gpk::apod<::gpk::sc_t>			attackerArmorName		= getEntityName(tables.Armor, attacker.CurrentEquip.Armor);
 			sprintf_s(messages.Aux, "%s causes a recursive reflection with %s dealing %u damage.", attackerArmorName.begin(), targetArmorName.begin(), damageDealt);
 			messages.LogAuxMessage();
 			::klib::applyArmorReflect(tables, messages, targetReflecting, attacker, finalDamage.Shield, targetArmorName);
@@ -203,9 +203,9 @@ int32_t						klib::applyArmorReflect			(const ::klib::SEntityTables & tables, ::
 	return finalDamage.Health;
 }
 
-static	_Check_return_ int64_t				applyWeaponLeech			(::klib::SGameMessages & messages, ::klib::ATTACK_EFFECT testEffectBit, ::klib::ATTACK_EFFECT attackerWeaponEffect, int32_t finalPassthroughDamage, int32_t maxPoints, int64_t currentPoints, const ::gpk::vcc& attackerName, const ::gpk::vcc& targetName, const ::gpk::vcc& attackerWeaponName, const ::gpk::vcc& pointName, const ::gpk::vcc& gainVerb, const ::gpk::vcc& loseVerb ) {
+static	_Check_return_ ::gpk::s3_t				applyWeaponLeech			(::klib::SGameMessages & messages, ::klib::ATTACK_EFFECT testEffectBit, ::klib::ATTACK_EFFECT attackerWeaponEffect, ::gpk::s2_t finalPassthroughDamage, ::gpk::s2_t maxPoints, ::gpk::s3_t currentPoints, const ::gpk::vcc& attackerName, const ::gpk::vcc& targetName, const ::gpk::vcc& attackerWeaponName, const ::gpk::vcc& pointName, const ::gpk::vcc& gainVerb, const ::gpk::vcc& loseVerb ) {
 	if(attackerWeaponEffect & testEffectBit) {
-		int64_t						actualHPGained				= ::gpk::min((int64_t)finalPassthroughDamage, ::gpk::max(0LL, maxPoints - ::gpk::max(0LL, currentPoints)));
+		::gpk::s3_t						actualHPGained				= ::gpk::min((::gpk::s3_t)finalPassthroughDamage, ::gpk::max(0LL, maxPoints - ::gpk::max(0LL, currentPoints)));
 		if(actualHPGained > 0)
 			sprintf_s(messages.Aux, "%s %s %lli %s from %s with %s.", attackerName.begin(), gainVerb.begin(), actualHPGained, pointName.begin(), targetName.begin(), attackerWeaponName.begin());
 		else if(actualHPGained < 0)
@@ -241,7 +241,7 @@ static	_Check_return_ ::klib::SLifePoints	applyUnshieldableDamage		(const ::klib
 	return finalDamage;
 }
 
-::klib::SLifePoints						klib::applySuccessfulHit			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, ::klib::CCharacter& target, int32_t damage, bool bAddStatus, ::klib::COMBAT_STATUS grenadeStatus, int32_t statusTurns, const ::gpk::vcc& sourceName) {
+::klib::SLifePoints						klib::applySuccessfulHit			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, ::klib::CCharacter& target, ::gpk::s2_t damage, ::gpk::b8_t bAddStatus, ::klib::COMBAT_STATUS grenadeStatus, ::gpk::s2_t statusTurns, const ::gpk::vcc& sourceName) {
 	SLifePoints									finalDamage							= ::klib::applyShieldableDamage(tables, messages, target, damage, sourceName);
 	::klib::applyArmorReflect(tables, messages, attacker, target, finalDamage.Shield, sourceName);
 
@@ -251,7 +251,7 @@ static	_Check_return_ ::klib::SLifePoints	applyUnshieldableDamage		(const ::klib
 
 	// Clear sleep on successful hit.
 	if(finalDamage.Health || finalDamage.Shield || finalDamage.Mana) {
-		for(uint32_t i=0, statusCount = attacker.ActiveBonus.Status.MaxStatus; i < statusCount; ++i) {
+		for(::gpk::u2_t i=0, statusCount = attacker.ActiveBonus.Status.MaxStatus; i < statusCount; ++i) {
 			COMBAT_STATUS								statusBit							= (COMBAT_STATUS)(1<<i);
 			if( target.ActiveBonus.Status.Status & statusBit & COMBAT_STATUS_SLEEP ) {
 				if(target.Points.LifeCurrent.Health < 0)
@@ -276,18 +276,18 @@ static	_Check_return_ ::klib::SLifePoints	applyUnshieldableDamage		(const ::klib
 void								klib::applyWeaponLeechEffects	(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, ::klib::CCharacter& targetReflecting, const SLifePoints& finalDamage, const ::gpk::vcc& sourceName) {
 	::klib::SEntityPoints					& attackerPoints				= attacker.FinalPoints;
 	::klib::SEntityFlags					& attackerFlags					= attacker.FinalFlags;
-	attacker.Points.LifeCurrent.Health	= (int32_t)::applyWeaponLeech(messages, ::klib::ATTACK_EFFECT_LEECH_HEALTH	, attackerFlags.Effect.Attack, finalDamage.Health	, attackerPoints.LifeMax.Health	, attacker.Points.LifeCurrent.Health	, attacker.Name, targetReflecting.Name, sourceName, ::gpk::view_const_string{"Health"	}, ::gpk::view_const_string{"drains"}, ::gpk::view_const_string{"loses"});
-	attacker.Points.LifeCurrent.Mana	= (int32_t)::applyWeaponLeech(messages, ::klib::ATTACK_EFFECT_LEECH_MANA	, attackerFlags.Effect.Attack, finalDamage.Mana		, attackerPoints.LifeMax.Mana	, attacker.Points.LifeCurrent.Mana		, attacker.Name, targetReflecting.Name, sourceName, ::gpk::view_const_string{"Mana"		}, ::gpk::view_const_string{"drains"}, ::gpk::view_const_string{"loses"});
-	attacker.Points.LifeCurrent.Shield	= (int32_t)::applyWeaponLeech(messages, ::klib::ATTACK_EFFECT_LEECH_SHIELD	, attackerFlags.Effect.Attack, finalDamage.Shield	, attackerPoints.LifeMax.Shield	, attacker.Points.LifeCurrent.Shield	, attacker.Name, targetReflecting.Name, sourceName, ::gpk::view_const_string{"Shield"	}, ::gpk::view_const_string{"steals"}, ::gpk::view_const_string{"gives"});
+	attacker.Points.LifeCurrent.Health	= (::gpk::s2_t)::applyWeaponLeech(messages, ::klib::ATTACK_EFFECT_LEECH_HEALTH	, attackerFlags.Effect.Attack, finalDamage.Health	, attackerPoints.LifeMax.Health	, attacker.Points.LifeCurrent.Health	, attacker.Name, targetReflecting.Name, sourceName, ::gpk::view_const_string{"Health"	}, ::gpk::view_const_string{"drains"}, ::gpk::view_const_string{"loses"});
+	attacker.Points.LifeCurrent.Mana	= (::gpk::s2_t)::applyWeaponLeech(messages, ::klib::ATTACK_EFFECT_LEECH_MANA	, attackerFlags.Effect.Attack, finalDamage.Mana		, attackerPoints.LifeMax.Mana	, attacker.Points.LifeCurrent.Mana		, attacker.Name, targetReflecting.Name, sourceName, ::gpk::view_const_string{"Mana"		}, ::gpk::view_const_string{"drains"}, ::gpk::view_const_string{"loses"});
+	attacker.Points.LifeCurrent.Shield	= (::gpk::s2_t)::applyWeaponLeech(messages, ::klib::ATTACK_EFFECT_LEECH_SHIELD	, attackerFlags.Effect.Attack, finalDamage.Shield	, attackerPoints.LifeMax.Shield	, attacker.Points.LifeCurrent.Shield	, attacker.Name, targetReflecting.Name, sourceName, ::gpk::view_const_string{"Shield"	}, ::gpk::view_const_string{"steals"}, ::gpk::view_const_string{"gives"});
 	attacker.Points.Coins				= ::applyWeaponLeech(messages, ::klib::ATTACK_EFFECT_STEAL					, attackerFlags.Effect.Attack, finalDamage.Health+finalDamage.Shield+finalDamage.Mana, 0x7FFFFFFF, attacker.Points.Coins	, attacker.Name, targetReflecting.Name, sourceName, ::gpk::view_const_string{"Coins"	}, ::gpk::view_const_string{"steals"}, ::gpk::view_const_string{"drops"});
 	attacker			.Recalculate(tables);
 	targetReflecting	.Recalculate(tables);
 }
 
-void								klib::applySuccessfulWeaponHit	(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, ::klib::CCharacter& targetReflecting, int32_t damageDealt, const ::gpk::vcc& sourceName) {
+void								klib::applySuccessfulWeaponHit	(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, ::klib::CCharacter& targetReflecting, ::gpk::s2_t damageDealt, const ::gpk::vcc& sourceName) {
 	if(targetReflecting.FinalFlags.Effect.Defend & ::klib::DEFEND_EFFECT_BLIND)	{
-		const ::gpk::apod<char>			armorName						= getEntityName(tables.Armor, targetReflecting.CurrentEquip.Armor);
-		applyAttackStatus(tables, messages, attacker, ::klib::COMBAT_STATUS_BLIND, 1, {armorName.begin(), (uint32_t)armorName.size()});
+		const ::gpk::apod<::gpk::sc_t>			armorName						= getEntityName(tables.Armor, targetReflecting.CurrentEquip.Armor);
+		applyAttackStatus(tables, messages, attacker, ::klib::COMBAT_STATUS_BLIND, 1, {armorName.begin(), (::gpk::u2_t)armorName.size()});
 	}
 
 	if( 0 == damageDealt )
@@ -305,14 +305,14 @@ void								klib::applySuccessfulWeaponHit	(const ::klib::SEntityTables & tables
 }
 
 // This function returns the damage dealt to the target
-bool								klib::attack					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, ::klib::CCharacter& target) {
+::gpk::b8_t								klib::attack					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& attacker, ::klib::CCharacter& target) {
 	// Calculate success from the hit chance and apply damage to target or just print the miss message.
-	int32_t									damageDealt						= 0;
+	::gpk::s2_t									damageDealt						= 0;
 
-	const ::gpk::apod<char>			attackerWeaponName				= ::klib::getEntityName(tables.Weapon, attacker.CurrentEquip.Weapon);
+	const ::gpk::apod<::gpk::sc_t>			attackerWeaponName				= ::klib::getEntityName(tables.Weapon, attacker.CurrentEquip.Weapon);
 	::klib::SEntityPoints					& attackerPoints				= attacker.FinalPoints;
 
-	bool									bIsBlind						= true_if(attacker.ActiveBonus.Status.Status & COMBAT_STATUS_BLIND);
+	::gpk::b8_t									bIsBlind						= true_if(attacker.ActiveBonus.Status.Status & COMBAT_STATUS_BLIND);
 
 	if(true_if(attacker.ActiveBonus.Status.Status & COMBAT_STATUS_BLACKOUT) && (::klib::getEntityFlags(tables.Weapon, attacker.CurrentEquip.Weapon).Tech.Tech & ENTITY_TECHNOLOGY_DIGITAL)) {
 		sprintf_s(messages.Aux, "This weapon was disabled by an electromagnetic pulse.");
@@ -320,7 +320,7 @@ bool								klib::attack					(const ::klib::SEntityTables & tables, ::klib::SGam
 		return false;
 	}
 
-	int										finalChance						= attackerPoints.Attack.Hit;
+	::gpk::s2_t										finalChance						= attackerPoints.Attack.Hit;
 	if(bIsBlind) {
 		sprintf_s(messages.Aux, "Blindness causes %s to have %u hit chance for this turn.", attacker.Name.begin(), attackerPoints.Attack.Hit >>= 1);
 		messages.LogAuxMessage();
@@ -364,7 +364,7 @@ bool								klib::attack					(const ::klib::SEntityTables & tables, ::klib::SGam
 	return true;
 };
 
-static	void						applyTurnBonus					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& character, int32_t& characterCurrentPoint, const int32_t characterMaxPoint, const int32_t combatBonus, const ::gpk::vcc& characterName, const ::gpk::vcc& pointName, const ::gpk::vcc & sourceName) {
+static	void						applyTurnBonus					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& character, ::gpk::s2_t& characterCurrentPoint, const ::gpk::s2_t characterMaxPoint, const ::gpk::s2_t combatBonus, const ::gpk::vcc& characterName, const ::gpk::vcc& pointName, const ::gpk::vcc & sourceName) {
 	if(combatBonus > 0 && characterCurrentPoint < characterMaxPoint) {
 		sprintf_s(messages.Aux, "%s gains %u %s from %s.", characterName.begin(), combatBonus, pointName.begin(), ::gpk::toString(sourceName).begin());
 		messages.LogAuxMessage();
@@ -387,7 +387,7 @@ void								klib::applyCombatBonus		(const ::klib::SEntityTables & tables, ::kli
 	const ::klib::SLifePoints				& lifeMax					= characterPoints.LifeMax;
 	::klib::SLifePoints						& lifeCurrent				= character.Points.LifeCurrent;
 
-	int										finalHPAdded				= 0;
+	::gpk::s2_t										finalHPAdded				= 0;
 
 	finalHPAdded	= ::gpk::min(combatBonus.LifeCurrent.Health	, ::gpk::max(0, lifeMax.Health	- lifeCurrent.Health));	::applyTurnBonus(tables, messages, character, lifeCurrent.Health, lifeMax.Health, finalHPAdded, character.Name, ::gpk::view_const_string{"Health"}, sourceName);
 	finalHPAdded	= ::gpk::min(combatBonus.LifeCurrent.Mana	, ::gpk::max(0, lifeMax.Mana	- lifeCurrent.Mana	));	::applyTurnBonus(tables, messages, character, lifeCurrent.Mana	, lifeMax.Mana	, finalHPAdded, character.Name, ::gpk::view_const_string{"Mana"  }, sourceName);
@@ -407,9 +407,9 @@ void								klib::applyCombatBonus		(const ::klib::SEntityTables & tables, ::kli
 	}
 };
 
-static	void				applyRegenBonus					(::klib::SGameMessages & messages, ::klib::PASSIVE_EFFECT testEffectBit, ::klib::PASSIVE_EFFECT characterActiveEffects, int32_t maxPoints, int32_t& characterCurrentPoints, const ::gpk::vcc& pointName, const ::gpk::vcc& armorName) {
+static	void				applyRegenBonus					(::klib::SGameMessages & messages, ::klib::PASSIVE_EFFECT testEffectBit, ::klib::PASSIVE_EFFECT characterActiveEffects, ::gpk::s2_t maxPoints, ::gpk::s2_t& characterCurrentPoints, const ::gpk::vcc& pointName, const ::gpk::vcc& armorName) {
 	if((testEffectBit & characterActiveEffects) && (characterCurrentPoints < maxPoints)) {
-		int32_t						pointsToAdd						= maxPoints / 20;
+		::gpk::s2_t						pointsToAdd						= maxPoints / 20;
 		pointsToAdd				= ::gpk::max(1, ::gpk::min(pointsToAdd, maxPoints-characterCurrentPoints));
 		characterCurrentPoints	+= pointsToAdd;
 		sprintf_s(messages.Aux, "%s regenerates %s by %i.", armorName.begin(), pointName.begin(), pointsToAdd);
@@ -432,9 +432,9 @@ void						klib::applyTurnStatus			(const ::klib::SEntityTables & tables, ::klib:
 	if(0 >= character.Points.LifeCurrent.Health)	// This character is already dead
 		return;
 
-	int								amount							= 0;
+	::gpk::s2_t								amount							= 0;
 	const SEntityPoints&	finalPoints	= character.FinalPoints;
-	for(uint32_t i=0, statusCount = character.ActiveBonus.Status.MaxStatus; i<statusCount; ++i) {
+	for(::gpk::u2_t i=0, statusCount = character.ActiveBonus.Status.MaxStatus; i<statusCount; ++i) {
 		COMBAT_STATUS statusBit = (COMBAT_STATUS)(1 << i);
 		if(0 == (statusBit & character.ActiveBonus.Status.Status))
 			continue;
@@ -458,11 +458,11 @@ void						klib::applyTurnStatusAndBonusesAndSkipTurn(const ::klib::SEntityTables
 	//printf("");
 	applyTurnStatus		(tables, messages, character);																																		if(0 >= character.Points.LifeCurrent.Health) return;
 	applyCombatBonus	(tables, messages, character, character.ActiveBonus.Points.Points, "Turn Combat Bonus");																				if(0 >= character.Points.LifeCurrent.Health) return;
-	::gpk::apod<char>		nameProfession			= ::klib::getEntityName		(tables.Profession, character.CurrentEquip.Profession)	; ::klib::applyCombatBonus(tables, messages, character, ::klib::getEntityPoints(tables.Profession	, character.CurrentEquip.Profession	), {nameProfession	.begin(), (uint32_t)nameProfession.size()});	if(0 >= character.Points.LifeCurrent.Health) return;
-	::gpk::apod<char>		nameArmor				= ::klib::getEntityName		(tables.Armor, character.CurrentEquip.Armor)			; ::klib::applyCombatBonus(tables, messages, character, ::klib::getEntityPoints(tables.Armor		, character.CurrentEquip.Armor		), {nameArmor		.begin(), (uint32_t)nameArmor		.size()});	if(0 >= character.Points.LifeCurrent.Health) return;
-	::gpk::apod<char>		nameAccessory			= ::klib::getEntityName		(tables.Accessory, character.CurrentEquip.Accessory)	; ::klib::applyCombatBonus(tables, messages, character, ::klib::getEntityPoints(tables.Accessory	, character.CurrentEquip.Accessory	), {nameAccessory	.begin(), (uint32_t)nameAccessory	.size()});	if(0 >= character.Points.LifeCurrent.Health) return;
+	::gpk::apod<::gpk::sc_t>		nameProfession			= ::klib::getEntityName		(tables.Profession, character.CurrentEquip.Profession)	; ::klib::applyCombatBonus(tables, messages, character, ::klib::getEntityPoints(tables.Profession	, character.CurrentEquip.Profession	), {nameProfession	.begin(), (::gpk::u2_t)nameProfession.size()});	if(0 >= character.Points.LifeCurrent.Health) return;
+	::gpk::apod<::gpk::sc_t>		nameArmor				= ::klib::getEntityName		(tables.Armor, character.CurrentEquip.Armor)			; ::klib::applyCombatBonus(tables, messages, character, ::klib::getEntityPoints(tables.Armor		, character.CurrentEquip.Armor		), {nameArmor		.begin(), (::gpk::u2_t)nameArmor		.size()});	if(0 >= character.Points.LifeCurrent.Health) return;
+	::gpk::apod<::gpk::sc_t>		nameAccessory			= ::klib::getEntityName		(tables.Accessory, character.CurrentEquip.Accessory)	; ::klib::applyCombatBonus(tables, messages, character, ::klib::getEntityPoints(tables.Accessory	, character.CurrentEquip.Accessory	), {nameAccessory	.begin(), (::gpk::u2_t)nameAccessory	.size()});	if(0 >= character.Points.LifeCurrent.Health) return;
 	//::applyCombatBonus	(tables, character, getEntityPoints(tables.Vehicle	, character.CurrentEquip.Vehicle), getVehicleName	(character.CurrentEquip.Vehicle));							if(0 >= character.Points.LifeCurrent.Health) return;
-	::gpk::apod<char>
+	::gpk::apod<::gpk::sc_t>
 	nameWeapon					= ::klib::getEntityName(tables.Weapon		, character.CurrentEquip.Weapon		); ::applyPassive(tables, messages, character, ::klib::getEntityFlags(tables.Weapon		, character.CurrentEquip.Weapon		).Effect.Passive, nameWeapon		); if(0 >= character.Points.LifeCurrent.Health) return;
 	nameProfession				= ::klib::getEntityName(tables.Profession	, character.CurrentEquip.Profession	); ::applyPassive(tables, messages, character, ::klib::getEntityFlags(tables.Profession	, character.CurrentEquip.Profession	).Effect.Passive, nameProfession	); if(0 >= character.Points.LifeCurrent.Health) return;
 	nameArmor					= ::klib::getEntityName(tables.Armor		, character.CurrentEquip.Armor		); ::applyPassive(tables, messages, character, ::klib::getEntityFlags(tables.Armor		, character.CurrentEquip.Armor		).Effect.Passive, nameArmor			); if(0 >= character.Points.LifeCurrent.Health) return;
@@ -478,9 +478,9 @@ void					klib::applyEnemyTurnStatus(const ::klib::SEntityTables & tables, ::klib
 	if(0 >= character.Points.LifeCurrent.Health)	// This character is already dead
 		return;
 
-	int							amount				= 0;
+	::gpk::s2_t							amount				= 0;
 	const SEntityPoints			& finalPoints		= character.FinalPoints;
-	for(uint32_t i = 0, statusCount = character.ActiveBonus.Status.MaxStatus; i<statusCount; ++i) {
+	for(::gpk::u2_t i = 0, statusCount = character.ActiveBonus.Status.MaxStatus; i<statusCount; ++i) {
 		COMBAT_STATUS statusBit = (COMBAT_STATUS)(1 << i);
 		if(0 == (statusBit & character.ActiveBonus.Status.Status))
 			continue;
@@ -520,11 +520,11 @@ void							klib::applyRoundStatusAndBonusesAndSkipRound	(const ::klib::SEntityTa
 	//printf("");
 }
 
-bool							klib::executeItem			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, int32_t indexInventory, CCharacter& user, CCharacter& target) {
+::gpk::b8_t							klib::executeItem			(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::gpk::s2_t indexInventory, CCharacter& user, CCharacter& target) {
 
 	const SItem							& item						= user.Goods.Inventory.Items[indexInventory].Entity;
-	::gpk::apod<char>			itemName					= ::klib::getItemName(item);
-	bool								bUsedItem					= false;
+	::gpk::apod<::gpk::sc_t>			itemName					= ::klib::getItemName(item);
+	::gpk::b8_t								bUsedItem					= false;
 
 	sprintf_s(messages.Aux, "%s uses: %s.", user.Name.begin(), itemName.begin());
 	messages.LogAuxMessage();
