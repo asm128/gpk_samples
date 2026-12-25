@@ -5,32 +5,32 @@
 #ifndef __COMBATPOINTS_H__928374092873409238650160213__
 #define __COMBATPOINTS_H__928374092873409238650160213__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
-	struct SLifePointsMultiplier {
+	stct SLifePointsMultiplier {
 							::gpk::f3_t						Health	;
 							::gpk::f3_t						Mana	;
 							::gpk::f3_t						Shield	;
 
-		inline constexpr	SLifePointsMultiplier		operator *				(const ::gpk::s2_t level)									const	noexcept	{ return { Health*level , Mana*level , Shield*level }; }
-							void						Print					()														const	noexcept	{
+		inxp	SLifePointsMultiplier		oper *				(cnst ::gpk::s2_t level)									csnx	{ rtrn { Health*level , Mana*level , Shield*level }; }
+							void						Print					()														csnx	{
 			::printf("Health .....: %f.\n",	Health	);
 			::printf("Mana -------: %f.\n",	Mana	);
 			::printf("Shield .....: %f.\n",	Shield	);
 		}
 	};
 
-	struct SLifePoints {
+	stct SLifePoints {
 							::gpk::s2_t						Health	;
 							::gpk::s2_t						Mana	;
 							::gpk::s2_t						Shield	;
 
-		inline constexpr	::gpk::b8_t						operator ==				(const SLifePoints& other)								const	noexcept	{ return Health == other.Health && Mana == other.Mana && Shield == other.Shield; }
-		inline constexpr	SLifePoints					operator +				(const SLifePoints& other)								const	noexcept	{ return { Health+other.Health, Mana+other.Mana, Shield+other.Shield }; }
-		inline constexpr	SLifePoints					operator -				(const SLifePoints& other)								const	noexcept	{ return { Health-other.Health, Mana-other.Mana, Shield-other.Shield }; }
-		inline				SLifePoints					operator *				(const SLifePointsMultiplier& other)					const	noexcept	{ 
+		inxp	::gpk::b8_t						oper ==				(cnst SLifePoints& other)								csnx	{ rtrn Health == other.Health && Mana == other.Mana && Shield == other.Shield; }
+		inxp	SLifePoints					oper +				(cnst SLifePoints& other)								csnx	{ rtrn { Health+other.Health, Mana+other.Mana, Shield+other.Shield }; }
+		inxp	SLifePoints					oper -				(cnst SLifePoints& other)								csnx	{ rtrn { Health-other.Health, Mana-other.Mana, Shield-other.Shield }; }
+		inln				SLifePoints					oper *				(cnst SLifePointsMultiplier& other)					csnx	{ 
 			::gpk::f3_t												health					= Health	*	other.Health	;
 			::gpk::f3_t												mana					= Mana		*	other.Mana		;
 			::gpk::f3_t												shield					= Shield	*	other.Shield	;
@@ -39,51 +39,51 @@ namespace klib
 			mana											= (	mana	< 0 &&	mana	> -1.0) ? -1.000000001 : (	mana	> 0 &&	mana	< 1.0) ?	mana	= 1.000000001 : mana	;
 			shield											= (	shield	< 0 &&	shield	> -1.0) ? -1.000000001 : (	shield	> 0 &&	shield	< 1.0) ?	shield	= 1.000000001 : shield	;
 
-			return	{ (::gpk::s2_t)health	
+			rtrn	{ (::gpk::s2_t)health	
 					, (::gpk::s2_t)mana	
 					, (::gpk::s2_t)shield	
 					}; 
 		}
 
-							SLifePoints&				operator +=				(const SLifePoints& other)										noexcept	{ 
+							SLifePoints&				oper +=				(cnst SLifePoints& other)										nxpt	{ 
 			Health											+= other.Health; 
 			Mana											+= other.Mana; 
 			Shield											+= other.Shield; 
-			return *this; 
+			rtrn *this; 
 		}
 			
-							void						Print					()														const				{
+							void						Print					()														cnst				{
 			::printf("Health .....: %i.\n",	Health	);
 			::printf("Mana -------: %i.\n",	Mana	);
 			::printf("Shield .....: %i.\n",	Shield	);
 		}
 	};
 
-	struct SFitnessPointsMultiplier {
+	stct SFitnessPointsMultiplier {
 		::gpk::f3_t											Attack					;
 		::gpk::f3_t											Movement				;
 		::gpk::f3_t											Reflexes				;
 		::gpk::f3_t											Sight					;
 
-		constexpr			SFitnessPointsMultiplier	operator *				(const ::gpk::s2_t level)									const	noexcept	{ return { Attack*level, Movement*level, Reflexes*level, Sight*level }; }
+		cxpr			SFitnessPointsMultiplier	oper *				(cnst ::gpk::s2_t level)									csnx	{ rtrn { Attack*level, Movement*level, Reflexes*level, Sight*level }; }
 
-		void											Print					()														const				{
+		void											Print					()														cnst				{
 			::printf("Attack .....: %f.\n",	Attack		);
 			::printf("Movement ---: %f.\n",	Movement	);
 			::printf("Reflexes ...: %f.\n",	Reflexes	);
 		}
 	};
 
-	struct SFitnessPoints {
+	stct SFitnessPoints {
 		::gpk::s2_t											Attack		;
 		::gpk::s2_t											Movement	;
 		::gpk::s2_t											Reflexes	;
 		::gpk::s2_t											Sight		;
 
-		constexpr			SFitnessPoints				operator +				(const SFitnessPoints& other)							const	noexcept	{ return { Attack+other.Attack, Movement+other.Movement, Reflexes+other.Reflexes , Sight+other.Sight }; }
-		constexpr			SFitnessPoints				operator -				(const SFitnessPoints& other)							const	noexcept	{ return { Attack-other.Attack, Movement-other.Movement, Reflexes-other.Reflexes , Sight-other.Sight }; }
-							SFitnessPoints&				operator+=				(const SFitnessPoints& other)									noexcept	{ Attack += other.Attack; Movement += other.Movement; Reflexes += other.Reflexes; Sight += other.Sight; return *this; }
-							SFitnessPoints				operator *				(const SFitnessPointsMultiplier& other)					const				{ 
+		cxpr			SFitnessPoints				oper +				(cnst SFitnessPoints& other)							csnx	{ rtrn { Attack+other.Attack, Movement+other.Movement, Reflexes+other.Reflexes , Sight+other.Sight }; }
+		cxpr			SFitnessPoints				oper -				(cnst SFitnessPoints& other)							csnx	{ rtrn { Attack-other.Attack, Movement-other.Movement, Reflexes-other.Reflexes , Sight-other.Sight }; }
+							SFitnessPoints&				oper+=				(cnst SFitnessPoints& other)									nxpt	{ Attack += other.Attack; Movement += other.Movement; Reflexes += other.Reflexes; Sight += other.Sight; rtrn *this; }
+							SFitnessPoints				oper *				(cnst SFitnessPointsMultiplier& other)					cnst				{ 
 			::gpk::f3_t												attack					= Attack	*	other.Attack	;
 			::gpk::f3_t												movement				= Movement	*	other.Movement	;
 			::gpk::f3_t												reflexes				= Reflexes	*	other.Reflexes	;
@@ -94,14 +94,14 @@ namespace klib
 			reflexes										= (	reflexes	< 0 &&	reflexes	> -1.0) ? -1.000000001 : (	reflexes	> 0 &&	reflexes	< 1.0) ?	reflexes	= 1.000000001 : reflexes	;
 			sight											= (	sight		< 0 &&	sight		> -1.0) ? -1.000000001 : (	sight		> 0 &&	sight		< 1.0) ?	sight		= 1.000000001 : sight		;
 
-			return	{ (::gpk::s2_t)attack		
+			rtrn	{ (::gpk::s2_t)attack		
 					, (::gpk::s2_t)movement	
 					, (::gpk::s2_t)reflexes	
 					, (::gpk::s2_t)sight		
 					}; 
 		}
 
-							void						Print					()														const				{
+							void						Print					()														cnst				{
 			::printf("Attack .....: %i.\n",	Attack		);
 			::printf("Movement ---: %i.\n",	Movement	);
 			::printf("Reflexes ...: %i.\n",	Reflexes	);
@@ -109,16 +109,16 @@ namespace klib
 		}
 	};
 
-	struct SAttackPointsMultiplier {
+	stct SAttackPointsMultiplier {
 							::gpk::f3_t						Hit						;
 							::gpk::f3_t						Damage					;
 							SLifePointsMultiplier		DirectDamage			;
 							::gpk::f3_t						Absorption				;
 							::gpk::f3_t						Range					;
 
-		constexpr			SAttackPointsMultiplier		operator *				(const ::gpk::s2_t level)									const	noexcept	{ return { Hit*level, Damage*level, DirectDamage*level, Absorption*level, Range*level }; }
+		cxpr			SAttackPointsMultiplier		oper *				(cnst ::gpk::s2_t level)									csnx	{ rtrn { Hit*level, Damage*level, DirectDamage*level, Absorption*level, Range*level }; }
 
-							void						Print					()														const				{
+							void						Print					()														cnst				{
 			::printf("Hit ........: %f.\n",	Hit			);
 			::printf("Damage .....: %f.\n",	Damage		);
 			::printf("- Extra Point Damage:\n");
@@ -128,16 +128,16 @@ namespace klib
 		}
 	};
 
-	struct SAttackPoints {
+	stct SAttackPoints {
 							::gpk::s2_t						Hit						;
 							::gpk::s2_t						Damage					;
 							SLifePoints					DirectDamage			;
 							::gpk::s2_t						Absorption				;
 							::gpk::s2_t						Range					;
 
-		constexpr			SAttackPoints				operator +				(const SAttackPoints& other)							const	noexcept	{ return { Hit+other.Hit, Damage+other.Damage, DirectDamage+other.DirectDamage, Absorption+other.Absorption, Range+other.Range }; }
-		constexpr			SAttackPoints				operator -				(const SAttackPoints& other)							const	noexcept	{ return { Hit-other.Hit, Damage-other.Damage, DirectDamage-other.DirectDamage, Absorption-other.Absorption, Range-other.Range }; }
-							SAttackPoints				operator *				(const SAttackPointsMultiplier& other)					const				{ 
+		cxpr			SAttackPoints				oper +				(cnst SAttackPoints& other)							csnx	{ rtrn { Hit+other.Hit, Damage+other.Damage, DirectDamage+other.DirectDamage, Absorption+other.Absorption, Range+other.Range }; }
+		cxpr			SAttackPoints				oper -				(cnst SAttackPoints& other)							csnx	{ rtrn { Hit-other.Hit, Damage-other.Damage, DirectDamage-other.DirectDamage, Absorption-other.Absorption, Range-other.Range }; }
+							SAttackPoints				oper *				(cnst SAttackPointsMultiplier& other)					cnst				{ 
 			::gpk::f3_t												hit						= Hit			*	other.Hit			;
 			::gpk::f3_t												damage					= Damage		*	other.Damage		;
 			::gpk::f3_t												absorption				= Absorption	*	other.Absorption	;
@@ -148,7 +148,7 @@ namespace klib
 			absorption										= (	absorption	< 0 &&	absorption	> -1.0) ? -1.000000001 : (	absorption	> 0 &&	absorption	< 1.0) ?	absorption	= 1.000000001 : absorption	;
 			range											= (	range		< 0 &&	range		> -1.0) ? -1.000000001 : (	range		> 0 &&	range		< 1.0) ?	range		= 1.000000001 : range		;
 
-			return	{ (::gpk::s2_t)hit			
+			rtrn	{ (::gpk::s2_t)hit			
 					, (::gpk::s2_t)damage		
 					, DirectDamage * other.DirectDamage
 					, (::gpk::s2_t)absorption	
@@ -156,16 +156,16 @@ namespace klib
 				}; 
 		}
 
-							SAttackPoints&				operator +=				(const SAttackPoints& other)									noexcept	{ 
+							SAttackPoints&				oper +=				(cnst SAttackPoints& other)									nxpt	{ 
 			Hit												+= other.Hit; 
 			Damage											+= other.Damage; 
 			DirectDamage									+= other.DirectDamage; 
 			Absorption										+= other.Absorption; 
 			Range											+= other.Range; 
-			return *this; 
+			rtrn *this; 
 		}
 
-							void						Print					()														const				{
+							void						Print					()														cnst				{
 			::printf("Hit ........: %i.\n",	Hit			);
 			::printf("Damage .....: %i.\n",	Damage		);
 			::printf("- Extra Point Damage:\n");

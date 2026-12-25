@@ -4,11 +4,11 @@
 #ifndef __ACCESSORY_H__928402836490238648723432__
 #define __ACCESSORY_H__928402836490238648723432__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SAccessory> modifiersAccessory[] =
+stcs SEntityRecord<SAccessory> modifiersAccessory[] =
 {	{SEntityPoints({SLifePoints({0,0,0}),SLifePoints({0,0,0}),SAttackPoints({0,0,SLifePoints({0,0,0}),0,0}),SFitnessPoints({0,0,0,0}),0,    0,  0}),SEntityFlags({SEntityEffect({}),SEntityStatus({}),SEntityGrade( {ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}) }),	"%s"				}
 ,	{SEntityPoints({SLifePoints({0,0,0}),SLifePoints({0,0,0}),SAttackPoints({1,0,SLifePoints({0,0,0}),0,0}),SFitnessPoints({0,0,0,0}),0, 5000,  5}),SEntityFlags({SEntityEffect({}),SEntityStatus({}),SEntityGrade( {ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}) }),	"Reinforced %s"		}
 ,	{SEntityPoints({SLifePoints({0,0,0}),SLifePoints({0,0,0}),SAttackPoints({1,0,SLifePoints({0,0,0}),0,0}),SFitnessPoints({0,0,0,0}),0,10000, 10}),SEntityFlags({SEntityEffect({}),SEntityStatus({}),SEntityGrade( {ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}) }),	"Iron %s"			}
@@ -34,7 +34,7 @@ static const SEntityRecord<SAccessory> modifiersAccessory[] =
 
 // Currently the amount of points available for a single character is 14.
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SAccessory> definitionsAccessory[] =
+stcs SEntityRecord<SAccessory> definitionsAccessory[] =
 {	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0}, {1,1,0,0},0, 100,  1}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC, ENTITY_GRADE_LIGHT	}},	"Bracelet"	}
 ,	{{{0,0,0},{0,0,0}	,{1,0,{0,0,0},0,0}, {0,1,0,0},0,2000, 20}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC, ENTITY_GRADE_LIGHT	}},	"Hairband"	}
 ,	{{{1,0,0},{0,0,0}	,{0,0,{0,0,0},0,0}, {0,0,0,0},1,2000, 20}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC, ENTITY_GRADE_LIGHT	}},	"Hat"		}

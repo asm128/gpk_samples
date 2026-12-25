@@ -4,7 +4,7 @@
 #include "projects.h"
 #include "helper_projects.h"
 
-static	::klib::SGameState				drawResearchMenu				(::klib::SGame& instanceGame, const ::klib::SGameState& returnState) {
+sttc	::klib::SGameState				drawResearchMenu				(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState) {
 	::klib::SGamePlayer							& player						= instanceGame.Players[::klib::PLAYER_INDEX_USER];
 	::gpk::array_obj<::gpk::apod<::gpk::sc_t>>	& menuItemsText					= player.ResearchablesText;
 	::gpk::array_obj<::gpk::vcc>	menuItemsView					= {};
@@ -12,7 +12,7 @@ static	::klib::SGameState				drawResearchMenu				(::klib::SGame& instanceGame, c
 	for(::gpk::u2_t i = 0, count = menuItemsText.size(); i < count; ++i)
 		menuItemsView[i]						= menuItemsText[i];
 
-	static ::klib::SDrawMenuState				menuState;
+	sttc ::klib::SDrawMenuState				menuState;
 	::gpk::s2_t										selectedChoice					= ::klib::drawMenu
 		( menuState
 		, instanceGame.GlobalDisplay.Screen.Color.View
@@ -24,16 +24,16 @@ static	::klib::SGameState				drawResearchMenu				(::klib::SGame& instanceGame, c
 		, 55U
 		);
 	if(selectedChoice == (::gpk::s2_t)menuItemsView.size())
-		return {::klib::GAME_STATE_WELCOME_COMMANDER};
+		rtrn {::klib::GAME_STATE_WELCOME_COMMANDER};
 
 	if(selectedChoice == -1)
-		return returnState;
+		rtrn returnState;
 
 	instanceGame.Events.push_back({::klib::GAME_EVENT_CONFIRM, returnState, selectedChoice});
-	return returnState;
+	rtrn returnState;
 }
 
-static void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, ::gpk::f3_t lastTimeSeconds, ::gpk::u2_t disturbance=2 ) {
+sttc void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, ::gpk::f3_t lastTimeSeconds, ::gpk::u2_t disturbance=2 ) {
 	::gpk::u2_t					displayWidth				= (::gpk::s2_t)display.Screen.metrics().x;
 	::gpk::u2_t					displayDepth				= (::gpk::s2_t)display.Screen.metrics().y;
 
@@ -114,17 +114,17 @@ static void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, ::gp
 	}
 }
 
-::klib::SGameState							drawResearch				(::klib::SGame& instanceGame, const ::klib::SGameState& returnState) {
-	const ::gpk::view_const_string					textToPrint					= "Research center.";
+::klib::SGameState							drawResearch				(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState) {
+	cnst ::gpk::view_const_string					textToPrint					= "Research center.";
 
-	static ::klib::SMessageSlow						slowMessage;
+	sttc ::klib::SMessageSlow						slowMessage;
 	::gpk::b8_t											bDonePrinting				= ::klib::getMessageSlow(slowMessage, textToPrint, instanceGame.FrameTimer.LastTimeSeconds);
 	::gpk::n2<::gpk::u2_t>						position					= instanceGame.TacticalDisplay.Screen.metrics() / 2;
-	const ::gpk::u2_t									messageLen					= (::gpk::u2_t)strlen(slowMessage.Message);
+	cnst ::gpk::u2_t									messageLen					= (::gpk::u2_t)strlen(slowMessage.Message);
 	memcpy(&instanceGame.TacticalDisplay.Screen[position.y][position.x - (messageLen + 1) / 2], slowMessage.Message, messageLen);
 	if ( !bDonePrinting )
-		return returnState;
+		rtrn returnState;
 
 	::drawBubblesBackground(instanceGame.TacticalDisplay, instanceGame.FrameTimer.LastTimeSeconds);
-	return ::drawResearchMenu(instanceGame, returnState);
+	rtrn ::drawResearchMenu(instanceGame, returnState);
 };

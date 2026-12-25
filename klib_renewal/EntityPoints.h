@@ -4,11 +4,11 @@
 #ifndef KLIB_ENTITYPOINTS_H__9238409723640921876409234__
 #define KLIB_ENTITYPOINTS_H__9238409723640921876409234__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
-	struct SEntityPointsMultiplier {
+	stct SEntityPointsMultiplier {
 							SLifePointsMultiplier		LifeMax										= {};
 							SLifePointsMultiplier		LifeCurrent									= {};
 							SAttackPointsMultiplier		Attack										= {};
@@ -17,12 +17,12 @@ namespace klib
 							::gpk::f3_t						PriceBuy									= 1.0;
 							::gpk::f3_t						CostMaintenance								= 1.0;
 
-		constexpr										SEntityPointsMultiplier						()															= default;
-		constexpr										SEntityPointsMultiplier
-			(	const SLifePointsMultiplier			& lifeMax
-			,	const SLifePointsMultiplier			& lifeCurrent
-			,	const SAttackPointsMultiplier		& attack
-			,	const SFitnessPointsMultiplier		& fitness
+		cxpr										SEntityPointsMultiplier						()															= dflt;
+		cxpr										SEntityPointsMultiplier
+			(	cnst SLifePointsMultiplier			& lifeMax
+			,	cnst SLifePointsMultiplier			& lifeCurrent
+			,	cnst SAttackPointsMultiplier		& attack
+			,	cnst SFitnessPointsMultiplier		& fitness
 			,	::gpk::f3_t								coins
 			,	::gpk::f3_t								priceBuy
 			,	::gpk::f3_t								costMaintenance
@@ -36,8 +36,8 @@ namespace klib
 				, CostMaintenance		(costMaintenance		)
 		{}
 
-		inline constexpr	SEntityPointsMultiplier		operator *									(const ::gpk::s2_t level)					const				{ return { LifeMax*level, LifeCurrent*level, Attack*level, Fitness*level, Coins*level, PriceBuy*level, CostMaintenance*level }; }
-							void						Print										()										const				{
+		inxp	SEntityPointsMultiplier		oper *									(cnst ::gpk::s2_t level)					cnst				{ rtrn { LifeMax*level, LifeCurrent*level, Attack*level, Fitness*level, Coins*level, PriceBuy*level, CostMaintenance*level }; }
+							void						Print										()										cnst				{
 			printf("- Max Life:\n");		LifeMax		.Print();
 			printf("- Current Life:\n");	LifeCurrent	.Print();
 			printf("- Attack Points:\n");	Attack		.Print();
@@ -49,7 +49,7 @@ namespace klib
 	};
 
 	//
-	struct SEntityPoints {
+	stct SEntityPoints {
 							SLifePoints					LifeMax			;
 							SLifePoints					LifeCurrent		;
 							SAttackPoints				Attack			;
@@ -59,7 +59,7 @@ namespace klib
 							::gpk::s3_t						PriceBuy		;
 							::gpk::s3_t						CostMaintenance	;
 
-							void						Print										()										const				{
+							void						Print										()										cnst				{
 			printf("- Max Life:\n");			LifeMax		.Print();
 			printf("- Current Life:\n");		LifeCurrent	.Print();
 			//printf("- Life Gauges:\n");		LifeGauges	.Print();
@@ -71,10 +71,10 @@ namespace klib
 			printf("- Maintenance Cost..: %i.\n", (::gpk::s2_t)CostMaintenance);
 		}
 
-		inline constexpr	SEntityPoints				operator+									(const SEntityPoints& other)			const	noexcept	{ return { LifeMax + other.LifeMax, LifeCurrent + other.LifeCurrent, Attack + other.Attack, Fitness + other.Fitness, Coins + other.Coins, PriceBuy + other.PriceBuy, CostMaintenance + other.CostMaintenance }; }
-		inline constexpr	SEntityPoints				operator-									(const SEntityPoints& other)			const	noexcept	{ return { LifeMax - other.LifeMax, LifeCurrent - other.LifeCurrent, Attack - other.Attack, Fitness - other.Fitness, Coins - other.Coins, PriceBuy - other.PriceBuy, CostMaintenance - other.CostMaintenance }; }
+		inxp	SEntityPoints				oper+									(cnst SEntityPoints& other)			csnx	{ rtrn { LifeMax + other.LifeMax, LifeCurrent + other.LifeCurrent, Attack + other.Attack, Fitness + other.Fitness, Coins + other.Coins, PriceBuy + other.PriceBuy, CostMaintenance + other.CostMaintenance }; }
+		inxp	SEntityPoints				oper-									(cnst SEntityPoints& other)			csnx	{ rtrn { LifeMax - other.LifeMax, LifeCurrent - other.LifeCurrent, Attack - other.Attack, Fitness - other.Fitness, Coins - other.Coins, PriceBuy - other.PriceBuy, CostMaintenance - other.CostMaintenance }; }
 
-		inline				SEntityPoints				operator*									(const SEntityPointsMultiplier& other)	const	noexcept	{
+		inln				SEntityPoints				oper*									(cnst SEntityPointsMultiplier& other)	csnx	{
 			::gpk::f3_t												coins										= Coins				*	other.Coins				;
 			::gpk::f3_t												priceBuy									= PriceBuy			*	other.PriceBuy			;
 			::gpk::f3_t												costMaintenance								= CostMaintenance	*	other.CostMaintenance	;
@@ -83,7 +83,7 @@ namespace klib
 			priceBuy										= (	priceBuy		< 0 &&	priceBuy		> -1.0) ? -1.000000001 : (	priceBuy		> 0 &&	priceBuy		< 1.0) ?	priceBuy		= 1.000000001 : priceBuy		;
 			costMaintenance									= (	costMaintenance	< 0 &&	costMaintenance	> -1.0) ? -1.000000001 : (	costMaintenance	> 0 &&	costMaintenance	< 1.0) ?	costMaintenance	= 1.000000001 : costMaintenance	;
 
-			return	{ LifeMax					*	other.LifeMax
+			rtrn	{ LifeMax					*	other.LifeMax
 					, LifeCurrent				*	other.LifeCurrent
 					, Attack					*	other.Attack
 					, Fitness					*	other.Fitness
@@ -95,29 +95,29 @@ namespace klib
 	};
 
 	// Can be status immunity, status inflict, attack effect, defend effect or passive effect and the allowance of tech, attack types and entity grades.
-	struct SEntityFlags {
+	stct SEntityFlags {
 							SEntityEffect				Effect			;
 							SEntityStatus				Status			;
 							SEntityGrade				Tech			;
 
-		inline constexpr	::gpk::b8_t						operator==		(const SEntityFlags& other)											const	noexcept	{ return Effect == other.Effect && Status == other.Status && Tech == other.Tech;	}
-		inline constexpr	SEntityFlags				operator|		(const SEntityFlags& other)											const	noexcept	{ return { Effect | other.Effect, Status | other.Status, Tech | other.Tech };		}
+		inxp	::gpk::b8_t						oper==		(cnst SEntityFlags& other)											csnx	{ rtrn Effect == other.Effect && Status == other.Status && Tech == other.Tech;	}
+		inxp	SEntityFlags				oper|		(cnst SEntityFlags& other)											csnx	{ rtrn { Effect | other.Effect, Status | other.Status, Tech | other.Tech };		}
 
-							void						Print			()																	const				{
+							void						Print			()																	cnst				{
 			Effect	.Print();
 			Status	.Print();
 			Tech	.Print();
 		}
 	};
 
-	struct SEntityCombo {
+	stct SEntityCombo {
 							SEntityPoints				Points	;
 							SEntityFlags				Flags	;
 
-		inline				SEntityCombo				operator*		(const SEntityPointsMultiplier& other)								const	noexcept	{ return { Points * other, Flags };													}
-		inline constexpr	SEntityCombo				operator+		(const SEntityCombo& other)											const	noexcept	{ return { Points + other.Points,  Flags | other.Flags };							}
+		inln				SEntityCombo				oper*		(cnst SEntityPointsMultiplier& other)								csnx	{ rtrn { Points * other, Flags };													}
+		inxp	SEntityCombo				oper+		(cnst SEntityCombo& other)											csnx	{ rtrn { Points + other.Points,  Flags | other.Flags };							}
 
-							void						Print			()																	const				{
+							void						Print			()																	cnst				{
 			printf("- Status Points:\n"	); Points	.Print();
 			printf("- Status Flags:\n"	); Flags	.Print();
 		}

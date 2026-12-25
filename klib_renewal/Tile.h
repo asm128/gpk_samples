@@ -4,17 +4,17 @@
 #ifndef __TILE_H__89234092364098273468027364329__
 #define __TILE_H__89234092364098273468027364329__
 
-namespace klib
+nmsp klib
 {
 	//	{SEntityPoints, SEntityFlags, Name}
-	static const SEntityRecord<STile> modifiersTile[] =
+	stcs SEntityRecord<STile> modifiersTile[] =
 	//
 	{	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,100,1}	,{{},{}									, {ENTITY_TECHNOLOGY_BASIC				, ENTITY_GRADE_LIGHT}},	"%s"					}
 	//,	{{{1,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,100,1}	,{{},{}									, {ENTITY_TECHNOLOGY_BASIC				, ENTITY_GRADE_LIGHT}},	"%s of Resistance"		}
 	};
 
 	//	{SEntityPoints, SEntityFlags, Name}
-	static const SEntityRecord<STile> definitionsTile[] =
+	stcs SEntityRecord<STile> definitionsTile[] =
 	// 6th grade	No weapon: five points of hit chance.
 	{	{{{0,0,0},{0,0,0}	,{0,0, {0,0,0},0,	 0},{0, 0, 0, 0},0	,10		, 1},{{},{COMBAT_STATUS_NONE				},	ENTITY_GRADE_STRUCT_ALL},	"Grass"						}
 	// 5th grade five points

@@ -1,31 +1,32 @@
-﻿#pragma once
+﻿#include "../../../gpk/llc/gpk_platform_globals.h"
+#pragma once
 
 #include "..\Common\DeviceResources.h"
 #include "ShaderStructures.h"
 #include "..\Common\StepTimer.h"
 
-namespace test_gpk_d3d11
+nmsp test_gpk_d3d11
 {
 	// This sample renderer instantiates a basic rendering pipeline.
-	class Sample3DSceneRenderer
+	clss Sample3DSceneRenderer
 	{
-	public:
-		Sample3DSceneRenderer(const std::shared_ptr<DX::DeviceResources>& deviceResources);
+	pblc:
+		Sample3DSceneRenderer(cnst std::shared_ptr<DX::DeviceResources>& deviceResources);
 		void CreateDeviceDependentResources();
 		void CreateWindowSizeDependentResources();
 		void ReleaseDeviceDependentResources();
-		void Update(DX::StepTimer const& timer);
+		void Update(DX::StepTimer cnst& timer);
 		void Render();
 		void StartTracking();
 		void TrackingUpdate(::gpk::f2_t positionX);
 		void StopTracking();
-		::gpk::b8_t IsTracking() { return m_tracking; }
+		::gpk::b8_t IsTracking() { rtrn m_tracking; }
 
 
-	private:
+	prvt:
 		void Rotate(::gpk::f2_t radians);
 
-	private:
+	prvt:
 		// Cached pointer to device resources.
 		std::shared_ptr<DX::DeviceResources> m_deviceResources;
 

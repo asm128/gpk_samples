@@ -14,27 +14,27 @@ template <typename _TEquipClass, typename _TInventory, typename _TResearched>
 void																		research
 	( ::klib::SEntityContainer<_TInventory>			& equipInventory
 	, ::klib::SEntityContainer<_TResearched>		& researchedList
-	, const ::gpk::view<const _TEquipClass>	& table
+	, cnst ::gpk::view<cnst _TEquipClass>	& table
 	, _TInventory									& adventurerMaxEquip
 	, ::gpk::b8_t											bIsModifier
 	, ::gpk::b8_t											bIsProgressive
-	, const ::gpk::vcc					& itemFormat
-	, const ::gpk::vcc					& allResearchComplete
-	, const ::gpk::vcc					& noResearchAvailable
-	, const ::gpk::vcc					& selectItemToResearch
-	, const ::gpk::vcc					& startResearching
-	, const ::gpk::vcc					& doneResearching
+	, cnst ::gpk::vcc					& itemFormat
+	, cnst ::gpk::vcc					& allResearchComplete
+	, cnst ::gpk::vcc					& noResearchAvailable
+	, cnst ::gpk::vcc					& selectItemToResearch
+	, cnst ::gpk::vcc					& startResearching
+	, cnst ::gpk::vcc					& doneResearching
 	)
 {
 	if(researchedList.size() >= table.size() - 1) {	// No more research items in the game.
 		printf(allResearchComplete.begin(), researchedList.size());
-		return;
+		rtrn;
 	}
 
 	// These variables are obviously to store the menuitems and compose the item menu text
-	static const ::gpk::s2_t															maxItemCount										= 256;
-	static ::gpk::sc_t																		menuItemText	[maxItemCount]						= {};
-	static klib::SMenuItem<::gpk::s2_t>													menuItems		[maxItemCount]						= {};
+	stcs ::gpk::s2_t															maxItemCount										= 256;
+	sttc ::gpk::sc_t																		menuItemText	[maxItemCount]						= {};
+	sttc klib::SMenuItem<::gpk::s2_t>													menuItems		[maxItemCount]						= {};
 
 	adventurerMaxEquip.Modifier													= (adventurerMaxEquip.Modifier		> 1) ? adventurerMaxEquip.Modifier		: 1;
 	adventurerMaxEquip.Definition												= (adventurerMaxEquip.Definition	> 1) ? adventurerMaxEquip.Definition	: 1;
@@ -43,7 +43,7 @@ void																		research
 	::gpk::s2_t																			menuItemCount										= 0;
 	for( ::gpk::u2_t i=0, count = equipInventory.size(); i<count; ++i ) {
 		::gpk::s2_t																			value												= 0;
-		const ::gpk::sc_t																		* stringLeft										= nullptr
+		cnst ::gpk::sc_t																		* stringLeft										= nullptr
 			,																			* stringRight										= nullptr
 			;
 		if(bIsModifier) {
@@ -99,17 +99,17 @@ void																		research
 
 	if( 0 == menuItemCount ) {
 		printf("%s", noResearchAvailable.begin());
-		return;
+		rtrn;
 	}
 
 	menuItems[menuItemCount++]												= {maxItemCount, "Exit this menu"};
 
 	sprintf_s(menuItemText, "%s", selectItemToResearch.begin());
-	::gpk::s2_t																		selectedValue											= displayMenu(menuItemText, ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{menuItems}, menuItemCount);
+	::gpk::s2_t																		selectedValue											= displayMenu(menuItemText, ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{menuItems}, menuItemCount);
 
 	if(maxItemCount == selectedValue) {
 		printf("You exit the labs.\n");
-		return;
+		rtrn;
 	}
 
 	if(bIsModifier) {

@@ -9,11 +9,11 @@
 #ifndef __PLAYER_H__98213640926348273649827364987234698234__
 #define __PLAYER_H__98213640926348273649827364987234698234__
 
-namespace klib
+nmsp klib
 {
 
 #define DECLARE_EQUIP_TYPE(name)			\
-	typedef SEquip<S##name> SEquip##name;	\
+	tydf SEquip<S##name> SEquip##name;	\
 //	GDECLARE_POD(SEquip##name)
 
 	DECLARE_EQUIP_TYPE(Profession	);
@@ -26,7 +26,7 @@ namespace klib
 	DECLARE_EQUIP_TYPE(Item			);
 	DECLARE_EQUIP_TYPE(Tile			);
 
-	struct STacticalPlayer { // can be AI or human.
+	stct STacticalPlayer { // can be AI or human.
 		::gpk::s3_t													Money						= 2500000;
 		::klib::SPlayerControl									Control						= {};
 		::klib::SPlayerSelection								Selection					= {0, 0, -1, -1, -1};
@@ -38,7 +38,7 @@ namespace klib
 		//---------------
 		::gpk::b8_t													SelectNextAgent				()													{
 			::gpk::u2_t													count						= 0;
-			const ::gpk::u2_t												maxCount					= Squad.Size;
+			cnst ::gpk::u2_t												maxCount					= Squad.Size;
 			::gpk::s2_t														agent						= -1;
 			do {
 				Selection.PlayerUnit									= (Selection.PlayerUnit + 1) % maxCount;
@@ -51,14 +51,14 @@ namespace klib
 			if(count >= maxCount
 				&& (agent == -1 || 0 >= Army[agent]->Points.LifeCurrent.Health || Army[agent]->DidLoseTurn())
 			)
-				return false;
+				rtrn false;
 
 			Squad.TargetPositions[Selection.PlayerUnit] = Army[agent]->Position;
-			return true;
+			rtrn true;
 		}
 		::gpk::b8_t													SelectPreviousAgent			()													{
 			::gpk::u2_t													count						= 0;
-			const ::gpk::u2_t												maxCount					= Squad.Size;
+			cnst ::gpk::u2_t												maxCount					= Squad.Size;
 			do {
 				--Selection.PlayerUnit;
 				if(Selection.PlayerUnit < 0)
@@ -71,29 +71,29 @@ namespace klib
 			if(count >= Squad.Size
 				&& (Squad.Agents[Selection.PlayerUnit] == -1 || 0 >= Army[Squad.Agents[Selection.PlayerUnit]]->Points.LifeCurrent.Health || Army[Squad.Agents[Selection.PlayerUnit]]->DidLoseTurn())
 			)
-				return false;
+				rtrn false;
 
 			Squad.TargetPositions[Selection.PlayerUnit]		= Army[Squad.Agents[Selection.PlayerUnit]]->Position;
-			return true;
+			rtrn true;
 		}
-		::gpk::b8_t													IsAlive						()											const	{
+		::gpk::b8_t													IsAlive						()											cnst	{
 			for(::gpk::u2_t iAgent = 0; iAgent < Squad.Size; iAgent++)
 				if(Squad.Agents[iAgent] != -1 && Army[Squad.Agents[iAgent]]->IsAlive())
-					return true;
+					rtrn true;
 
-			return false;
+			rtrn false;
 		}
 
-		::gpk::b8_t													CanMove						()											const	{
+		::gpk::b8_t													CanMove						()											cnst	{
 			for(::gpk::u2_t iAgent = 0; iAgent < Squad.Size; iAgent++)
 				if(Squad.Agents[iAgent] != -1 && Army[Squad.Agents[iAgent]]->CanMove())
-					return true;
+					rtrn true;
 
-			return false;
+			rtrn false;
 		}
 	};
 
-	struct SGamePlayer { // can be AI or human.
+	stct SGamePlayer { // can be AI or human.
 		::klib::STacticalPlayer									Tactical					= {};
 		::klib::SCharacterInventory								Inventory					= {};
 		::klib::SPlayerProjects									Projects					= {};
@@ -107,17 +107,17 @@ namespace klib
 		::gpk::array_obj<::klib::CDeadCharacter>				Memorial					= {};	// The memorial doesn't have any use during gameplay so I've left it as part of the player.
 	};
 
-	void											playerUpdateResearchLists			(const ::klib::SEntityTables & entityTables, ::klib::SGamePlayer & player);
+	void											playerUpdateResearchLists			(cnst ::klib::SEntityTables & entityTables, ::klib::SGamePlayer & player);
 
-	::gpk::b8_t											equipIfResearchedProfession			(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
-	::gpk::b8_t											equipIfResearchedWeapon				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
-	::gpk::b8_t											equipIfResearchedArmor				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
-	::gpk::b8_t											equipIfResearchedAccessory			(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
+	::gpk::b8_t											equipIfResearchedProfession			(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
+	::gpk::b8_t											equipIfResearchedWeapon				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
+	::gpk::b8_t											equipIfResearchedArmor				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
+	::gpk::b8_t											equipIfResearchedAccessory			(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & entityTables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
 
-	::gpk::b8_t											restrictedProfession				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
-	::gpk::b8_t											restrictedWeapon					(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
-	::gpk::b8_t											restrictedArmor						(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
-	::gpk::b8_t											restrictedAccessory					(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, const ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
+	::gpk::b8_t											restrictedProfession				(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
+	::gpk::b8_t											restrictedWeapon					(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
+	::gpk::b8_t											restrictedArmor						(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
+	::gpk::b8_t											restrictedAccessory					(::klib::SGameMessages& messages, ::klib::SGamePlayer& player, cnst ::klib::SEntityTables & tables, ::gpk::s2_t indexAgent, ::gpk::s1_t selectedChoice);
 } // namespace
 
 #endif // __PLAYER_H__98213640926348273649827364987234698234__

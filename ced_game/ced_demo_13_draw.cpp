@@ -4,9 +4,9 @@
 
 #include <algorithm>
 
-static constexpr	const ::gpk::u2_t					MAX_LIGHT_RANGE		= 10;
+stxp	cnst ::gpk::u2_t					MAX_LIGHT_RANGE		= 10;
 
-static	::gpk::s2_t											drawStars			(const ::ssg::SStars & stars, ::gpk::view_grid<::gpk::SColorBGRA> targetPixels)	{
+sttc	::gpk::s2_t											drawStars			(cnst ::ssg::SStars & stars, ::gpk::view_grid<::gpk::SColorBGRA> targetPixels)	{
 	::gpk::SColorBGRA										colors[]			=
 		{ {0xfF, 0xfF, 0xfF, }
 		, {0xC0, 0xC0, 0xfF, }
@@ -17,13 +17,13 @@ static	::gpk::s2_t											drawStars			(const ::ssg::SStars & stars, ::gpk::vi
 		::gpk::SCoord2<::gpk::f2_t>									starPos				= stars.Position[iStar];
 		::gpk::SColorBGRA										starFinalColor		= colors[iStar % ::gpk::size(colors)] * stars.Brightness[iStar];
 		::gpk::setPixel(targetPixels, starPos.Cast<::gpk::s1_t>(), starFinalColor);
-		const	::gpk::s2_t											brightRadius		= 1 + (iStar % 3) + (rand() % 2);
-		const	::gpk::f3_t											brightRadiusSquared	= brightRadius * (::gpk::f3_t)brightRadius;
+		cnst	::gpk::s2_t											brightRadius		= 1 + (iStar % 3) + (rand() % 2);
+		cnst	::gpk::f3_t											brightRadiusSquared	= brightRadius * (::gpk::f3_t)brightRadius;
 		::gpk::f3_t													brightUnit			= 1.0 / brightRadiusSquared;
 		for(::gpk::s2_t y = -brightRadius; y < brightRadius; ++y)
 		for(::gpk::s2_t x = -brightRadius; x < brightRadius; ++x) {
 			::gpk::SCoord2<::gpk::f2_t>									brightPos			= {(::gpk::f2_t)x, (::gpk::f2_t)y};
-			const ::gpk::f3_t											brightDistance		= brightPos.LengthSquared();
+			cnst ::gpk::f3_t											brightDistance		= brightPos.LengthSquared();
 			if(brightDistance <= brightRadiusSquared) {
 				::gpk::SCoord2<::gpk::s1_t>									pixelPos			= (starPos + brightPos).Cast<::gpk::s1_t>();
 				if( pixelPos.y >= 0 && pixelPos.y < (::gpk::s2_t)targetPixels.metrics().y
@@ -33,22 +33,22 @@ static	::gpk::s2_t											drawStars			(const ::ssg::SStars & stars, ::gpk::vi
 			}
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t											drawDebris
+sttc	::gpk::s2_t											drawDebris
 	( ::gpk::view_grid<::gpk::SColorBGRA>		targetPixels
-	, const ::ssg::SDebris						& debris
-	, const ::gpk::SMatrix4<::gpk::f2_t>				& matrixVPV
+	, cnst ::ssg::SDebris						& debris
+	, cnst ::gpk::SMatrix4<::gpk::f2_t>				& matrixVPV
 	, ::gpk::view_grid<::gpk::u2_t>				depthBuffer
 	)	{
 	for(::gpk::u2_t iParticle = 0; iParticle < debris.Brightness.size(); ++iParticle) {
-		const ::gpk::SColorFloat								& colorShot			= debris.Colors[iParticle % ::gpk::size(debris.Colors)];
+		cnst ::gpk::SColorFloat								& colorShot			= debris.Colors[iParticle % ::gpk::size(debris.Colors)];
 		::gpk::SCoord3<::gpk::f2_t>									starPos				= debris.Particles.Position[iParticle];
 		starPos												= matrixVPV.Transform(starPos);
 		if(starPos.z > 1 || starPos.z < 0)
 			continue;
-		const ::gpk::SCoord2<::gpk::s2_t>							pixelCoord			= {(::gpk::s2_t)starPos.x, (::gpk::s2_t)starPos.y};
+		cnst ::gpk::SCoord2<::gpk::s2_t>							pixelCoord			= {(::gpk::s2_t)starPos.x, (::gpk::s2_t)starPos.y};
 		if( pixelCoord.y < 0 || pixelCoord.y >= (::gpk::s2_t)targetPixels.metrics().y
 		 || pixelCoord.x < 0 || pixelCoord.x >= (::gpk::s2_t)targetPixels.metrics().x
 		)
@@ -60,14 +60,14 @@ static	::gpk::s2_t											drawDebris
 		starFinalColor.g									= ::gpk::max(0.0f, starFinalColor.g - (1.0f - ::gpk::min(1.0f, debris.Brightness[iParticle] * 2.5f * (1.0f / debris.Brightness.size() * iParticle * 2))));
 		starFinalColor.b									= ::gpk::max(0.0f, starFinalColor.b - (1.0f - ::gpk::min(1.0f, debris.Brightness[iParticle] * 2.5f * (1.0f / debris.Brightness.size() * iParticle * 1))));
 		//::gpk::setPixel(targetPixels, pixelCoord, starFinalColor);
-		static constexpr	const ::gpk::f3_t						brightRadius		= 1.5;
-		static constexpr	const ::gpk::f3_t						brightRadiusSquared	= brightRadius * brightRadius;
-		static constexpr	const ::gpk::f3_t						brightUnit			= 1.0 / brightRadiusSquared;
+		stxp	cnst ::gpk::f3_t						brightRadius		= 1.5;
+		stxp	cnst ::gpk::f3_t						brightRadiusSquared	= brightRadius * brightRadius;
+		stxp	cnst ::gpk::f3_t						brightUnit			= 1.0 / brightRadiusSquared;
 
 		for(::gpk::s2_t y = (::gpk::s2_t)-brightRadius - 1; y < (::gpk::s2_t)brightRadius + 1; ++y)
 		for(::gpk::s2_t x = (::gpk::s2_t)-brightRadius - 1; x < (::gpk::s2_t)brightRadius + 1; ++x) {
 			::gpk::SCoord2<::gpk::f2_t>									brightPos			= {(::gpk::f2_t)x, (::gpk::f2_t)y};
-			const ::gpk::f3_t											brightDistance		= brightPos.LengthSquared();
+			cnst ::gpk::f3_t											brightDistance		= brightPos.LengthSquared();
 			if(brightDistance <= brightRadiusSquared) {
 				::gpk::SCoord2<::gpk::s2_t>									blendPos			= pixelCoord + (brightPos).Cast<::gpk::s2_t>();
 				if( blendPos.y < 0 || blendPos.y >= (::gpk::s2_t)targetPixels.metrics().y
@@ -84,24 +84,24 @@ static	::gpk::s2_t											drawDebris
 			}
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t											drawShots			(::gpk::view_grid<::gpk::SColorBGRA> targetPixels, const ::ssg::SShots & shots
-	, const ::gpk::SMatrix4<::gpk::f2_t>				& matrixVPV
+sttc	::gpk::s2_t											drawShots			(::gpk::view_grid<::gpk::SColorBGRA> targetPixels, cnst ::ssg::SShots & shots
+	, cnst ::gpk::SMatrix4<::gpk::f2_t>				& matrixVPV
 	, ::gpk::SColorFloat						colorShot
-	, const	::gpk::f3_t								brightRadius
-	, const	::gpk::f3_t								intensity
-	, const	::gpk::b8_t								line
+	, cnst	::gpk::f3_t								brightRadius
+	, cnst	::gpk::f3_t								intensity
+	, cnst	::gpk::b8_t								line
 	, ::gpk::view_grid<::gpk::u2_t>				depthBuffer
 	, ::gpk::array_pod<::gpk::SCoord3<::gpk::f2_t>>	pixelCoordsCache
 	) {
-	const ::gpk::SCoord2<::gpk::s2_t>						targetMetrics			= targetPixels.metrics().Cast<::gpk::s2_t>();
+	cnst ::gpk::SCoord2<::gpk::s2_t>						targetMetrics			= targetPixels.metrics().Cast<::gpk::s2_t>();
 	for(::gpk::u2_t iShot = 0; iShot < shots.Brightness.size(); ++iShot) {
 		::gpk::f2_t													brightness			= shots.Brightness[iShot];
 		pixelCoordsCache.clear();
-		const ::gpk::SCoord3<::gpk::f2_t>								& starPosPrev		= shots.PositionDraw[iShot];
-		const ::gpk::SCoord3<::gpk::f2_t>								& starPos			= shots.Particles.Position[iShot];
+		cnst ::gpk::SCoord3<::gpk::f2_t>								& starPosPrev		= shots.PositionDraw[iShot];
+		cnst ::gpk::SCoord3<::gpk::f2_t>								& starPos			= shots.Particles.Position[iShot];
 		//::gpk::SLine3<float>									raySegment			= {starPosPrev, starPos};
 
 		::gpk::SLine3<::gpk::f2_t>									raySegment			= {starPos, starPosPrev}; //raySegmentWorld;
@@ -113,9 +113,9 @@ static	::gpk::s2_t											drawShots			(::gpk::view_grid<::gpk::SColorBGRA> ta
 			::gpk::drawLine(targetPixels, raySegment, pixelCoordsCache, depthBuffer);
 		else
 			pixelCoordsCache.push_back(raySegment.B);
-		const ::gpk::f3_t											pixelCoordUnit		= 1.0 / pixelCoordsCache.size();
+		cnst ::gpk::f3_t											pixelCoordUnit		= 1.0 / pixelCoordsCache.size();
 		for(::gpk::u2_t iPixelCoord = 0, countPixelCoords = pixelCoordsCache.size(); iPixelCoord < countPixelCoords; ++iPixelCoord) {
-			const ::gpk::SCoord3<::gpk::f2_t>							& pixelCoord		= pixelCoordsCache[iPixelCoord];
+			cnst ::gpk::SCoord3<::gpk::f2_t>							& pixelCoord		= pixelCoordsCache[iPixelCoord];
 			if(pixelCoord.z < 0 || pixelCoord.z > 1)
 				continue;
 			if( pixelCoord.y < 0 || pixelCoord.y >= targetMetrics.y
@@ -123,13 +123,13 @@ static	::gpk::s2_t											drawShots			(::gpk::view_grid<::gpk::SColorBGRA> ta
 			)
 				continue;
 			targetPixels[(::gpk::u2_t)pixelCoord.y][(::gpk::u2_t)pixelCoord.x]	= colorShot;
-			const ::gpk::u2_t											depth				= ::gpk::u2_t(pixelCoord.z * 0xFFFFFFFFU);
-			const	::gpk::f3_t											brightRadiusSquared	= brightRadius * brightRadius;
+			cnst ::gpk::u2_t											depth				= ::gpk::u2_t(pixelCoord.z * 0xFFFFFFFFU);
+			cnst	::gpk::f3_t											brightRadiusSquared	= brightRadius * brightRadius;
 			::gpk::f3_t													brightUnit			= 1.0 / brightRadiusSquared * brightness;
 			for(::gpk::s2_t y = (::gpk::s2_t)-brightRadius, brightCount = (::gpk::s2_t)brightRadius; y < brightCount; ++y)
 			for(::gpk::s2_t x = (::gpk::s2_t)-brightRadius; x < brightCount; ++x) {
 				::gpk::SCoord2<::gpk::f2_t>									brightPos			= {(::gpk::f2_t)x, (::gpk::f2_t)y};
-				const ::gpk::f3_t											brightDistance		= brightPos.LengthSquared();
+				cnst ::gpk::f3_t											brightDistance		= brightPos.LengthSquared();
 				if(brightDistance <= brightRadiusSquared) {
 					::gpk::SCoord2<::gpk::s2_t>									blendPos			= ::gpk::SCoord2<::gpk::s2_t>{(::gpk::s2_t)pixelCoord.x, (::gpk::s2_t)pixelCoord.y} + (brightPos).Cast<::gpk::s2_t>();
 					if( blendPos.y < 0 || blendPos.y >= targetMetrics.y
@@ -152,23 +152,23 @@ static	::gpk::s2_t											drawShots			(::gpk::view_grid<::gpk::SColorBGRA> ta
 		}
 
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t											getLightArrays
-	( const ::ssg::SSolarSystem					& solarSystem
+sttc	::gpk::s2_t											getLightArrays
+	( cnst ::ssg::SSolarSystem					& solarSystem
 	, ::gpk::array_pod<::gpk::SCoord3<::gpk::f2_t>>	& lightPoints
 	, ::gpk::array_pod<::gpk::SColorBGRA>		& lightColors
 	)						{
 	::gpk::SColorBGRA										colorLightPlayer		= ::gpk::SColorBGRA{0xFF, 0xFF, 0xFF};
 	::gpk::SColorBGRA										colorLightEnemy			= ::gpk::SColorBGRA{0xFF, 0xFF, 0xFF};
 	for(::gpk::u2_t iShip = 0; iShip < solarSystem.Ships.size(); ++iShip) {
-		const ::ssg::SShip										& ship					= solarSystem.Ships[iShip];
+		cnst ::ssg::SShip										& ship					= solarSystem.Ships[iShip];
 		lightPoints.push_back(solarSystem.ShipPhysics.Transforms[solarSystem.Entities[ship.Entity].Body].Position);
 		lightColors.push_back((0 == solarSystem.Ships[iShip].Team) ? colorLightPlayer : colorLightEnemy);
 		for(::gpk::u2_t iPart = 0; iPart < ship.Parts.size(); ++iPart) {
-			const ::ssg::SShipPart									& shipPart				= ship.Parts[iPart];
-			const ::gpk::SColorFloat								colorShot
+			cnst ::ssg::SShipPart									& shipPart				= ship.Parts[iPart];
+			cnst ::gpk::SColorFloat								colorShot
 				= (::ssg::MUNITION_TYPE_RAY		== ship.Parts[iPart].Type) ? ::gpk::SColorFloat{1.0f, 0.1f, 0.0f}
 				: (::ssg::MUNITION_TYPE_SHELL	== ship.Parts[iPart].Type) ? ship.Team ? ::gpk::SColorFloat{1.0f, 0.125f, 0.25f} : ::gpk::TURQUOISE
 				: (::ssg::MUNITION_TYPE_BULLET	== ship.Parts[iPart].Type) ? ::gpk::GRAY
@@ -185,25 +185,25 @@ static	::gpk::s2_t											getLightArrays
 		::gpk::SColorFloat										colorShot			= solarSystem.Debris.Colors[iParticle % ::gpk::size(solarSystem.Debris.Colors)];
 		lightColors.push_back(colorShot * solarSystem.Debris.Brightness[iParticle]);
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t											getLightArrays
-	( const ::gpk::SCoord3<::gpk::f2_t>							& modelPosition
-	, const ::gpk::array_pod<::gpk::SCoord3<::gpk::f2_t>>			& lightPointsWorld
-	, const ::gpk::array_pod<::gpk::SColorBGRA>				& lightColorsWorld
+sttc	::gpk::s2_t											getLightArrays
+	( cnst ::gpk::SCoord3<::gpk::f2_t>							& modelPosition
+	, cnst ::gpk::array_pod<::gpk::SCoord3<::gpk::f2_t>>			& lightPointsWorld
+	, cnst ::gpk::array_pod<::gpk::SColorBGRA>				& lightColorsWorld
 	, ::gpk::array_pod<::gpk::SCoord3<::gpk::f2_t>>				& lightPointsModel
 	, ::gpk::array_pod<::gpk::SColorBGRA>					& lightColorsModel
 	) {
 	::gpk::clear(lightPointsModel, lightColorsModel);
 	for(::gpk::u2_t iLightPoint = 0; iLightPoint < lightPointsWorld.size(); ++iLightPoint) {
-		const ::gpk::SCoord3<::gpk::f2_t>								& lightPoint		=	lightPointsWorld[iLightPoint];
+		cnst ::gpk::SCoord3<::gpk::f2_t>								& lightPoint		=	lightPointsWorld[iLightPoint];
 		if((lightPoint - modelPosition).LengthSquared() < (MAX_LIGHT_RANGE * MAX_LIGHT_RANGE)) {
 			lightPointsModel.push_back(lightPoint);
 			lightColorsModel.push_back(lightColorsWorld[iLightPoint]);
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 //
 //static	int											getLightArrays
@@ -220,21 +220,21 @@ static	::gpk::s2_t											getLightArrays
 //	return 0;
 //}
 
-static	::gpk::s2_t											drawShip
-	( const ::ssg::SSolarSystem							& solarSystem
-	, const ::ssg::SShip								& ship
-	, const ::gpk::SMatrix4<::gpk::f2_t>						& matrixVP
+sttc	::gpk::s2_t											drawShip
+	( cnst ::ssg::SSolarSystem							& solarSystem
+	, cnst ::ssg::SShip								& ship
+	, cnst ::gpk::SMatrix4<::gpk::f2_t>						& matrixVP
 	, ::gpk::view_grid<::gpk::SColorBGRA>				& targetPixels
 	, ::gpk::view_grid<::gpk::u2_t>						depthBuffer
 	, ::ssg::SSolarSystemDrawCache						& drawCache
 	) {
 	for(::gpk::u2_t iPart = 0; iPart < ship.Parts.size(); ++iPart) {
-		const ::ssg::SShipPart									& shipPart				= ship.Parts[iPart];
+		cnst ::ssg::SShipPart									& shipPart				= ship.Parts[iPart];
 		if(shipPart.Health <= 0)
 			continue;
-		const ::ssg::SEntity									& entity					= solarSystem.Entities[shipPart.Entity];
+		cnst ::ssg::SEntity									& entity					= solarSystem.Entities[shipPart.Entity];
 		for(::gpk::u2_t iEntity = 0; iEntity < entity.Children.size(); ++iEntity) {
-			const ::ssg::SEntity									& entityChild				= solarSystem.Entities[entity.Children[iEntity]];
+			cnst ::ssg::SEntity									& entityChild				= solarSystem.Entities[entity.Children[iEntity]];
 			if(-1 == entityChild.Parent)
 				continue;
 			if(-1 == entityChild.Geometry)
@@ -242,29 +242,29 @@ static	::gpk::s2_t											drawShip
 			::gpk::SMatrix4<::gpk::f2_t>									matrixTransform				= solarSystem.Scene.ModelMatricesGlobal[entityChild.Transform];
 			::gpk::SMatrix4<::gpk::f2_t>									matrixTransformVP			= matrixTransform * matrixVP;
 			::getLightArrays(matrixTransform.GetTranslation(), drawCache.LightPointsWorld, drawCache.LightColorsWorld, drawCache.LightPointsModel, drawCache.LightColorsModel);
-			const ::gpk::SGeometryQuads								& mesh						= solarSystem.Scene.Geometry[entityChild.Geometry];
-			const ::gpk::view_grid<const ::gpk::SColorBGRA>			image						= solarSystem.Scene.Image	[entityChild.Image].View;
+			cnst ::gpk::SGeometryQuads								& mesh						= solarSystem.Scene.Geometry[entityChild.Geometry];
+			cnst ::gpk::view_grid<cnst ::gpk::SColorBGRA>			image						= solarSystem.Scene.Image	[entityChild.Image].View;
 			for(::gpk::u2_t iTriangle = 0; iTriangle < mesh.Triangles.size(); ++iTriangle) {
 				::gpk::clear(drawCache.PixelCoords, drawCache.PixelVertexWeights);
 				::gpk::drawQuadTriangle(targetPixels, mesh, iTriangle, matrixTransform, matrixTransformVP, solarSystem.Scene.LightVector, drawCache.PixelCoords, drawCache.PixelVertexWeights, image, drawCache.LightPointsModel, drawCache.LightColorsModel, depthBuffer);
 			}
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t											drawExplosion
-	( const ::ssg::SSolarSystem							& solarSystem
-	, const ::ssg::SExplosion							& explosion
-	, const ::gpk::SMatrix4<::gpk::f2_t>						& matrixView
+sttc	::gpk::s2_t											drawExplosion
+	( cnst ::ssg::SSolarSystem							& solarSystem
+	, cnst ::ssg::SExplosion							& explosion
+	, cnst ::gpk::SMatrix4<::gpk::f2_t>						& matrixView
 	, ::gpk::view_grid<::gpk::SColorBGRA>				& targetPixels
 	, ::gpk::view_grid<::gpk::u2_t>						depthBuffer
 	, ::ssg::SSolarSystemDrawCache						& drawCache
 	) {
-	::gpk::view_grid<const ::gpk::SColorBGRA>				image					= solarSystem.Scene.Image	[explosion.IndexMesh].View;
-	const ::gpk::SGeometryQuads								& mesh					= solarSystem.Scene.Geometry[explosion.IndexMesh];
+	::gpk::view_grid<cnst ::gpk::SColorBGRA>				image					= solarSystem.Scene.Image	[explosion.IndexMesh].View;
+	cnst ::gpk::SGeometryQuads								& mesh					= solarSystem.Scene.Geometry[explosion.IndexMesh];
 	for(::gpk::u2_t iExplosionPart = 0; iExplosionPart < explosion.Particles.Position.size(); ++iExplosionPart) {
-		const ::gpk::SRange<::gpk::u1_t>							& sliceMesh				= explosion.Slices[iExplosionPart];
+		cnst ::gpk::SRange<::gpk::u1_t>							& sliceMesh				= explosion.Slices[iExplosionPart];
 		::gpk::SMatrix4<::gpk::f2_t>									matrixPart				= {};
 		matrixPart.Identity();
 		if(iExplosionPart % 5) matrixPart.RotationY(solarSystem.AnimationTime * 2);
@@ -276,7 +276,7 @@ static	::gpk::s2_t											drawExplosion
 		for(::gpk::u2_t iTriangle = 0, countTriangles = sliceMesh.Count; iTriangle < countTriangles; ++iTriangle) {
 			drawCache.PixelCoords			.clear();
 			drawCache.PixelVertexWeights	.clear();
-			const ::gpk::u2_t											iActualTriangle		= sliceMesh.Offset + iTriangle;
+			cnst ::gpk::u2_t											iActualTriangle		= sliceMesh.Offset + iTriangle;
 			::gpk::STriangle3	<::gpk::f2_t>								triangle			= mesh.Triangles	[iActualTriangle];
 			::gpk::STriangle3	<::gpk::f2_t>								triangleWorld		= mesh.Triangles	[iActualTriangle];
 			::gpk::SCoord3		<::gpk::f2_t>								normal				= mesh.Normals		[iActualTriangle / 2];
@@ -300,13 +300,13 @@ static	::gpk::s2_t											drawExplosion
   			::gpk::drawPixels(targetPixels, triangleWorld, normal, triangleTexCoords, solarSystem.Scene.LightVector, drawCache.PixelCoords, drawCache.PixelVertexWeights, image, drawCache.LightPointsModel, drawCache.LightColorsModel);
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
-::gpk::s2_t													ssg::solarSystemDraw		(const ::ssg::SSolarSystem & solarSystem, ::ssg::SSolarSystemDrawCache & drawCache, ::std::mutex & mutexUpdate, ::gpk::view_grid<::gpk::SColorBGRA> & targetPixels, ::gpk::view_grid<::gpk::u2_t> depthBuffer)	{
+::gpk::s2_t													ssg::solarSystemDraw		(cnst ::ssg::SSolarSystem & solarSystem, ::ssg::SSolarSystemDrawCache & drawCache, ::std::mutex & mutexUpdate, ::gpk::view_grid<::gpk::SColorBGRA> & targetPixels, ::gpk::view_grid<::gpk::u2_t> depthBuffer)	{
 	//------------------------------------------- Transform and Draw
 	if(0 == targetPixels.size())
-		return 1;
+		rtrn 1;
 
 	memset(depthBuffer.begin(), -1, sizeof(::gpk::u2_t) * depthBuffer.size());
 	{
@@ -315,7 +315,7 @@ static	::gpk::s2_t											drawExplosion
 		::drawStars(solarSystem.Stars, targetPixels);
 	}
 	::gpk::SMatrix4<::gpk::f2_t>									matrixView			= {};
-	const ::gpk::SCamera									& camera			= solarSystem.Scene.Camera[solarSystem.Scene.CameraMode];
+	cnst ::gpk::SCamera									& camera			= solarSystem.Scene.Camera[solarSystem.Scene.CameraMode];
 	matrixView.LookAt(camera.Position, camera.Target, camera.Up);
 	matrixView											*= solarSystem.Scene.MatrixProjection;
 	drawCache.LightPointsWorld.clear();
@@ -329,13 +329,13 @@ static	::gpk::s2_t											drawExplosion
 
 	for(::gpk::u2_t iShip = 0; iShip < solarSystem.Ships.size(); ++iShip) {
 		::std::lock_guard<::std::mutex>							lockUpdate					(mutexUpdate);
-		const ::ssg::SShip										& ship					= solarSystem.Ships[iShip];
+		cnst ::ssg::SShip										& ship					= solarSystem.Ships[iShip];
 		if(ship.Health <= 0)
 			continue;
 		::drawShip(solarSystem, ship, matrixView, targetPixels, depthBuffer, drawCache);
 	}
 #pragma pack(push, 1)
-	struct SRenderNode	{
+	stct SRenderNode	{
 		::gpk::u2_t					Mesh				;
 		::gpk::s2_t						Image				;
 		::gpk::SSlice<::gpk::u1_t>		Slice				;
@@ -346,7 +346,7 @@ static	::gpk::s2_t											drawExplosion
 	::gpk::array_pod<::gpk::u1_t>								indicesPointLight;
 	for(::gpk::u2_t iExplosion = 0; iExplosion < solarSystem.Explosions.size(); ++iExplosion) {
 		::std::lock_guard<::std::mutex>							lockUpdate					(mutexUpdate);
-		const ::ssg::SExplosion									& explosion				= solarSystem.Explosions[iExplosion];
+		cnst ::ssg::SExplosion									& explosion				= solarSystem.Explosions[iExplosion];
 		if(0 == explosion.Slices.size())
 			continue;
 		::drawExplosion(solarSystem, explosion, matrixView, targetPixels, depthBuffer, drawCache);
@@ -356,7 +356,7 @@ static	::gpk::s2_t											drawExplosion
 	pixelCoordsCache.reserve(512);
 	for(::gpk::u2_t iShip = 0; iShip < solarSystem.Ships.size(); ++iShip) {
 		::std::lock_guard<::std::mutex>							lockUpdate					(mutexUpdate);
-		const ::ssg::SShip										& ship					= solarSystem.Ships[iShip];
+		cnst ::ssg::SShip										& ship					= solarSystem.Ships[iShip];
 		for(::gpk::u2_t iPart = 0; iPart < ship.Parts.size(); ++iPart) {
 			::gpk::SColorFloat									colorShot				= ::gpk::WHITE;
 			::gpk::f3_t												brightRadius			= 1;
@@ -377,5 +377,5 @@ static	::gpk::s2_t											drawExplosion
 		::std::lock_guard<::std::mutex>							lockUpdate					(mutexUpdate);
 		::drawDebris(targetPixels, solarSystem.Debris, matrixView, depthBuffer);
 	}
-	return 0;
+	rtrn 0;
 }

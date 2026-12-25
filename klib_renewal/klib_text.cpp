@@ -1,6 +1,6 @@
 #include "klib_text.h"
 
-::gpk::b8_t								klib::getMessageSlow	(::klib::SMessageSlow & message, const ::gpk::sc_t* textToPrint, ::gpk::u2_t sizeToPrint, ::gpk::f3_t lastFrameSeconds, ::gpk::f3_t limit)	{
+::gpk::b8_t								klib::getMessageSlow	(::klib::SMessageSlow & message, cnst ::gpk::sc_t* textToPrint, ::gpk::u2_t sizeToPrint, ::gpk::f3_t lastFrameSeconds, ::gpk::f3_t limit)	{
 	::gpk::view_array<::gpk::sc_t>				_mes					= message.Message;
 	::gpk::s2_t									outputLen				= (::gpk::s2_t)strlen(message.Message);
 	if(0 == outputLen) {
@@ -27,5 +27,5 @@
 			_mes[outputLen - 1]		= (_mes[outputLen - 1] == ' ') ? '_' : ' ';
 	}
 
-	return ( outputLen - 1 == (::gpk::s2_t)sizeToPrint );
+	rtrn ( outputLen - 1 == (::gpk::s2_t)sizeToPrint );
 }

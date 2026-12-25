@@ -7,7 +7,7 @@
 #define __MENUS_H__9237409126340927634987234__
 
 #pragma pack(push, 1)
-namespace klib
+nmsp klib
 {
 	// We can use 3 bits for the substate modifier and 5 bits for the substate itself?
 	enum GAME_SUBSTATE_MODIFIER : ::gpk::u0_t
@@ -64,13 +64,13 @@ namespace klib
 		,	GAME_STATE_EXIT
 		};
 
-	struct SGameState {
+	stct SGameState {
 				GAME_STATE									State;
 				GAME_SUBSTATE								Substate;
 	};
 
 	// -- 0
-	static	const ::klib::SMenuItem<SGameState>			optionsMain								[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsMain								[] =
 		{	{ { GAME_STATE_WELCOME_COMMANDER	, GAME_SUBSTATE_RESET			}, "Start Single Player Game"		}
 		,	{ { GAME_STATE_MENU_WAN				, GAME_SUBSTATE_RESET			}, "Start Online Game"				}
 		,	{ { GAME_STATE_MENU_OPTIONS			, GAME_SUBSTATE_MAIN			}, "Options"						}
@@ -78,7 +78,7 @@ namespace klib
 		};
 
 	// -- 1
-	static	const ::klib::SMenuItem<SGameState>			optionsMainInGame						[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsMainInGame						[] =
 		{	{ { GAME_STATE_WELCOME_COMMANDER	, GAME_SUBSTATE_MAIN			}, "Continue Game"					}
 		,	{ { GAME_STATE_WELCOME_COMMANDER	, GAME_SUBSTATE_RESET			}, "Start New Game"					}
 		,	{ { GAME_STATE_MENU_WAN				, GAME_SUBSTATE_RESET			}, "Start Online Game"				}
@@ -87,13 +87,13 @@ namespace klib
 		};
 
 	// -- 2
-	static	const ::klib::SMenuItem<SGameState>			optionsConfig							[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsConfig							[] =
 		{	{ { GAME_STATE_MENU_OPTIONS			, GAME_SUBSTATE_SCREEN			}, "Screen size"					}
 		,	{ { GAME_STATE_MENU_OPTIONS			, GAME_SUBSTATE_HOTKEY			}, "Keyboard configuration"			}
 		};
 
 	// -- 3
-	static	const ::klib::SMenuItem<SGameState>			optionsInspect							[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsInspect							[] =
 		{	{ { GAME_STATE_MENU_INSPECT			, GAME_SUBSTATE_PROFESSION		}, "Inspect job license"			}
 		,	{ { GAME_STATE_MENU_INSPECT			, GAME_SUBSTATE_WEAPON			}, "Inspect weapon"					}
 		,	{ { GAME_STATE_MENU_INSPECT			, GAME_SUBSTATE_ARMOR			}, "Inspect armor"					}
@@ -105,7 +105,7 @@ namespace klib
 		};
 
 	// -- 4
-	static	const ::klib::SMenuItem<SGameState>			optionsSense							[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsSense							[] =
 		{	{ { GAME_STATE_MENU_SENSE			, GAME_SUBSTATE_PROFESSION		}, "Sense job license"				}
 		,	{ { GAME_STATE_MENU_SENSE			, GAME_SUBSTATE_WEAPON			}, "Sense weapon"					}
 		,	{ { GAME_STATE_MENU_SENSE			, GAME_SUBSTATE_ARMOR			}, "Sense armor"					}
@@ -117,7 +117,7 @@ namespace klib
 		};
 
 	// -- 5
-	static	const ::klib::SMenuItem<SGameState>			optionsEquip							[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsEquip							[] =
 		{	{ { GAME_STATE_MENU_EQUIPMENT		, GAME_SUBSTATE_PROFESSION		}, "Assign job license"				}
 		,	{ { GAME_STATE_MENU_EQUIPMENT		, GAME_SUBSTATE_WEAPON			}, "Equip weapon"					}
 		,	{ { GAME_STATE_MENU_EQUIPMENT		, GAME_SUBSTATE_ARMOR			}, "Equip armor"					}
@@ -129,7 +129,7 @@ namespace klib
 		};
 
 	// -- 6
-	static	const ::klib::SMenuItem<SGameState>			optionsBuy								[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsBuy								[] =
 		{	{ { GAME_STATE_MENU_BUY				, GAME_SUBSTATE_PROFESSION		}, "Buy job license"				}
 		,	{ { GAME_STATE_MENU_BUY				, GAME_SUBSTATE_WEAPON			}, "Buy weapons"					}
 		,	{ { GAME_STATE_MENU_BUY				, GAME_SUBSTATE_ARMOR			}, "Buy armors"						}
@@ -141,7 +141,7 @@ namespace klib
 		};
 
 	// ? This isn't used yet but the idea would be to allow different grades of potions and probably we could expand this menu from the option selected by the user. This way we could save some space as the list of items available for buying is huge already.
-	static	const ::klib::SMenuItem<SGameState>			optionsBuySize							[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsBuySize							[] =
 		{	{ { GAME_STATE_MENU_BUY				, GAME_SUBSTATE_ITEM			}, "Small"							}
 		,	{ { GAME_STATE_MENU_BUY				, GAME_SUBSTATE_ITEM			}, "Regular"						}
 		,	{ { GAME_STATE_MENU_BUY				, GAME_SUBSTATE_ITEM			}, "Large"							}
@@ -149,7 +149,7 @@ namespace klib
 		};
 
 	// -- 8
-	static	const ::klib::SMenuItem<SGameState>			optionsSell								[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsSell								[] =
 		{	{ { GAME_STATE_MENU_SELL			, GAME_SUBSTATE_PROFESSION		}, "Sell job license"				}
 		,	{ { GAME_STATE_MENU_SELL			, GAME_SUBSTATE_WEAPON			}, "Sell weapons"					}
 		,	{ { GAME_STATE_MENU_SELL			, GAME_SUBSTATE_ARMOR			}, "Sell armors"					}
@@ -161,7 +161,7 @@ namespace klib
 		};
 
 	// -- 9
-	static	const ::klib::SMenuItem<SGameState>			optionsControlCenter					[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsControlCenter					[] =
 		{	{ { GAME_STATE_START_MISSION		}, "Start new Mission"			}
 		//,	{ { GAME_STATE_MENU_LAN_MISSION		}, "Join LAN Mission"			}
 		,	{ { GAME_STATE_MENU_SQUAD_SETUP		}, "Set up Squad"				}
@@ -174,7 +174,7 @@ namespace klib
 		};
 
 	// -- 10
-	static	const ::klib::SMenuItem<SGameState>			optionsControlCenterMissionInCourse		[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsControlCenterMissionInCourse		[] =
 		{	{ { GAME_STATE_TACTICAL_CONTROL		}, "Continue Mission"			}
 		,	{ { GAME_STATE_MENU_SQUAD_SETUP		}, "Set up Squad"				}
 		,	{ { GAME_STATE_MENU_RESEARCH		}, "Visit Labs"					}
@@ -204,7 +204,7 @@ namespace klib
 		};
 
 	// -- 11
-	static	const ::klib::SMenuItem<TURN_ACTION>		optionsCombatTurn						[] =
+	stcs ::klib::SMenuItem<TURN_ACTION>		optionsCombatTurn						[] =
 		{ { TURN_ACTION_MOVE			, "Move"			}
 		, { TURN_ACTION_ATTACK			, "Attack"			}
 		, { TURN_ACTION_SKILL			, "Skills"			}
@@ -219,14 +219,14 @@ namespace klib
 		};
 
 	// -- 12
-	static	const ::klib::SMenuItem<SGameState>			optionsCombatTurnEquip					[] =
+	stcs ::klib::SMenuItem<SGameState>			optionsCombatTurnEquip					[] =
 		{ {	{ GAME_STATE_TACTICAL_CONTROL, GAME_SUBSTATE_WEAPON		}, "Equip weapon"		}
 		, {	{ GAME_STATE_TACTICAL_CONTROL, GAME_SUBSTATE_ARMOR		}, "Equip armor"		}
 		, {	{ GAME_STATE_TACTICAL_CONTROL, GAME_SUBSTATE_ACCESSORY	}, "Equip accessory"	}
 		};
 
 	// -- 13
-	static	const ::klib::SMenuItem<::gpk::s2_t>			optionsAreYouSure						[] =
+	stcs ::klib::SMenuItem<::gpk::s2_t>			optionsAreYouSure						[] =
 		{	{ 1, "Yes"	}
 		,	{ 0, "No"	}
 		};

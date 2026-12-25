@@ -9,8 +9,8 @@
 template<typename _tEntity>
 void											setupAgentEquip
 	( _tEntity										& currentEnemyCurrentEquip
-	, const _tEntity								& templateAgentCurrentEquip
-	, const ::klib::SEntityTable<_tEntity>			entityTable
+	, cnst _tEntity								& templateAgentCurrentEquip
+	, cnst ::klib::SEntityTable<_tEntity>			entityTable
 	) {
 	::gpk::s2_t												defin															= templateAgentCurrentEquip.Definition	;
 	::gpk::s2_t												modif															= templateAgentCurrentEquip.Modifier	;
@@ -21,7 +21,7 @@ void											setupAgentEquip
 	currentEnemyCurrentEquip.Level					= (::gpk::s1_t)::gpk::max(templateAgentCurrentEquip.Level	+ ((rand() % 3) - 2), 1);
 }
 
-void											klib::completeAgentResearch										(const ::klib::SEntityTables & tables, ::klib::CCharacter& agent)									{
+void											klib::completeAgentResearch										(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& agent)									{
 	(void)tables;
 	::klib::completeAgentResearch(agent.Goods.CompletedResearch.Profession	, agent.CurrentEquip.Profession	);
 	::klib::completeAgentResearch(agent.Goods.CompletedResearch.Weapon		, agent.CurrentEquip.Weapon		);
@@ -29,7 +29,7 @@ void											klib::completeAgentResearch										(const ::klib::SEntityTables
 	::klib::completeAgentResearch(agent.Goods.CompletedResearch.Accessory	, agent.CurrentEquip.Accessory	);
 }
 
-void											klib::setupAgent												(const ::klib::SEntityTables & tables, const CCharacter& adventurer, CCharacter& currentEnemy)	{
+void											klib::setupAgent												(cnst ::klib::SEntityTables & tables, cnst CCharacter& adventurer, CCharacter& currentEnemy)	{
 	currentEnemy.Goods.Inventory.Items.AddElement({ 1+::gpk::s1_t(rand()%(::gpk::size(itemDescriptions)-1)), 1+::gpk::s1_t(rand()%(::gpk::size(itemModifiers)-1)), 1+::gpk::s1_t(rand() % (itemGrades.size()-1)) });
 
 	for(::gpk::s2_t iSlot=0, slotCount=adventurer.Goods.Inventory.Items.Slots.size(); iSlot<slotCount; ++iSlot)
@@ -48,7 +48,7 @@ void											klib::setupAgent												(const ::klib::SEntityTables & tables
 	currentEnemy.CurrentEquip.StageProp				= {0,0,1,-1};
 
 	currentEnemy.Recalculate(tables);
-	const SEntityPoints									& finalEnemyPoints												= currentEnemy.FinalPoints;
+	cnst SEntityPoints									& finalEnemyPoints												= currentEnemy.FinalPoints;
 	currentEnemy.Points.LifeCurrent					= finalEnemyPoints.LifeMax;
 	currentEnemy.Points.Coins						= currentEnemy.Points.CostMaintenance;
 	currentEnemy.Flags.Tech.Gender					= GENDER(1+rand()%2);

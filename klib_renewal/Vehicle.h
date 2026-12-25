@@ -4,12 +4,12 @@
 #ifndef __VEHICLES_H__91236982714698236423423__
 #define __VEHICLES_H__91236982714698236423423__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SVehicle> modifiersVehicle[] =
+stcs SEntityRecord<SVehicle> modifiersVehicle[] =
 {	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0}, {0,0,0,0},0, 000,  0}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"%s"					}
 ,	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0}, {0,1,0,0},0, 100,  10}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"Personal %s"			}
 ,	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0}, {0,2,0,0},0, 200,  20}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"Scout %s"				}
@@ -27,7 +27,7 @@ static const SEntityRecord<SVehicle> modifiersVehicle[] =
 //
 //	{SEntityPoints, SEntityFlags, Name}
 // Not sure how to deal with the fucntions
-static const SEntityRecord<SVehicle> definitionsVehicle[] =
+stcs SEntityRecord<SVehicle> definitionsVehicle[] =
 {	{{{0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0}, {0,1,0,0},0,  10,   1}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"Socks"					}
 ,	{{{0,0,1},{0,0,0}	,{0,0,{0,0,0},0,0}, {0,1,0,0},0,  50,   5}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"Boat"					}
 ,	{{{0,0,1},{0,0,0}	,{0,1,{0,0,0},0,0}, {0,2,0,0},0, 100,  10}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT	}},	"Carriage"				}

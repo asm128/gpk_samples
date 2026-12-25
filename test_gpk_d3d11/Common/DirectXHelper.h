@@ -1,10 +1,11 @@
-﻿#pragma once
+﻿#include "../../../gpk/llc/gpk_platform_globals.h"
+#pragma once
 
 #include <ppltasks.h>	// For create_task
 
-namespace DX
+nmsp DX
 {
-	inline void ThrowIfFailed(HRESULT hr)
+	inln void ThrowIfFailed(HRESULT hr)
 	{
 		if (FAILED(hr))
 		{
@@ -14,35 +15,35 @@ namespace DX
 	}
 
 	// Function that reads from a binary file asynchronously.
-	inline Concurrency::task<std::vector<byte>> ReadDataAsync(const std::wstring& filename)
+	inln Concurrency::task<std::vector<byte>> ReadDataAsync(cnst std::wstring& filename)
 	{
-		using namespace Windows::Storage;
-		using namespace Concurrency;
+		usns Windows::Storage;
+		usns Concurrency;
 
 		auto folder = Windows::ApplicationModel::Package::Current->InstalledLocation;
 
-		return create_task(folder->GetFileAsync(Platform::StringReference(filename.c_str()))).then([] (StorageFile^ file) 
+		rtrn create_task(folder->GetFileAsync(Platform::StringReference(filename.c_str()))).then([] (StorageFile^ file) 
 		{
-			return FileIO::ReadBufferAsync(file);
+			rtrn FileIO::ReadBufferAsync(file);
 		}).then([] (Streams::IBuffer^ fileBuffer) -> std::vector<byte> 
 		{
 			std::vector<byte> returnBuffer;
 			returnBuffer.resize(fileBuffer->Length);
 			Streams::DataReader::FromBuffer(fileBuffer)->ReadBytes(Platform::ArrayReference<byte>(returnBuffer.data(), fileBuffer->Length));
-			return returnBuffer;
+			rtrn returnBuffer;
 		});
 	}
 
 	// Converts a length in device-independent pixels (DIPs) to a length in physical pixels.
-	inline ::gpk::f2_t ConvertDipsToPixels(::gpk::f2_t dips, ::gpk::f2_t dpi)
+	inln ::gpk::f2_t ConvertDipsToPixels(::gpk::f2_t dips, ::gpk::f2_t dpi)
 	{
-		static const ::gpk::f2_t dipsPerInch = 96.0f;
-		return floorf(dips * dpi / dipsPerInch + 0.5f); // Round to nearest integer.
+		stcs ::gpk::f2_t dipsPerInch = 96.0f;
+		rtrn floorf(dips * dpi / dipsPerInch + 0.5f); // Round to nearest integer.
 	}
 
 #if defined(_DEBUG)
 	// Check for SDK Layer support.
-	inline ::gpk::b8_t SdkLayersAvailable()
+	inln ::gpk::b8_t SdkLayersAvailable()
 	{
 		HRESULT hr = D3D11CreateDevice(
 			nullptr,
@@ -57,7 +58,7 @@ namespace DX
 			nullptr                     // No need to keep the D3D device context reference.
 			);
 
-		return SUCCEEDED(hr);
+		rtrn SUCCEEDED(hr);
 	}
 #endif
 }

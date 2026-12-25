@@ -3,7 +3,7 @@
 #ifndef	__COMBATSTATUS_H__2386498236498213469817263421__
 #define	__COMBATSTATUS_H__2386498236498213469817263421__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
@@ -183,27 +183,27 @@ namespace klib
 		,	EQUIP_MATERIAL_POWER				= 0x010
 		};
 
-	struct SEntityEffect {
+	stct SEntityEffect {
 							ATTACK_EFFECT		Attack;
 							DEFEND_EFFECT		Defend;
 							PASSIVE_EFFECT		Passive;
 
-		inline constexpr	::gpk::b8_t				operator ==	(const SEntityEffect& other)	const	noexcept	{ return	Attack == other.Attack && Defend == other.Defend && Passive == other.Passive; }
-		inline constexpr	SEntityEffect		operator |	(const SEntityEffect& other)	const	noexcept	{ return{ (ATTACK_EFFECT)(Attack | other.Attack), (DEFEND_EFFECT)(Defend | other.Defend), (PASSIVE_EFFECT)(Passive | other.Passive) }; }
-							void				Print		()								const				{
+		inxp	::gpk::b8_t				oper ==	(cnst SEntityEffect& other)	csnx	{ rtrn	Attack == other.Attack && Defend == other.Defend && Passive == other.Passive; }
+		inxp	SEntityEffect		oper |	(cnst SEntityEffect& other)	csnx	{ rtrn{ (ATTACK_EFFECT)(Attack | other.Attack), (DEFEND_EFFECT)(Defend | other.Defend), (PASSIVE_EFFECT)(Passive | other.Passive) }; }
+							void				Print		()								cnst				{
 			printf("- Flags for Attack Effect ...: 0x%.08x.\n"	, (::gpk::s2_t)	Attack	);
 			printf("- Flags for Defend Effect ---: 0x%.08x.\n"	, (::gpk::s2_t)	Defend	);
 			printf("- Flags for Passive Effect ..: 0x%.08x.\n"	, (::gpk::s2_t)	Passive	);
 		}
 	};
 
-	struct SEntityStatus {
+	stct SEntityStatus {
 							COMBAT_STATUS		Inflict;
 							COMBAT_STATUS		Immunity;
 
-		inline constexpr	::gpk::b8_t				operator ==	(const SEntityStatus& other)	const	noexcept	{ return Inflict == other.Inflict && Immunity == other.Immunity;	};
-		inline constexpr	SEntityStatus		operator |	(const SEntityStatus& other)	const	noexcept	{ return { (COMBAT_STATUS)(Inflict | other.Inflict), (COMBAT_STATUS)(Immunity | other.Immunity) }; };
-							void				Print		()								const
+		inxp	::gpk::b8_t				oper ==	(cnst SEntityStatus& other)	csnx	{ rtrn Inflict == other.Inflict && Immunity == other.Immunity;	};
+		inxp	SEntityStatus		oper |	(cnst SEntityStatus& other)	csnx	{ rtrn { (COMBAT_STATUS)(Inflict | other.Inflict), (COMBAT_STATUS)(Immunity | other.Immunity) }; };
+							void				Print		()								cnst
 		{
 			printf("- Flags for Status Inflict ..: 0x%.08x.\n"	, (::gpk::s2_t)	Inflict		);
 			printf("- Flags for Status Immunity -: 0x%.08x.\n"	, (::gpk::s2_t)	Immunity	);
@@ -217,7 +217,7 @@ namespace klib
 	GDEFINE_FLAG_VALUE(GENDER,	MALE			,	0x02UL);
 	GDEFINE_FLAG_VALUE(GENDER,	HERMAPHRODITE	,	0x03UL);
 
-	struct SEntityGrade {
+	stct SEntityGrade {
 							ENTITY_TECHNOLOGY	Tech			;
 							ENTITY_GRADE		Grade			;
 							ATTACK_TYPE			AttackType		;
@@ -225,9 +225,9 @@ namespace klib
 							AMMO_EFFECT			AmmoEffect		;
 							GENDER				Gender			;
 
-		inline constexpr	::gpk::b8_t				operator ==	(const SEntityGrade& other)		const	noexcept	{ return Tech == other.Tech && Grade == other.Grade && AttackType == other.AttackType && ProjectileClass == other.ProjectileClass && AmmoEffect == other.AmmoEffect && Gender == other.Gender; }
-		inline constexpr	SEntityGrade		operator |	(const SEntityGrade& other)		const	noexcept	{ return{ (ENTITY_TECHNOLOGY)(Tech | other.Tech), (Grade > other.Grade) ? Grade : other.Grade, (ATTACK_TYPE)(AttackType | other.AttackType), (PROJECTILE_CLASS)(ProjectileClass|other.ProjectileClass), (AMMO_EFFECT)(AmmoEffect|other.AmmoEffect), (GENDER)(Gender|other.Gender)}; }
-							void				Print		()								const	{
+		inxp	::gpk::b8_t				oper ==	(cnst SEntityGrade& other)		csnx	{ rtrn Tech == other.Tech && Grade == other.Grade && AttackType == other.AttackType && ProjectileClass == other.ProjectileClass && AmmoEffect == other.AmmoEffect && Gender == other.Gender; }
+		inxp	SEntityGrade		oper |	(cnst SEntityGrade& other)		csnx	{ rtrn{ (ENTITY_TECHNOLOGY)(Tech | other.Tech), (Grade > other.Grade) ? Grade : other.Grade, (ATTACK_TYPE)(AttackType | other.AttackType), (PROJECTILE_CLASS)(ProjectileClass|other.ProjectileClass), (AMMO_EFFECT)(AmmoEffect|other.AmmoEffect), (GENDER)(Gender|other.Gender)}; }
+							void				Print		()								cnst	{
 			printf("- Flags for Tech ............: 0x%.08x.\n"	, (::gpk::s2_t)	Tech		);
 			printf("- Grade ---------------------: 0x%.08x.\n"	, (::gpk::s2_t)	Grade		);
 			printf("- Flags for Attack Type .....: 0x%.08x.\n"	, (::gpk::s2_t)	AttackType	);
@@ -237,24 +237,24 @@ namespace klib
 
 #define ENTITY_GRADE_STRUCT_ALL	{ENTITY_TECHNOLOGY_ALL	, ENTITY_GRADE_ALL	,	ATTACK_TYPE_ALL, PROJECTILE_CLASS_ALL, AMMO_EFFECT_ALL, ::klib::GENDER_HERMAPHRODITE}
 
-	struct SEntityEffectTurns {
+	stct SEntityEffectTurns {
 							::gpk::s2_t				Attack;
 							::gpk::s2_t				Defend;
 							::gpk::s2_t				Passive;
 	};
 
-	struct SEntityStatusTurns {
+	stct SEntityStatusTurns {
 							::gpk::s2_t				Inflict;
 							::gpk::s2_t				Immunity;
 	};
 
-	struct SEntityTechTurns {
+	stct SEntityTechTurns {
 							::gpk::s2_t				Tech;
 							::gpk::s2_t				Grade;
 							::gpk::s2_t				AttackType;
 	};
 
-	struct SEntityFlagsTurns {
+	stct SEntityFlagsTurns {
 							SEntityEffectTurns	Effect;
 							SEntityStatusTurns	Status;
 							SEntityTechTurns	Tech;

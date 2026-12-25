@@ -10,18 +10,18 @@
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
 
-::gpk::error_t			setup		(::gme::SApplication & app)						{
+::gpk::err_t			setup		(::gme::SApplication & app)						{
 	::gpk::SFramework			& framework				= app.Framework;
 	::gpk::SWindow				& mainWindow			= framework.RootWindow;
 	mainWindow.Size			= {1280, 720};
 	es_if(errored(::gpk::mainWindowCreate(mainWindow, framework.RuntimeValues.PlatformDetail, mainWindow.Input)));
 	::gpk::SGUI					& gui					= *framework.GUI;
 
-	const ::gpk::s2_t				iShades					= 16;
+	cnst ::gpk::s2_t				iShades					= 16;
 	gui.ThemeDefault		= app.PaletteColumn * iShades + app.PaletteRow;
 	gui.ColorModeDefault	= ::gpk::GUI_COLOR_MODE_3D;
 	::gpk::cid_t				controlTestRoot			= ::gpk::controlCreate(gui);
-	const ::gpk::bgra			colorBase				= (*gui.Colors->Palette)[gui.ThemeDefault];
+	cnst ::gpk::bgra			colorBase				= (*gui.Colors->Palette)[gui.ThemeDefault];
 	::gpk::memcpy_s(app.Palettes, gui.Colors->DefaultColors.Storage);
 	app.Palettes[::gpk::GUI_CONTROL_PALETTE_NORMAL				]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_NORMAL				;
 	app.Palettes[::gpk::GUI_CONTROL_PALETTE_HOVER				]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_HOVER				;
@@ -57,7 +57,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		control		.Margin			= {1, 1, 1, 1};
 
 		::gpk::sc_t							buffer [1024]				= {};
-		const ::gpk::s2_t					lenText						= (::gpk::s2_t)sprintf_s(buffer, "(%u)", controlTestChild0);
+		cnst ::gpk::s2_t					lenText						= (::gpk::s2_t)sprintf_s(buffer, "(%u)", controlTestChild0);
 		controlText	.Text			= {::gpk::label(buffer).begin(), (::gpk::u2_t)lenText};
 		//= {0 == (iChild % 4), 0 == (iChild % 5)};
 		gui.Controls.SetDisabled(controlTestChild0,	0 == (iChild % 9));
@@ -74,7 +74,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		case 6: control.Align = ::gpk::ALIGN_BOTTOM_LEFT	; controlText.Align = ::gpk::ALIGN_TOP_RIGHT		; break;
 		case 7: control.Align = ::gpk::ALIGN_CENTER_BOTTOM	; controlText.Align = ::gpk::ALIGN_CENTER_TOP		; break;
 		case 8: control.Align = ::gpk::ALIGN_BOTTOM_RIGHT	; controlText.Align = ::gpk::ALIGN_TOP_LEFT			; break;
-		default:
+		dflt:
 			control		.Align											=
 			controlText	.Align											= {};
 		}
@@ -130,7 +130,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	//const int32_t													iShadesHalf				= iShades / 2;
 	for(::gpk::u2_t iTone = 0, countTones = gui.Colors->Palette->size() / iShades; iTone < countTones; ++iTone) {
 		for(::gpk::u2_t iShade = 0; iShade < iShades; ++iShade) {
-			const ::gpk::cid_t													idPaletteItem			= ::gpk::controlCreate(gui);
+			cnst ::gpk::cid_t													idPaletteItem			= ::gpk::controlCreate(gui);
 			::gpk::SControlPlacement													& control				= gui.Controls.Placement	[idPaletteItem];
 			::gpk::SControlText												& controlText			= gui.Controls.Text[idPaletteItem];
 			control.Align												= ::gpk::ALIGN_TOP_RIGHT;
@@ -145,7 +145,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		}
 	}
 	for(::gpk::u2_t iShade = 0; iShade < iShades; ++iShade) {
-		const ::gpk::cid_t													idPaletteRow		= ::gpk::controlCreate(gui);
+		cnst ::gpk::cid_t													idPaletteRow		= ::gpk::controlCreate(gui);
 		::gpk::SControlPlacement													& controlRow		= gui.Controls.Placement	[idPaletteRow];
 		::gpk::SControlText												& controlRowText	= gui.Controls.Text[idPaletteRow];
 		controlRow.Align											= ::gpk::ALIGN_TOP_RIGHT;
@@ -158,7 +158,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		::gpk::controlSetParent(gui, idPaletteRow, 0);
 	}
 	for(::gpk::u2_t iTone = 0, countTones = gui.Colors->Palette->size() / iShades; iTone < countTones; ++iTone) {
-		const ::gpk::cid_t													idPaletteRow		= ::gpk::controlCreate(gui);
+		cnst ::gpk::cid_t													idPaletteRow		= ::gpk::controlCreate(gui);
 		::gpk::SControlPlacement													& controlRow		= gui.Controls.Placement	[idPaletteRow];
 		::gpk::SControlText												& controlRowText	= gui.Controls.Text[idPaletteRow];
 		controlRow.Align												= ::gpk::ALIGN_TOP_RIGHT;
@@ -227,10 +227,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	//fclose(fp);
 
 
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::err_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	//::gpk::STimer															timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -245,7 +245,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		if(1 == ::gpk::guiProcessControls(gui, [&gui, &app](::gpk::cid_t iControl) {
 			info_printf("Executed %u.", iControl);
 			if(iControl == app.IdExit)
-				return 1;
+				rtrn 1;
 			else if(iControl == app.IdMode) {
 				for(::gpk::u2_t iChild = 0; iChild < gui.Controls.States.size(); ++iChild)
 					gui.Controls.Draw[iChild].ColorMode							= gui.Controls.Draw[iChild].ColorMode == ::gpk::GUI_COLOR_MODE_Flat ? ::gpk::GUI_COLOR_MODE_3D : ::gpk::GUI_COLOR_MODE_Flat;
@@ -266,18 +266,18 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 				for(::gpk::u2_t iChild = 0; iChild < gui.Controls.Children[5].size(); ++iChild)
 					gui.Controls.Draw[gui.Controls.Children[5][iChild]].ColorTheme = gui.Controls.Draw[5].ColorTheme;
 			}
-			return 0;
+			rtrn 0;
 		}))
-			return 1;
+			rtrn 1;
 	}
 	::gpk::sleep(1);
 	//timer.Frame();
 	//warning_printf("Update time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			cleanup		(::gme::SApplication & app)						{ return ::gpk::mainWindowDestroy(app.Framework.RootWindow); }
-::gpk::error_t			draw		(::gme::SApplication & app)						{
+::gpk::err_t			cleanup		(::gme::SApplication & app)						{ rtrn ::gpk::mainWindowDestroy(app.Framework.RootWindow); }
+::gpk::err_t			draw		(::gme::SApplication & app)						{
 	::gpk::STimer					timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target.create();
@@ -294,5 +294,5 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	}
 	//timer.Frame();
 	//warning_printf("Draw time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }

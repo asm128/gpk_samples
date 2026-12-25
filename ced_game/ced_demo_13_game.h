@@ -11,15 +11,15 @@
 #ifndef CED_DEMO_13_GAME_H_293874239874
 #define CED_DEMO_13_GAME_H_293874239874
 
-namespace ssg
+nmsp ssg
 {
-	struct SStars	{
+	stct SStars	{
 		::gpk::array_pod<::gpk::SCoord2<::gpk::f2_t>>		Position			= {};
 		::gpk::array_pod<::gpk::f2_t>						Speed				= {};
 		::gpk::array_pod<::gpk::f2_t>						Brightness			= {};
 
 		::gpk::s2_t											Update				(::gpk::u2_t yMax, ::gpk::f2_t secondsLastFrame)	{
-			static constexpr const ::gpk::f3_t					randUnit			= 1.0 / RAND_MAX;
+			stxp cnst ::gpk::f3_t					randUnit			= 1.0 / RAND_MAX;
 			for(::gpk::u2_t iStar = 0; iStar < Brightness.size(); ++iStar) {
 				::gpk::SCoord2<::gpk::f2_t>							& starPos			= Position[iStar];
 				::gpk::f2_t											& starSpeed			= Speed[iStar];
@@ -30,11 +30,11 @@ namespace ssg
 					starPos.y									= 0;
 				}
 			}
-			return 0;
+			rtrn 0;
 		}
 	};
 
-	struct SParticles3 {
+	stct SParticles3 {
 		::gpk::array_pod<::gpk::SCoord3<::gpk::f2_t>>		Position			= {};
 		::gpk::array_pod<::gpk::SCoord3<::gpk::f2_t>>		Direction			= {};
 		::gpk::array_pod<::gpk::f2_t>						Speed				= {};
@@ -46,21 +46,21 @@ namespace ssg
 				::gpk::f2_t											& speed				= Speed		[iShot];
 				position									+= direction * speed * secondsLastFrame;
 			}
-			return 0;
+			rtrn 0;
 		}
 		::gpk::s2_t											Remove				(::gpk::s2_t iParticle)	{
 			Position	.remove_unordered(iParticle);
 			Direction	.remove_unordered(iParticle);
-			return Speed.remove_unordered(iParticle);
+			rtrn Speed.remove_unordered(iParticle);
 		}
-		::gpk::s2_t											Spawn				(const ::gpk::SCoord3<::gpk::f2_t> & position, const ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speed)	{
+		::gpk::s2_t											Spawn				(cnst ::gpk::SCoord3<::gpk::f2_t> & position, cnst ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speed)	{
 			Position	.push_back(position);
 			Direction	.push_back(direction);
-			return Speed.push_back(speed);
+			rtrn Speed.push_back(speed);
 		}
 	};
 
-	struct SDebris	{
+	stct SDebris	{
 		::gpk::SColorBGRA							Colors[4]			=
 			{ {0x80, 0xAF, 0xFF, }
 			, {0x40, 0x80, 0xFF, }
@@ -70,12 +70,12 @@ namespace ssg
 		::gpk::array_pod<::gpk::f2_t>						Brightness			= {};
 		::ssg::SParticles3							Particles			= {};
 
-		::gpk::s2_t											Spawn				(const ::gpk::SCoord3<::gpk::f2_t> & position, const ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speed, ::gpk::f2_t brightness)	{
+		::gpk::s2_t											Spawn				(cnst ::gpk::SCoord3<::gpk::f2_t> & position, cnst ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speed, ::gpk::f2_t brightness)	{
 			Particles.Spawn(position, direction, speed);
-			return Brightness.push_back(brightness);
+			rtrn Brightness.push_back(brightness);
 		}
-		::gpk::s2_t											SpawnSpherical		(::gpk::u2_t countDebris, const ::gpk::SCoord3<::gpk::f2_t> & position, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
-			static constexpr const ::gpk::f3_t					randUnit			= ::gpk::math_2pi / RAND_MAX;
+		::gpk::s2_t											SpawnSpherical		(::gpk::u2_t countDebris, cnst ::gpk::SCoord3<::gpk::f2_t> & position, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
+			stxp cnst ::gpk::f3_t					randUnit			= ::gpk::math_2pi / RAND_MAX;
 			for(::gpk::u2_t iDebris = 0; iDebris < countDebris; ++iDebris) {
 				::gpk::SCoord3<::gpk::f2_t>							direction			= {0, 1, 0};
 				direction.RotateX(rand() * randUnit);
@@ -83,10 +83,10 @@ namespace ssg
 				direction.Normalize();
 				Spawn(position, direction, speedDebris, brightness);
 			}
-			return 0;
+			rtrn 0;
 		}
-		::gpk::s2_t											SpawnDirected		(::gpk::u2_t countDebris, ::gpk::f3_t noiseFactor, const ::gpk::SCoord3<::gpk::f2_t> & direction, const ::gpk::SCoord3<::gpk::f2_t> & position, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
-			static constexpr const ::gpk::f3_t					randUnit			= ::gpk::math_2pi / RAND_MAX;
+		::gpk::s2_t											SpawnDirected		(::gpk::u2_t countDebris, ::gpk::f3_t noiseFactor, cnst ::gpk::SCoord3<::gpk::f2_t> & direction, cnst ::gpk::SCoord3<::gpk::f2_t> & position, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
+			stxp cnst ::gpk::f3_t					randUnit			= ::gpk::math_2pi / RAND_MAX;
 			for(::gpk::u2_t iDebris = 0; iDebris < countDebris; ++iDebris) {
 				::gpk::SCoord3<::gpk::f2_t>							finalDirection		= {0, 1, 0};
 				finalDirection.RotateX(rand() * randUnit);
@@ -94,7 +94,7 @@ namespace ssg
 				finalDirection.Normalize();
 				Spawn(position, ::gpk::interpolate_linear(direction, finalDirection, noiseFactor), speedDebris, brightness);
 			}
-			return 0;
+			rtrn 0;
 		}
 		::gpk::s2_t											Update				(::gpk::f2_t secondsLastFrame)	{
 			Particles.IntegrateSpeed(secondsLastFrame);
@@ -109,7 +109,7 @@ namespace ssg
 					Brightness.remove_unordered(iShot--);
 				}
 			}
-			return 0;
+			rtrn 0;
 		}
 	};
 
@@ -133,7 +133,7 @@ namespace ssg
 		, MUNITION_TYPE_COUNT
 		};
 
-	struct SShots	{
+	stct SShots	{
 		::gpk::s2_t										Weapon				= WEAPON_TYPE_GUN;
 		::gpk::f3_t										Delay				= 0;
 		::gpk::s2_t										Damage				= 1;
@@ -146,63 +146,63 @@ namespace ssg
 		::ssg::SParticles3							Particles;
 		::gpk::SIntegrator3							Bodies;
 
-		::gpk::s2_t											SpawnForgpk			(const ::gpk::SCoord3<::gpk::f2_t> & position, const ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speed, ::gpk::f2_t brightness)	{
+		::gpk::s2_t											SpawnForgpk			(cnst ::gpk::SCoord3<::gpk::f2_t> & position, cnst ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speed, ::gpk::f2_t brightness)	{
 			Particles.Spawn(position, direction, speed);
 			PositionPrev.push_back(position);
 			PositionDraw.push_back(position);
-			return Brightness.push_back(brightness);
+			rtrn Brightness.push_back(brightness);
 		}
-		::gpk::s2_t											SpawnForgpkDirected	(::gpk::f3_t noiseFactor, const ::gpk::SCoord3<::gpk::f2_t> & position, const ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
-			static constexpr const ::gpk::f3_t					randUnit			= ::gpk::math_2pi / RAND_MAX;
+		::gpk::s2_t											SpawnForgpkDirected	(::gpk::f3_t noiseFactor, cnst ::gpk::SCoord3<::gpk::f2_t> & position, cnst ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
+			stxp cnst ::gpk::f3_t					randUnit			= ::gpk::math_2pi / RAND_MAX;
 			::gpk::SCoord3<::gpk::f2_t>							finalDirection		= {0, 1, 0};
 			finalDirection.RotateX(rand() * randUnit);
 			finalDirection.RotateY(rand() * randUnit);
 			finalDirection.Normalize();
-			return SpawnForgpk(position, ::gpk::interpolate_linear(direction, finalDirection, noiseFactor), speedDebris, brightness);
+			rtrn SpawnForgpk(position, ::gpk::interpolate_linear(direction, finalDirection, noiseFactor), speedDebris, brightness);
 		}
-		::gpk::s2_t											Spawn				(const ::gpk::SCoord3<::gpk::f2_t> & position, const ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speed, ::gpk::f2_t brightness)	{
+		::gpk::s2_t											Spawn				(cnst ::gpk::SCoord3<::gpk::f2_t> & position, cnst ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speed, ::gpk::f2_t brightness)	{
 			if(Delay < MaxDelay)
-				return 0;
+				rtrn 0;
 			Delay										= 0;
-			return SpawnForgpk(position, direction, speed, brightness);
+			rtrn SpawnForgpk(position, direction, speed, brightness);
 		}
-		::gpk::s2_t											SpawnDirected		(::gpk::f3_t noiseFactor, const ::gpk::SCoord3<::gpk::f2_t> & position, const ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
+		::gpk::s2_t											SpawnDirected		(::gpk::f3_t noiseFactor, cnst ::gpk::SCoord3<::gpk::f2_t> & position, cnst ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
 			if(Delay < MaxDelay)
-				return 0;
+				rtrn 0;
 			Delay										= 0;
-			return SpawnForgpkDirected(noiseFactor, position, direction, speedDebris, brightness);
+			rtrn SpawnForgpkDirected(noiseFactor, position, direction, speedDebris, brightness);
 		}
-		::gpk::s2_t											SpawnDirected		(::gpk::u2_t countShots, ::gpk::f3_t noiseFactor, const ::gpk::SCoord3<::gpk::f2_t> & position, const ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
+		::gpk::s2_t											SpawnDirected		(::gpk::u2_t countShots, ::gpk::f3_t noiseFactor, cnst ::gpk::SCoord3<::gpk::f2_t> & position, cnst ::gpk::SCoord3<::gpk::f2_t> & direction, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness)	{
 			if(Delay < MaxDelay || 0 == countShots)
-				return 0;
+				rtrn 0;
 			::gpk::s2_t											indexFirst			= -1;
 			if(countShots)
 				indexFirst									= SpawnForgpkDirected(noiseFactor, position, direction, speedDebris, brightness);
 			for(::gpk::u2_t iDebris = 0; iDebris < (countShots - 1); ++iDebris)
 				SpawnForgpkDirected(noiseFactor, position, direction, speedDebris, brightness);
 			Delay										= 0;
-			return indexFirst;
+			rtrn indexFirst;
 		}
 		::gpk::s2_t											Update				(::gpk::f2_t secondsLastFrame)	{
-			static constexpr	const ::gpk::u2_t				maxRange			= 200;
-			static constexpr	const ::gpk::u2_t				maxRangeSquared		= maxRange * maxRange;
+			stxp	cnst ::gpk::u2_t				maxRange			= 200;
+			stxp	cnst ::gpk::u2_t				maxRangeSquared		= maxRange * maxRange;
 			memcpy(PositionPrev.begin(), Particles.Position.begin(), Particles.Position.size() * sizeof(::gpk::SCoord3<::gpk::f2_t>));
 			Particles.IntegrateSpeed(secondsLastFrame);
 			for(::gpk::u2_t iShot = 0; iShot < Particles.Position.size(); ++iShot) {
 				if (Particles.Position[iShot].LengthSquared() > maxRangeSquared)
 					Remove(iShot--);
 			}
-			return 0;
+			rtrn 0;
 		}
 		::gpk::s2_t											Remove				(::gpk::u2_t iShot)			{
 			Particles.Remove(iShot);
 			PositionPrev		.remove_unordered(iShot);
 			PositionDraw		.remove_unordered(iShot);
-			return Brightness	.remove_unordered(iShot);
+			rtrn Brightness	.remove_unordered(iShot);
 		}
 	};
 
-	struct SExplosion {
+	stct SExplosion {
 		::gpk::s2_t										IndexMesh;
 		::gpk::array_pod<::gpk::SRange<::gpk::u1_t>>	Slices;
 		::ssg::SParticles3							Particles;
@@ -216,21 +216,21 @@ namespace ssg
 				if (speed < -30)
 					Remove(iShot--);
 			}
-			return 0;
+			rtrn 0;
 		}
 		::gpk::s2_t											Remove				(::gpk::u2_t iSlice)			{
 			Particles.Remove(iSlice);
-			return Slices.remove_unordered(iSlice);
+			rtrn Slices.remove_unordered(iSlice);
 		}
 	};
 
 	#pragma pack(push, 1)
-	struct SEntityFlags {
+	stct SEntityFlags {
 		::gpk::s2_t												Padding						:1;
 	};
 	#pragma pack(pop)
 
-	struct SEntity {
+	stct SEntity {
 		::gpk::s2_t												Parent						;
 		::gpk::s2_t												Geometry					;
 		::gpk::s2_t												Transform					;
@@ -251,14 +251,14 @@ namespace ssg
 		, SHIP_PART_TYPE_COUNT
 		};
 
-	struct SShipPart {
+	stct SShipPart {
 		::gpk::s2_t												Entity	;
 		::gpk::s2_t												Type	;
 		::gpk::s2_t												Health	;
 		::ssg::SShots										Shots	;
 	};
 
-	struct SShip {
+	stct SShip {
 		::gpk::s2_t												Entity	;
 		::gpk::s2_t												Team	;
 		::gpk::s2_t												Health	;
@@ -273,7 +273,7 @@ namespace ssg
 		, CAMERA_MODE_COUNT
 		};
 
-	struct SShipScene	{
+	stct SShipScene	{
 		::gpk::array_obj<::gpk::SGeometryQuads>				Geometry						= {};
 		::gpk::array_obj<::gpk::SImage<::gpk::SColorBGRA>>	Image							= {};
 		//::gpk::array_pod<::gpk::SMatrix4<float>>			ModelMatricesLocal				= {};
@@ -285,7 +285,7 @@ namespace ssg
 		CAMERA_MODE											CameraMode						= CAMERA_MODE_PERSPECTIVE;
 	};
 
-	struct SSolarSystemDrawCache {
+	stct SSolarSystemDrawCache {
 		::gpk::array_pod<::gpk::SCoord2<::gpk::s1_t>>			PixelCoords				;
 		::gpk::array_pod<::gpk::STriangleWeights<::gpk::f2_t>>	PixelVertexWeights		;
 		::gpk::array_pod<::gpk::SCoord3<::gpk::f2_t>>				LightPointsWorld		;
@@ -294,7 +294,7 @@ namespace ssg
 		::gpk::array_pod<::gpk::SColorBGRA>					LightColorsModel		;
 	};
 
-	struct SSolarSystem {
+	stct SSolarSystem {
 		::ssg::SShipScene									Scene							= {};
 		::gpk::array_obj<::ssg::SEntity>					Entities						= {};
 		::gpk::array_obj<::ssg::SShip>						Ships							= {};
@@ -307,7 +307,7 @@ namespace ssg
 		::gpk::f3_t												AnimationTime					= 0;
 		::gpk::f3_t												TimeScale						= 1;
 
-		static constexpr const ::gpk::f3_t						RelativeSpeedTarget				= 20;
+		stxp cnst ::gpk::f3_t						RelativeSpeedTarget				= 20;
 		::gpk::f3_t												RelativeSpeedCurrent			= -50;
 
 		::gpk::SImage<::gpk::SColorBGRA>					BackgroundImage					= {};
@@ -324,7 +324,7 @@ namespace ssg
 
 	::gpk::s2_t													stageSetup						(::ssg::SSolarSystem & solarSystem);
 	::gpk::s2_t													solarSystemSetup				(::ssg::SSolarSystem & solarSystem, ::gpk::SCoord2<::gpk::u2_t> windowSize);
-	::gpk::s2_t													solarSystemDraw					(const ::ssg::SSolarSystem & solarSystem, ::ssg::SSolarSystemDrawCache & drawCache, ::std::mutex & lockUpdate, ::gpk::view_grid<::gpk::SColorBGRA> & targetPixels, ::gpk::view_grid<::gpk::u2_t> depthBuffer);
+	::gpk::s2_t													solarSystemDraw					(cnst ::ssg::SSolarSystem & solarSystem, ::ssg::SSolarSystemDrawCache & drawCache, ::std::mutex & lockUpdate, ::gpk::view_grid<::gpk::SColorBGRA> & targetPixels, ::gpk::view_grid<::gpk::u2_t> depthBuffer);
 	::gpk::s2_t													solarSystemUpdate				(::ssg::SSolarSystem & solarSystem, ::gpk::f3_t secondsLastFrame, ::gpk::SCoord2<::gpk::u2_t> screenSize);
 	::gpk::s2_t													solarSystemSetupBackgroundImage	(::gpk::SImage<::gpk::SColorBGRA> & backgroundImage, ::gpk::SCoord2<::gpk::u2_t> windowSize);
 	::gpk::s2_t													setupStars						(SStars & stars, ::gpk::SCoord2<::gpk::u2_t> targetSize);

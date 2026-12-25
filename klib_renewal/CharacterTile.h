@@ -3,7 +3,7 @@
 #ifndef __CHARACTER_TILE_H__2986498276489273469827346982734__
 #define __CHARACTER_TILE_H__2986498276489273469827346982734__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
@@ -24,13 +24,13 @@ namespace klib
 						::gpk::b8_t				isRelevantTeam				(TEAM_TYPE teamId);
 
 	// Stores team, player slot, squad and agent in squad.
-	struct STileCharacter {
+	stct STileCharacter {
 							TEAM_TYPE			TeamId		;
 							::gpk::s0_t				PlayerIndex	;
 							::gpk::s0_t				SquadIndex	;
 							::gpk::s0_t				AgentIndex	;
 
-		inline constexpr	::gpk::b8_t				operator ==				(const STileCharacter& other)	const	noexcept	{ return TeamId == other.TeamId && PlayerIndex == other.PlayerIndex && SquadIndex == other.SquadIndex && AgentIndex == other.AgentIndex; }
+		inxp	::gpk::b8_t				oper ==				(cnst STileCharacter& other)	csnx	{ rtrn TeamId == other.TeamId && PlayerIndex == other.PlayerIndex && SquadIndex == other.SquadIndex && AgentIndex == other.AgentIndex; }
 	};
 #pragma pack(pop)
 } // namespace

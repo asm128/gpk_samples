@@ -14,7 +14,7 @@
 #endif
 #include "gpk_raster_lh.h"
 
-//static	::gpk::error_t	geometryBuildFromSTL			(const ::gpk::SSTLFile & stlFile, ::gpk::SGeometryTriangles & geometry) {
+//static	::gpk::err_t	geometryBuildFromSTL			(const ::gpk::SSTLFile & stlFile, ::gpk::SGeometryTriangles & geometry) {
 //	geometry.Triangles		.resize(stlFile.Triangles.size());
 //	geometry.Normals		.resize(stlFile.Triangles.size());
 //	geometry.TextureCoords	.resize(stlFile.Triangles.size());
@@ -26,13 +26,13 @@
 //	return 0;
 //}
 
-static	::gpk::error_t	drawDebris			(::gpk::g8bgra targetPixels, ::ssg::SDebris & debris, const ::gpk::m4<::gpk::f2_t> & matrixVPV, ::gpk::gu32 depthBuffer)	{
+sttc	::gpk::err_t	drawDebris			(::gpk::g8bgra targetPixels, ::ssg::SDebris & debris, cnst ::gpk::m4<::gpk::f2_t> & matrixVPV, ::gpk::gu32 depthBuffer)	{
 	::gpk::apod<::gpk::n2s2_t>	pixelCoords;
 	for(::gpk::u2_t iParticle = 0; iParticle < debris.Brightness.size(); ++iParticle) {
 		::gpk::rgbaf				colorShot			= debris.Colors[iParticle % ::gpk::size(debris.Colors)];
 		::gpk::n3f2_t				starPos				= debris.Particles.Position[iParticle];
 		starPos					= matrixVPV.Transform(starPos);
-		const ::gpk::n2s2_t			pixelCoord			= {(::gpk::s2_t)starPos.x, (::gpk::s2_t)starPos.y};
+		cnst ::gpk::n2s2_t			pixelCoord			= {(::gpk::s2_t)starPos.x, (::gpk::s2_t)starPos.y};
 		if( pixelCoord.y < 0 || pixelCoord.y >= (::gpk::s2_t)targetPixels.metrics().y
 		 || pixelCoord.x < 0 || pixelCoord.x >= (::gpk::s2_t)targetPixels.metrics().x
 		)
@@ -47,13 +47,13 @@ static	::gpk::error_t	drawDebris			(::gpk::g8bgra targetPixels, ::ssg::SDebris &
 		starFinalColor.g		= ::gpk::max(0.0f, starFinalColor.g - (1.0f - ::gpk::min(1.0f, debris.Brightness[iParticle] * 2.5f * (1.0f / debris.Brightness.size() * iParticle * 2))));
 		starFinalColor.b		= ::gpk::max(0.0f, starFinalColor.b - (1.0f - ::gpk::min(1.0f, debris.Brightness[iParticle] * 2.5f * (1.0f / debris.Brightness.size() * iParticle * 1))));
 		//::gpk::setPixel(targetPixels, pixelCoord, starFinalColor);
-		const ::gpk::f3_t				brightRadius		= 2.0;
-		const ::gpk::f3_t				brightRadiusSquared	= brightRadius * brightRadius;
+		cnst ::gpk::f3_t				brightRadius		= 2.0;
+		cnst ::gpk::f3_t				brightRadiusSquared	= brightRadius * brightRadius;
 		::gpk::f3_t						brightUnit			= 1.0 / brightRadiusSquared;
 		for(::gpk::s2_t y = (::gpk::s2_t)-brightRadius - 1; y < (::gpk::s2_t)brightRadius + 1; ++y)
 		for(::gpk::s2_t x = (::gpk::s2_t)-brightRadius - 1; x < (::gpk::s2_t)brightRadius + 1; ++x) {
 			::gpk::n2f2_t				brightPos			= {(::gpk::f2_t)x, (::gpk::f2_t)y};
-			const ::gpk::f3_t				brightDistance		= brightPos.LengthSquared();
+			cnst ::gpk::f3_t				brightDistance		= brightPos.LengthSquared();
 			if(brightDistance <= brightRadiusSquared) {
 				::gpk::n2s2_t				blendPos			= pixelCoord + (brightPos).Cast<::gpk::s2_t>();
 				if( blendPos.y < 0 || blendPos.y >= (::gpk::s2_t)targetPixels.metrics().y
@@ -71,11 +71,11 @@ static	::gpk::error_t	drawDebris			(::gpk::g8bgra targetPixels, ::ssg::SDebris &
 			}
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::error_t	updateEntityTransforms		(::gpk::u2_t iEntity, ::gpk::array_obj<::ssg::SEntity> & entities, ssg::SScene & scene, ::gpk::SRigidBodyIntegrator & bodies)	{
-	const ssg::SEntity			& entity					= entities[iEntity];
+sttc	::gpk::err_t	updateEntityTransforms		(::gpk::u2_t iEntity, ::gpk::array_obj<::ssg::SEntity> & entities, ssg::SScene & scene, ::gpk::SRigidBodyIntegrator & bodies)	{
+	cnst ssg::SEntity			& entity					= entities[iEntity];
 	if(-1 == entity.Body)
 		scene.Transform[iEntity]							= (-1 == entity.Parent) ? bodies.MatrixIdentity4 : scene.Transform[entity.Parent];
 	else {
@@ -88,10 +88,10 @@ static	::gpk::error_t	updateEntityTransforms		(::gpk::u2_t iEntity, ::gpk::array
 		}
 	}
 	for(::gpk::u2_t iChild = 0; iChild < entity.Children.size(); ++iChild) {
-		const ::gpk::u2_t											iChildEntity				= entity.Children[iChild];
+		cnst ::gpk::u2_t											iChildEntity				= entity.Children[iChild];
 		::updateEntityTransforms(iChildEntity, entities, scene, bodies);
 	}
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t													ssg::solarSystemUpdate			(ssg::SSolarSystemGame & solarSystem, ::gpk::f3_t secondsLastFrame, ::gpk::pobj<::gpk::rtbgra8d32> & target)	{
@@ -101,14 +101,14 @@ static	::gpk::error_t	updateEntityTransforms		(::gpk::u2_t iEntity, ::gpk::array
 
 	scene.Transform.resize(solarSystem.Entities.size());
 	for(::gpk::u2_t iEntity = 0; iEntity < solarSystem.Entities.size(); ++iEntity) {
-		const ::ssg::SEntity								& entity					= solarSystem.Entities[iEntity];
+		cnst ::ssg::SEntity								& entity					= solarSystem.Entities[iEntity];
 		if(-1 != entity.Parent)	// process root entities
 			::updateEntityTransforms(iEntity, solarSystem.Entities, scene, bodies);
 		else
 			solarSystem.Scene.Transform[iEntity].Identity();
 	}
 
-	static ::gpk::f2_t timeScale = 1;
+	sttc ::gpk::f2_t timeScale = 1;
 	// ------------------------------------------- Handle input
 	::gpk::SCameraPoints									& camera					= solarSystem.Scene.Camera;
 #if defined(GPK_WINDOWS)
@@ -152,7 +152,7 @@ static	::gpk::error_t	updateEntityTransforms		(::gpk::u2_t iEntity, ::gpk::array
 	::gpk::m4f32						matrixView					= {};
 	::gpk::m4f32						matrixProjection			= {};
 	::gpk::m4f32						matrixViewport				= {};
-	stacxpr	::gpk::n3f2_t				cameraUp		= {0, 1};
+	stxp	::gpk::n3f2_t				cameraUp		= {0, 1};
 	matrixView.LookAt(camera.Position, camera.Target, cameraUp);
 	matrixProjection.FieldOfView(::gpk::math_pi * .25, targetPixels.metrics().x / (::gpk::f3_t)targetPixels.metrics().y, ::gpk::minmaxf2_t{0.1f, 10000.0f});
 	matrixViewport.ViewportLH(targetPixels.metrics().Cast<::gpk::u1_t>());
@@ -171,7 +171,7 @@ static	::gpk::error_t	updateEntityTransforms		(::gpk::u2_t iEntity, ::gpk::array
 
 	for(::gpk::u2_t iEntity = 0; iEntity < solarSystem.Entities.size(); ++iEntity) {
 		::gpk::m4<::gpk::f2_t>									matrixTransform				= scene.Transform[iEntity];
-		const ::ssg::SEntity									& entity					= solarSystem.Entities[iEntity];
+		cnst ::ssg::SEntity									& entity					= solarSystem.Entities[iEntity];
 		if(-1 == entity.Model)
 			continue;
 		if(-1 == entity.Images)
@@ -191,6 +191,6 @@ static	::gpk::error_t	updateEntityTransforms		(::gpk::u2_t iEntity, ::gpk::array
 	}
 
 
-	return ::drawDebris(targetPixels, solarSystem.SunFire, matrixView, depthBuffer);
+	rtrn ::drawDebris(targetPixels, solarSystem.SunFire, matrixView, depthBuffer);
 }
 

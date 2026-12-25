@@ -6,9 +6,9 @@
 #ifndef APPLICATION_H_23627
 #define APPLICATION_H_23627
 
-namespace gme // I'm gonna use a different namespace in order to test a few things about the macros.
+nmsp gme // I'm gonna use a different namespace in order to test a few things about the macros.
 {
-	struct SApplication {
+	stct SApplication {
 		::gpk::SFramework				Framework							;
 		::gpk::img8bgra					TextureFont							= {};
 		::gpk::img8bgra					VerticalAtlas						;

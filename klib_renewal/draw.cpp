@@ -4,12 +4,12 @@
 #include "Agent_helper.h"
 #include "klib_timer.h"
 
-using namespace klib;
+usns klib;
 
-static	void	drawIntro					(SGame& instanceGame);
+sttc	void	drawIntro					(SGame& instanceGame);
 
 void			klib::printMultipageHelp	(::gpk::sc_t* targetASCII, ::gpk::u2_t targetWidth, ::gpk::u2_t targetHeight, ::gpk::u2_t currentPage, ::gpk::u2_t pageCount, ::gpk::u2_t posXOffset)					{
-	static const ::gpk::vcs			textToShow[3]										=
+	stcs ::gpk::vcs			textToShow[3]										=
 		{	"Page down: Next page."
 		,	"Page up: Previous page."
 		,	"Page up: Previous page. Page down: Next page"
@@ -34,7 +34,7 @@ void										blitGrid						(::gpk::grid<_tCell> source, ::gpk::s2_t offsetY, ::
 	}
 }
 
-static	void											drawSnowBackground							(::klib::SWeightedDisplay & display, ::gpk::f3_t lastTimeSeconds, ::gpk::u2_t disturbance = 1 )																							{
+sttc	void											drawSnowBackground							(::klib::SWeightedDisplay & display, ::gpk::f3_t lastTimeSeconds, ::gpk::u2_t disturbance = 1 )																							{
 	::gpk::s2_t														displayWidth								= (::gpk::s2_t)display.Screen.metrics().x;
 	//int32_t														displayDepth								= (int32_t)display.Depth;
 
@@ -173,12 +173,12 @@ void drawRainBackground( ::klib::SWeightedDisplay& display, ::gpk::f3_t lastTime
 	for(::gpk::u2_t i=0; i<display.Screen.metrics().x; ++i)
 		if(rand()%2)
 			display.Screen[display.Screen.metrics().y - 1][i]	= (rand()%2) ? '.' : '|';
-	return drawFireBackground( display, lastTimeSeconds*1.5, 0, 20, true, false );
+	rtrn drawFireBackground( display, lastTimeSeconds*1.5, 0, 20, true, false );
 }
 
 template<typename _tCell>
 void										drawDisplay						(::gpk::grid<_tCell> source, ::gpk::u2_t offsetY, ::gpk::u2_t offsetX, ::klib::SASCIITarget & asciiTarget)	{ ::blitGrid(source, offsetY, offsetX, (_tCell*)asciiTarget.Characters.begin(), asciiTarget.Characters.metrics().x, asciiTarget.Characters.metrics().y); }
-static void									drawStateBackground				( SGame& instanceGame )																						{
+sttc void									drawStateBackground				( SGame& instanceGame )																						{
 	switch(instanceGame.State.State) {
 	case	GAME_STATE_MENU_MAIN		:	drawIntro(instanceGame);																	; break;
 	case	GAME_STATE_CREDITS			:	//drawSnowBackground(instanceGame.GlobalDisplay, instanceGame.FrameTimer.LastTimeSeconds);	; break;
@@ -188,12 +188,12 @@ static void									drawStateBackground				( SGame& instanceGame )														
 	}
 }
 
-static	SGameState							drawMemorial			(::gpk::sc_t* display, ::gpk::u2_t width, ::gpk::u2_t depth, ::gpk::u1_t* textAttributes, ::gpk::f3_t lastFrameTime, const ::gpk::array_obj<CDeadCharacter>& namesMemorial, const SGameState& returnValue) {
-	static ::gpk::f3_t									offset					= (::gpk::f3_t)depth;
+sttc	SGameState							drawMemorial			(::gpk::sc_t* display, ::gpk::u2_t width, ::gpk::u2_t depth, ::gpk::u1_t* textAttributes, ::gpk::f3_t lastFrameTime, cnst ::gpk::array_obj<CDeadCharacter>& namesMemorial, cnst SGameState& returnValue) {
+	sttc ::gpk::f3_t									offset					= (::gpk::f3_t)depth;
 	::gpk::s2_t											curLine					= (::gpk::s2_t)offset;
-	static ::gpk::s2_t									maxDifference			= curLine;
-	const ::gpk::s2_t									curDifference			= curLine;
-	const ::gpk::f3_t									bbHeight				= (::gpk::f3_t)depth;
+	sttc ::gpk::s2_t									maxDifference			= curLine;
+	cnst ::gpk::s2_t									curDifference			= curLine;
+	cnst ::gpk::f3_t									bbHeight				= (::gpk::f3_t)depth;
 
 	for(::gpk::u2_t i=0, memorialLines = namesMemorial.size(); i < memorialLines && curLine < bbHeight; ++i) {
 		::gpk::sc_t bufferMoneyEarned		[32]	= {};
@@ -213,7 +213,7 @@ static	SGameState							drawMemorial			(::gpk::sc_t* display, ::gpk::u2_t width,
 		::gpk::sc_t bufferPotionsUsed		[32]	= {};
 		::gpk::sc_t bufferGrenadesUsed		[32]	= {};
 
-		const CDeadCharacter					& deadCharacter									= namesMemorial[i];
+		cnst CDeadCharacter					& deadCharacter									= namesMemorial[i];
 		sprintf_s(bufferMoneyEarned			, "%lli", (::gpk::s3_t)deadCharacter.Score.MoneyEarned		);
 		sprintf_s(bufferMoneySpent			, "%lli", (::gpk::s3_t)deadCharacter.Score.MoneySpent		);
 		sprintf_s(bufferDamageDealt			, "%lli", (::gpk::s3_t)deadCharacter.Score.DamageDealt		);
@@ -231,29 +231,29 @@ static	SGameState							drawMemorial			(::gpk::sc_t* display, ::gpk::u2_t width,
 		sprintf_s(bufferPotionsUsed			, "%lli", (::gpk::s3_t)deadCharacter.Score.UsedPotions		);
 		sprintf_s(bufferGrenadesUsed		, "%lli", (::gpk::s3_t)deadCharacter.Score.UsedGrenades		);
 
-		static const ::gpk::sc_t format0[]		=
+		stcs ::gpk::sc_t format0[]		=
 			"Turns Played        : %-8.8s - "
 			"Battles Won         : %-8.8s - "
 			"Battles Lost        : %-8.8s - "
 			"Escapes Succeeded   : %-8.8s"
 			//"Escapes Failed      : %-6.6s - "
 			;
-		static const ::gpk::sc_t format1[]		=
+		stcs ::gpk::sc_t format1[]		=
 			"Damage Dealt        : %-8.8s - "
 			"Damage Taken        : %-8.8s - "
 			"Enemies Killed      : %-8.8s - "
 			;
-		static const ::gpk::sc_t format2[]		=
+		stcs ::gpk::sc_t format2[]		=
 			"Attacks Hit         : %-8.8s - "
 			"Attacks Missed      : %-8.8s - "
 			"Attacks Received    : %-8.8s - "
 			"Attacks Avoided     : %-8.8s - "
 			;
-		static const ::gpk::sc_t format3[]		=
+		stcs ::gpk::sc_t format3[]		=
 			"Potions Used        : %-8.8s - "
 			"Grenades Used       : %-8.8s"
 			;
-		static const ::gpk::sc_t format4[]		=
+		stcs ::gpk::sc_t format4[]		=
 			"Money Earned        : %-8.8s - "
 			"Money Spent         : %-8.8s"
 			;
@@ -302,14 +302,14 @@ static	SGameState							drawMemorial			(::gpk::sc_t* display, ::gpk::u2_t width,
 	if( offset <= -maxDifference )
 		offset			+= depth + maxDifference;
 
-	return returnValue;
+	rtrn returnValue;
 }
 
 
 void										klib::drawAndPresentGame		(SGame& instanceGame, ::klib::SASCIITarget& target)																													{
-	static ::gpk::STimer							frameMeasure;
-	static ::gpk::STimer							animTimer;
-	static ::klib::SAccumulator<::gpk::f3_t>				animTimerAccum					= {0.0, 1.00};
+	sttc ::gpk::STimer							frameMeasure;
+	sttc ::gpk::STimer							animTimer;
+	sttc ::klib::SAccumulator<::gpk::f3_t>				animTimerAccum					= {0.0, 1.00};
 	// increase time
 	animTimer.Frame();
 	// Check for help display
@@ -329,10 +329,10 @@ void										klib::drawAndPresentGame		(SGame& instanceGame, ::klib::SASCIITarg
 
 	::gpk::rt<::gpk::sc_t, ::gpk::u1_t>			& displayGlobal					= instanceGame.GlobalDisplay	.Screen;
 	::gpk::rt<::gpk::sc_t, ::gpk::u1_t>			& displayTactical				= instanceGame.TacticalDisplay	.Screen;
-	const ::gpk::n2<::gpk::u2_t>					& displayMetricsGlobal			= displayGlobal		.metrics();
-	const ::gpk::n2<::gpk::u2_t>					& displayMetricsTactical		= displayTactical	.metrics();
+	cnst ::gpk::n2<::gpk::u2_t>					& displayMetricsGlobal			= displayGlobal		.metrics();
+	cnst ::gpk::n2<::gpk::u2_t>					& displayMetricsTactical		= displayTactical	.metrics();
 
-	const ::gpk::s2_t									MAX_LOG_LINES					= (instanceGame.State.State == GAME_STATE_WELCOME_COMMANDER || ::gpk::bit_true(instanceGame.Flags, GAME_FLAGS_TACTICAL)) ? 30 : 4;
+	cnst ::gpk::s2_t									MAX_LOG_LINES					= (instanceGame.State.State == GAME_STATE_WELCOME_COMMANDER || ::gpk::bit_true(instanceGame.Flags, GAME_FLAGS_TACTICAL)) ? 30 : 4;
 	::gpk::s2_t											logSize							= (::gpk::s2_t)instanceGame.Messages.UserLog.size();
 	for(::gpk::u2_t iLogLine=0, logLineCount = ::gpk::min(MAX_LOG_LINES, logSize); iLogLine< logLineCount; ++iLogLine)
 		::klib::lineToRectColored(displayGlobal.Color.View, displayGlobal.DepthStencil.View, instanceGame.Messages.UserLog[logSize-1-iLogLine].Color, bbHeight-9-iLogLine, 1, ::klib::SCREEN_LEFT, instanceGame.Messages.UserLog[logSize-1-iLogLine].Message.begin());
@@ -351,7 +351,7 @@ void										klib::drawAndPresentGame		(SGame& instanceGame, ::klib::SASCIITarg
 	case GAME_STATE_WELCOME_COMMANDER	:
 	case GAME_STATE_MENU_SQUAD_SETUP	:
 	case GAME_STATE_MENU_EQUIPMENT		: break;
-	default:
+	dflt:
 		drawDisplay(displayTactical.Color.View, TACTICAL_DISPLAY_POSY, (displayMetricsGlobal.x >> 1) - (displayMetricsTactical.x >> 1), target);
 	}
 
@@ -369,7 +369,7 @@ void										klib::drawAndPresentGame		(SGame& instanceGame, ::klib::SASCIITarg
 	case GAME_STATE_WELCOME_COMMANDER	:
 	case GAME_STATE_MENU_SQUAD_SETUP	:
 	case GAME_STATE_MENU_EQUIPMENT		: break;
-	default:
+	dflt:
 		for(::gpk::u2_t y = 0; y<displayMetricsTactical.y; ++y)
 			memcpy(&bbColor[(TACTICAL_DISPLAY_POSY + y) * bbWidth + ((bbWidth >> 1) - (displayMetricsTactical.x >> 1))], &displayTactical.DepthStencil[y][0], displayMetricsTactical.x * sizeof(::gpk::u1_t));
 	}
@@ -449,8 +449,8 @@ void										klib::drawAndPresentGame		(SGame& instanceGame, ::klib::SASCIITarg
 	}
 
 	// increase coins
-	static ::klib::STimer							profitTimer;
-	static ::klib::SAccumulator<::gpk::f3_t>				profitTimerAccum				= {0.0, 3.0};
+	sttc ::klib::STimer							profitTimer;
+	sttc ::klib::SAccumulator<::gpk::f3_t>				profitTimerAccum				= {0.0, 3.0};
 
 	profitTimer.Frame();
 	if( profitTimerAccum.Accumulate(profitTimer.LastTimeSeconds) ) {
@@ -458,8 +458,8 @@ void										klib::drawAndPresentGame		(SGame& instanceGame, ::klib::SASCIITarg
 		profitTimerAccum.Value						= 0;
 	}
 
-	static ::klib::STimer							keyTimer;
-	static ::klib::SAccumulator<::gpk::f3_t>				keyTimerAccum					= {0.0, .50};
+	sttc ::klib::STimer							keyTimer;
+	sttc ::klib::SAccumulator<::gpk::f3_t>				keyTimerAccum					= {0.0, .50};
 	// increase time
 	keyTimer.Frame();
 	// Check for help display
@@ -472,11 +472,11 @@ void										klib::drawAndPresentGame		(SGame& instanceGame, ::klib::SASCIITarg
 	}
 }
 
-static void									drawIntro						( SGame& instanceGame ) {
+sttc void									drawIntro						( SGame& instanceGame ) {
 	drawFireBackground(instanceGame.TacticalDisplay, instanceGame.FrameTimer.LastTimeSeconds);
 	::gpk::s2_t											displayDepth					= (::gpk::s2_t)instanceGame.TacticalDisplay.Screen.metrics().y;
 
-	static const	::gpk::vcs		words			[]				= {"Vulgar", "Display", "of", "Power"};
+	stcs	::gpk::vcs		words			[]				= {"Vulgar", "Display", "of", "Power"};
 	for( ::gpk::u2_t i=0; i < ::gpk::size(words); ++i) {
 		::gpk::u2_t										offsetY							= (::gpk::u2_t)((displayDepth >> 1)-(::gpk::size(words) >> 1) + i * 2);
 		//uint32_t										offsetX							=
@@ -485,11 +485,11 @@ static void									drawIntro						( SGame& instanceGame ) {
 }
 
 
-::gpk::sc_t										klib::getASCIIWall				(const ::gpk::view_array<const ::klib::SEntityRecord<::klib::SStageProp>> definitions, const ::gpk::grid<const STileProp>& propGrid, ::gpk::s2_t x, ::gpk::s2_t z) {
+::gpk::sc_t										klib::getASCIIWall				(cnst ::gpk::view_array<cnst ::klib::SEntityRecord<::klib::SStageProp>> definitions, cnst ::gpk::grid<cnst STileProp>& propGrid, ::gpk::s2_t x, ::gpk::s2_t z) {
 	::klib::SASCIIWallConnection					connection						= {false};
 
 	::gpk::sc_t											result							= '-';
-	static	const ::gpk::vcs			labelWall						= "Wall";
+	stcs ::gpk::vcs			labelWall						= "Wall";
 
 	::gpk::b8_t											bIsReinforced					= propGrid[z][x].Modifier > 0;
 
@@ -512,10 +512,10 @@ static void									drawIntro						( SGame& instanceGame ) {
 	else if(connection.Top		|| connection.Bottom											) { result = ::klib::resolveASCIIVertical					(bIsReinforced, connection); }
 	else if(connection.Left		|| connection.Right												) { result = ::klib::resolveASCIIHorizontal					(bIsReinforced, connection); }
 
-	return result;
+	rtrn result;
 }
 
-::gpk::u1_t									klib::getPlayerColor			( const ::klib::STacticalInfo & tacticalInfo, const ::klib::STacticalPlayer & boardPlayer, ::gpk::s0_t indexBoardPlayer, ::gpk::s0_t indexPlayerViewer, ::gpk::b8_t bIsSelected )	{
+::gpk::u1_t									klib::getPlayerColor			( cnst ::klib::STacticalInfo & tacticalInfo, cnst ::klib::STacticalPlayer & boardPlayer, ::gpk::s0_t indexBoardPlayer, ::gpk::s0_t indexPlayerViewer, ::gpk::b8_t bIsSelected )	{
 	::gpk::u1_t										color							= ::klib::ASCII_COLOR_INDEX_BLACK;
 	if(tacticalInfo.Setup.TeamPerPlayer[indexBoardPlayer] == tacticalInfo.Setup.TeamPerPlayer[indexPlayerViewer]) {
 		if(indexBoardPlayer == indexPlayerViewer)
@@ -541,12 +541,12 @@ static void									drawIntro						( SGame& instanceGame ) {
 			}
 		}
 	}
-	return color;
+	rtrn color;
 }
 
 ::gpk::u1_t									klib::getStatusColor		( COMBAT_STATUS status, ::gpk::b8_t bSwap, ::gpk::u1_t defaultColor )																																	{
-	static ::klib::SStatusColor						statusColors	[32];
-	static const ::gpk::s2_t							initedColors				= ::klib::initStatusColors(statusColors);
+	sttc ::klib::SStatusColor						statusColors	[32];
+	stcs ::gpk::s2_t							initedColors				= ::klib::initStatusColors(statusColors);
 
 	::gpk::u2_t										bitIndex					= (::gpk::u2_t)-1;
 
@@ -573,27 +573,27 @@ static void									drawIntro						( SGame& instanceGame ) {
 	if(bitIndex != -1)
 		defaultColor														= (bSwap ?	statusColors[bitIndex].Bright : statusColors[bitIndex].Dark);
 
-	return defaultColor;
+	rtrn defaultColor;
 }
 
-static ::gpk::s2_t							displayEntityStatus				(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, const SEntityStatus& entityStatus)										{
+sttc ::gpk::s2_t							displayEntityStatus				(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, cnst SEntityStatus& entityStatus)										{
 	::gpk::s2_t										iLine							= 0;
 	if(entityStatus.Inflict		)	iLine += displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityStatus.Inflict	, MAX_COMBAT_STATUS_COUNT, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_RED	, ::gpk::vcs{"- Inflicts: %-14.14s"});
 	if(entityStatus.Immunity	)	iLine += displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityStatus.Immunity	, MAX_COMBAT_STATUS_COUNT, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_CYAN	, ::gpk::vcs{"- Immunity: %-14.14s"});
 
-	return iLine;
+	rtrn iLine;
 }
 
-static ::gpk::s2_t							displayEntityEffect				(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, const SEntityEffect& entityEffect)										{
+sttc ::gpk::s2_t							displayEntityEffect				(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, cnst SEntityEffect& entityEffect)										{
 	::gpk::s2_t										iLine							= 0;
 	if(entityEffect.Attack	)	iLine += displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityEffect.Attack		, MAX_ATTACK_EFFECT_COUNT	, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_RED	, ::gpk::vcs{"- Attack effect: %-14.14s"	});
 	if(entityEffect.Defend	)	iLine += displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityEffect.Defend		, MAX_DEFEND_EFFECT_COUNT	, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_CYAN	, ::gpk::vcs{"- Defend effect: %-14.14s"	});
 	if(entityEffect.Passive	)	iLine += displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityEffect.Passive	, MAX_PASSIVE_EFFECT_COUNT	, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_GREEN	, ::gpk::vcs{"- Passive effect: %-14.14s"	});
 
-	return iLine;
+	rtrn iLine;
 }
 
-static ::gpk::s2_t							displayEntityTechnology			(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, const SEntityGrade& entityTech)											{
+sttc ::gpk::s2_t							displayEntityTechnology			(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, cnst SEntityGrade& entityTech)											{
 	::gpk::s2_t										iLine							= 0;
 	if(entityTech.Tech				) iLine	+= displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityTech.Tech				, MAX_ENTITY_TECHNOLOGY_COUNT	, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_GREEN	, ::gpk::vcs{"- Technology: %-14.14s"			});
 	if(entityTech.Grade				) iLine	+= displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityTech.Grade				, 3								, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_GREEN	, ::gpk::vcs{"- Grade: %-14.14s"				});
@@ -601,7 +601,7 @@ static ::gpk::s2_t							displayEntityTechnology			(::gpk::gchar display, ::gpk:
 	if(entityTech.ProjectileClass	) iLine	+= displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityTech.ProjectileClass	, MAX_PROJECTILE_CLASS_COUNT	, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_RED	, ::gpk::vcs{"- Projectile Class: %-14.14s"	});
 	if(entityTech.AmmoEffect		) iLine	+= displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, entityTech.AmmoEffect			, MAX_AMMO_EFFECT_COUNT			, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_RED	, ::gpk::vcs{"- Ammo Effect: %-14.14s"		});
 
-	return iLine;
+	rtrn iLine;
 }
 
 void									klib::displayStatusEffectsAndTechs	(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, CCharacter& character)													{
@@ -615,20 +615,20 @@ void									klib::displayStatusEffectsAndTechs	(::gpk::gchar display, ::gpk::gu
 	iLine += displayFlag(display, textAttributes, {offsetX, offsetY+iLine}, character.ActiveBonus.Status.Status, MAX_COMBAT_STATUS_COUNT, ::klib::ASCII_COLOR_INDEX_YELLOW, ::klib::ASCII_COLOR_INDEX_RED, ::gpk::vcs{"- Inflicted: %-14.14s"});
 }
 
-static void								displayEmptySlot				(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t agentIndex)																			{
-	static const ::gpk::uP_t							LINE_SIZE						= 30;
+sttc void								displayEmptySlot				(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t agentIndex)																			{
+	stcs ::gpk::uP_t							LINE_SIZE						= 30;
 	::gpk::u1_t									color							= ::klib::ASCII_COLOR_INDEX_GREEN;
 	printfToGridColored(display, textAttributes, color, offsetY, offsetX, ::klib::SCREEN_LEFT, "-- Agent #%i: %-14.14s --", agentIndex, "Open position");
 	valueToGrid(textAttributes, offsetY, offsetX+13, ::klib::SCREEN_LEFT, &(color = ::klib::ASCII_COLOR_INDEX_DARKCYAN), 1, LINE_SIZE-14);
 }
 
-static void								displayResumedAgentSlot			(const ::klib::SEntityTables & tables, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t agentIndex, CCharacter& character)													{
-	static const ::gpk::sc_t							formatAgentTitle	[]			= "-- Agent #%i:" " %-34.34s --"	;
-	static const ::gpk::sc_t							formatAgentCoins	[]			= "%-21.21s: %-11.11s"				;
-	static const ::gpk::sc_t							formatAgentPoints	[]			= "%-21.21s: %-10.10s"				;
-	static const ::gpk::sc_t							formatAgentEquip	[]			= "%-10.10s: %-36.36s Lv. %i"		;
+sttc void								displayResumedAgentSlot			(cnst ::klib::SEntityTables & tables, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t agentIndex, CCharacter& character)													{
+	stcs ::gpk::sc_t							formatAgentTitle	[]			= "-- Agent #%i:" " %-34.34s --"	;
+	stcs ::gpk::sc_t							formatAgentCoins	[]			= "%-21.21s: %-11.11s"				;
+	stcs ::gpk::sc_t							formatAgentPoints	[]			= "%-21.21s: %-10.10s"				;
+	stcs ::gpk::sc_t							formatAgentEquip	[]			= "%-10.10s: %-36.36s Lv. %i"		;
 
-	static const ::gpk::uP_t							LINE_SIZE						= 56;
+	stcs ::gpk::uP_t							LINE_SIZE						= 56;
 	::gpk::u1_t									color							= ::klib::ASCII_COLOR_INDEX_GREEN;
 	::klib::printfToGridColored(display, textAttributes, color, offsetY, offsetX, ::klib::SCREEN_LEFT,  formatAgentTitle, agentIndex, character.Name.begin());
 	::klib::valueToGrid(textAttributes, offsetY, offsetX+13, ::klib::SCREEN_LEFT, &color, 1, LINE_SIZE-14);
@@ -643,7 +643,7 @@ static void								displayResumedAgentSlot			(const ::klib::SEntityTables & tabl
 	::klib::lineToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_RED, ++offsetY, offsetX, ::klib::SCREEN_LEFT, "- Final Points:");
 	offsetY									+=2;
 
-	const SEntityPoints							& agentFinalPoints				= character.FinalPoints;
+	cnst SEntityPoints							& agentFinalPoints				= character.FinalPoints;
 	::gpk::sc_t										formattedGauge[32];
 
 	sprintf_s(formattedGauge, "%i/%i"	, ::gpk::max(0, character.Points.LifeCurrent.Health	), agentFinalPoints.LifeMax.Health	); printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, formatAgentPoints, "Health"	, formattedGauge);
@@ -662,7 +662,7 @@ static void								displayResumedAgentSlot			(const ::klib::SEntityTables & tabl
 	sprintf_s(formattedGauge, "%i"		, agentFinalPoints.Fitness.Reflexes					); printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, formatAgentPoints, "Reflexes"				, formattedGauge);
 	sprintf_s(formattedGauge, "%i"		, agentFinalPoints.Fitness.Sight					); printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, formatAgentPoints, "Sight"				, formattedGauge);
 
-	const SEntityPoints							& agentBasePoints				= character.Points;
+	cnst SEntityPoints							& agentBasePoints				= character.Points;
 	sprintf_s(formattedGauge, "%lli", agentBasePoints.Coins				); printfToGrid(display, ++offsetY, offsetX, ::klib::SCREEN_LEFT, formatAgentCoins, "- Coins in wallet"		, formattedGauge);
 	valueToGrid(textAttributes, offsetY, offsetX+23, ::klib::SCREEN_LEFT, &(color = ::klib::ASCII_COLOR_INDEX_ORANGE), 1, 11);
 	sprintf_s(formattedGauge, "%lli", agentFinalPoints.Coins			); printfToGrid(display, ++offsetY, offsetX, ::klib::SCREEN_LEFT, formatAgentCoins, "- Coins per turn"		, formattedGauge);
@@ -673,11 +673,11 @@ static void								displayResumedAgentSlot			(const ::klib::SEntityTables & tabl
 	valueToGrid(textAttributes, offsetY, offsetX+23, ::klib::SCREEN_LEFT, &(color = ::klib::ASCII_COLOR_INDEX_ORANGE), 1, 11);
 }
 
-void									klib::displayDetailedAgentSlot		(const ::klib::SEntityTables & tables, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, const CCharacter& character, ::gpk::u1_t color)										{
-	static const ::gpk::sc_t							formatAgentTitle	[]			= " - %-34.34s"			;
-	static const ::gpk::sc_t							formatAgentEquip	[]			= "%-36.36s Lv. %i"		;
-	static const ::gpk::sc_t							formatAgentPoints	[]			= "%-21.21s: %-10.10s"	;
-	static const ::gpk::sc_t							formatAgentCoins	[]			= "%-21.21s: %-11.11s"	;
+void									klib::displayDetailedAgentSlot		(cnst ::klib::SEntityTables & tables, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, cnst CCharacter& character, ::gpk::u1_t color)										{
+	stcs ::gpk::sc_t							formatAgentTitle	[]			= " - %-34.34s"			;
+	stcs ::gpk::sc_t							formatAgentEquip	[]			= "%-36.36s Lv. %i"		;
+	stcs ::gpk::sc_t							formatAgentPoints	[]			= "%-21.21s: %-10.10s"	;
+	stcs ::gpk::sc_t							formatAgentCoins	[]			= "%-21.21s: %-11.11s"	;
 
 	printfToGridColored(display, textAttributes, color, offsetY++, offsetX, ::klib::SCREEN_LEFT, formatAgentTitle, character.Name.begin());
 	offsetY									+=1;
@@ -691,7 +691,7 @@ void									klib::displayDetailedAgentSlot		(const ::klib::SEntityTables & tabl
 	::klib::lineToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_RED, ++offsetY, offsetX, ::klib::SCREEN_LEFT, "- Final Points:");
 	offsetY									+=2;
 
-	const SEntityPoints							& agentFinalPoints				= character.FinalPoints;
+	cnst SEntityPoints							& agentFinalPoints				= character.FinalPoints;
 	::gpk::sc_t										formattedGauge[32];
 	sprintf_s(formattedGauge, "%i/%i"	, ::gpk::max(0, character.Points.LifeCurrent.Health	), agentFinalPoints.LifeMax.Health	); printfToGrid(display, offsetY++	, offsetX, ::klib::SCREEN_LEFT, formatAgentPoints, "Health"	, formattedGauge);
 	sprintf_s(formattedGauge, "%i/%i"	, ::gpk::max(0, character.Points.LifeCurrent.Shield	), agentFinalPoints.LifeMax.Shield	); printfToGrid(display, offsetY++	, offsetX, ::klib::SCREEN_LEFT, formatAgentPoints, "Shield"	, formattedGauge);
@@ -717,14 +717,14 @@ void									klib::displayDetailedAgentSlot		(const ::klib::SEntityTables & tabl
 	sprintf_s(formattedGauge, "%i"		, agentFinalPoints.Fitness.Reflexes				); printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, formatAgentPoints, "Reflexes"				, formattedGauge);
 	sprintf_s(formattedGauge, "%i"		, agentFinalPoints.Fitness.Sight				); printfToGrid(display, offsetY++, offsetX, ::klib::SCREEN_LEFT, formatAgentPoints, "Sight"				, formattedGauge);
 
-	const SEntityPoints							& agentBasePoints				= character.Points;
+	cnst SEntityPoints							& agentBasePoints				= character.Points;
 	sprintf_s(formattedGauge, "%lli"	, agentBasePoints.Coins							); printfToGrid(display, ++offsetY, offsetX, ::klib::SCREEN_LEFT, formatAgentCoins, "- Coins in wallet"	, formattedGauge); valueToGrid(textAttributes, offsetY, offsetX+23, ::klib::SCREEN_LEFT, &(color = ::klib::ASCII_COLOR_INDEX_ORANGE), 1, 11);	//
 	sprintf_s(formattedGauge, "%lli"	, agentFinalPoints.Coins						); printfToGrid(display, ++offsetY, offsetX, ::klib::SCREEN_LEFT, formatAgentCoins, "- Coins per turn"	, formattedGauge); valueToGrid(textAttributes, offsetY, offsetX+23, ::klib::SCREEN_LEFT, &(color = (agentFinalPoints.Coins >= 0) ? ::klib::ASCII_COLOR_INDEX_ORANGE : ::klib::ASCII_COLOR_INDEX_RED), 1, 11);	//
 	sprintf_s(formattedGauge, "%lli"	, agentBasePoints.CostMaintenance				); printfToGrid(display, ++offsetY, offsetX, ::klib::SCREEN_LEFT, formatAgentCoins, "- Salary"			, formattedGauge); valueToGrid(textAttributes, offsetY, offsetX+23, ::klib::SCREEN_LEFT, &(color = ::klib::ASCII_COLOR_INDEX_ORANGE), 1, 11);	//
 	sprintf_s(formattedGauge, "%lli"	, agentFinalPoints.CostMaintenance				); printfToGrid(display, ++offsetY, offsetX, ::klib::SCREEN_LEFT, formatAgentCoins, "- Total Cost"		, formattedGauge); valueToGrid(textAttributes, offsetY, offsetX+23, ::klib::SCREEN_LEFT, &(color = ::klib::ASCII_COLOR_INDEX_ORANGE), 1, 11);
 }
 
-void									klib::displayAgentSlot					(const ::klib::SEntityTables & tables, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t agentIndex, CCharacter& character, ::gpk::b8_t bShort, ::gpk::u1_t color)	{
+void									klib::displayAgentSlot					(cnst ::klib::SEntityTables & tables, ::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t agentIndex, CCharacter& character, ::gpk::b8_t bShort, ::gpk::u1_t color)	{
 	if( bShort )
 		::displayResumedAgentSlot		(tables, display, textAttributes, offsetY, offsetX, agentIndex, character);
 	else
@@ -733,11 +733,11 @@ void									klib::displayAgentSlot					(const ::klib::SEntityTables & tables, :
 
 void									klib::drawSquadSlots					(SGame& instanceGame)																																						{
 	::gpk::rt<::gpk::sc_t, ::gpk::u1_t>		& display								= instanceGame.GlobalDisplay.Screen;
-	static const ::gpk::s2_t						slotWidth								= display.metrics().x / ::klib::MAX_AGENT_COLUMNS;
-	static const ::gpk::s2_t						slotRowSpace							= 30;// display.Depth / (MAX_AGENT_ROWS);
+	stcs ::gpk::s2_t						slotWidth								= display.metrics().x / ::klib::MAX_AGENT_COLUMNS;
+	stcs ::gpk::s2_t						slotRowSpace							= 30;// display.Depth / (MAX_AGENT_ROWS);
 
-	static const ::gpk::s2_t						offsetYBase								= 1;
-	static const ::gpk::s2_t						offsetXBase								= 1;
+	stcs ::gpk::s2_t						offsetYBase								= 1;
+	stcs ::gpk::s2_t						offsetXBase								= 1;
 
 	SGamePlayer									& player								= instanceGame.Players[PLAYER_INDEX_USER];
 	::gpk::s2_t										playerOffset							= (player.Tactical.Selection.PlayerUnit != -1) ? ::gpk::min(::gpk::max(0, (::gpk::s2_t)player.Tactical.Selection.PlayerUnit - 2), (::gpk::s2_t)player.Tactical.Squad.Agents.size() - 3) : 0;
@@ -763,7 +763,7 @@ void									klib::drawSquadSlots					(SGame& instanceGame)																					
 	}
 }
 
-static ::gpk::s2_t							processInput						(const ::klib::SInput& frameInput, ::gpk::s2_t actualOffsetX, ::gpk::u2_t targetHeight, ::klib::SDrawMenuState& localPersistentState, ::gpk::b8_t& bResetMenuStuff, ::gpk::b8_t& bResetTitle, ::gpk::s2_t lineOffset, ::gpk::u2_t actualOptionCount, ::gpk::u2_t pageCount, ::gpk::s2_t numberCharsAvailable, const ::gpk::s2_t noActionValue, ::gpk::b8_t disableEscKeyClose, const ::gpk::vcc& exitText)	{
+sttc ::gpk::s2_t							processInput						(cnst ::klib::SInput& frameInput, ::gpk::s2_t actualOffsetX, ::gpk::u2_t targetHeight, ::klib::SDrawMenuState& localPersistentState, ::gpk::b8_t& bResetMenuStuff, ::gpk::b8_t& bResetTitle, ::gpk::s2_t lineOffset, ::gpk::u2_t actualOptionCount, ::gpk::u2_t pageCount, ::gpk::s2_t numberCharsAvailable, cnst ::gpk::s2_t noActionValue, ::gpk::b8_t disableEscKeyClose, cnst ::gpk::vcc& exitText)	{
 	::gpk::b8_t										bMouseOverExit						= mouseOver({(::gpk::s2_t)frameInput.Mouse.Deltas.x, (::gpk::s2_t)frameInput.Mouse.Deltas.y}, {actualOffsetX - 4, (::gpk::s2_t)targetHeight-MENU_ROFFSET-1}, (::gpk::s2_t)exitText.size()+4);
 	::gpk::s2_t										resultVal							= noActionValue;
 	if(localPersistentState.CurrentPage < (pageCount-1) && (frameInput.Keys[VK_NEXT] || frameInput.Keys[VK_RIGHT]))
@@ -820,36 +820,36 @@ static ::gpk::s2_t							processInput						(const ::klib::SInput& frameInput, ::
 		}
 	}
 
-	return resultVal;
+	rtrn resultVal;
 }
 
 
-struct SDrawMenuGlobals {
+stct SDrawMenuGlobals {
 	::klib::STimer					Timer;
 	::klib::SAccumulator<::gpk::f3_t>	Accumulator;
 };
 
-static SDrawMenuGlobals	drawMenu_globals = {{}, {0, 0.30}};
+sttc SDrawMenuGlobals	drawMenu_globals = {{}, {0, 0.30}};
 
-static	::gpk::s2_t		drawMenu
+sttc	::gpk::s2_t		drawMenu
 	( ::klib::SDrawMenuState				& localPersistentState
 	, ::gpk::gchar							targetASCII
 	, ::gpk::u1_t								* targetAttributes
 	, ::gpk::s2_t								& lineOffset
-	, const ::gpk::n2s2_t					mousePos
-	, const ::gpk::vcc						& title
-	, const ::gpk::view<const ::gpk::vcc>	& menuItems
-	, const ::gpk::u2_t						actualOptionCount
-	, const ::gpk::u2_t						itemOffset
-	, const ::gpk::b8_t							multipage
-	, const ::gpk::u2_t						pageCount
-	, const ::gpk::u2_t						numberCharsAvailable
+	, cnst ::gpk::n2s2_t					mousePos
+	, cnst ::gpk::vcc						& title
+	, cnst ::gpk::view<cnst ::gpk::vcc>	& menuItems
+	, cnst ::gpk::u2_t						actualOptionCount
+	, cnst ::gpk::u2_t						itemOffset
+	, cnst ::gpk::b8_t							multipage
+	, cnst ::gpk::u2_t						pageCount
+	, cnst ::gpk::u2_t						numberCharsAvailable
 	, ::gpk::u2_t								rowWidth
-	, const ::gpk::vcc						& exitText
+	, cnst ::gpk::vcc						& exitText
 	) {
-	const ::gpk::u2_t			targetWidth											= targetASCII.metrics().x;
-	const ::gpk::u2_t			targetHeight										= targetASCII.metrics().y;
-	const ::gpk::s2_t			clearOffset											= (::gpk::s2_t)(targetHeight - MENU_ROFFSET - 2 - 9);
+	cnst ::gpk::u2_t			targetWidth											= targetASCII.metrics().x;
+	cnst ::gpk::u2_t			targetHeight										= targetASCII.metrics().y;
+	cnst ::gpk::s2_t			clearOffset											= (::gpk::s2_t)(targetHeight - MENU_ROFFSET - 2 - 9);
 
 	::gpk::apod<::gpk::sc_t>		clearString											;
 	clearString.resize(::gpk::max(rowWidth, 64U), ' ');
@@ -863,13 +863,13 @@ static	::gpk::s2_t		drawMenu
 	::gpk::s2_t														titleLength											= (::gpk::s2_t)sprintf_s(titleFormatted, titleFormat, title.begin());
 
 	rowWidth												= ::gpk::max((::gpk::u2_t)titleLength, ::gpk::max((::gpk::u2_t)exitText.size()+3, rowWidth));
-	const ::gpk::b8_t													bDonePrinting										= ::klib::getMessageSlow(localPersistentState.SlowTitle, titleFormatted, titleLength, drawMenu_globals.Timer.LastTimeSeconds * 4);
+	cnst ::gpk::b8_t													bDonePrinting										= ::klib::getMessageSlow(localPersistentState.SlowTitle, titleFormatted, titleLength, drawMenu_globals.Timer.LastTimeSeconds * 4);
 	::gpk::s2_t														actualOffsetX										= ::klib::lineToRect(targetASCII.begin(), targetWidth, targetHeight, lineOffset, 0, ::klib::SCREEN_CENTER, localPersistentState.SlowTitle.Message);		//"-- %s --", title.c_str() );	// Print menu title
 	for(::gpk::u2_t i=0; i<rowWidth+1; i++)
 		targetAttributes[lineOffset*targetWidth+actualOffsetX+i] = ::klib::ASCII_COLOR_INDEX_GREEN;
 
 	if( !bDonePrinting )
-		return 0;
+		rtrn 0;
 
 	lineOffset												+= 2;
 
@@ -912,28 +912,28 @@ static	::gpk::s2_t		drawMenu
 
 	if(multipage)
 		::klib::printMultipageHelp(targetASCII.begin(), targetWidth, targetHeight, localPersistentState.CurrentPage, pageCount, 0);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::s2_t												klib::drawMenu											(::klib::SDrawMenuState	& localPersistentState, ::gpk::gchar display, ::gpk::u1_t* targetAttributes, const ::gpk::vcc& title, const ::gpk::view_array<const ::gpk::vcc> & menuItems, const ::klib::SInput& frameInput, const ::gpk::s2_t noActionValue, ::gpk::u2_t rowWidth, ::gpk::b8_t disableEscKeyClose, const ::gpk::vcc& exitText) {
+::gpk::s2_t												klib::drawMenu											(::klib::SDrawMenuState	& localPersistentState, ::gpk::gchar display, ::gpk::u1_t* targetAttributes, cnst ::gpk::vcc& title, cnst ::gpk::view_array<cnst ::gpk::vcc> & menuItems, cnst ::klib::SInput& frameInput, cnst ::gpk::s2_t noActionValue, ::gpk::u2_t rowWidth, ::gpk::b8_t disableEscKeyClose, cnst ::gpk::vcc& exitText) {
 	drawMenu_globals.Timer.Frame();
-	const ::gpk::u2_t												targetWidth											= display.metrics().x;
-	const ::gpk::u2_t												targetHeight										= display.metrics().y;
-	const ::gpk::u2_t												optionCount											= menuItems.size();
-	const ::gpk::b8_t													multipage											= optionCount > 9;
-	const ::gpk::u2_t												pageCount											= (::gpk::u2_t)((multipage == false) ? 1 : optionCount/9 + ((optionCount%9)?1:0));
+	cnst ::gpk::u2_t												targetWidth											= display.metrics().x;
+	cnst ::gpk::u2_t												targetHeight										= display.metrics().y;
+	cnst ::gpk::u2_t												optionCount											= menuItems.size();
+	cnst ::gpk::b8_t													multipage											= optionCount > 9;
+	cnst ::gpk::u2_t												pageCount											= (::gpk::u2_t)((multipage == false) ? 1 : optionCount/9 + ((optionCount%9)?1:0));
 	if( localPersistentState.CurrentPage >= pageCount )
 		localPersistentState.CurrentPage = 0;
-	const ::gpk::u2_t												itemOffset											= localPersistentState.CurrentPage * 9;
-	const ::gpk::u2_t												actualOptionCount									= ::gpk::min(9U, (::gpk::u2_t)(optionCount - (localPersistentState.CurrentPage * 9)));
+	cnst ::gpk::u2_t												itemOffset											= localPersistentState.CurrentPage * 9;
+	cnst ::gpk::u2_t												actualOptionCount									= ::gpk::min(9U, (::gpk::u2_t)(optionCount - (localPersistentState.CurrentPage * 9)));
 	::gpk::s2_t														lineOffset											= (::gpk::s2_t)(targetHeight - MENU_ROFFSET - 4 - ::gpk::min((::gpk::s2_t)optionCount, 9));
 	//const int32_t												optionsOffset										= lineOffset;
-	const ::gpk::u2_t												numberCharsAvailable								= rowWidth - 4;	// 4 is for "%2.2s: "
+	cnst ::gpk::u2_t												numberCharsAvailable								= rowWidth - 4;	// 4 is for "%2.2s: "
 	::gpk::s2_t														menuOffsetX											= (::gpk::s2_t)(targetWidth / 2 - numberCharsAvailable / 2);
 
 	::gpk::s2_t														resultVal											= noActionValue;
 	if(::drawMenu(localPersistentState, display, targetAttributes, lineOffset, {(::gpk::s2_t)frameInput.Mouse.Deltas.x, (::gpk::s2_t)frameInput.Mouse.Deltas.y}, title, menuItems, actualOptionCount, itemOffset, multipage, pageCount, numberCharsAvailable, rowWidth, exitText))
-		return resultVal;
+		rtrn resultVal;
 	// Print page control help if multipage.
 
 	::gpk::b8_t														bResetMenuStuff										= false;
@@ -961,5 +961,5 @@ static	::gpk::s2_t		drawMenu
 		localPersistentState.MenuItemAccum						= actualOptionCount >> 1;
 	}
 
-	return resultVal;
+	rtrn resultVal;
 }

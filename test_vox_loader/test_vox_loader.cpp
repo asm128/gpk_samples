@@ -2,7 +2,7 @@
 #include "gpk_vox.h"
 #include "gpk_array_ptr.h"
 
-static const ::gpk::vcs								fileNames []								=
+stcs ::gpk::vcs								fileNames []								=
 	{ "alien_bot1.vox"
 	, "alien_bot2.vox"
 	, "alien_bot3.vox"
@@ -500,7 +500,7 @@ static const ::gpk::vcs								fileNames []								=
 	::gpk::u3_t						timeStart			= ::gpk::timeCurrentInMs();
 	::gpk::apobj<::gpk::SVOXData>	voxModels;
 	for(::gpk::u2_t iModel = 0; iModel < ::gpk::size(fileNames); ++iModel) { 
-		const gpk::vcc					fileName			= fileNames[iModel];
+		cnst gpk::vcc					fileName			= fileNames[iModel];
 		sprintf_s(pathToLoad, "%s/%s/%s", pathNameData.Storage, folderNameVox.Storage, fileName.begin());
 		gpk_necs(::gpk::fileToMemory(pathToLoad, fileBytes));
 		gpk_vox_info_printf("Loaded %s.", pathToLoad);
@@ -513,5 +513,5 @@ static const ::gpk::vcs								fileNames []								=
 	}
 	::gpk::u3_t							timeStop			= ::gpk::timeCurrentInMs();
 	error_printf("Total time: %llu ms", timeStop - timeStart);
-	return 0;
+	rtrn 0;
 }

@@ -1,11 +1,11 @@
 #include "player.h"
 
-void											klib::playerUpdateResearchLists		(const ::klib::SEntityTables & entityTables, ::klib::SGamePlayer & player)	{
-	const ::klib::SCharacterInventory					& playerInventory					= player.Inventory;
-	const ::klib::SCharacterResearch					& researchCompleted					= player.Tactical.Research;
-	const ::gpk::array_obj<::klib::SEntityResearch>		& queuedResearch					= player.Projects.QueuedResearch;
+void											klib::playerUpdateResearchLists		(cnst ::klib::SEntityTables & entityTables, ::klib::SGamePlayer & player)	{
+	cnst ::klib::SCharacterInventory					& playerInventory					= player.Inventory;
+	cnst ::klib::SCharacterResearch					& researchCompleted					= player.Tactical.Research;
+	cnst ::gpk::array_obj<::klib::SEntityResearch>		& queuedResearch					= player.Projects.QueuedResearch;
 
-	::gpk::array_pod<const ::klib::CCharacter*>			playerArmy					= {};
+	::gpk::array_pod<cnst ::klib::CCharacter*>			playerArmy					= {};
 	for(::gpk::u2_t iAgent = 0; iAgent < player.Tactical.Army.size(); ++iAgent)
 		playerArmy.push_back(player.Tactical.Army[iAgent]);
 

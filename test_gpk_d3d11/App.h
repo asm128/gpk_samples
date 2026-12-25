@@ -4,12 +4,12 @@
 #include "Common\DeviceResources.h"
 #include "test_gpk_d3d11Main.h"
 
-namespace test_gpk_d3d11
+nmsp test_gpk_d3d11
 {
 	// Main entry point for our app. Connects the app with the Windows shell and handles application lifecycle events.
-	ref class App sealed : public Windows::ApplicationModel::Core::IFrameworkView
+	ref class App sealed : pblc Windows::ApplicationModel::Core::IFrameworkView
 	{
-	public:
+	pblc:
 		App();
 
 		// IFrameworkView Methods.
@@ -19,7 +19,7 @@ namespace test_gpk_d3d11
 		virtual void Run();
 		virtual void Uninitialize();
 
-	protected:
+	prtc:
 		// Application lifecycle event handlers.
 		void OnActivated(Windows::ApplicationModel::Core::CoreApplicationView^ applicationView, Windows::ApplicationModel::Activation::IActivatedEventArgs^ args);
 		void OnSuspending(Platform::Object^ sender, Windows::ApplicationModel::SuspendingEventArgs^ args);
@@ -35,7 +35,7 @@ namespace test_gpk_d3d11
 		void OnOrientationChanged(Windows::Graphics::Display::DisplayInformation^ sender, Platform::Object^ args);
 		void OnDisplayContentsInvalidated(Windows::Graphics::Display::DisplayInformation^ sender, Platform::Object^ args);
 
-	private:
+	prvt:
 		std::shared_ptr<DX::DeviceResources> m_deviceResources;
 		std::unique_ptr<test_gpk_d3d11Main> m_main;
 		::gpk::b8_t m_windowClosed;
@@ -45,6 +45,6 @@ namespace test_gpk_d3d11
 
 ref class Direct3DApplicationSource sealed : Windows::ApplicationModel::Core::IFrameworkViewSource
 {
-public:
+pblc:
 	virtual Windows::ApplicationModel::Core::IFrameworkView^ CreateView();
 };

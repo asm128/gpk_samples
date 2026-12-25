@@ -4,14 +4,14 @@
 #ifndef KLIB_ASCII_COLOR_H_23627
 #define KLIB_ASCII_COLOR_H_23627
 
-namespace klib
+nmsp klib
 {
-	struct STextColorASCII {
+	stct STextColorASCII {
 							::gpk::u0_t													Foreground			: 4;
 							::gpk::u0_t													Background			: 4;
 
 		//inline				operator												uint8_t				()	const	noexcept	{ return *(const uint8_t*)this;				}
-		inline	constexpr	operator												::gpk::u0_t				()	const	noexcept	{ return Foreground | (Background << 4);	}
+		inxp	oper												::gpk::u0_t				()	csnx	{ rtrn Foreground | (Background << 4);	}
 	};
 
 	enum ASCII_COLOR : ::gpk::u2_t
@@ -52,7 +52,7 @@ namespace klib
 		, ASCII_COLOR_INDEX_WHITE		= 15
 		};
 
-	stacxpr	const ::gpk::u2_t			ASCII_COLOR_INDEX_ORANGE		= ::klib::ASCII_COLOR_INDEX_LIGHTGREY;
+	stxp	cnst ::gpk::u2_t			ASCII_COLOR_INDEX_ORANGE		= ::klib::ASCII_COLOR_INDEX_LIGHTGREY;
 
 } // namespace
 

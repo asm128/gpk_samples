@@ -8,7 +8,7 @@
 #ifndef APPLICATION_H_2078934982734
 #define APPLICATION_H_2078934982734
 
-namespace gme // I'm gonna use a different namespace in order to test a few things about the macros.
+nmsp gme // I'm gonna use a different namespace in order to test a few things about the macros.
 {
 
 	enum GAME_MODE {
@@ -17,7 +17,7 @@ namespace gme // I'm gonna use a different namespace in order to test a few thin
 		GAME_MODE_GALAXY_HELL,
 	};
 
-	struct SApplication {
+	stct SApplication {
 		::gpk::SFramework													Framework;
 		::gpk::ptr_obj<::gpk::SRenderTarget<::gpk::SColorBGRA, ::gpk::u2_t>>	Offscreen					= {};
 		::gpk::array_obj<::gpk::SImage<::gpk::SColorBGRA>>					PNGImages					= {};

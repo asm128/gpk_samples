@@ -10,10 +10,10 @@
 
 
 
-namespace gme // I'm gonna use a different namespace in order to test a few things about the macros.
+nmsp gme // I'm gonna use a different namespace in order to test a few things about the macros.
 {
 
-	struct SApplication {
+	stct SApplication {
 		::gpk::SFramework				Framework;
 		::gpk::pobj<::gpk::rtbgra8d32>	Offscreen		= {};
 

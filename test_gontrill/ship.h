@@ -14,14 +14,14 @@ enum SHIP_CLASS : ::gpk::s0_t
 	, SHIP_CLASS_INVALID
 	};
 
-struct SShipProperties {
+stct SShipProperties {
 				::gpk::view_const_string				Name;		
 				SHIP_CLASS								Class;
 				::gpk::f2_t									Speed;
 				SHealthPoints							BaseHealth;
 };
 
-static	const SShipProperties						shipProperties		[]			= 
+stcs SShipProperties						shipProperties		[]			= 
 	{ {"Assault"			, SHIP_CLASS_ASSAULT		, 10,    80,   100}
 	, {"Interceptor"		, SHIP_CLASS_INTERCEPTOR	, 10,   100,    80}
 	, {"Alien Saucer"		, SHIP_CLASS_SAUCER			, 10,   100,   100}
@@ -31,7 +31,7 @@ static	const SShipProperties						shipProperties		[]			=
 	, {"Wormhole Endpoint"	, SHIP_CLASS_SPAWNER		, 10, 10000,     0}
 	};
 
-struct SShipState {
+stct SShipState {
 				::gpk::b8_t									Thrust							: 1;
 				::gpk::b8_t									Firing							: 1;
 				::gpk::b8_t									Brakes							: 1;
@@ -43,7 +43,7 @@ enum SHIP_CONTROL_TYPE : ::gpk::s0_t
 	, SHIP_CONTROL_TYPE_SEEK
 	};
 
-struct SShip {
+stct SShip {
 				::gpk::s2_t									PropertiesShip					;
 				::gpk::s2_t									PropertiesWeapon				;
 				SHealthPoints							HealthCurrent					;

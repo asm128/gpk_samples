@@ -3,9 +3,9 @@
 #ifndef __PROJECTS_H__9826348709234698723469823__
 #define __PROJECTS_H__9826348709234698723469823__
 
-namespace klib
+nmsp klib
 {
-	struct SEntityResearch  {
+	stct SEntityResearch  {
 		::gpk::apod<::gpk::sc_t>					Name;
 		::gpk::s2_t										ResearchIndex;
 		::gpk::s3_t										PriceUnit;
@@ -16,13 +16,13 @@ namespace klib
 	};
 
 #pragma pack(push, 1)
-	struct SProjectBudget {
+	stct SProjectBudget {
 		::gpk::b8_t										bIsRatio	;
 		::gpk::s3_t										Money		;
 	};
 #pragma pack(pop)
 
-	struct SPlayerProjects {
+	stct SPlayerProjects {
 		::klib::SProjectBudget						BudgetProduction			= {true, 10};
 		::klib::SProjectBudget						BudgetResearch				= {true, 10};
 		::klib::SProjectBudget						BudgetUpgrade				= {true, 10};
@@ -35,36 +35,36 @@ namespace klib
 		::gpk::s3_t										CostResearch				= 0;
 		::gpk::s3_t										CostUpgrade					= 0;
 
-		void										EnqueueProduction			( const SEntityResearch&	production	)	{ QueuedProduction	.push_back(	production	); CostProduction	 +=	production	.PriceUnit -	production	.PricePaid; };
-		void										EnqueueResearch				( const SEntityResearch&	research	)	{ QueuedResearch	.push_back(	research	); CostResearch		 +=	research	.PriceUnit -	research	.PricePaid; };
-		void										EnqueueUpgrade				( const SEntityResearch&	upgrade		)	{ QueuedUpgrade		.push_back(	upgrade		); CostUpgrade		 +=	upgrade		.PriceUnit -	upgrade		.PricePaid; };
+		void										EnqueueProduction			( cnst SEntityResearch&	production	)	{ QueuedProduction	.push_back(	production	); CostProduction	 +=	production	.PriceUnit -	production	.PricePaid; };
+		void										EnqueueResearch				( cnst SEntityResearch&	research	)	{ QueuedResearch	.push_back(	research	); CostResearch		 +=	research	.PriceUnit -	research	.PricePaid; };
+		void										EnqueueUpgrade				( cnst SEntityResearch&	upgrade		)	{ QueuedUpgrade		.push_back(	upgrade		); CostUpgrade		 +=	upgrade		.PriceUnit -	upgrade		.PricePaid; };
 
-		void										DequeueProduction			( ::gpk::s2_t index	)							{ const SEntityResearch & production	= QueuedProduction	[index]; CostProduction	 -=	production	.PriceUnit -	production	.PricePaid; QueuedProduction	.remove(index); }
-		void										DequeueResearch				( ::gpk::s2_t index	)							{ const SEntityResearch & research		= QueuedResearch	[index]; CostResearch	 -=	research	.PriceUnit -	research	.PricePaid; QueuedResearch		.remove(index); }
-		void										DequeueUpgrade				( ::gpk::s2_t index	)							{ const SEntityResearch & upgrade		= QueuedUpgrade		[index]; CostUpgrade	 -=	upgrade		.PriceUnit -	upgrade		.PricePaid; QueuedUpgrade		.remove(index); }
+		void										DequeueProduction			( ::gpk::s2_t index	)							{ cnst SEntityResearch & production	= QueuedProduction	[index]; CostProduction	 -=	production	.PriceUnit -	production	.PricePaid; QueuedProduction	.remove(index); }
+		void										DequeueResearch				( ::gpk::s2_t index	)							{ cnst SEntityResearch & research		= QueuedResearch	[index]; CostResearch	 -=	research	.PriceUnit -	research	.PricePaid; QueuedResearch		.remove(index); }
+		void										DequeueUpgrade				( ::gpk::s2_t index	)							{ cnst SEntityResearch & upgrade		= QueuedUpgrade		[index]; CostUpgrade	 -=	upgrade		.PriceUnit -	upgrade		.PricePaid; QueuedUpgrade		.remove(index); }
 	};
 
-	::gpk::error_t								getResearchableItems
-		(	const ::klib::SEntityTables								& entityTables
-		,	const ::klib::SCharacterInventory						& playerInventory
-		,	const ::klib::SCharacterResearch						& researchCompleted
-		,	const ::gpk::view_array<const ::klib::SEntityResearch>	& queuedResearch
-		,	const ::gpk::view_array<const ::klib::CCharacter*>		& playerArmy
+	::gpk::err_t								getResearchableItems
+		(	cnst ::klib::SEntityTables								& entityTables
+		,	cnst ::klib::SCharacterInventory						& playerInventory
+		,	cnst ::klib::SCharacterResearch						& researchCompleted
+		,	cnst ::gpk::view_array<cnst ::klib::SEntityResearch>	& queuedResearch
+		,	cnst ::gpk::view_array<cnst ::klib::CCharacter*>		& playerArmy
 		,	::gpk::array_obj<::klib::SEntityResearch>				& menuItemsValue
 		,	::gpk::array_obj<::gpk::apod<::gpk::sc_t>>				& menuItemsText
 		);
 
-	::gpk::error_t								getResearchedItems
-		(	const ::klib::SEntityTables								& entityTables
-		,	const ::klib::SCharacterInventory						& playerInventory
-		,	const ::klib::SCharacterResearch						& researchCompleted
-		,	const ::gpk::view_array<const ::klib::CCharacter*>		& playerArmy
+	::gpk::err_t								getResearchedItems
+		(	cnst ::klib::SEntityTables								& entityTables
+		,	cnst ::klib::SCharacterInventory						& playerInventory
+		,	cnst ::klib::SCharacterResearch						& researchCompleted
+		,	cnst ::gpk::view_array<cnst ::klib::CCharacter*>		& playerArmy
 		,	::gpk::array_obj<::klib::SEntityResearch>				& menuItemsValue
 		,	::gpk::array_obj<::gpk::apod<::gpk::sc_t>>				& menuItemsText
 		);
 
 	void										handleProductionStep
-		( const ::klib::SEntityTables	& entityTables
+		( cnst ::klib::SEntityTables	& entityTables
 		, ::klib::SCharacterInventory	& playerInventory
 		, ::klib::SPlayerProjects		& playerProjects
 		, ::gpk::s3_t						& playerMoney

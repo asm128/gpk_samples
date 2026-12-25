@@ -12,7 +12,7 @@
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventure");
 
-::gpk::error_t					resizeControlIdArray				(::gpk::SGUI & gui, ::gpk::array_pod<::gpk::s2_t> & idArray, ::gpk::u2_t newSize)						{
+::gpk::err_t					resizeControlIdArray				(::gpk::SGUI & gui, ::gpk::array_pod<::gpk::s2_t> & idArray, ::gpk::u2_t newSize)						{
 	for(::gpk::u2_t iButton = newSize; iButton < idArray.size(); ++iButton) {
 		::gpk::controlDelete(gui, idArray[iButton]);
 		idArray.remove(iButton--);
@@ -21,10 +21,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 	for(::gpk::u2_t iButton = idArray.size(); iButton < newSize; ++iButton) {
 		idArray.push_back(::gpk::controlCreate(gui));
 	}
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t					setupGUIForPage						(::gme::SApplication & app, const ::rgbg::SPage & page)						{
+::gpk::err_t					setupGUIForPage						(::gme::SApplication & app, cnst ::rgbg::SPage & page)						{
 	::gpk::SFramework					& framework							= app.Framework;
 	::gpk::SWindow						& mainWindow						= framework.MainDisplay;
 	::gpk::SGUI							& gui								= *framework.GUI;
@@ -37,7 +37,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 		::gpk::SControlText						controlExitText						= gui.Controls.Text			[app.IdExit];
 		::gpk::SControlConstraints				controlExitConstraints				= gui.Controls.Constraints	[app.IdExit];
 		for(::gpk::u2_t iButton = 0; iButton < page.PageJumps.size(); ++iButton) {
-			const ::gpk::s2_t							idJump								= app.IdJumps[iButton];
+			cnst ::gpk::s2_t							idJump								= app.IdJumps[iButton];
 			gui.Controls.Controls	[idJump]	= controlExit;
 			gui.Controls.Constraints[idJump]	= controlExitConstraints;
 			gui.Controls.Text		[idJump]	= controlExitText;
@@ -58,11 +58,11 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 
 
 	{
-		const ::gpk::SControl					& controlExit						= gui.Controls.Controls		[app.IdExit];
-		const ::gpk::SControlText				& controlExitText					= gui.Controls.Text			[app.IdExit];
-		const ::gpk::SControlConstraints		& controlExitConstraints			= gui.Controls.Constraints	[app.IdExit];
+		cnst ::gpk::SControl					& controlExit						= gui.Controls.Controls		[app.IdExit];
+		cnst ::gpk::SControlText				& controlExitText					= gui.Controls.Text			[app.IdExit];
+		cnst ::gpk::SControlConstraints		& controlExitConstraints			= gui.Controls.Constraints	[app.IdExit];
 		for(::gpk::u2_t iButton = 0; iButton < page.TextLines.size(); ++iButton) {
-			const ::gpk::s2_t								idLine								= app.IdLines[iButton];
+			cnst ::gpk::s2_t								idLine								= app.IdLines[iButton];
 			gui.Controls.Controls	[idLine]		= controlExit;
 			gui.Controls.Constraints[idLine]		= controlExitConstraints;
 			gui.Controls.Text		[idLine]		= controlExitText;
@@ -84,12 +84,12 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 		}
 	}
 	::gpk::guiUpdateMetrics(gui, mainWindow.Size, true);
-	return 0;
+	rtrn 0;
 }
 
 
-			::gpk::error_t						cleanup								(::gme::SApplication & app)						{ return ::gpk::mainWindowDestroy(app.Framework.MainDisplay); }
-			::gpk::error_t						setup								(::gme::SApplication & app)						{
+			::gpk::err_t						cleanup								(::gme::SApplication & app)						{ rtrn ::gpk::mainWindowDestroy(app.Framework.MainDisplay); }
+			::gpk::err_t						setup								(::gme::SApplication & app)						{
 	::gpk::SFramework									& framework							= app.Framework;
 	::gpk::SWindow										& mainWindow						= framework.MainDisplay;
 	mainWindow.Size									= {1280, 720};
@@ -131,10 +131,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 	sprintf_s(fileName, "%s/%u.png", folderName, app.CYOA.CurrentPage);
 	gerror_if(errored(::gpk::pngFileLoad(pngDataCacheForFasterLoad, ::gpk::vcs{fileName}, app.PNGImages[app.CYOA.CurrentPage])), "Failed to load file: %s.", fileName);
 
-	return 0;
+	rtrn 0;
 }
 
-			::gpk::error_t											update						(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+			::gpk::err_t											update						(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	//::gpk::STimer															timer;
 	retval_ginfo_if(::gpk::APPLICATION_STATE_EXIT, exitSignal, "%s", "Exit requested by runtime.");
 	{
@@ -148,16 +148,16 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 	::gpk::array_pod<::gpk::u2_t>												controlsToProcess			= {};
 	::gpk::guiGetProcessableControls(gui, controlsToProcess);
 	for(::gpk::u2_t iControl = 0, countControls = controlsToProcess.size(); iControl < countControls; ++iControl) {
-		const ::gpk::u2_t															idControl					= controlsToProcess		[iControl];
-		const ::gpk::SControlState												& controlState				= gui.Controls.States	[idControl];
+		cnst ::gpk::u2_t															idControl					= controlsToProcess		[iControl];
+		cnst ::gpk::SControlState												& controlState				= gui.Controls.States	[idControl];
 		if(controlState.Execute) {
 			info_printf("Executed %u.", idControl);
 			if(idControl == (::gpk::u2_t)app.IdExit)
-				return 1;
+				rtrn 1;
 
-			const ::gpk::s2_t				indexJump			= ::gpk::find((::gpk::s2_t)idControl, ::gpk::view_array<const ::gpk::s2_t>{app.IdJumps});
+			cnst ::gpk::s2_t				indexJump			= ::gpk::find((::gpk::s2_t)idControl, ::gpk::view_array<cnst ::gpk::s2_t>{app.IdJumps});
 			if(0 <= indexJump) {
-				const ::rgbg::SPage			& currentPage		= app.CYOA.Pages[app.CYOA.CurrentPage];
+				cnst ::rgbg::SPage			& currentPage		= app.CYOA.Pages[app.CYOA.CurrentPage];
 				app.CYOA.CurrentPage	= currentPage.PageJumps[currentPage.PageJumps.size() - 1 - indexJump].Jump;
 
 				if(app.CYOA.Pages.size() <= app.CYOA.CurrentPage) {
@@ -180,10 +180,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 	}
 	//timer.Frame();
 	//warning_printf("Update time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }
 
-			::gpk::error_t											draw					(::gme::SApplication & app)							{
+			::gpk::err_t											draw					(::gme::SApplication & app)							{
 	//::gpk::STimer															timer;
 	(void)app;
 	::gpk::ptr_obj<::gpk::SRenderTarget<::gpk::SColorBGRA, ::gpk::u2_t>>		target;
@@ -221,5 +221,5 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 	}
 	//timer.Frame();
 	//warning_printf("Draw time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }

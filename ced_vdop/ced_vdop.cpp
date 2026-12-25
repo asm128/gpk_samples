@@ -10,12 +10,12 @@
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 
-::gpk::error_t			cleanup		(::SApplication & app)						{
+::gpk::err_t			cleanup		(::SApplication & app)						{
 	::klib::shutdownASCIIScreen();
-	return ::gpk::mainWindowDestroy(app.Framework.RootWindow);
+	rtrn ::gpk::mainWindowDestroy(app.Framework.RootWindow);
 }
 
-::gpk::error_t			setup		(::SApplication & app)						{
+::gpk::err_t			setup		(::SApplication & app)						{
 	::gpk::SFramework				& framework						= app.Framework;
 	::gpk::SWindow					& mainWindow					= framework.RootWindow;
 	mainWindow.Size										= {1280, 720};
@@ -39,20 +39,20 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 	}
 	srand((::gpk::u2_t)time(0));
 
-	const ::gpk::n2<::gpk::u2_t>		metricsMap			= app.TextOverlay.MetricsMap;
-	const ::gpk::n2<::gpk::u2_t>		metricsLetter		= app.TextOverlay.MetricsLetter;
+	cnst ::gpk::n2<::gpk::u2_t>		metricsMap			= app.TextOverlay.MetricsMap;
+	cnst ::gpk::n2<::gpk::u2_t>		metricsLetter		= app.TextOverlay.MetricsLetter;
 	::gpk::img<::gpk::bgra>			fontImage;
 	::gpk::pngFileLoad(::gpk::vcs{"../gpk_data/images/Codepage_437_24_12x12.png"}, fontImage);
 	::gpk::grid<::gpk::SGeometryQuads>viewGeometries		= {app.TextOverlay.GeometryLetters, {16, 16}};
-	const ::gpk::u2_t					imagePitch			= metricsLetter.x * metricsMap.x;
+	cnst ::gpk::u2_t					imagePitch			= metricsLetter.x * metricsMap.x;
 
 	::gpk::apod<::gpk::STile>		tiles;
 	for(::gpk::u2_t y = 0; y < metricsMap.y; ++y)
 	for(::gpk::u2_t x = 0; x < metricsMap.x; ++x) {
 		tiles.clear();
-		const ::gpk::u2_t					asciiCode			= y * app.TextOverlay.MetricsMap.x + x;
-		const ::gpk::n2<::gpk::u2_t>		asciiCoords			= {asciiCode %		metricsMap.x, asciiCode / app.TextOverlay.MetricsMap.x};
-		const ::gpk::u2_t					offsetPixelCoord	= (asciiCoords.y *	metricsLetter.y) * imagePitch + (asciiCoords.x * app.TextOverlay.MetricsLetter.x);
+		cnst ::gpk::u2_t					asciiCode			= y * app.TextOverlay.MetricsMap.x + x;
+		cnst ::gpk::n2<::gpk::u2_t>		asciiCoords			= {asciiCode %		metricsMap.x, asciiCode / app.TextOverlay.MetricsMap.x};
+		cnst ::gpk::u2_t					offsetPixelCoord	= (asciiCoords.y *	metricsLetter.y) * imagePitch + (asciiCoords.x * app.TextOverlay.MetricsLetter.x);
 		::gpk::geometryBuildTileListFromImage({&fontImage.Texels[offsetPixelCoord], app.TextOverlay.MetricsLetter}, tiles, app.TextOverlay.MetricsLetter.x * app.TextOverlay.MetricsMap.x);
 		::gpk::geometryBuildGridFromTileList(app.TextOverlay.GeometryLetters[asciiCode], ::gpk::grid<::gpk::STile>{tiles.begin(), app.TextOverlay.MetricsLetter}, {}, {1, 6.0f, 1});
 	}
@@ -73,10 +73,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 	//::gpk::tcpipAddress("192.168.0.3", "51515", app.TacticalClient.AddressConnect);
 	//::gpk::clientConnect(app.TacticalClient);
 
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update		(SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::err_t			update		(SApplication & app, ::gpk::b8_t exitSignal)	{
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 
 	::gpk::SFramework				& framework	= app.Framework;
@@ -90,8 +90,8 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 
 	::gpk::SGUI					& gui			= *framework.GUI;
 	::gpk::acid					toProcess		= {};
-	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { return one_if(iControl == app.IdExit); }))
-		return 1;
+	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { rtrn one_if(iControl == app.IdExit); }))
+		rtrn 1;
 
 	if(framework.RootWindow.Resized) {
 		::gpk::m4<::gpk::f2_t>									& matrixProjection			= app.TextOverlay.MatrixProjection;
@@ -118,15 +118,15 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 
 
 	Sleep(1);
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::s2_t											drawPixels
+sttc	::gpk::s2_t											drawPixels
 	( ::gpk::g8bgra		targetPixels
-	, const ::gpk::tri3f32			& triangleWorld
-	, const ::gpk::n3f2_t			& normal
-	, const ::gpk::n3f2_t			& lightVector
-	, const ::gpk::rgbaf			& texelColor
+	, cnst ::gpk::tri3f32			& triangleWorld
+	, cnst ::gpk::n3f2_t			& normal
+	, cnst ::gpk::n3f2_t			& lightVector
+	, cnst ::gpk::rgbaf			& texelColor
 	, ::gpk::apod<::gpk::n2s1_t>		& pixelCoords
 	, ::gpk::apod<::gpk::trif32>	& pixelVertexWeights
 	, ::gpk::f3_t											timeAnimation
@@ -135,28 +135,28 @@ static	::gpk::s2_t											drawPixels
 	(void)lightFactorDirectional;
 	for(::gpk::u2_t iPixelCoord = 0; iPixelCoord < pixelCoords.size(); ++iPixelCoord) {
 		::gpk::n2s1_t									pixelCoord					= pixelCoords		[iPixelCoord];
-		const ::gpk::trif32					& vertexWeights				= pixelVertexWeights[iPixelCoord];
-		const ::gpk::n3f2_t								position					= ::gpk::triangleWeight(vertexWeights, triangleWorld);
+		cnst ::gpk::trif32					& vertexWeights				= pixelVertexWeights[iPixelCoord];
+		cnst ::gpk::n3f2_t								position					= ::gpk::triangleWeight(vertexWeights, triangleWorld);
 		::gpk::f3_t													factorWave					= (::gpk::max(0.0, sin(- timeAnimation * 4 + position.y * .75))) * .6;
 		::gpk::f3_t													factorWave2					= (::gpk::max(0.0, sin(- timeAnimation + position.x * .0125 + position.z * .125))) * .5;
 		::gpk::setPixel(targetPixels, pixelCoord, (targetPixels[pixelCoord.Cast<::gpk::u2_t>()] * .25) + (texelColor * (lightFactorDirectional * 2) + texelColor * factorWave + texelColor * factorWave2));
 	}
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t													draw3DCharacter
-	( const ::gpk::g8bgra	& targetPixels
-	, const ::gpk::n2u2_t			& metricsCharacter
-	, const ::gpk::n2u2_t			& metricsMap
-	, const ::gpk::u0_t					asciiCode
-	, const ::gpk::n3f2_t			& position
-	, const ::gpk::n3f2_t			& lightVector
-	, const ::gpk::m4f32			& matrixView
-	, const ::gpk::grid<const ::gpk::SGeometryQuads>	& viewGeometries
+	( cnst ::gpk::g8bgra	& targetPixels
+	, cnst ::gpk::n2u2_t			& metricsCharacter
+	, cnst ::gpk::n2u2_t			& metricsMap
+	, cnst ::gpk::u0_t					asciiCode
+	, cnst ::gpk::n3f2_t			& position
+	, cnst ::gpk::n3f2_t			& lightVector
+	, cnst ::gpk::m4f32			& matrixView
+	, cnst ::gpk::grid<cnst ::gpk::SGeometryQuads>	& viewGeometries
 	, ::SDrawCache					& drawCache
 	, ::gpk::gu32					& depthBuffer
 	, ::gpk::f3_t						timeAnimation
-	, const ::gpk::bgra				& color
+	, cnst ::gpk::bgra				& color
 	)	{
 	::gpk::m4f32					matrixScale				;
 	::gpk::m4f32					matrixPosition			;
@@ -175,20 +175,20 @@ static	::gpk::s2_t											drawPixels
 	matrixScale		.Scale			({1, 1, 1}, true);
 	::gpk::m4<::gpk::f2_t>									matrixTransform										= matrixScale * matrixRotation * matrixPosition;
 	::gpk::m4<::gpk::f2_t>									matrixTransformView									= matrixTransform * matrixView;
-	const ::gpk::n2<::gpk::u2_t>							asciiCoords				= {asciiCode % metricsMap.x, asciiCode / metricsMap.x};
-	const ::gpk::SGeometryQuads								& geometry				= viewGeometries[asciiCoords.y][asciiCoords.x];
+	cnst ::gpk::n2<::gpk::u2_t>							asciiCoords				= {asciiCode % metricsMap.x, asciiCode / metricsMap.x};
+	cnst ::gpk::SGeometryQuads								& geometry				= viewGeometries[asciiCoords.y][asciiCoords.x];
 	for(::gpk::u2_t iTriangle = 0; iTriangle < geometry.Triangles.size(); ++iTriangle) {
 		drawCache.PixelCoords			.clear();
 		drawCache.PixelVertexWeights	.clear();
 		::gpk::tri3		<::gpk::f2_t>							triangle			= geometry.Triangles	[iTriangle];;
-		const ::gpk::n3	<::gpk::f2_t>							& normal			= geometry.Normals		[iTriangle / 2];
+		cnst ::gpk::n3	<::gpk::f2_t>							& normal			= geometry.Normals		[iTriangle / 2];
 		::gpk::drawQuadTriangle(targetPixels.metrics(), triangle, matrixTransformView, drawCache.PixelCoords, drawCache.PixelVertexWeights, depthBuffer);
 		::gpk::n3	<::gpk::f2_t>									xnormal				= matrixTransform.TransformDirection(normal).Normalize();
 		::gpk::tri3		<::gpk::f2_t>							triangleWorld		= triangle;
 		::gpk::transform(triangleWorld, matrixTransform);
 		::drawPixels(targetPixels, triangleWorld, xnormal, lightVector, color * .75, drawCache.PixelCoords, drawCache.PixelVertexWeights, timeAnimation);
 	}
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t													draw					(SApplication & app) {
@@ -226,10 +226,10 @@ static	::gpk::s2_t											drawPixels
 		offset												-= ::gpk::n3f2_t{mapToDraw.metrics().x * .5f, 0, mapToDraw.metrics().y * .5f * -1.f};
 		for(::gpk::u2_t y = 0; y < mapToDraw.metrics().y; ++y)
 		for(::gpk::u2_t x = 0; x < mapToDraw.metrics().x; ++x) {
-			const ::gpk::u0_t											asciiCode			= mapToDraw[y][x];
+			cnst ::gpk::u0_t											asciiCode			= mapToDraw[y][x];
 			if(0 == asciiCode)
 				continue;
-			const ::gpk::u1_t											asciiColor			= mapColors[y][x];
+			cnst ::gpk::u1_t											asciiColor			= mapColors[y][x];
 			::gpk::rgbaf										color					= (*app.Framework.GUI->Colors->Palette)[(asciiColor & 0xF)];//::gpk::COLOR_TABLE[((int)timeAnimation) % ::gpk::size(::gpk::COLOR_TABLE)];
 			::gpk::n3f2_t									position			= offset;
 			position.x											+= x;
@@ -264,10 +264,10 @@ static	::gpk::s2_t											drawPixels
 		offset												-= ::gpk::n3f2_t{mapToDraw.metrics().x * .5f, 0, mapToDraw.metrics().y * .5f * -1.f};
 		for(::gpk::u2_t y = 0; y < mapToDraw.metrics().y; ++y)
 		for(::gpk::u2_t x = 0; x < mapToDraw.metrics().x; ++x) {
-			const ::gpk::u0_t											asciiCode			= mapToDraw[y][x];
+			cnst ::gpk::u0_t											asciiCode			= mapToDraw[y][x];
 			if(0 == asciiCode)
 				continue;
-			const ::gpk::u1_t											asciiColor			= mapColors[y][x];
+			cnst ::gpk::u1_t											asciiColor			= mapColors[y][x];
 			::gpk::rgbaf										color					= (*app.Framework.GUI->Colors->Palette)[(asciiColor & 0xF)];//::gpk::COLOR_TABLE[((int)timeAnimation) % ::gpk::size(::gpk::COLOR_TABLE)];
 			::gpk::n3f2_t									position			= offset;
 			position.x											+= x;
@@ -286,5 +286,5 @@ static	::gpk::s2_t											drawPixels
 		app.Offscreen			= target;
 	}
 
-	return 0;
+	rtrn 0;
 }

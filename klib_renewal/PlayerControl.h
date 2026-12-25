@@ -3,17 +3,17 @@
 #ifndef __PLAYERCONTROL_H__2937846982374698234__
 #define __PLAYERCONTROL_H__2937846982374698234__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
-	struct SPlayerSelection	{
+	stct SPlayerSelection	{
 		::gpk::s1_t							PlayerSquad			;
 		::gpk::s1_t							PlayerUnit			;
 		::gpk::s1_t							TargetPlayer		;
 		::gpk::s1_t							TargetSquad			;
 		::gpk::s1_t							TargetUnit			;
 
-		inline void						ClearTarget			()			noexcept	{ TargetPlayer = TargetSquad = TargetUnit = -1; }
+		inln void						ClearTarget			()			nxpt	{ TargetPlayer = TargetSquad = TargetUnit = -1; }
 	};
 
 	GDEFINE_ENUM_TYPE(PLAYER_CONTROL, ::gpk::u0_t);	// I added these so network messages can talk about the player members
@@ -44,7 +44,7 @@ namespace klib
 	GDEFINE_ENUM_VALUE(PLAYER_PROPERTY,	ARMY				, 8);
 	GDEFINE_ENUM_VALUE(PLAYER_PROPERTY,	NAME				, 9);
 
-	struct SPlayerControl {	// can be AI or human.
+	stct SPlayerControl {	// can be AI or human.
 		PLAYER_CONTROL					Type				;//	= PLAYER_CONTROL_AI;
 		PLAYER_AI						AIMode				;//	= PLAYER_AI_NEUTRAL;
 	};

@@ -10,9 +10,9 @@
 
 
 #if defined(GPK_WINDOWS)
-					::gpk::error_t						klib::asciiDisplayTitleSet						(const ::gpk::view<const ::gpk::sc_t>& title)															{ return (0 == SetConsoleTitle(title.begin() ? title.begin() : "")) ? -1 : 0; }
+					::gpk::err_t						klib::asciiDisplayTitleSet						(cnst ::gpk::view<cnst ::gpk::sc_t>& title)															{ rtrn (0 == SetConsoleTitle(title.begin() ? title.begin() : "")) ? -1 : 0; }
 
-struct SWindowsConsoleInfo {
+stct SWindowsConsoleInfo {
 						::CONSOLE_FONT_INFOEX				InfoFontOriginal								= {sizeof(::CONSOLE_FONT_INFOEX)};
 						::CONSOLE_FONT_INFOEX				InfoFontCurrent									= {sizeof(::CONSOLE_FONT_INFOEX)};
 						::CONSOLE_SCREEN_BUFFER_INFOEX		InfoScreenBufferOriginal						= {sizeof(::CONSOLE_SCREEN_BUFFER_INFOEX)};
@@ -21,10 +21,10 @@ struct SWindowsConsoleInfo {
 						::gpk::b8_t								SystemOwned										= false;
 };
 
-static				::gpk::array_pod<::gpk::u0_t >			g_bufferClearCharacter							= {};
-static				::gpk::array_pod<::gpk::u1_t>			g_bufferClearColors								= {};
-static				::SWindowsConsoleInfo				g_ConsoleInfo									= {};
-stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							= 
+sttc				::gpk::array_pod<::gpk::u0_t >			g_bufferClearCharacter							= {};
+sttc				::gpk::array_pod<::gpk::u1_t>			g_bufferClearColors								= {};
+sttc				::SWindowsConsoleInfo				g_ConsoleInfo									= {};
+stxp	cnst ::gpk::SColorRGBA				g_DefaultPalette	[]							= 
 	{ ::klib::ASCII_COLOR_0							
 	, ::klib::ASCII_COLOR_1							
 	, ::klib::ASCII_COLOR_2							
@@ -43,17 +43,17 @@ stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							=
 	, ::klib::ASCII_COLOR_15							
 	};
 
-					::gpk::error_t						klib::asciiDisplayInfo							(::klib::SASCIIDisplayInfo& displayInfo)																{ 
+					::gpk::err_t						klib::asciiDisplayInfo							(::klib::SASCIIDisplayInfo& displayInfo)																{ 
 	::CONSOLE_SCREEN_BUFFER_INFOEX								& csbiInfo										= g_ConsoleInfo.InfoScreenBufferCurrent;
 	displayInfo.DisplaySizeMax								= {65535U, 65535U};
 	displayInfo.DisplaySizeCurrent							= {(::gpk::u2_t)csbiInfo.dwSize.X, (::gpk::u2_t)csbiInfo.dwSize.Y};
 	displayInfo.ColorWidth									= 24;
 	displayInfo.PaletteSize									= 16;
-	return 0; 
+	rtrn 0; 
 }
 
-					::gpk::error_t						initWindowsConsoleProperties					(::gpk::s2_t width, ::gpk::s2_t height, const ::gpk::SColorRGBA* palette)												{
-	const ::HANDLE												handleConsoleOut								= ::GetStdHandle(STD_OUTPUT_HANDLE);	// Get console output handle
+					::gpk::err_t						initWindowsConsoleProperties					(::gpk::s2_t width, ::gpk::s2_t height, cnst ::gpk::SColorRGBA* palette)												{
+	cnst ::HANDLE												handleConsoleOut								= ::GetStdHandle(STD_OUTPUT_HANDLE);	// Get console output handle
 
 	::CONSOLE_SCREEN_BUFFER_INFOEX								& csbiInfo										= g_ConsoleInfo.InfoScreenBufferCurrent;
 	csbiInfo.dwSize											= {(::SHORT)width, (::SHORT)height};
@@ -73,28 +73,28 @@ stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							=
 		g_bufferClearColors		.resize(newClearSize);
 	}
 	ree_if(FALSE == ::SetConsoleScreenBufferInfoEx(handleConsoleOut, &csbiInfo), "Failed to set console properties.");
-	return 0;
+	rtrn 0;
 }
 
-					::gpk::error_t						klib::asciiDisplayResize						(::gpk::u2_t width, ::gpk::u2_t height)																		{ return ::initWindowsConsoleProperties(width, height, (const ::gpk::SColorRGBA*)g_ConsoleInfo.InfoScreenBufferCurrent.ColorTable); }
-					::gpk::error_t						klib::asciiDisplayPaletteReset					()																										{ return ::initWindowsConsoleProperties(g_ConsoleInfo.InfoScreenBufferCurrent.dwSize.X, g_ConsoleInfo.InfoScreenBufferCurrent.dwSize.Y, g_DefaultPalette); }
-					::gpk::error_t						klib::asciiDisplayPaletteSet					(const ::gpk::view<::gpk::SColorRGBA>& palette)													{
+					::gpk::err_t						klib::asciiDisplayResize						(::gpk::u2_t width, ::gpk::u2_t height)																		{ rtrn ::initWindowsConsoleProperties(width, height, (cnst ::gpk::SColorRGBA*)g_ConsoleInfo.InfoScreenBufferCurrent.ColorTable); }
+					::gpk::err_t						klib::asciiDisplayPaletteReset					()																										{ rtrn ::initWindowsConsoleProperties(g_ConsoleInfo.InfoScreenBufferCurrent.dwSize.X, g_ConsoleInfo.InfoScreenBufferCurrent.dwSize.Y, g_DefaultPalette); }
+					::gpk::err_t						klib::asciiDisplayPaletteSet					(cnst ::gpk::view<::gpk::SColorRGBA>& palette)													{
 	ree_if(palette.size() < 16, "Palette too small. 16 colors are required for the console palette to be valid.");
-	return ::initWindowsConsoleProperties(g_ConsoleInfo.InfoScreenBufferCurrent.dwSize.X, g_ConsoleInfo.InfoScreenBufferCurrent.dwSize.Y, palette.begin());
+	rtrn ::initWindowsConsoleProperties(g_ConsoleInfo.InfoScreenBufferCurrent.dwSize.X, g_ConsoleInfo.InfoScreenBufferCurrent.dwSize.Y, palette.begin());
 }
 
-					::gpk::error_t						klib::asciiDisplaySize							(::gpk::n2<::gpk::u2_t>& size)																		{
-	const ::CONSOLE_SCREEN_BUFFER_INFOEX						& csbiInfo										= g_ConsoleInfo.InfoScreenBufferCurrent;
+					::gpk::err_t						klib::asciiDisplaySize							(::gpk::n2<::gpk::u2_t>& size)																		{
+	cnst ::CONSOLE_SCREEN_BUFFER_INFOEX						& csbiInfo										= g_ConsoleInfo.InfoScreenBufferCurrent;
 	size													= {(::gpk::u2_t)csbiInfo.dwSize.X, (::gpk::u2_t)csbiInfo.dwSize.Y};
-	return 0;
+	rtrn 0;
 }
 
-					::gpk::error_t						klib::asciiDisplayClear							(::gpk::u0_t character, ::gpk::u1_t colorRef)																	{
+					::gpk::err_t						klib::asciiDisplayClear							(::gpk::u0_t character, ::gpk::u1_t colorRef)																	{
 	ree_if(false == ::g_ConsoleInfo.Created, "Cannot clear console if the console wasn't created!");
 	ree_if(0 == ::g_bufferClearCharacter.size(), "Cannot clear zero-sized console!");
 	if(g_bufferClearCharacter[0] != character)
 		memset(&g_bufferClearCharacter[0], character, g_bufferClearCharacter.size());
-	const ::gpk::u1_t												colors[4]										= {colorRef, colorRef, colorRef, colorRef};
+	cnst ::gpk::u1_t												colors[4]										= {colorRef, colorRef, colorRef, colorRef};
 	if(g_bufferClearColors[0] != colorRef) {
 		 if(g_bufferClearColors.size() % 4) {
 			for(::gpk::u2_t iCell = 0; iCell < g_bufferClearColors.size(); ++iCell)
@@ -110,26 +110,26 @@ stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							=
 		}
 	}
 
-	const ::CONSOLE_SCREEN_BUFFER_INFOEX						& csbiInfo										= g_ConsoleInfo.InfoScreenBufferCurrent;
+	cnst ::CONSOLE_SCREEN_BUFFER_INFOEX						& csbiInfo										= g_ConsoleInfo.InfoScreenBufferCurrent;
 	::gpk::u2_t													sizeFrontBuffer									= csbiInfo.dwSize.X * csbiInfo.dwSize.Y;
 	::COORD														offset											= {0, 0};
 	::DWORD														dummy											= 0;
-	const ::HANDLE												handleConsoleOut								= ::GetStdHandle(STD_OUTPUT_HANDLE);	// Get console output handle
-	ree_if(0 == ::WriteConsoleOutputCharacter(handleConsoleOut, (const ::gpk::sc_t*)	g_bufferClearCharacter	.begin(), ::gpk::max(0U, ::gpk::min(g_bufferClearCharacter	.size(), (::gpk::u2_t)sizeFrontBuffer)), offset, &dummy ), "How did this happen?");
+	cnst ::HANDLE												handleConsoleOut								= ::GetStdHandle(STD_OUTPUT_HANDLE);	// Get console output handle
+	ree_if(0 == ::WriteConsoleOutputCharacter(handleConsoleOut, (cnst ::gpk::sc_t*)	g_bufferClearCharacter	.begin(), ::gpk::max(0U, ::gpk::min(g_bufferClearCharacter	.size(), (::gpk::u2_t)sizeFrontBuffer)), offset, &dummy ), "How did this happen?");
 	ree_if(0 == ::WriteConsoleOutputAttribute(handleConsoleOut,					g_bufferClearColors		.begin(), ::gpk::max(0U, ::gpk::min(g_bufferClearColors		.size(), (::gpk::u2_t)sizeFrontBuffer)), offset, &dummy ), "How did this happen?");
-	return 0;
+	rtrn 0;
 }
 
-					::gpk::error_t						klib::asciiDisplayPresent						(const ::gpk::view<const ::gpk::u0_t>& characters, const ::gpk::view<const ::gpk::u1_t>& colors)	{ 
+					::gpk::err_t						klib::asciiDisplayPresent						(cnst ::gpk::view<cnst ::gpk::u0_t>& characters, cnst ::gpk::view<cnst ::gpk::u1_t>& colors)	{ 
 	ree_if(false == ::g_ConsoleInfo.Created, "Cannot present console if the console wasn't created!");
-	const ::HANDLE												handleConsoleOut								= ::GetStdHandle( STD_OUTPUT_HANDLE );	// Get console output handle	
-	const ::CONSOLE_SCREEN_BUFFER_INFOEX						& csbiInfo										= g_ConsoleInfo.InfoScreenBufferCurrent;
+	cnst ::HANDLE												handleConsoleOut								= ::GetStdHandle( STD_OUTPUT_HANDLE );	// Get console output handle	
+	cnst ::CONSOLE_SCREEN_BUFFER_INFOEX						& csbiInfo										= g_ConsoleInfo.InfoScreenBufferCurrent;
 	::gpk::u2_t													sizeFrontBuffer									= csbiInfo.dwSize.X * csbiInfo.dwSize.Y;
 	::COORD														offset											= {0, 0};
 	::DWORD														dummy											= 0;
-	::WriteConsoleOutputCharacter(handleConsoleOut, (const ::gpk::sc_t*)	characters	.begin(), ::gpk::max(0U, ::gpk::min(characters	.size(), (::gpk::u2_t)sizeFrontBuffer)), offset, &dummy );
+	::WriteConsoleOutputCharacter(handleConsoleOut, (cnst ::gpk::sc_t*)	characters	.begin(), ::gpk::max(0U, ::gpk::min(characters	.size(), (::gpk::u2_t)sizeFrontBuffer)), offset, &dummy );
 	::WriteConsoleOutputAttribute(handleConsoleOut,					colors		.begin(), ::gpk::max(0U, ::gpk::min(colors		.size(), (::gpk::u2_t)sizeFrontBuffer)), offset, &dummy );
-	return 0; 
+	rtrn 0; 
 }
 
 					BOOL WINAPI							handlerConsoleRoutine							(_In_ DWORD dwCtrlType)																					{
@@ -137,16 +137,16 @@ stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							=
 	case CTRL_C_EVENT:
 	case CTRL_CLOSE_EVENT:
 	case CTRL_BREAK_EVENT:
-	default:
-		return TRUE;
+	dflt:
+		rtrn TRUE;
 	}
 }
 
-					::gpk::error_t						klib::asciiDisplayDestroy						()																									{ 
+					::gpk::err_t						klib::asciiDisplayDestroy						()																									{ 
 	rww_if(false == g_ConsoleInfo.Created, "Redundant destruction of system console.");
 #if defined(GPK_WINDOWS)
 	::SetConsoleCtrlHandler(::handlerConsoleRoutine, FALSE);
-	const ::HANDLE												hConsoleOut										= ::GetStdHandle( STD_OUTPUT_HANDLE );
+	cnst ::HANDLE												hConsoleOut										= ::GetStdHandle( STD_OUTPUT_HANDLE );
 	::SetCurrentConsoleFontEx		(hConsoleOut, FALSE, &g_ConsoleInfo.InfoFontOriginal	);
 	::SetConsoleScreenBufferInfoEx	(hConsoleOut, &g_ConsoleInfo.InfoScreenBufferOriginal	);
 	::FreeConsole();
@@ -159,14 +159,14 @@ stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							=
 #	error "Not implemented."
 #endif
 	g_ConsoleInfo.Created									= false;
-	return 0; 
+	rtrn 0; 
 }
 
 #else
 #	error "Not implemented."
 #endif
 
-					::gpk::error_t						klib::asciiDisplayCreate						(::gpk::u2_t frontBufferWidth, ::gpk::u2_t frontBufferHeight)													{
+					::gpk::err_t						klib::asciiDisplayCreate						(::gpk::u2_t frontBufferWidth, ::gpk::u2_t frontBufferHeight)													{
 #if defined(GPK_WINDOWS)
 	::gpk::b8_t														createdConsole									= (FALSE == ::AllocConsole()) ? false : true;
 	if(createdConsole)
@@ -179,7 +179,7 @@ stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							=
 		);
 
 	if(createdConsole) {
-		const HANDLE												hConsoleIn										= ::GetStdHandle(STD_INPUT_HANDLE);
+		cnst HANDLE												hConsoleIn										= ::GetStdHandle(STD_INPUT_HANDLE);
 		DWORD														mode											= 0;
 		::GetConsoleMode(hConsoleIn, &mode);
 		mode													&= ~(DWORD)ENABLE_QUICK_EDIT_MODE;
@@ -192,7 +192,7 @@ stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							=
 
 	SetConsoleTitle("Vulgar Display of Power v0.00.1");
 	::SetConsoleCtrlHandler(::handlerConsoleRoutine, TRUE);
-	const HANDLE												hConsoleOut										= ::GetStdHandle( STD_OUTPUT_HANDLE );
+	cnst HANDLE												hConsoleOut										= ::GetStdHandle( STD_OUTPUT_HANDLE );
 	::GetCurrentConsoleFontEx		( hConsoleOut, TRUE	, &g_ConsoleInfo.InfoFontOriginal			);
 	::GetConsoleScreenBufferInfoEx	( hConsoleOut		, &g_ConsoleInfo.InfoScreenBufferOriginal	);
 	g_ConsoleInfo.InfoFontCurrent							= g_ConsoleInfo.InfoFontOriginal			;
@@ -214,5 +214,5 @@ stacxpr	const ::gpk::SColorRGBA				g_DefaultPalette	[]							=
 #else
 #	error "Not implemented."
 #endif
-	return 0; 
+	rtrn 0; 
 }

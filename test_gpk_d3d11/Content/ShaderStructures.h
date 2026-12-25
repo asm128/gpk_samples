@@ -1,9 +1,10 @@
-﻿#pragma once
+﻿#include "../../../gpk/llc/gpk_platform_globals.h"
+#pragma once
 
-namespace test_gpk_d3d11
+nmsp test_gpk_d3d11
 {
 	// Constant buffer used to send MVP matrices to the vertex shader.
-	struct ModelViewProjectionConstantBuffer
+	stct ModelViewProjectionConstantBuffer
 	{
 		DirectX::XMFLOAT4X4 model;
 		DirectX::XMFLOAT4X4 view;
@@ -11,7 +12,7 @@ namespace test_gpk_d3d11
 	};
 
 	// Used to send per-vertex data to the vertex shader.
-	struct VertexPositionColor
+	stct VertexPositionColor
 	{
 		DirectX::XMFLOAT3 pos;
 		DirectX::XMFLOAT3 color;

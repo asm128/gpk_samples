@@ -4,7 +4,7 @@
 #ifndef __PROFESSION_H__986349827346982734__
 #define __PROFESSION_H__986349827346982734__
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 
@@ -12,7 +12,7 @@ namespace klib
 #define MUTANT_EFFECTS DRONE_EFFECTS
 
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SProfession> modifiersProfession[] =
+stcs SEntityRecord<SProfession> modifiersProfession[] =
 {	{{{2+0,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0,  100	,	  100	},{{},{}												,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Rookie %s"			}
 ,	{{{2+1,0,0},{0,0,0}	,{0,0,{0,0,0},0,0},{0,0,0,0},0, 1000	,	 1000	},{{},{}												,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Squaddie %s"		}	// points: 1
 ,	{{{2+1,0,0},{0,0,0}	,{1,0,{0,0,0},0,0},{0,0,0,0},0, 1500	,	 1500	},{{},{}												,{ENTITY_TECHNOLOGY_BASIC	, ENTITY_GRADE_LIGHT}}, "Corporal %s"		}	// points: 2
@@ -46,7 +46,7 @@ static const SEntityRecord<SProfession> modifiersProfession[] =
 
 // Currently the amount of points available for a single character is 16.
 //	{SEntityPoints, SEntityFlags, Name}
-static const SEntityRecord<SProfession> definitionsProfession[] =
+stcs SEntityRecord<SProfession> definitionsProfession[] =
 {	{{{1,1,1},{1,1,1}	,{1,1,{1,1,1},1,0},{1,1,1,0},1,1000, 1}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC										, ENTITY_GRADE_LIGHT}}, "John Doe"			}	// Low profile - Play dead
 ,	{{{4,0,2},{0,0,0}	,{2,4,{0,0,0},2,0},{0,0,0,0},0,1000, 1}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC										, ENTITY_GRADE_LIGHT}}, "Swordman"			}	// Critical - Shield
 ,	{{{2,0,1},{0,0,0}	,{5,1,{0,0,0},0,0},{4,0,0,0},2,1000, 1}	,{{},{}	,{ENTITY_TECHNOLOGY_BASIC										, ENTITY_GRADE_LIGHT}}, "Thief"				}	// Steal - Cloak walk

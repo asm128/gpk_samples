@@ -17,19 +17,19 @@ template<typename _tEntity>
 ::gpk::b8_t																	equipEntityIfResearched
 	( ::gpk::u2_t									slotIndex
 	, ::klib::SEntityContainer		<_tEntity>	& entityContainer
-	, const ::klib::SResearchGroup	<_tEntity>	& completedResearchPlayer
-	, const ::klib::SResearchGroup	<_tEntity>	& completedResearchAgent
-	, const ::klib::SEntityTable	<_tEntity>	& table
+	, cnst ::klib::SResearchGroup	<_tEntity>	& completedResearchPlayer
+	, cnst ::klib::SResearchGroup	<_tEntity>	& completedResearchAgent
+	, cnst ::klib::SEntityTable	<_tEntity>	& table
 	, _tEntity									& equippedEntity
-	, const ::gpk::vcc				& cantAccessDefinitionError
-	, const ::gpk::vcc				& cantAccessModifierError
-	, const ::gpk::vcc				& storeOldWeaponMessage
-	, const ::gpk::vcc				& equipNewWeaponMessage
-	, const ::gpk::vcc				& researchTypeString
+	, cnst ::gpk::vcc				& cantAccessDefinitionError
+	, cnst ::gpk::vcc				& cantAccessModifierError
+	, cnst ::gpk::vcc				& storeOldWeaponMessage
+	, cnst ::gpk::vcc				& equipNewWeaponMessage
+	, cnst ::gpk::vcc				& researchTypeString
 	)
 {
 	if(slotIndex >= entityContainer.size()) //invalid index do nothing.
-		return false;
+		rtrn false;
 
 	::gpk::b8_t																		bCancel											= false;
 	if( 0 < entityContainer[slotIndex].Entity.Definition && (-1) == completedResearchPlayer.Definitions.FindElement(entityContainer[slotIndex].Entity.Definition) && (-1) == completedResearchAgent.Definitions.FindElement(entityContainer[slotIndex].Entity.Definition)) {
@@ -39,45 +39,45 @@ template<typename _tEntity>
 
 	if( 0 < entityContainer[slotIndex].Entity.Modifier	&& (-1) == completedResearchPlayer.Modifiers.FindElement(entityContainer[slotIndex].Entity.Modifier) && (-1) == completedResearchAgent.Modifiers.FindElement(entityContainer[slotIndex].Entity.Modifier)) {
 		bCancel																	= true;
-		static ::gpk::sc_t																	itemText	[128]								= {};
+		sttc ::gpk::sc_t																	itemText	[128]								= {};
 		sprintf_s(itemText, table.Modifiers[entityContainer[slotIndex].Entity.Modifier].Name.begin(), researchTypeString.begin());
 		printf(cantAccessModifierError.begin(), itemText);
 	}
 
 	if(bCancel)
-		return false;
+		rtrn false;
 
 	printf(storeOldWeaponMessage.begin(), ::klib::getEntityName(table, equippedEntity).begin(), equippedEntity.Level);
 	unequipEntity(entityContainer, equippedEntity);
 	equippedEntity																= entityContainer[slotIndex].Entity;	// Assign selected entity.
 	entityContainer.DecreaseEntity(slotIndex);
 	printf(equipNewWeaponMessage.begin(), ::klib::getEntityName(table, equippedEntity).begin(), equippedEntity.Level);
-	return true;
+	rtrn true;
 }
 
 template<typename _tEntity>
 void																	equipEntityMenu
 	( ::klib::SEntityContainer		<_tEntity>	& characterInventory
-	, const ::klib::SResearchGroup	<_tEntity>	& completedResearch
-	, const ::klib::SEntityTable	<_tEntity>	& table
+	, cnst ::klib::SResearchGroup	<_tEntity>	& completedResearch
+	, cnst ::klib::SEntityTable	<_tEntity>	& table
 	, _tEntity									& currentEntity
-	, const ::gpk::vcc				& noWeaponMessage
-	, const ::gpk::vcc				& currentlyCarryingMessage
-	, const ::gpk::vcc				& selectYourChoiceMessage
-	, const ::gpk::vcc				& cantAccessDefinitionError
-	, const ::gpk::vcc				& cantAccessModifierError
-	, const ::gpk::vcc				& storeOldWeaponMessage
-	, const ::gpk::vcc				& equipNewWeaponMessage
-	, const ::gpk::vcc				& researchTypeString
+	, cnst ::gpk::vcc				& noWeaponMessage
+	, cnst ::gpk::vcc				& currentlyCarryingMessage
+	, cnst ::gpk::vcc				& selectYourChoiceMessage
+	, cnst ::gpk::vcc				& cantAccessDefinitionError
+	, cnst ::gpk::vcc				& cantAccessModifierError
+	, cnst ::gpk::vcc				& storeOldWeaponMessage
+	, cnst ::gpk::vcc				& equipNewWeaponMessage
+	, cnst ::gpk::vcc				& researchTypeString
 	)
 {
 	if( 0 == characterInventory.size() )	{
 		printf("%s", noWeaponMessage.begin());
-		return;
+		rtrn;
 	}
 
-	static ::gpk::sc_t																	menuItemText[256]							= {};
-	static ::klib::SMenuItem<::gpk::s1_t>											menuItems	[256]							= {};
+	sttc ::gpk::sc_t																	menuItemText[256]							= {};
+	sttc ::klib::SMenuItem<::gpk::s1_t>											menuItems	[256]							= {};
 	::gpk::s2_t																		menuItemCount								= 0;
 
 	for(::gpk::s2_t i=0, count = characterInventory.size(); i<count; ++i) {
@@ -87,14 +87,14 @@ void																	equipEntityMenu
 
 	printf(currentlyCarryingMessage.begin(), ::klib::getEntityName(table, currentEntity).begin(), currentEntity.Level);
 	menuItems[menuItemCount++]												= {256, "Exit this menu"};
-	::gpk::s2_t																		selectedValue								= displayMenu(selectYourChoiceMessage, ::gpk::view<const ::klib::SMenuItem<::gpk::s1_t>>{menuItems}, menuItemCount);
+	::gpk::s2_t																		selectedValue								= displayMenu(selectYourChoiceMessage, ::gpk::view<cnst ::klib::SMenuItem<::gpk::s1_t>>{menuItems}, menuItemCount);
 	if(selectedValue == 256)
-		return;
+		rtrn;
 
 	equipEntityIfResearched(selectedValue, characterInventory, completedResearch, completedResearch, table, currentEntity, cantAccessDefinitionError, cantAccessModifierError, storeOldWeaponMessage, equipNewWeaponMessage, researchTypeString);
 }
 
-void																	menuEquipWeapon								(const ::klib::SEntityTable<::klib::SWeapon> & table, ::klib::CCharacter& adventurer)						{
+void																	menuEquipWeapon								(cnst ::klib::SEntityTable<::klib::SWeapon> & table, ::klib::CCharacter& adventurer)						{
 	equipEntityMenu
 		( adventurer.Goods.Inventory			.Weapon
 		, adventurer.Goods.CompletedResearch	.Weapon
@@ -111,7 +111,7 @@ void																	menuEquipWeapon								(const ::klib::SEntityTable<::klib::
 		);
 }
 
-void																	menuEquipAccessory							(const ::klib::SEntityTable<::klib::SAccessory> & table, ::klib::CCharacter& adventurer)						{
+void																	menuEquipAccessory							(cnst ::klib::SEntityTable<::klib::SAccessory> & table, ::klib::CCharacter& adventurer)						{
 	equipEntityMenu
 		( adventurer.Goods.Inventory			.Accessory
 		, adventurer.Goods.CompletedResearch	.Accessory
@@ -128,7 +128,7 @@ void																	menuEquipAccessory							(const ::klib::SEntityTable<::klib
 		);
 }
 
-void																	menuEquipArmor								(const ::klib::SEntityTable<::klib::SArmor> & table, ::klib::CCharacter& adventurer)						{
+void																	menuEquipArmor								(cnst ::klib::SEntityTable<::klib::SArmor> & table, ::klib::CCharacter& adventurer)						{
 	equipEntityMenu
 		( adventurer.Goods.Inventory			.Armor
 		, adventurer.Goods.CompletedResearch	.Armor
@@ -145,7 +145,7 @@ void																	menuEquipArmor								(const ::klib::SEntityTable<::klib::S
 		);
 }
 
-void																	menuEquipProfession							(const ::klib::SEntityTable<::klib::SProfession> & table, ::klib::CCharacter& adventurer)						{
+void																	menuEquipProfession							(cnst ::klib::SEntityTable<::klib::SProfession> & table, ::klib::CCharacter& adventurer)						{
 	equipEntityMenu
 		( adventurer.Goods.Inventory			.Profession
 		, adventurer.Goods.CompletedResearch	.Profession
@@ -162,7 +162,7 @@ void																	menuEquipProfession							(const ::klib::SEntityTable<::kli
 		);
 };
 
-void																	menuEquipVehicle							(const ::klib::SEntityTable<::klib::SVehicle> & table, ::klib::CCharacter& adventurer)						{
+void																	menuEquipVehicle							(cnst ::klib::SEntityTable<::klib::SVehicle> & table, ::klib::CCharacter& adventurer)						{
 	equipEntityMenu
 		( adventurer.Goods.Inventory			.Vehicle
 		, adventurer.Goods.CompletedResearch	.Vehicle
@@ -179,7 +179,7 @@ void																	menuEquipVehicle							(const ::klib::SEntityTable<::klib::
 		);
 };
 
-void																	menuEquipFacility							(const ::klib::SEntityTable<::klib::SFacility> & table, ::klib::CCharacter& adventurer)						{
+void																	menuEquipFacility							(cnst ::klib::SEntityTable<::klib::SFacility> & table, ::klib::CCharacter& adventurer)						{
 	equipEntityMenu
 		( adventurer.Goods.Inventory			.Facility
 		, adventurer.Goods.CompletedResearch	.Facility
@@ -196,24 +196,24 @@ void																	menuEquipFacility							(const ::klib::SEntityTable<::klib:
 		);
 };
 
-void																	researchWeaponDefinition					(const ::klib::SEntityTable<::klib::SWeapon		> & table, ::klib::CCharacter& adventurer);
-void																	researchWeaponModifier						(const ::klib::SEntityTable<::klib::SWeapon		> & table, ::klib::CCharacter& adventurer);
-void																	researchArmorDefinition						(const ::klib::SEntityTable<::klib::SArmor		> & table, ::klib::CCharacter& adventurer);
-void																	researchArmorModifier						(const ::klib::SEntityTable<::klib::SArmor		> & table, ::klib::CCharacter& adventurer);
-void																	researchAccessoryDefinition					(const ::klib::SEntityTable<::klib::SAccessory	> & table, ::klib::CCharacter& adventurer);
-void																	researchAccessoryModifier					(const ::klib::SEntityTable<::klib::SAccessory	> & table, ::klib::CCharacter& adventurer);
-void																	researchProfessionDefinition				(const ::klib::SEntityTable<::klib::SProfession	> & table, ::klib::CCharacter& adventurer);
-void																	researchProfessionModifier					(const ::klib::SEntityTable<::klib::SProfession	> & table, ::klib::CCharacter& adventurer);
-void																	researchVehicleDefinition					(const ::klib::SEntityTable<::klib::SVehicle	> & table, ::klib::CCharacter& adventurer);
-void																	researchVehicleModifier						(const ::klib::SEntityTable<::klib::SVehicle	> & table, ::klib::CCharacter& adventurer);
-void																	researchFacilityDefinition					(const ::klib::SEntityTable<::klib::SFacility	> & table, ::klib::CCharacter& adventurer);
-void																	researchFacilityModifier					(const ::klib::SEntityTable<::klib::SFacility	> & table, ::klib::CCharacter& adventurer);
+void																	researchWeaponDefinition					(cnst ::klib::SEntityTable<::klib::SWeapon		> & table, ::klib::CCharacter& adventurer);
+void																	researchWeaponModifier						(cnst ::klib::SEntityTable<::klib::SWeapon		> & table, ::klib::CCharacter& adventurer);
+void																	researchArmorDefinition						(cnst ::klib::SEntityTable<::klib::SArmor		> & table, ::klib::CCharacter& adventurer);
+void																	researchArmorModifier						(cnst ::klib::SEntityTable<::klib::SArmor		> & table, ::klib::CCharacter& adventurer);
+void																	researchAccessoryDefinition					(cnst ::klib::SEntityTable<::klib::SAccessory	> & table, ::klib::CCharacter& adventurer);
+void																	researchAccessoryModifier					(cnst ::klib::SEntityTable<::klib::SAccessory	> & table, ::klib::CCharacter& adventurer);
+void																	researchProfessionDefinition				(cnst ::klib::SEntityTable<::klib::SProfession	> & table, ::klib::CCharacter& adventurer);
+void																	researchProfessionModifier					(cnst ::klib::SEntityTable<::klib::SProfession	> & table, ::klib::CCharacter& adventurer);
+void																	researchVehicleDefinition					(cnst ::klib::SEntityTable<::klib::SVehicle	> & table, ::klib::CCharacter& adventurer);
+void																	researchVehicleModifier						(cnst ::klib::SEntityTable<::klib::SVehicle	> & table, ::klib::CCharacter& adventurer);
+void																	researchFacilityDefinition					(cnst ::klib::SEntityTable<::klib::SFacility	> & table, ::klib::CCharacter& adventurer);
+void																	researchFacilityModifier					(cnst ::klib::SEntityTable<::klib::SFacility	> & table, ::klib::CCharacter& adventurer);
 
-static const ::gpk::sc_t														optionNotSupported[]						= "Option not supported yet. Please select a valid option.\n";
+stcs ::gpk::sc_t														optionNotSupported[]						= "Option not supported yet. Please select a valid option.\n";
 
-void																	labs										(const ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
+void																	labs										(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
 	// This is the main loop of the game and queries for user input until the exit option is selected.
-	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
+	stcs ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
 	{ { 0, "Research new weapons"						}
 	, { 1, "Research new sciences"						}
 	, { 2, "Research new accessories"					}
@@ -230,7 +230,7 @@ void																	labs										(const ::klib::SEntityTables & tables, ::klib
 	};
 
 	while (true) { // Wait for exit request
-		::gpk::s2_t																			tavernChoice								= displayMenu("You take a look at your collected samples..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
+		::gpk::s2_t																			tavernChoice								= displayMenu("You take a look at your collected samples..", ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 			 if( 0	== tavernChoice ) {	researchWeaponDefinition		(tables.Weapon		, adventurer);	}	//
 		else if( 1	== tavernChoice ) {	researchWeaponModifier			(tables.Weapon		, adventurer);	}	//
@@ -251,8 +251,8 @@ void																	labs										(const ::klib::SEntityTables & tables, ::klib
 	}
 }
 
-void																	inspect										(const ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
-	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
+void																	inspect										(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
+	stcs ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
 	{ { 0,	"Inspect equipped weapon"		}
 	, { 1,	"Inspect equipped accessory"	}
 	, { 2,	"Inspect equipped armor"		}
@@ -264,7 +264,7 @@ void																	inspect										(const ::klib::SEntityTables & tables, ::k
 	};
 
 	while (true) { // Wait for exit request
-		::gpk::s2_t																			tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
+		::gpk::s2_t																			tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 		// Interpret user input.
 			 if( 0 == tavernChoice ) {	displayWeapon		(tables, adventurer);	}	//
@@ -281,9 +281,9 @@ void																	inspect										(const ::klib::SEntityTables & tables, ::k
 	}
 }
 
-void																	arsenal										(const ::klib::SEntityTables & entityTables, ::klib::CCharacter& adventurer)						{
+void																	arsenal										(cnst ::klib::SEntityTables & entityTables, ::klib::CCharacter& adventurer)						{
 	// This is the main loop of the game and queries for user input until the exit option is selected.
-	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
+	stcs ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
 		{ {  0,	"Select agent for the next mission"		}
 		, {  1,	"Equip weapon"							}
 		, {  2,	"Equip accessory"						}
@@ -294,7 +294,7 @@ void																	arsenal										(const ::klib::SEntityTables & entityTable
 		};
 
 	while (true) { // Wait for exit request
-		::gpk::s2_t																			tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
+		::gpk::s2_t																			tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 		// Interpret user input.
 			 if( 0 == tavernChoice ) {	menuEquipProfession	(entityTables.Profession, adventurer);	}	//
@@ -318,7 +318,7 @@ void																	sell										(::klib::CCharacter& adventurer)						{
 			break;
 		}
 		else {
-			const ::klib::SItem& itemEntity = adventurer.Goods.Inventory.Items[indexInventory].Entity;
+			cnst ::klib::SItem& itemEntity = adventurer.Goods.Inventory.Items[indexInventory].Entity;
 			::gpk::s2_t itemPrice =  getItemPrice(itemEntity, true);
 			adventurer.Points.Coins += itemPrice;
 			adventurer.Goods.Inventory.Items.DecreaseEntity(indexInventory);
@@ -327,15 +327,15 @@ void																	sell										(::klib::CCharacter& adventurer)						{
 	}
 }
 
-void																	rest										(const ::klib::SEntityTables & tables, ::klib::SCharacter& character)						{
+void																	rest										(cnst ::klib::SEntityTables & tables, ::klib::SCharacter& character)						{
 	klib::rest(tables, character);
 	printf("\nYou decide to get some rest.\n");
 	character.Points.LifeCurrent.Print();
 }
 
-void																	tavern										(const ::klib::SEntityTables & entityTables, ::klib::CCharacter& adventurer)						{
+void																	tavern										(cnst ::klib::SEntityTables & entityTables, ::klib::CCharacter& adventurer)						{
 	// This is the main loop of the game and queries for user input until the exit option is selected.
-	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
+	stcs ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
 		{ {	0, "Rest"						}
 		, {	1, "Look for a mercenary job"	}
 		, {	2, "Go to arsenal"				}
@@ -348,7 +348,7 @@ void																	tavern										(const ::klib::SEntityTables & entityTables
 		};
 
 	while (true) { // Wait for exit request
-		::gpk::s2_t																		tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
+		::gpk::s2_t																		tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 			 if( 0 == tavernChoice ) {	::rest				(entityTables, adventurer);	}
 		else if( 1 == tavernChoice ) {	mercenaryJob		(entityTables, adventurer);	}
@@ -365,9 +365,9 @@ void																	tavern										(const ::klib::SEntityTables & entityTables
 	}
 }
 
-void																	mercenaryJob								(const ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
+void																	mercenaryJob								(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
 	// Build menu items.
-	static const ::gpk::uP_t															enemyCount									= ::gpk::size(klib::enemyDefinitions);
+	stcs ::gpk::uP_t															enemyCount									= ::gpk::size(klib::enemyDefinitions);
 	::gpk::sc_t																		t		[64];
 	klib::SMenuItem<::gpk::s2_t>		jobOptions[enemyCount];
 	for(::gpk::s2_t i=0, count = enemyCount-1; i<count; ++i) {
@@ -378,7 +378,7 @@ void																	mercenaryJob								(const ::klib::SEntityTables & tables, 
 	jobOptions[enemyCount-1].ReturnValue									= enemyCount;
 	jobOptions[enemyCount-1].Text											= "Back to tavern";
 
-	const ::gpk::s2_t																enemyType									= displayMenu("You decide to enroll for a mercenary job", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{jobOptions});
+	cnst ::gpk::s2_t																enemyType									= displayMenu("You decide to enroll for a mercenary job", ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{jobOptions});
 
 	if(enemyCount == enemyType)	// This option cancels the loop which causes to exit to the tavern.
 		printf("Welcome back, %s.\n", adventurer.Name.begin());
@@ -391,43 +391,43 @@ void																	mercenaryJob								(const ::klib::SEntityTables & tables, 
 
 
 template<::gpk::uP_t _Size>
-static ::gpk::s2_t																initializeItemMenu							(::klib::SMenuItem<klib::SItem>(&menuItems)[_Size])	{
+sttc ::gpk::s2_t																initializeItemMenu							(::klib::SMenuItem<klib::SItem>(&menuItems)[_Size])	{
 	::gpk::sc_t																		itemOption[128]								= {};
-	static const ::gpk::uP_t															descriptionCount							= ::gpk::size(klib::itemDescriptions);
-	static const ::gpk::uP_t															gradeCount									= ::klib::itemGrades.size();
+	stcs ::gpk::uP_t															descriptionCount							= ::gpk::size(klib::itemDescriptions);
+	stcs ::gpk::uP_t															gradeCount									= ::klib::itemGrades.size();
 	for(::gpk::s2_t indexItem = 0, itemCount = descriptionCount - 1; indexItem < itemCount; ++indexItem) {
-		const ::gpk::s2_t																indexDefinition								= (::gpk::s2_t)indexItem + 1;
+		cnst ::gpk::s2_t																indexDefinition								= (::gpk::s2_t)indexItem + 1;
 		for(::gpk::s2_t grade = 0; grade < gradeCount; ++grade) {
-			const ::gpk::s2_t																finalMenuItemIndex							= indexItem * gradeCount + grade;
+			cnst ::gpk::s2_t																finalMenuItemIndex							= indexItem * gradeCount + grade;
 			menuItems[finalMenuItemIndex].ReturnValue								= { (::gpk::s1_t)indexDefinition, 0, (::gpk::s1_t)grade };
-			const ::gpk::array_pod<::gpk::sc_t>												itemName									= ::klib::getItemName( menuItems[finalMenuItemIndex].ReturnValue );
+			cnst ::gpk::array_pod<::gpk::sc_t>												itemName									= ::klib::getItemName( menuItems[finalMenuItemIndex].ReturnValue );
 			sprintf_s(itemOption, "- $%.2u Coins - %s", (::gpk::s2_t)klib::getItemPrice(menuItems[finalMenuItemIndex].ReturnValue), itemName.begin());
 			menuItems[finalMenuItemIndex].Text										= itemOption;
 		}
 	}
 	menuItems[klib::getFinalItemCount()].ReturnValue						= { (::gpk::s1_t)klib::getFinalItemCount(), 0, 0 };
 	menuItems[klib::getFinalItemCount()].Text								= "Leave the bar";
-	return 0;
+	rtrn 0;
 }
 
 void																	bar											(::klib::CCharacter& adventurer)						{
 	printf("\nDo you want to buy some drinks?\n\n");
 
-	static const ::gpk::uP_t															menuItemCount								= klib::getFinalItemCount()+1;
-	static klib::SMenuItem<klib::SItem>											itemOptions[menuItemCount];
-	static const ::gpk::s2_t															initialized									= ::initializeItemMenu(itemOptions);
+	stcs ::gpk::uP_t															menuItemCount								= klib::getFinalItemCount()+1;
+	sttc klib::SMenuItem<klib::SItem>											itemOptions[menuItemCount];
+	stcs ::gpk::s2_t															initialized									= ::initializeItemMenu(itemOptions);
 
 	::gpk::sc_t																		menuTitle[128]								= {};
 	while (true) {	// break the loop in order to leave the shop
 		sprintf_s(menuTitle, "You have %lli coins", adventurer.Points.Coins);
-		const ::klib::SItem															selectedItem								= ::displayMenu(menuTitle, ::gpk::view<const ::klib::SMenuItem<::klib::SItem>>{itemOptions});
+		cnst ::klib::SItem															selectedItem								= ::displayMenu(menuTitle, ::gpk::view<cnst ::klib::SMenuItem<::klib::SItem>>{itemOptions});
 		if( selectedItem.Definition == klib::getFinalItemCount() ) {
 			printf("You leave the bar.\n");
 			break;
 		}
 		else {
 			::gpk::s2_t																		itemPrice									= klib::getItemPrice(selectedItem);	// Get a copy of this value because we use it very often.
-			const ::gpk::array_pod<::gpk::sc_t>											itemName									= klib::getItemName(selectedItem);
+			cnst ::gpk::array_pod<::gpk::sc_t>											itemName									= klib::getItemName(selectedItem);
 
 			// Check first for conditions that prevent from acquiring the item
 			if(adventurer.Points.Coins < itemPrice)
@@ -447,31 +447,31 @@ void																	bar											(::klib::CCharacter& adventurer)						{
 // messageFormat requires to support 2 strings at the beginning and an integer at the end: "\n-- %s is carrying %s level %u:\n"
 template<typename _tEntity>
 void																	displayCharacterEquip
-	( const _tEntity														& equip
-	, const ::gpk::vcc											& messageFormat
-	, const ::gpk::vcc											& adventurerName
-	, const ::gpk::vcc											& weaponName
-	, const ::klib::SEntityTable<_tEntity>									& table
+	( cnst _tEntity														& equip
+	, cnst ::gpk::vcc											& messageFormat
+	, cnst ::gpk::vcc											& adventurerName
+	, cnst ::gpk::vcc											& weaponName
+	, cnst ::klib::SEntityTable<_tEntity>									& table
 	)
 {
-	const ::klib::SEntityPoints													entityPoints								= ::klib::getEntityPoints	(table, equip);
-	const ::klib::SEntityFlags													entityFlags									= ::klib::getEntityFlags	(table, equip);
+	cnst ::klib::SEntityPoints													entityPoints								= ::klib::getEntityPoints	(table, equip);
+	cnst ::klib::SEntityFlags													entityFlags									= ::klib::getEntityFlags	(table, equip);
 
 	printf(messageFormat.begin(), adventurerName.begin(), weaponName.begin(), equip.Level);
 	entityPoints.Print();
 	entityFlags	.Print();
 }
 
-void																	displayWeapon								(const ::klib::SEntityTables & tables, const klib::CCharacter& adventurer)				{ const ::klib::SWeapon		& current = adventurer.CurrentEquip.Weapon		; displayCharacterEquip(current, "\n-- %s is carrying %s level %u:\n"		, adventurer.Name, klib::getEntityName(tables.Weapon	, current), tables.Weapon		); }
-void																	displayAccessory							(const ::klib::SEntityTables & tables, const klib::CCharacter& adventurer)				{ const ::klib::SAccessory	& current = adventurer.CurrentEquip.Accessory	; displayCharacterEquip(current, "\n-- %s is wearing %s level %u:\n"		, adventurer.Name, klib::getEntityName(tables.Accessory	, current), tables.Accessory	); }
-void																	displayArmor								(const ::klib::SEntityTables & tables, const klib::CCharacter& adventurer)				{ const ::klib::SArmor		& current = adventurer.CurrentEquip.Armor		; displayCharacterEquip(current, "\n-- %s is wearing %s level %u:\n"		, adventurer.Name, klib::getEntityName(tables.Armor		, current), tables.Armor		); }
-void																	displayProfession							(const ::klib::SEntityTables & tables, const klib::CCharacter& adventurer)				{ const ::klib::SProfession	& current = adventurer.CurrentEquip.Profession	; displayCharacterEquip(current, "\n-- %s is commanding a %s level %u:\n"	, adventurer.Name, klib::getEntityName(tables.Profession, current), tables.Profession	); }
-void																	displayVehicle								(const ::klib::SEntityTables & tables, const klib::CCharacter& adventurer)				{ const ::klib::SVehicle	& current = adventurer.CurrentEquip.Vehicle		; displayCharacterEquip(current, "\n-- %s is piloting %s level %u:\n"		, adventurer.Name, klib::getEntityName(tables.Vehicle	, current), tables.Vehicle		); }
-void																	displayFacility								(const ::klib::SEntityTables & tables, const klib::CCharacter& adventurer)				{ const ::klib::SFacility	& current = adventurer.CurrentEquip.Facility	; displayCharacterEquip(current, "\n-- %s is in a %s level %u:\n"			, adventurer.Name, klib::getEntityName(tables.Facility	, current), tables.Facility		); }
+void																	displayWeapon								(cnst ::klib::SEntityTables & tables, cnst klib::CCharacter& adventurer)				{ cnst ::klib::SWeapon		& current = adventurer.CurrentEquip.Weapon		; displayCharacterEquip(current, "\n-- %s is carrying %s level %u:\n"		, adventurer.Name, klib::getEntityName(tables.Weapon	, current), tables.Weapon		); }
+void																	displayAccessory							(cnst ::klib::SEntityTables & tables, cnst klib::CCharacter& adventurer)				{ cnst ::klib::SAccessory	& current = adventurer.CurrentEquip.Accessory	; displayCharacterEquip(current, "\n-- %s is wearing %s level %u:\n"		, adventurer.Name, klib::getEntityName(tables.Accessory	, current), tables.Accessory	); }
+void																	displayArmor								(cnst ::klib::SEntityTables & tables, cnst klib::CCharacter& adventurer)				{ cnst ::klib::SArmor		& current = adventurer.CurrentEquip.Armor		; displayCharacterEquip(current, "\n-- %s is wearing %s level %u:\n"		, adventurer.Name, klib::getEntityName(tables.Armor		, current), tables.Armor		); }
+void																	displayProfession							(cnst ::klib::SEntityTables & tables, cnst klib::CCharacter& adventurer)				{ cnst ::klib::SProfession	& current = adventurer.CurrentEquip.Profession	; displayCharacterEquip(current, "\n-- %s is commanding a %s level %u:\n"	, adventurer.Name, klib::getEntityName(tables.Profession, current), tables.Profession	); }
+void																	displayVehicle								(cnst ::klib::SEntityTables & tables, cnst klib::CCharacter& adventurer)				{ cnst ::klib::SVehicle	& current = adventurer.CurrentEquip.Vehicle		; displayCharacterEquip(current, "\n-- %s is piloting %s level %u:\n"		, adventurer.Name, klib::getEntityName(tables.Vehicle	, current), tables.Vehicle		); }
+void																	displayFacility								(cnst ::klib::SEntityTables & tables, cnst klib::CCharacter& adventurer)				{ cnst ::klib::SFacility	& current = adventurer.CurrentEquip.Facility	; displayCharacterEquip(current, "\n-- %s is in a %s level %u:\n"			, adventurer.Name, klib::getEntityName(tables.Facility	, current), tables.Facility		); }
 void																	displayResume								(::klib::CCharacter& adventurer)						{
-	const ::klib::SEntityPoints													& basePoints		= adventurer.Points;
-	const ::klib::SEntityPoints													& finalPoints		= adventurer.FinalPoints;
-	const ::klib::SEntityFlags													& finalFlags		= adventurer.FinalFlags	;
+	cnst ::klib::SEntityPoints													& basePoints		= adventurer.Points;
+	cnst ::klib::SEntityPoints													& finalPoints		= adventurer.FinalPoints;
+	cnst ::klib::SEntityFlags													& finalFlags		= adventurer.FinalFlags	;
 
 	printf("\n-- %s final points:\n", adventurer.Name.begin());
 	printf("- Max Life:\n");
@@ -492,7 +492,7 @@ void																	displayResume								(::klib::CCharacter& adventurer)						
 	finalFlags.Print();
 }
 
-void																	displayInventory							(const ::klib::SEntityContainer<klib::SItem>& inventory, const ::gpk::vcc& characterName)												{
+void																	displayInventory							(cnst ::klib::SEntityContainer<klib::SItem>& inventory, cnst ::gpk::vcc& characterName)												{
 	printf("\n-- %s's inventory --\n", characterName.begin());
 	if(inventory.size()) {
 		printf("You look at the remaining supplies...\n");
@@ -502,8 +502,8 @@ void																	displayInventory							(const ::klib::SEntityContainer<klib
 	printf("\n");
 }
 
-void																	displayScore								(const ::klib::SCharacterScore& score)				{
-	const ::klib::SCharacterScore												& gameCounters								= score;
+void																	displayScore								(cnst ::klib::SCharacterScore& score)				{
+	cnst ::klib::SCharacterScore												& gameCounters								= score;
 	printf("\n-- Player statistics:\n\n"
 		"Battles Won         : %u\n"
 		"Battles Lost        : %u\n"

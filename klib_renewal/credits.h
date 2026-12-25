@@ -3,10 +3,10 @@
 #ifndef __CREDITS_H__230984729380740298374092837423__
 #define __CREDITS_H__230984729380740298374092837423__
 
-namespace klib
+nmsp klib
 {
 	//static const ::std::string namesSpecialThanks[] =
-	static const ::gpk::vcs		namesSpecialThanks[] =
+	stcs ::gpk::vcs		namesSpecialThanks[] =
 	{	"-- Loosely based on homework code and idea by --"
 	,	"Nethrim"
 	,	""

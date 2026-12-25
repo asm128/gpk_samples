@@ -3,17 +3,17 @@
 
 #include <ppltasks.h>
 
-using namespace test_gpk_d3d11;
+usns test_gpk_d3d11;
 
-using namespace concurrency;
-using namespace Windows::ApplicationModel;
-using namespace Windows::ApplicationModel::Core;
-using namespace Windows::ApplicationModel::Activation;
-using namespace Windows::UI::Core;
-using namespace Windows::UI::Input;
-using namespace Windows::System;
-using namespace Windows::Foundation;
-using namespace Windows::Graphics::Display;
+usns concurrency;
+usns Windows::ApplicationModel;
+usns Windows::ApplicationModel::Core;
+usns Windows::ApplicationModel::Activation;
+usns Windows::UI::Core;
+usns Windows::UI::Input;
+usns Windows::System;
+usns Windows::Foundation;
+usns Windows::Graphics::Display;
 
 // The main function is only used to initialize our IFrameworkView class.
 [Platform::MTAThread]
@@ -21,12 +21,12 @@ using namespace Windows::Graphics::Display;
 {
 	auto direct3DApplicationSource = ref new Direct3DApplicationSource();
 	CoreApplication::Run(direct3DApplicationSource);
-	return 0;
+	rtrn 0;
 }
 
 IFrameworkView^ Direct3DApplicationSource::CreateView()
 {
-	return ref new App();
+	rtrn ref new App();
 }
 
 App::App() :

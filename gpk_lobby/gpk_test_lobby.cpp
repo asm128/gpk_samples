@@ -9,14 +9,14 @@
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
-::gpk::error_t			cleanup		(::gme::SApplication & app)						{
+::gpk::err_t			cleanup		(::gme::SApplication & app)						{
 	app.LobbyServer.Stop();
 	::gpk::mainWindowDestroy(app.Framework.RootWindow);
 	::gpk::tcpipShutdown();
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			setup		(::gme::SApplication & app)						{
+::gpk::err_t			setup		(::gme::SApplication & app)						{
 	::gpk::SFramework				& framework					= app.Framework;
 	::gpk::SWindow					& mainWindow				= framework.RootWindow;
 	es_if(errored(::gpk::mainWindowCreate(mainWindow, framework.RuntimeValues.PlatformDetail, mainWindow.Input)));
@@ -38,7 +38,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	::gpk::u3_t						port						= 9998;
 	::gpk::u3_t						adapter						= 0;
 	::gpk::vcs						jsonPort					= {};
-	const ::gpk::SJSONReader		& jsonReader				= framework.JSONConfig.Reader;
+	cnst ::gpk::SJSONReader		& jsonReader				= framework.JSONConfig.Reader;
 	{ // load port from config file
 		wf_if(errored(::gpk::jsonExpressionResolve(::gpk::vcs{"application.gpk_lobby.listen_port"}, jsonReader, 0, jsonPort)), "Failed to load config from json! Last contents found: %s.", jsonPort.begin())
 		else {
@@ -53,10 +53,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		}
 	}
 	gpk_necall(app.LobbyServer.Start((::gpk::u1_t)port, (::gpk::s1_t)adapter), "port: %i, adapter: %i", port, adapter);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::err_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	::gpk::STimer															timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -68,8 +68,8 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
 	::gpk::SGUI					& gui			= *framework.GUI;
 	::gpk::acid					toProcess		= {};
-	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { return one_if(iControl == app.IdExit); }))
-		return 1;
+	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { rtrn one_if(iControl == app.IdExit); }))
+		rtrn 1;
 
 	{
 		::std::lock_guard					lock						(app.LobbyServer.Server.Mutex);
@@ -91,10 +91,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		}
 		::gpk::sleep(10);
 	}
-	static	::gpk::u2_t				currentMessage;
+	sttc	::gpk::u2_t				currentMessage;
 	::gpk::sc_t							messageToSend	[256]		= {};
 	for(::gpk::u2_t iClient = 0; iClient < app.LobbyServer.MessagesToProcess.size(); ++iClient) {
-		const ::gpk::aobj<::gpk::pobj<::gpk::SUDPMessage>>	& clientQueue				= app.LobbyServer.MessagesToProcess[iClient];
+		cnst ::gpk::aobj<::gpk::pobj<::gpk::SUDPMessage>>	& clientQueue				= app.LobbyServer.MessagesToProcess[iClient];
 		for(::gpk::u2_t iMessage = 0; iMessage < clientQueue.size(); ++iMessage) {
 			::gpk::pobj<::gpk::SUDPMessage>	messageReceived				= clientQueue[iMessage];
 			::gpk::vcu0_t						viewPayload					= messageReceived->Payload;
@@ -105,7 +105,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 				if(client->State != ::gpk::UDP_CONNECTION_STATE_IDLE)
 					continue;
 
-				sprintf_s(messageToSend, "Message arrived(true, true    ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const ::gpk::u0_t*)messageToSend, (::gpk::u2_t)strlen(messageToSend)}, true, true	, 10);
+				sprintf_s(messageToSend, "Message arrived(true, true    ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(cnst ::gpk::u0_t*)messageToSend, (::gpk::u2_t)strlen(messageToSend)}, true, true	, 10);
 				//sprintf_s(messageToSend, "Message arrived(false, true   ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const uint8_t*)messageToSend, strlen(messageToSend)}, false, true	, 10);
 				//sprintf_s(messageToSend, "Message arrived(true, false   ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const uint8_t*)messageToSend, strlen(messageToSend)}, true, false	, 10);
 				//sprintf_s(messageToSend, "Message arrived(false, false  ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const uint8_t*)messageToSend, strlen(messageToSend)}, false, false	, 10);
@@ -121,10 +121,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
 	//timer.Frame();
 	//warning_printf("Update time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			draw		(::gme::SApplication & app)						{
+::gpk::err_t			draw		(::gme::SApplication & app)						{
 	::gpk::STimer					timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target.create();
@@ -139,5 +139,5 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	}
 	//timer.Frame();
 	//warning_printf("Draw time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }

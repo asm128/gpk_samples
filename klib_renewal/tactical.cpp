@@ -11,14 +11,14 @@
 #include <Mmsystem.h>	// currently we use this for WinAPI's PlaySound().
 #endif
 
-::gpk::b8_t																	handleUserInput									(::klib::SGame& instanceGame, const ::klib::SGameState& /*returnState*/)								{
-	static ::klib::SAccumulator<::gpk::f3_t>											keyAccum										= {0.0, 0.6};
+::gpk::b8_t																	handleUserInput									(::klib::SGame& instanceGame, cnst ::klib::SGameState& /*returnState*/)								{
+	sttc ::klib::SAccumulator<::gpk::f3_t>											keyAccum										= {0.0, 0.6};
 
 	::klib::STacticalInfo														& tacticalInfo									= instanceGame.TacticalInfo;
 	//::klib::STacticalPlayer													& playerUser									= instanceGame.Players[PLAYER_INDEX_USER].Tactical;
 	::klib::STacticalPlayer														& currentPlayer									= instanceGame.Players[tacticalInfo.Setup.Players[tacticalInfo.CurrentPlayer]].Tactical;
 	::klib::SPlayerSelection													& playerSelection								= currentPlayer.Selection;
-	const ::gpk::b8_t																	bDoneWaiting									= keyAccum.Accumulate(instanceGame.FrameTimer.LastTimeSeconds) > 0.0;
+	cnst ::gpk::b8_t																	bDoneWaiting									= keyAccum.Accumulate(instanceGame.FrameTimer.LastTimeSeconds) > 0.0;
 	if(instanceGame.FrameInput.Keys[VK_TAB] && bDoneWaiting) {
 		//if(playerSelection.PlayerUnit != -1 && currentPlayer.Squad.Agents[playerSelection.PlayerUnit] != -1) {
 		//	CCharacter																	& currentAgent									= *currentPlayer.Army[currentPlayer.Squad.Agents[playerSelection.PlayerUnit]];
@@ -27,12 +27,12 @@
 		if(instanceGame.FrameInput.Keys[VK_SHIFT]) {
 			if(!currentPlayer.SelectPreviousAgent()) {
 				keyAccum.Value															= 0.0;
-				return true;
+				rtrn true;
 			}
 		}
 		else if(!currentPlayer.SelectNextAgent()) {
 			keyAccum.Value															= 0.0;
-			return true;
+			rtrn true;
 		}
 		if(playerSelection.TargetPlayer != -1 && playerSelection.TargetUnit != -1) {
 			::klib::STacticalPlayer															& playerTarget									= instanceGame.Players[tacticalInfo.Setup.Players[playerSelection.TargetPlayer]].Tactical;
@@ -47,8 +47,8 @@
 		::gpk::s2_t																		mouseX											= instanceGame.FrameInput.Mouse.Deltas.x;
 		::gpk::s2_t																		mouseY											= instanceGame.FrameInput.Mouse.Deltas.y;
 
-		const ::gpk::n2<::gpk::u2_t>												& metricsDisplayGlobal							= instanceGame.GlobalDisplay	.Screen.metrics();
-		const ::gpk::n2<::gpk::u2_t>												& metricsDisplayTactical						= instanceGame.TacticalDisplay	.Screen.metrics();
+		cnst ::gpk::n2<::gpk::u2_t>												& metricsDisplayGlobal							= instanceGame.GlobalDisplay	.Screen.metrics();
+		cnst ::gpk::n2<::gpk::u2_t>												& metricsDisplayTactical						= instanceGame.TacticalDisplay	.Screen.metrics();
 		::gpk::s2_t																		tacticalDisplayX								= (metricsDisplayGlobal.x >> 1)	- (metricsDisplayTactical.x >> 1);
 		//int32_t																		tacticalDisplayStop								= TACTICAL_DISPLAY_POSY		+ (tacticalDisplay.Depth);
 		::gpk::s2_t																		tacticalMouseX									= mouseX-tacticalDisplayX;
@@ -59,16 +59,16 @@
 			&& tacticalMouseY >= 0 && tacticalMouseY < (::gpk::s2_t)metricsDisplayTactical.y
 			;
 		if(false == bInArea)
-			return false;
+			rtrn false;
 
 		if(tacticalInfo.Setup.Players[tacticalInfo.CurrentPlayer] != ::klib::PLAYER_INDEX_USER)
-			return false;
+			rtrn false;
 
 		::klib::STacticalBoard														& tacticalBoard									= tacticalInfo.Board;
 
 		if(playerSelection.PlayerUnit != -1 && currentPlayer.Squad.Agents[playerSelection.PlayerUnit] != -1) {
 			::klib::CCharacter															& currentAgent									= *currentPlayer.Army[currentPlayer.Squad.Agents[playerSelection.PlayerUnit]];
-			const ::gpk::n3<::gpk::s2_t>												& currentAgentPosition							= currentAgent.Position;
+			cnst ::gpk::n3<::gpk::s2_t>												& currentAgentPosition							= currentAgent.Position;
 			::gpk::s2_t																		targetPlayerIndex								= tacticalBoard.Tiles.Entities.Agents[tacticalMouseY][tacticalMouseX].PlayerIndex;
 			::gpk::s2_t																		agentIndex										= tacticalBoard.Tiles.Entities.Agents[tacticalMouseY][tacticalMouseX].AgentIndex;
 			if(0 != instanceGame.FrameInput.Mouse.Buttons[0]) {// || 0 != instanceGame.FrameInput.MouseButtons[4])
@@ -100,20 +100,20 @@
 		}
 	}
 
-	return false;
+	rtrn false;
 };
 
 void																	drawTileInfo
-	(	const ::klib::SGame			& instanceGame
-	,	const ::klib::SInput		& frameInput
-	,	const ::klib::STacticalInfo	& tacticalInfo
+	(	cnst ::klib::SGame			& instanceGame
+	,	cnst ::klib::SInput		& frameInput
+	,	cnst ::klib::STacticalInfo	& tacticalInfo
 	,	::gpk::SRenderTarget<::gpk::sc_t, ::gpk::u1_t>	& globalDisplay
 	,	::gpk::SRenderTarget<::gpk::sc_t, ::gpk::u1_t>	& tacticalDisplay
 	)
 {
-	static	::gpk::apod<::gpk::sc_t>											selectedTile									= "";
-	static	::klib::SMessageSlow												messageSlow										= {};
-	static	::gpk::u1_t															messageColor									= ::klib::ASCII_COLOR_INDEX_DARKGREEN;
+	sttc	::gpk::apod<::gpk::sc_t>											selectedTile									= "";
+	sttc	::klib::SMessageSlow												messageSlow										= {};
+	sttc	::gpk::u1_t															messageColor									= ::klib::ASCII_COLOR_INDEX_DARKGREEN;
 
 	::gpk::s2_t																		tacticalDisplayStop								= TACTICAL_DISPLAY_POSY + (tacticalDisplay.metrics().y);
 
@@ -135,7 +135,7 @@ void																	drawTileInfo
 		::gpk::s2_t																		terrainHeight									= tacticalInfo.Board.Tiles.Terrain.Topology[boardZ][boardX].Sharp+tacticalInfo.Board.Tiles.Terrain.Topology[boardZ][boardX].Smooth;
 
 		if(playerIndex	!= -1 && agentIndex != -1 && tacticalInfo.Setup.Players[playerIndex] != -1) {
-			const ::klib::STacticalPlayer												& boardPlayer									= instanceGame.Players[tacticalInfo.Setup.Players[playerIndex]].Tactical;
+			cnst ::klib::STacticalPlayer												& boardPlayer									= instanceGame.Players[tacticalInfo.Setup.Players[playerIndex]].Tactical;
 			::gpk::b8_t																		bDarken											= !	( boardPlayer.Control.Type == ::klib::PLAYER_CONTROL_AI
 																																		 && ( (boardPlayer.Control.AIMode == ::klib::PLAYER_AI_ASSISTS)
 																																		   || (boardPlayer.Control.AIMode == ::klib::PLAYER_AI_RIOTERS)
@@ -221,9 +221,9 @@ void																	drawTileInfo
 }
 
 void																drawPlayerInfo									(::klib::SGame& instanceGame)																{
-	static ::gpk::b8_t																	bSwap											= false;
-	static ::klib::STimer														animationTimer;
-	static ::klib::SAccumulator<::gpk::f3_t>											animationAccum									= {0.0, 0.1};
+	sttc ::gpk::b8_t																	bSwap											= false;
+	sttc ::klib::STimer														animationTimer;
+	sttc ::klib::SAccumulator<::gpk::f3_t>											animationAccum									= {0.0, 0.1};
 
 	animationTimer.Frame();
 	if( animationAccum.Accumulate(animationTimer.LastTimeSeconds) ) {
@@ -233,22 +233,22 @@ void																drawPlayerInfo									(::klib::SGame& instanceGame)								
 	::gpk::SRenderTarget<::gpk::sc_t, ::gpk::u1_t>										& displayGlobal									= instanceGame.GlobalDisplay	.Screen;
 	::gpk::SRenderTarget<::gpk::sc_t, ::gpk::u1_t>										& displayTactical								= instanceGame.TacticalDisplay	.Screen;
 
-	const ::gpk::n2<::gpk::u2_t>												& metricsDisplayGlobal							= displayGlobal  .metrics();
-	const ::gpk::n2<::gpk::u2_t>												& metricsDisplayTactical						= displayTactical.metrics();
+	cnst ::gpk::n2<::gpk::u2_t>												& metricsDisplayGlobal							= displayGlobal  .metrics();
+	cnst ::gpk::n2<::gpk::u2_t>												& metricsDisplayTactical						= displayTactical.metrics();
 	//const int32_t																tacticalDisplayStop								= TACTICAL_DISPLAY_POSY			+ (metricsDisplayTactical.y);
-	const ::gpk::s2_t																tacticalDisplayX								= (metricsDisplayGlobal.x >> 1)	- (metricsDisplayTactical.x >> 1);
-	const ::klib::STacticalInfo													& tacticalInfo									= instanceGame.TacticalInfo;
+	cnst ::gpk::s2_t																tacticalDisplayX								= (metricsDisplayGlobal.x >> 1)	- (metricsDisplayTactical.x >> 1);
+	cnst ::klib::STacticalInfo													& tacticalInfo									= instanceGame.TacticalInfo;
 
-	const ::klib::PLAYER_INDEX													currentPlayerIndex								= ::klib::getCurrentPlayerIndex(tacticalInfo);
+	cnst ::klib::PLAYER_INDEX													currentPlayerIndex								= ::klib::getCurrentPlayerIndex(tacticalInfo);
 	if(currentPlayerIndex == (::klib::PLAYER_INDEX)-1)
-		return;
+		rtrn;
 
 #define PLAYER_INFO_POSY 1
 
 	::gpk::u1_t																	messageColor									= ::klib::ASCII_COLOR_INDEX_DARKGREEN;
 	::gpk::apod<::gpk::sc_t>													selectionText									= {};
 	::klib::STacticalPlayer														& currentPlayer									= instanceGame.Players[currentPlayerIndex].Tactical;
-	const ::gpk::s2_t																selectionPlayerUnit								= currentPlayer.Selection.PlayerUnit;
+	cnst ::gpk::s2_t																selectionPlayerUnit								= currentPlayer.Selection.PlayerUnit;
 	if( selectionPlayerUnit != -1
 	 && currentPlayer.Squad.Agents[selectionPlayerUnit] != -1
 	 && currentPlayer.Army[currentPlayer.Squad.Agents[selectionPlayerUnit]]->IsAlive()
@@ -307,7 +307,7 @@ void																drawPlayerInfo									(::klib::SGame& instanceGame)								
 	}
 
 	if(currentPlayer.Selection.TargetPlayer == -1 || tacticalInfo.Setup.Players[currentPlayer.Selection.TargetPlayer] == -1)
-		return;
+		rtrn;
 
 	::klib::STacticalPlayer															& currentTarget									= instanceGame.Players[tacticalInfo.Setup.Players[currentPlayer.Selection.TargetPlayer]].Tactical;
 	::gpk::b8_t																		bDarken											= !	( currentTarget.Control.Type == ::klib::PLAYER_CONTROL_AI
@@ -324,7 +324,7 @@ void																drawPlayerInfo									(::klib::SGame& instanceGame)								
 	lineToGridColored(displayGlobal.Color, displayGlobal.DepthStencil, messageColor, 2, tacticalDisplayX+1, ::klib::SCREEN_RIGHT, selectionText.begin());
 
 	if( currentPlayer.Selection.TargetUnit == -1 || currentTarget.Squad.Agents[currentPlayer.Selection.TargetUnit] == -1 )
-		return;
+		rtrn;
 
 	::klib::CCharacter															& targetAgent									= *currentTarget.Army[currentTarget.Squad.Agents[currentPlayer.Selection.TargetUnit]];
 
@@ -345,7 +345,7 @@ void																drawPlayerInfo									(::klib::SGame& instanceGame)								
 	}
 
 	if( !targetAgent.IsAlive() )
-		return;
+		rtrn;
 
 	::gpk::s2_t																		xOffset											= tacticalDisplayX + displayTactical.metrics().x + 4;
 	::klib::displayDetailedAgentSlot	(instanceGame.EntityTables, displayGlobal.Color, displayGlobal.DepthStencil, PLAYER_INFO_POSY, xOffset, targetAgent, messageColor);
@@ -359,9 +359,9 @@ void																drawPlayerInfo									(::klib::SGame& instanceGame)								
 	::klib::SGamePlayer																& playerShooter									= players[tacticalInfo.Setup.Players[tacticalPlayer]];
 	::klib::CCharacter															& agentShooter									= *playerShooter.Tactical.Army[playerShooter.Tactical.Squad.Agents[squadAgent]];
 
-	const ::gpk::n3<::gpk::s2_t>												& targetTile									= playerShooter.Tactical.Squad.TargetPositions[squadAgent];
+	cnst ::gpk::n3<::gpk::s2_t>												& targetTile									= playerShooter.Tactical.Squad.TargetPositions[squadAgent];
 	if(targetTile == agentShooter.Position)
-		return false;
+		rtrn false;
 
 	::gpk::s2_t																		totalBullets									= ::gpk::bit_true(agentShooter.FinalFlags.Tech.AttackType, ::klib::ATTACK_TYPE_SPLASH) ? 10 : 1;
 	if(::gpk::bit_true(agentShooter.FinalFlags.Tech.AttackType, ::klib::ATTACK_TYPE_BURST))
@@ -412,12 +412,12 @@ void																drawPlayerInfo									(::klib::SGame& instanceGame)								
 
 	}
 	playerShooter.Tactical.Squad.TargetPositions[squadAgent]							= agentShooter.Position;
-	return true;
+	rtrn true;
 }
 
 		::klib::TURN_ACTION												selectAIAction									(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players);
-inline	::klib::TURN_ACTION												selectRemoteAction								(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players)	{
-	return selectAIAction(tacticalInfo, players);
+inln	::klib::TURN_ACTION												selectRemoteAction								(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players)	{
+	rtrn selectAIAction(tacticalInfo, players);
 }
 
 enum CHARACTER_TURN_ACTION
@@ -426,11 +426,11 @@ enum CHARACTER_TURN_ACTION
 	, CHARACTER_TURN_ACTION_INVENTORY
 	};
 
-static CHARACTER_TURN_ACTION											characterTurn									(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::TURN_ACTION combatOption, ::klib::SGameMessages & messages)	{
+sttc CHARACTER_TURN_ACTION											characterTurn									(cnst ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::TURN_ACTION combatOption, ::klib::SGameMessages & messages)	{
 	::klib::SGamePlayer																& currentPlayer									= players[tacticalInfo.Setup.Players[tacticalInfo.CurrentPlayer]];
 	//bool																		bNotCanceled									= true;
 	CHARACTER_TURN_ACTION														result											= CHARACTER_TURN_ACTION_CONTINUE;
-	const ::gpk::s2_t																selectionPlayerUnit								= currentPlayer.Tactical.Selection.PlayerUnit;
+	cnst ::gpk::s2_t																selectionPlayerUnit								= currentPlayer.Tactical.Selection.PlayerUnit;
 	if(combatOption == ::klib::TURN_ACTION_ATTACK && currentPlayer.Tactical.Squad.ActionsLeft[selectionPlayerUnit].Actions > 0) {
 		::klib::CCharacter															& currentAgent									= *currentPlayer.Tactical.Army[currentPlayer.Tactical.Squad.Agents[selectionPlayerUnit]];
 		::klib::CCharacter															& playerAgent									= *currentPlayer.Tactical.Army[currentPlayer.Tactical.Squad.Agents[selectionPlayerUnit]];
@@ -465,8 +465,8 @@ static CHARACTER_TURN_ACTION											characterTurn									(const ::klib::SEnt
 				::gpk::n3<::gpk::s2_t>														coordTarget										= targetAgent.Position;
 				::gpk::n3f2_t														distance										= (coordTarget-coordPlayer).Cast<::gpk::f2_t>();
 
-				const ::klib::SEntityPoints													& playerAgentPoints								= playerAgent.FinalPoints;
-				const ::klib::SEntityFlags													& playerAgentFlags								= playerAgent.FinalFlags;
+				cnst ::klib::SEntityPoints													& playerAgentPoints								= playerAgent.FinalPoints;
+				cnst ::klib::SEntityFlags													& playerAgentFlags								= playerAgent.FinalFlags;
 
 				::gpk::f3_t																		finalSight										= ::klib::getFinalRange(playerAgent, playerAgentPoints);
 				::gpk::f3_t																		finalRange										= ::klib::getFinalSight(playerAgent, playerAgentPoints);
@@ -502,7 +502,7 @@ static CHARACTER_TURN_ACTION											characterTurn									(const ::klib::SEnt
 					userType.append_string(". Current player name: ");
 					userType.append(currentPlayer.Tactical.Name);
 
-					static const HANDLE															hConsoleOut										= GetStdHandle( STD_OUTPUT_HANDLE );
+					stcs HANDLE															hConsoleOut										= GetStdHandle( STD_OUTPUT_HANDLE );
 					sprintf_s(messages.Aux, "%s.", targetType.begin());
 					messages.LogAuxMessage();
 					sprintf_s(messages.Aux, "%s.", userType.begin());
@@ -564,7 +564,7 @@ static CHARACTER_TURN_ACTION											characterTurn									(const ::klib::SEnt
 		messages.LogError();
 	}
 
-	return result;
+	rtrn result;
 }
 
 template <::gpk::uP_t _Size1>
@@ -572,7 +572,7 @@ template <::gpk::uP_t _Size1>
 	::gpk::sc_t																		itemOption[128]									= {};
 
 	for(::gpk::u2_t i=0; i<adventurer.Goods.Inventory.Items.Slots.size(); ++i) {
-		const ::klib::SItem															& itemEntity									= adventurer.Goods.Inventory.Items[i].Entity;
+		cnst ::klib::SItem															& itemEntity									= adventurer.Goods.Inventory.Items[i].Entity;
 		::gpk::apod<::gpk::sc_t>													itemName										= ::klib::getItemName(itemEntity);
 
 		if(bPrintPrice) {
@@ -586,23 +586,23 @@ template <::gpk::uP_t _Size1>
  		itemOptions[i].Text														= itemOption;
 	}
 
-	return 0;
+	rtrn 0;
 }
 
-::gpk::s2_t																	drawInventoryMenu								(::klib::SGame& instanceGame, ::klib::CCharacter& adventurer, const ::gpk::vcc& menuTitle)								{
+::gpk::s2_t																	drawInventoryMenu								(::klib::SGame& instanceGame, ::klib::CCharacter& adventurer, cnst ::gpk::vcc& menuTitle)								{
 	::klib::SMenuItem<::gpk::s2_t>													itemOptions[4096]								= {};
 	::gpk::SRenderTarget<::gpk::sc_t, ::gpk::u1_t>										& globalDisplay									= instanceGame.GlobalDisplay.Screen;
 	::klib::SCharacterInventory													& characterInventory							= adventurer.Goods.Inventory;
 	//int32_t																		initMenu										=
 		::initInventoryMenu(adventurer, itemOptions, false, false);
-	static ::klib::SDrawMenuState												menuState;
-	::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>							menuItems										= {itemOptions, characterInventory.Items.Slots.size()};
+	sttc ::klib::SDrawMenuState												menuState;
+	::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>							menuItems										= {itemOptions, characterInventory.Items.Slots.size()};
 	::gpk::s2_t																		countMenuItems									= menuItems.size();
-	return ::klib::drawMenu(menuState, globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuTitle, menuItems, instanceGame.FrameInput, countMenuItems, -1, 50);
+	rtrn ::klib::drawMenu(menuState, globalDisplay.Color.View, globalDisplay.DepthStencil.begin(), menuTitle, menuItems, instanceGame.FrameInput, countMenuItems, -1, 50);
 
 };
 
-::klib::TURN_ACTION														useItems										(::klib::SGame& instanceGame, ::klib::SGameMessages & messages, ::klib::SGamePlayer& player, ::klib::CCharacter& user, const ::gpk::vcc& menuTitle, ::gpk::b8_t bIsAIControlled) {
+::klib::TURN_ACTION														useItems										(::klib::SGame& instanceGame, ::klib::SGameMessages & messages, ::klib::SGamePlayer& player, ::klib::CCharacter& user, cnst ::gpk::vcc& menuTitle, ::gpk::b8_t bIsAIControlled) {
 	::gpk::s2_t																		indexInventory									= ~0U;
 	::gpk::b8_t																		bUsedItem										= false;
 	if(!bIsAIControlled)  {
@@ -618,14 +618,14 @@ template <::gpk::uP_t _Size1>
 	}
 
 	if(indexInventory == (::gpk::s2_t)user.Goods.Inventory.Items.Slots.size())
-		return ::klib::TURN_ACTION_MAIN;
+		rtrn ::klib::TURN_ACTION_MAIN;
 	else if(indexInventory == -1)
-		return ::klib::TURN_ACTION_CONTINUE;
+		rtrn ::klib::TURN_ACTION_CONTINUE;
 
 	if(bUsedItem) {
-		const ::klib::SItem															& entityItem									= user.Goods.Inventory.Items[indexInventory].Entity;
-		const ::klib::CItem															& itemDescription								= ::klib::itemDescriptions[entityItem.Definition];
-		const ::klib::SEntityPoints													& userFinalPoints								= user.FinalPoints;
+		cnst ::klib::SItem															& entityItem									= user.Goods.Inventory.Items[indexInventory].Entity;
+		cnst ::klib::CItem															& itemDescription								= ::klib::itemDescriptions[entityItem.Definition];
+		cnst ::klib::SEntityPoints													& userFinalPoints								= user.FinalPoints;
 		// Only use potions if we have less than 60% HP
 		if( ::klib::ITEM_TYPE_POTION == itemDescription.Type
 			&&  (	(::klib::PROPERTY_TYPE_HEALTH	== itemDescription.Property && user.Points.LifeCurrent.Health	>= userFinalPoints.LifeMax.Health	)
@@ -644,8 +644,8 @@ template <::gpk::uP_t _Size1>
 	}
 
 	if(bUsedItem) {
-		const ::klib::SItem															& entityItem									= user.Goods.Inventory.Items[indexInventory].Entity;
-		const ::klib::CItem															& itemDescription								= ::klib::itemDescriptions[entityItem.Definition];
+		cnst ::klib::SItem															& entityItem									= user.Goods.Inventory.Items[indexInventory].Entity;
+		cnst ::klib::CItem															& itemDescription								= ::klib::itemDescriptions[entityItem.Definition];
 		if( ::klib::ITEM_TYPE_POTION == itemDescription.Type )
 			bUsedItem																= ::klib::executeItem(instanceGame.EntityTables, instanceGame.Messages, indexInventory, user, user);
 		else {
@@ -681,19 +681,19 @@ template <::gpk::uP_t _Size1>
 	}
 
 	if(bUsedItem && 0 >= player.Tactical.Squad.ActionsLeft[player.Tactical.Selection.PlayerUnit].Moves)
-		return ::klib::TURN_ACTION_CANCEL;
+		rtrn ::klib::TURN_ACTION_CANCEL;
 
-	return ::klib::TURN_ACTION_CONTINUE;
+	rtrn ::klib::TURN_ACTION_CONTINUE;
 }
 
-static	::klib::SGameState												endMission										( ::klib::SGame & instanceGame, ::gpk::b8_t aborted)						{
+sttc	::klib::SGameState												endMission										( ::klib::SGame & instanceGame, ::gpk::b8_t aborted)						{
 	::klib::determineOutcome(instanceGame.EntityTables, instanceGame.TacticalInfo, instanceGame.Players, instanceGame.Messages, aborted);						// Determine outcome before exiting tactical mode.
 	instanceGame.Flags = ::gpk::bit_clear(instanceGame.Flags, ::klib::GAME_FLAGS_TACTICAL);	// Tell the system that the tactical mode is over.
-	return {::klib::GAME_STATE_WELCOME_COMMANDER};
+	rtrn {::klib::GAME_STATE_WELCOME_COMMANDER};
 }
 
 
-static	void															updateBullets									(::klib::SGame & instanceGame, ::gpk::f3_t secondsLastTick)									{
+sttc	void															updateBullets									(::klib::SGame & instanceGame, ::gpk::f3_t secondsLastTick)									{
 	::klib::STacticalInfo														& tacticalInfo									= instanceGame.TacticalInfo;
 	::gpk::array_pod<::klib::SBullet>											& bullets										= tacticalInfo.Board.Shots.Bullet;
 	for(::gpk::u2_t iBullet=0; iBullet < bullets.size(); ++iBullet) {
@@ -812,8 +812,8 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 							if(x < 0 || x >= (::gpk::s2_t)tacticalInfo.Board.Tiles.Terrain.Geometry.metrics().x)
 								continue;
 
-							const ::gpk::n3<::gpk::s2_t>	currentCoord	= {x, y, z};
-							const ::gpk::n3f2_t		distance		= (currentCoord-newAOE.Position.Cell).Cast<::gpk::f2_t>();
+							cnst ::gpk::n3<::gpk::s2_t>	currentCoord	= {x, y, z};
+							cnst ::gpk::n3f2_t		distance		= (currentCoord-newAOE.Position.Cell).Cast<::gpk::f2_t>();
 							::gpk::f3_t							length			= distance.Length();
 							if((length + 1.0000000000001) > newAOE.RadiusOrHalfSize)
 								continue;
@@ -865,8 +865,8 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 						::klib::TEAM_TYPE						teamVictim				= tacticalInfo.Setup.TeamPerPlayer[agentsInRange.Agents[iAgentInRange].Agent.PlayerIndex];
 						::klib::CCharacter						& agentVictim			= *playerVictim.Tactical.Army[playerVictim.Tactical.Squad.Agents[agentsInRange.Agents[iAgentInRange].Agent.AgentIndex]];
 						//::gpk::n3<int32_t> distance = agentVictim.Position-newAOE.Position.Cell;
-						const ::gpk::n3<::gpk::s2_t>			& coordAgent			= agentVictim.Position;
-						const ::gpk::n3f2_t				distance				= (coordAgent - newAOE.Position.Cell).Cast<::gpk::f2_t>();
+						cnst ::gpk::n3<::gpk::s2_t>			& coordAgent			= agentVictim.Position;
+						cnst ::gpk::n3f2_t				distance				= (coordAgent - newAOE.Position.Cell).Cast<::gpk::f2_t>();
 						::gpk::f3_t									length					= distance.Length();
 						if(length > newAOE.RadiusOrHalfSize)
 							continue;
@@ -874,7 +874,7 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 						::gpk::f3_t proportion = length/newAOE.RadiusOrHalfSize;
 						if(proportion >= 1.0)
 							continue;
-						const ::gpk::apod<::gpk::sc_t>			weaponName				= ::klib::getEntityName(instanceGame.EntityTables.Weapon, shooter.CurrentEquip.Weapon);
+						cnst ::gpk::apod<::gpk::sc_t>			weaponName				= ::klib::getEntityName(instanceGame.EntityTables.Weapon, shooter.CurrentEquip.Weapon);
 						::klib::applySuccessfulWeaponHit(instanceGame.EntityTables, instanceGame.Messages, shooter, agentVictim, (::gpk::s2_t)(newBullet.Points.Damage * (1.0 - proportion)), weaponName);
 						if(false == agentVictim.IsAlive())
 							::klib::handleAgentDeath(tacticalInfo, instanceGame.Players, agentVictim, shooter, teamVictim, instanceGame.Messages);
@@ -891,12 +891,12 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 }
 
 ::gpk::b8_t																	initTacticalGame								(::klib::SGame& instanceGame);
-::klib::SGameState														drawTacticalScreen								(::klib::SGame& instanceGame, const ::klib::SGameState& returnState)				{
+::klib::SGameState														drawTacticalScreen								(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnState)				{
 	::klib::SGameState															exitState										= returnState;
 	if(false == ::gpk::bit_true(instanceGame.Flags, ::klib::GAME_FLAGS_TACTICAL)) {
 		if(false == ::initTacticalGame(instanceGame)) {
 			instanceGame.Flags = ::gpk::bit_clear(instanceGame.Flags, ::klib::GAME_FLAGS_TACTICAL);
-			return {::klib::GAME_STATE_WELCOME_COMMANDER};
+			rtrn {::klib::GAME_STATE_WELCOME_COMMANDER};
 		}
 		//int32_t finalCost = ::klib::missionCost(instanceGame.Players[PLAYER_INDEX_USER], instanceGame.Players[PLAYER_INDEX_USER].Squad, instanceGame.Players[PLAYER_INDEX_USER].Squad.Size);
 		PlaySound("..\\gpk_data\\sounds\\Intro_Wind-Mark_DiAngelo-844491759.wav", 0, SND_ASYNC | SND_FILENAME);
@@ -911,9 +911,9 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 
 			 // If players have agents still alive we just continue in the tactical screen. Otherwise go back to main screen.
 			if(::klib::isTacticalValid(instanceGame.TacticalInfo, instanceGame.Players))
-				return exitState;
+				rtrn exitState;
 
-			return ::endMission(instanceGame, false);
+			rtrn ::endMission(instanceGame, false);
 		}
 	}
 
@@ -931,7 +931,7 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 	if(tacticalInfo.Board.Shots.Bullet.size() <= 0) {
 		// Need to construct menu title
 		::gpk::apod<::gpk::sc_t>			menuTitle					= ::gpk::view_const_string{"Mission Over"};
-		const ::gpk::s2_t						selectionPlayerUnit			= currentPlayer.Tactical.Selection.PlayerUnit;
+		cnst ::gpk::s2_t						selectionPlayerUnit			= currentPlayer.Tactical.Selection.PlayerUnit;
 		::gpk::sc_t								playerUnitPlusOne	[64]	= {};
 		sprintf_s(playerUnitPlusOne, "%i", selectionPlayerUnit + 1);
 		if( selectionPlayerUnit != -1 && currentPlayer.Tactical.Squad.Agents[selectionPlayerUnit] != -1 && ::klib::GAME_SUBSTATE_CHARACTER != instanceGame.State.Substate) {
@@ -953,8 +953,8 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 			}
  			else if(instanceGame.State.Substate == ::klib::GAME_SUBSTATE_EQUIPMENT) {
 				menuTitle.append_string(" - Equipment");
-				static ::klib::SDrawMenuState		menuState;
-				exitState						= ::klib::drawMenu(menuState, instanceGame.GlobalDisplay.Screen.Color.View, globalDisplay.DepthStencil.begin(), menuTitle, ::gpk::view<const ::klib::SMenuItem<::klib::SGameState>>{::klib::optionsCombatTurnEquip}, instanceGame.FrameInput, {::klib::GAME_STATE_TACTICAL_CONTROL, ::klib::GAME_SUBSTATE_MAIN}, exitState, 20);
+				sttc ::klib::SDrawMenuState		menuState;
+				exitState						= ::klib::drawMenu(menuState, instanceGame.GlobalDisplay.Screen.Color.View, globalDisplay.DepthStencil.begin(), menuTitle, ::gpk::view<cnst ::klib::SMenuItem<::klib::SGameState>>{::klib::optionsCombatTurnEquip}, instanceGame.FrameInput, {::klib::GAME_STATE_TACTICAL_CONTROL, ::klib::GAME_SUBSTATE_MAIN}, exitState, 20);
 				selectedAction					= ::klib::TURN_ACTION_CONTINUE;
 			}
 			else {
@@ -963,8 +963,8 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 					instanceGame.Messages.UserError = ::gpk::view_const_string{"Unrecognized game substate!"};
 					instanceGame.LogError();
 				}
-				static ::klib::SDrawMenuState		menuState;
-				selectedAction					= ::klib::drawMenu(menuState, instanceGame.GlobalDisplay.Screen.Color.View, globalDisplay.DepthStencil.begin(), menuTitle, ::gpk::view<const ::klib::SMenuItem<::klib::TURN_ACTION>>{::klib::optionsCombatTurn}, instanceGame.FrameInput, ::klib::TURN_ACTION_MENUS, ::klib::TURN_ACTION_CONTINUE, 20);
+				sttc ::klib::SDrawMenuState		menuState;
+				selectedAction					= ::klib::drawMenu(menuState, instanceGame.GlobalDisplay.Screen.Color.View, globalDisplay.DepthStencil.begin(), menuTitle, ::gpk::view<cnst ::klib::SMenuItem<::klib::TURN_ACTION>>{::klib::optionsCombatTurn}, instanceGame.FrameInput, ::klib::TURN_ACTION_MENUS, ::klib::TURN_ACTION_CONTINUE, 20);
 			}
 		}
 		else if(currentPlayer.Tactical.Control.Type == ::klib::PLAYER_CONTROL_AI)  {
@@ -978,7 +978,7 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 	}
 	else {
 		::gpk::n3f2_t				bulletPos				= {0.0f,0.0f,0.0f};
-		const ::klib::SBullet				& bulletToPrint			= tacticalInfo.Board.Shots.Bullet[0];
+		cnst ::klib::SBullet				& bulletToPrint			= tacticalInfo.Board.Shots.Bullet[0];
 		bulletPos.x						= bulletToPrint.Position.Cell.x + bulletToPrint.Position.Offset.x;
 		bulletPos.y						= bulletToPrint.Position.Cell.y + bulletToPrint.Position.Offset.y;
 		bulletPos.z						= bulletToPrint.Position.Cell.z + bulletToPrint.Position.Offset.z;
@@ -987,19 +987,19 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 	}
 
 	::gpk::b8_t	bNotCanceled	= true;
-		 if(selectedAction == ::klib::TURN_ACTION_MENUS			) return {::klib::GAME_STATE_WELCOME_COMMANDER};
-	else if(selectedAction == ::klib::TURN_ACTION_INVENTORY		) return {exitState.State, ::klib::GAME_SUBSTATE_INVENTORY};
-	else if(selectedAction == ::klib::TURN_ACTION_EQUIPMENT		) return {exitState.State, ::klib::GAME_SUBSTATE_EQUIPMENT};
-	else if(selectedAction == ::klib::TURN_ACTION_MAIN			) return {exitState.State, ::klib::GAME_SUBSTATE_MAIN};
+		 if(selectedAction == ::klib::TURN_ACTION_MENUS			) rtrn {::klib::GAME_STATE_WELCOME_COMMANDER};
+	else if(selectedAction == ::klib::TURN_ACTION_INVENTORY		) rtrn {exitState.State, ::klib::GAME_SUBSTATE_INVENTORY};
+	else if(selectedAction == ::klib::TURN_ACTION_EQUIPMENT		) rtrn {exitState.State, ::klib::GAME_SUBSTATE_EQUIPMENT};
+	else if(selectedAction == ::klib::TURN_ACTION_MAIN			) rtrn {exitState.State, ::klib::GAME_SUBSTATE_MAIN};
 	else if(selectedAction == ::klib::TURN_ACTION_ABORT_MISSION	) {
 		currentPlayer.Tactical.Squad.Size = 0;
 		currentPlayer.Tactical.Squad.Clear(-1);
-		return ::endMission(instanceGame, true);
+		rtrn ::endMission(instanceGame, true);
 	}
 	else if(selectedAction == ::klib::TURN_ACTION_AUTOPLAY) {
 		currentPlayer.Tactical.Control.Type = ::klib::PLAYER_CONTROL_AI;
 		tacticalInfo.Setup.Controls[tacticalInfo.CurrentPlayer].Type = ::klib::PLAYER_CONTROL_AI;
-		return exitState;
+		rtrn exitState;
 	}
 	else {
 		CHARACTER_TURN_ACTION result = ::characterTurn(instanceGame.EntityTables, tacticalInfo, instanceGame.Players, selectedAction, instanceGame.Messages);
@@ -1011,7 +1011,7 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 			 bNotCanceled																= false;
 			 break;
 		case CHARACTER_TURN_ACTION_CONTINUE:
-		default:
+		dflt:
 			 break;
 		};
 	}
@@ -1031,9 +1031,9 @@ static	void															updateBullets									(::klib::SGame & instanceGame, :
 	 // If players have agents still alive we just continue in the tactical screen. Otherwise go back to main screen.
 	if(::klib::isTacticalValid(tacticalInfo, instanceGame.Players)) {
 		::updateBullets(instanceGame, instanceGame.FrameTimer.LastTimeSeconds);
-		return exitState;
+		rtrn exitState;
 	}
 
-	return ::endMission(instanceGame, false);
+	rtrn ::endMission(instanceGame, false);
 }
 

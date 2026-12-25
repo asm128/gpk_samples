@@ -23,7 +23,7 @@ enum PARTICLE_TYPE : ::gpk::s0_t
 	};
 
 #pragma pack(push, 1)
-struct SGameParticle {
+stct SGameParticle {
 	PARTICLE_TYPE		Type					= (PARTICLE_TYPE)-1;
 	PLAYER_TYPE			TypePlayer				= (PLAYER_TYPE	)-1;
 	WEAPON_TYPE			TypeWeapon				= (WEAPON_TYPE	)-1;
@@ -34,21 +34,21 @@ struct SGameParticle {
 	::gpk::b8_t				Lit						= true;
 };
 
-struct SParticleToDraw {
+stct SParticleToDraw {
 	::gpk::s2_t				IndexParticlePhysics;
 	::gpk::s2_t				IndexParticleInstance;
 	::gpk::f2_t				TimeLived;
 	::gpk::n2s2_t		Position;
 };
 
-struct SLaserToDraw {
+stct SLaserToDraw {
 	::gpk::s2_t				IndexParticlePhysics;
 	::gpk::s2_t				IndexParticleInstance;
 	::gpk::line2f32		Segment;
 };
 #pragma pack(pop)
 
-struct SStuffToDraw {
+stct SStuffToDraw {
 	::gpk::apod<::SLaserToDraw>		ProjectilePaths		= {};
 	::gpk::apod<::SParticleToDraw>	Stars				= {};
 	::gpk::apod<::SParticleToDraw>	Thrust				= {};
@@ -72,23 +72,23 @@ enum GAME_TEXTURE : ::gpk::s0_t
 	, GAME_TEXTURE_INVALID			= -1
 	};
 
-struct SEffectsDelay {
+stct SEffectsDelay {
 	::gpk::f3_t							Thrust;
 	::gpk::f3_t							Star;
 };
 
-stacxpr	const ::gpk::n2u1_t		GAME_SCREEN_SIZE	= {640 / 2 * 3, 360 / 2 * 3};
+stxp	cnst ::gpk::n2u1_t		GAME_SCREEN_SIZE	= {640 / 2 * 3, 360 / 2 * 3};
 
-struct SLevelState {
+stct SLevelState {
 	::gpk::s2_t							Number;
 	::gpk::f2_t							Time;
 };
 
-struct SApplication {
-	typedef	::gpk::SParticleSystem<::SGameParticle, ::gpk::f2_t>	TParticleSystem;
-	typedef	TParticleSystem::TParticleInstance				TParticleInstance;
-	typedef	TParticleSystem::TIntegrator					TIntegrator;
-	typedef	TIntegrator::TParticle							TParticle;
+stct SApplication {
+	tydf	::gpk::SParticleSystem<::SGameParticle, ::gpk::f2_t>	TParticleSystem;
+	tydf	TParticleSystem::TParticleInstance				TParticleInstance;
+	tydf	TParticleSystem::TIntegrator					TIntegrator;
+	tydf	TIntegrator::TParticle							TParticle;
 
 	::gpk::SFramework			Framework					;
 
@@ -116,7 +116,7 @@ struct SApplication {
 	::gpk::apod<::gpk::n2s1_t>	CacheLinePoints				= {};
 	::SEffectsDelay				EffectsDelay				= {};
 
-								SApplication				(::gpk::SRuntimeValues& runtimeValues)			noexcept	: Framework(runtimeValues) {}
+								SApplication				(::gpk::SRuntimeValues& runtimeValues)			nxpt	: Framework(runtimeValues) {}
 };
 
 #endif // APPLICATION_H_23627

@@ -1,22 +1,23 @@
-﻿#pragma once
+﻿#include "../../../gpk/llc/gpk_platform_globals.h"
+#pragma once
 
 #include <string>
 #include "..\Common\DeviceResources.h"
 #include "..\Common\StepTimer.h"
 
-namespace test_gpk_d3d11
+nmsp test_gpk_d3d11
 {
 	// Renders the current FPS value in the bottom right corner of the screen using Direct2D and DirectWrite.
-	class SampleFpsTextRenderer
+	clss SampleFpsTextRenderer
 	{
-	public:
-		SampleFpsTextRenderer(const std::shared_ptr<DX::DeviceResources>& deviceResources);
+	pblc:
+		SampleFpsTextRenderer(cnst std::shared_ptr<DX::DeviceResources>& deviceResources);
 		void CreateDeviceDependentResources();
 		void ReleaseDeviceDependentResources();
-		void Update(DX::StepTimer const& timer);
+		void Update(DX::StepTimer cnst& timer);
 		void Render();
 
-	private:
+	prvt:
 		// Cached pointer to device resources.
 		std::shared_ptr<DX::DeviceResources> m_deviceResources;
 

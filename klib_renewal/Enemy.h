@@ -13,11 +13,11 @@
 //#define SELDON_STATUS_INFLICT		((::klib::COMBAT_STATUS)(::klib::COMBAT_STATUS_BLIND	|::klib::COMBAT_STATUS_STUN		|::klib::COMBAT_STATUS_SHOCK	|::klib::COMBAT_STATUS_BLACKOUT	|::klib::COMBAT_STATUS_PETRIFY	|::klib::COMBAT_STATUS_SLOW		|::klib::COMBAT_STATUS_SLEEP		))
 #define SELDON_STATUS_IMMUNITY		((::klib::COMBAT_STATUS)(::klib::COMBAT_STATUS_BLIND	|::klib::COMBAT_STATUS_BLEEDING	|::klib::COMBAT_STATUS_FREEZING	|::klib::COMBAT_STATUS_SLEEP	|::klib::COMBAT_STATUS_SHOCK	|::klib::COMBAT_STATUS_BLACKOUT	|::klib::COMBAT_STATUS_PETRIFY	))
 
-namespace klib
+nmsp klib
 {
 #pragma pack(push, 1)
 	// (maxHP, hitChance, attack, coins, SEntityFitness, SEntityEffect, SEntityStatus, name)
-	static const CCharacter enemyDefinitions[] =
+	stcs CCharacter enemyDefinitions[] =
 		{ {	    1,		   50,	        1,     100, {1, 4+ 2,  0, 10}, {}, {COMBAT_STATUS_NONE, COMBAT_STATUS_NONE		},	::gpk::view_const_string{"Normal guy"	}}
 		, {	    5,		   50,	        5,    1000, {1, 4+ 4,  0, 10}, {}, {COMBAT_STATUS_NONE, COMBAT_STATUS_NONE		},	::gpk::view_const_string{"Slave"		}}
 		, {	   10,		   50,	       10,    4000, {1, 4+ 6,  0, 10}, {}, {COMBAT_STATUS_NONE, COMBAT_STATUS_NONE		},	::gpk::view_const_string{"Terrorist"	}}
@@ -38,8 +38,8 @@ namespace klib
 		};
 
 	// set
-	void setupAgent				(const ::klib::SEntityTables & tables, const CCharacter& adventurer, CCharacter& currentEnemy);
-	void completeAgentResearch	(const ::klib::SEntityTables & tables, CCharacter& agent);
+	void setupAgent				(cnst ::klib::SEntityTables & tables, cnst CCharacter& adventurer, CCharacter& currentEnemy);
+	void completeAgentResearch	(cnst ::klib::SEntityTables & tables, CCharacter& agent);
 #pragma pack(pop)
 }	// namespace
 #endif // __ENEMY_H__923409234902364897234__

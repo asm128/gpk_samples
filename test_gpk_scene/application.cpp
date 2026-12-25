@@ -12,8 +12,8 @@
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "PNG Test");
 
-::gpk::error_t			cleanup		(::gme::SApplication & app)						{ return ::gpk::mainWindowDestroy(app.Framework.RootWindow); }
-::gpk::error_t			setup		(::gme::SApplication & app)						{
+::gpk::err_t			cleanup		(::gme::SApplication & app)						{ rtrn ::gpk::mainWindowDestroy(app.Framework.RootWindow); }
+::gpk::err_t			setup		(::gme::SApplication & app)						{
 	::gpk::SFramework		& framework			= app.Framework;
 	::gpk::SWindow					& mainWindow						= framework.RootWindow;
 	mainWindow.Size								= {1280, 720};
@@ -63,10 +63,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "PNG Test");
 		, app.Scene.Renderer.VertexColors[app.Scene.Renderer.Nodes[app.IdModel].VertexColor].size() * sizeof(::gpk::u2_t)
 		);
 	gpk_necall(app.IdModel = (::gpk::cid_t)app.Scene.CreateFromFile("../gpk_data/scene/icon_home/tinker.obj"), "%s", "");
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update			(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::err_t			update			(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	//::gpk::STimer				timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -78,16 +78,16 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "PNG Test");
 
 	::gpk::SGUI					& gui			= *framework.GUI;
 	::gpk::acid					toProcess		= {};
-	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { return one_if(iControl == app.IdExit); }))
-		return 1;
+	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { rtrn one_if(iControl == app.IdExit); }))
+		rtrn 1;
 
 	app.Scene.Renderer.Cameras[0].Position.RotateY(app.Framework.FrameInfo.Seconds.LastFrame);
 	//timer.Frame();
 	//warning_printf("Update time: %f.", (float)timer.LastTimeSeconds);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			draw		(::gme::SApplication & app)							{
+::gpk::err_t			draw		(::gme::SApplication & app)							{
 	//::gpk::STimer															timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target->resize(app.Framework.RootWindow.Size, 0x00102030U, 0xFFFFFFFFU);
@@ -119,5 +119,5 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "PNG Test");
 	//timer.Frame();
 	//warning_printf("Draw time: %f.", (float)timer.LastTimeSeconds);
 	app.Framework.RootWindow.Repaint									= true;
-	return 0;
+	rtrn 0;
 }

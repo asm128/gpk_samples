@@ -7,13 +7,13 @@
 #define AGENT_ROW_WIDTH 43
 
 template <typename _TReturn>
-struct SListItem {
+stct SListItem {
 	_TReturn					ReturnValue;
 	::gpk::u2_t					Color;
 	::gpk::apod<::gpk::sc_t>	Text;
 };
 
-static	::gpk::s2_t mouseOverList(const ::klib::SInput& frameInput, ::gpk::u2_t rowCount, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY, ::gpk::s2_t width) {
+sttc	::gpk::s2_t mouseOverList(cnst ::klib::SInput& frameInput, ::gpk::u2_t rowCount, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY, ::gpk::s2_t width) {
 	::gpk::s2_t indexSelected = -1;
 	for(::gpk::u2_t iRow = 0; iRow < rowCount; ++iRow)
 		if(::klib::mouseOver({frameInput.Mouse.Deltas.x, frameInput.Mouse.Deltas.y}, {offsetX, (::gpk::s2_t)(offsetY + iRow)}, width)) {
@@ -21,44 +21,44 @@ static	::gpk::s2_t mouseOverList(const ::klib::SInput& frameInput, ::gpk::u2_t r
 			break;
 		}
 
-	return indexSelected;
+	rtrn indexSelected;
 }
 
 template <typename _TReturn, ::gpk::uP_t _Size>
-_TReturn processListInput(const ::klib::SInput& frameInput, const SListItem<_TReturn> (&listItems)[_Size], ::gpk::u2_t rowCount, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY, ::gpk::s2_t width, const _TReturn& noActionValue) {
+_TReturn processListInput(cnst ::klib::SInput& frameInput, cnst SListItem<_TReturn> (&listItems)[_Size], ::gpk::u2_t rowCount, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY, ::gpk::s2_t width, cnst _TReturn& noActionValue) {
 	::gpk::s2_t indexSelected = ::mouseOverList(frameInput, rowCount, offsetX, offsetY, width);
 	if(indexSelected != -1 && (indexSelected & 0x80000000))
-		return listItems[indexSelected & ~0x80000000].ReturnValue;
+		rtrn listItems[indexSelected & ~0x80000000].ReturnValue;
 
-	return noActionValue;
+	rtrn noActionValue;
 
 }
 
 template <typename _TReturn, ::gpk::uP_t _SizeList>
-::gpk::s2_t drawList(::gpk::gchar display, ::gpk::gu16 textAttributes, const SListItem<_TReturn> (&listItems)[_SizeList], ::gpk::u2_t rowCount, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY, ::gpk::s2_t width) {
+::gpk::s2_t drawList(::gpk::gchar display, ::gpk::gu16 textAttributes, cnst SListItem<_TReturn> (&listItems)[_SizeList], ::gpk::u2_t rowCount, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY, ::gpk::s2_t width) {
 	::gpk::sc_t formatRow[128] = {};
 	sprintf_s(formatRow, "%%-%i.%is", width, width);
 	rowCount = ::gpk::min((::gpk::u2_t)_SizeList, rowCount);
 	for(::gpk::u2_t iRow = 0; iRow < rowCount; ++iRow)
 		::klib::printfToGridColored(display, textAttributes, (::gpk::u1_t)listItems[iRow].Color, offsetY+iRow, offsetX, ::klib::SCREEN_LEFT, formatRow, listItems[iRow].Text.begin());
 
-	return 0;
+	rtrn 0;
 }
 
 template <typename _TReturn>
-::gpk::s2_t drawList(::gpk::gchar display, ::gpk::gu16 textAttributes, const ::gpk::array_obj<SListItem<_TReturn>>& listItems, ::gpk::u2_t rowCount, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY, ::gpk::s2_t width) {
+::gpk::s2_t drawList(::gpk::gchar display, ::gpk::gu16 textAttributes, cnst ::gpk::array_obj<SListItem<_TReturn>>& listItems, ::gpk::u2_t rowCount, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY, ::gpk::s2_t width) {
 	::gpk::sc_t formatRow[128] = {};
 	sprintf_s(formatRow, "%%-%i.%is", width, width);
 	for(::gpk::u2_t iRow = 0; iRow < rowCount; ++iRow) {
-		const ::gpk::vcc		& rowText		= listItems[iRow].Text;
+		cnst ::gpk::vcc		& rowText		= listItems[iRow].Text;
 		::klib::printfToGridColored(display, textAttributes, (::gpk::u1_t)listItems[iRow].Color, offsetY, offsetX, ::klib::SCREEN_LEFT, formatRow, rowText.begin());
 	}
-	return 0;
+	rtrn 0;
 }
 
-::gpk::s2_t processEquipAgentInput(const ::klib::SInput& frameInput, const ::klib::STacticalPlayer& player, ::gpk::u2_t rowCount, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX) {
-	const ::gpk::s2_t mouseX = frameInput.Mouse.Deltas.x;
-	const ::gpk::s2_t mouseY = frameInput.Mouse.Deltas.y;
+::gpk::s2_t processEquipAgentInput(cnst ::klib::SInput& frameInput, cnst ::klib::STacticalPlayer& player, ::gpk::u2_t rowCount, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX) {
+	cnst ::gpk::s2_t mouseX = frameInput.Mouse.Deltas.x;
+	cnst ::gpk::s2_t mouseY = frameInput.Mouse.Deltas.y;
 	::gpk::s2_t indexEquip = -1;
 
 	offsetY += 1;
@@ -72,10 +72,10 @@ template <typename _TReturn>
 		++actualAgentsProcessed;
 	}
 
-	return indexEquip;
+	rtrn indexEquip;
 }
 
-::gpk::s2_t							drawAgentResume				(const ::klib::SEntityTables & tables, ::gpk::gchar display, ::gpk::gu16 textAttributes, const ::klib::CCharacter& agent, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t selectedAgentField) {
+::gpk::s2_t							drawAgentResume				(cnst ::klib::SEntityTables & tables, ::gpk::gchar display, ::gpk::gu16 textAttributes, cnst ::klib::CCharacter& agent, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t selectedAgentField) {
 	::gpk::sc_t								preformatted0[12]			= {};
 	::gpk::sc_t								preformatted1[12]			= {};
 	::gpk::sc_t								formatted[64]				= {};
@@ -102,29 +102,29 @@ template <typename _TReturn>
 	sprintf_s(preformatted0, "%i", agent.Points.LifeCurrent.Health	);	sprintf_s(preformatted1, "%i", agent.FinalPoints.LifeMax.Health	);	sprintf_s(formatted, " Health    : %7.7s/%7.7s"	, preformatted0, preformatted1); columnOffset = printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN, offsetY++, offsetX, ::klib::SCREEN_LEFT, "%-43.43s", formatted);
 	sprintf_s(preformatted0, "%i", agent.Points.LifeCurrent.Mana	);	sprintf_s(preformatted1, "%i", agent.FinalPoints.LifeMax.Mana	);	sprintf_s(formatted, " Mana      : %7.7s/%7.7s"	, preformatted0, preformatted1); columnOffset = printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN, offsetY++, offsetX, ::klib::SCREEN_LEFT, "%-43.43s", formatted);
 	sprintf_s(preformatted0, "%i", agent.Points.LifeCurrent.Shield	);	sprintf_s(preformatted1, "%i", agent.FinalPoints.LifeMax.Shield	);	sprintf_s(formatted, " Shield    : %7.7s/%7.7s"	, preformatted0, preformatted1); columnOffset = printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN, offsetY++, offsetX, ::klib::SCREEN_LEFT, "%-43.43s", formatted);
-	return 0;
+	rtrn 0;
 }
 
-::gpk::s2_t processSliderInput(const ::klib::SInput& frameInput, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s3_t& value, ::gpk::s2_t minValue, ::gpk::s2_t maxValue) {
+::gpk::s2_t processSliderInput(cnst ::klib::SInput& frameInput, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s3_t& value, ::gpk::s2_t minValue, ::gpk::s2_t maxValue) {
 	::gpk::s2_t mouseX = frameInput.Mouse.Deltas.x;
 	::gpk::s2_t mouseY = frameInput.Mouse.Deltas.y;
 		 if( ::klib::mouseOver({mouseX, mouseY}, {offsetX + 11, offsetY}, 3) && frameInput.Mouse.Buttons[0]) {if( value > minValue ) --value; }
 	else if( ::klib::mouseOver({mouseX, mouseY}, {offsetX + 20, offsetY}, 3) && frameInput.Mouse.Buttons[0]) {if( value < maxValue ) ++value; }
 
-	return 0;
+	rtrn 0;
 }
 
-::gpk::s2_t drawValueSlider(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s3_t value, ::gpk::s2_t labelMaxLen, const ::gpk::vcc & controlLabel ) {
+::gpk::s2_t drawValueSlider(::gpk::gchar display, ::gpk::gu16 textAttributes, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s3_t value, ::gpk::s2_t labelMaxLen, cnst ::gpk::vcc & controlLabel ) {
 	::gpk::sc_t preformatted[16] = {};
 
 	sprintf_s(preformatted, "%%-%i.%is:", labelMaxLen, labelMaxLen);	; printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN<<0	, offsetY, offsetX+00				, ::klib::SCREEN_LEFT, preformatted	, controlLabel.begin());
 	preformatted[0] = ::klib::ascii_arrow[1]; preformatted[1] = 0;		; printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN<<4	, offsetY, offsetX+labelMaxLen+ 1	, ::klib::SCREEN_LEFT, " %s "		, preformatted);
 	sprintf_s(preformatted, "%lli", value);								; printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN<<0	, offsetY, offsetX+labelMaxLen+ 4	, ::klib::SCREEN_LEFT, " %3.3s%% "	, preformatted);
 	preformatted[0] = ::klib::ascii_arrow[3]; preformatted[1] = 0;		; printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN<<4	, offsetY, offsetX+labelMaxLen+10	, ::klib::SCREEN_LEFT, " %s"		, preformatted);
-	return 0;
+	rtrn 0;
 };
 
-static	void drawBalance(::gpk::gchar display, ::gpk::gu16 textAttributes, const ::klib::SInput& frameInput, ::klib::SGamePlayer& player, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY) {
+sttc	void drawBalance(::gpk::gchar display, ::gpk::gu16 textAttributes, cnst ::klib::SInput& frameInput, ::klib::SGamePlayer& player, ::gpk::s2_t offsetX, ::gpk::s2_t offsetY) {
 	// Budgets
 	printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_YELLOW << 4, offsetY, offsetX+14, ::klib::SCREEN_LEFT, "%s", "    Project budgets   ");
 	drawValueSlider		(display	, textAttributes, offsetY+2, offsetX+14, player.Projects.BudgetProduction	.Money	, 10, "Production");
@@ -171,9 +171,9 @@ template <typename _TEntity>
 	, ::gpk::gu16			textAttributes
 	, ::gpk::s2_t								offsetY
 	, ::gpk::s2_t								offsetX
-	, const ::gpk::vcc			& entityTypeName
-	, const _TEntity						& entity
-	, const ::klib::SEntityTable<_TEntity>	& table
+	, cnst ::gpk::vcc			& entityTypeName
+	, cnst _TEntity						& entity
+	, cnst ::klib::SEntityTable<_TEntity>	& table
 	) {
 	//const ::gpk::apod<char>						entityName = ::getEntityName(entity, tableDefinitions, tableModifiers);
 	::klib::drawEntityDetail(display, textAttributes, offsetY, offsetX, entity, table, entityTypeName);
@@ -184,7 +184,7 @@ template <typename _TEntity>
 		formattedTitle[i]									= (::gpk::sc_t)::tolower(formattedTitle[i]);
 
 	::klib::printfToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_YELLOW << 4 | ::klib::ASCII_COLOR_INDEX_BLUE, offsetY, offsetX, ::klib::SCREEN_LEFT, "%-37.37s", formattedTitle);
-	return 0;
+	rtrn 0;
 }
 
 template <typename _tEntity>
@@ -194,9 +194,9 @@ template <typename _tEntity>
 ,	::gpk::s2_t										offsetY
 ,	::gpk::s2_t										offsetX
 ,	::gpk::s2_t										selectedRow
-,	const ::gpk::vcc				& entityTypeName
-,	const ::klib::SEntityContainer	<_tEntity>	& entityContainer
-,	const ::klib::SEntityTable		<_tEntity>	& table
+,	cnst ::gpk::vcc				& entityTypeName
+,	cnst ::klib::SEntityContainer	<_tEntity>	& entityContainer
+,	cnst ::klib::SEntityTable		<_tEntity>	& table
 ) {
 	::gpk::sc_t											formattedTitle[32] = {};
 	sprintf_s(formattedTitle, " - %s:", entityTypeName.begin());
@@ -210,17 +210,17 @@ template <typename _tEntity>
 		::gpk::u1_t										colorRow						= (iEntity == (::gpk::u2_t)selectedRow) ? ::klib::ASCII_COLOR_INDEX_YELLOW : ::klib::ASCII_COLOR_INDEX_YELLOW << 4;
 		::klib::printfToGridColored(display, textAttributes, colorRow, offsetY+1+iEntity, offsetX, ::klib::SCREEN_LEFT, "%12.12s %-30.30s", "", entityName.begin());
 	}
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t drawAgentList
 	( ::gpk::gchar										display
 	, ::gpk::gu16									textAttributes
-	, const ::klib::SGamePlayer										& player
+	, cnst ::klib::SGamePlayer										& player
 	, ::gpk::s2_t														offsetY
 	, ::gpk::s2_t														offsetX
 	, ::gpk::s2_t														selectedRow
-	, const ::gpk::array_obj<::gpk::pobj<::klib::CCharacter>>	& army
+	, cnst ::gpk::array_obj<::gpk::pobj<::klib::CCharacter>>	& army
 	) {
 	::gpk::s2_t											actualRowsDisplayed				= 0;
 	selectedRow									&= ~0x80000000;
@@ -228,8 +228,8 @@ template <typename _tEntity>
 		if(0 == army[iEntity].get_ref() || player.Tactical.Squad.IsAgentAssigned(iEntity))
 			continue;
 
-		const ::klib::CCharacter						& agent							= *army[iEntity];
-		const ::gpk::apod<::gpk::sc_t>					& entityName					= agent.Name;
+		cnst ::klib::CCharacter						& agent							= *army[iEntity];
+		cnst ::gpk::apod<::gpk::sc_t>					& entityName					= agent.Name;
 		::gpk::u1_t										colorRow						= ((::gpk::s2_t)iEntity == selectedRow) ? ::klib::ASCII_COLOR_INDEX_YELLOW : ::klib::ASCII_COLOR_INDEX_YELLOW << 4;
 
 		printfToGridColored(display, textAttributes, colorRow, offsetY+1+actualRowsDisplayed, offsetX, ::klib::SCREEN_LEFT, " %c - %-38.38s", ::klib::ascii_gender[agent.Flags.Tech.Gender], entityName.begin());
@@ -240,12 +240,12 @@ template <typename _tEntity>
 		++actualRowsDisplayed;
 	}
 
-	return 0;
+	rtrn 0;
 }
 
 //
-::gpk::s2_t										drawEquipList					(::klib::SEntityTables & tables, ::klib::ENTITY_TYPE entityType, ::gpk::gchar display, ::gpk::gu16 textAttributes, const ::klib::SGamePlayer& player, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t selectedRow) {
-	const ::gpk::vcc					labelet						= ::gpk::get_value_label(entityType);
+::gpk::s2_t										drawEquipList					(::klib::SEntityTables & tables, ::klib::ENTITY_TYPE entityType, ::gpk::gchar display, ::gpk::gu16 textAttributes, cnst ::klib::SGamePlayer& player, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX, ::gpk::s2_t selectedRow) {
+	cnst ::gpk::vcc					labelet						= ::gpk::get_value_label(entityType);
 
 	switch(entityType) {
 	case ::klib::ENTITY_TYPE_CHARACTER	:	drawAgentList(display, textAttributes, player, offsetY	, offsetX + entityType, selectedRow, player.Tactical.Army); break;
@@ -254,14 +254,14 @@ template <typename _tEntity>
 	case ::klib::ENTITY_TYPE_ARMOR		:	::drawEquipList(display, textAttributes, offsetY + entityType, offsetX, selectedRow, labelet, player.Inventory.Armor		, tables.Armor		); break;
 	case ::klib::ENTITY_TYPE_ACCESSORY	:	::drawEquipList(display, textAttributes, offsetY + entityType, offsetX, selectedRow, labelet, player.Inventory.Accessory	, tables.Accessory	); break;
 	case -1:
-	default:
+	dflt:
 		break;
 	}
 
-	return -1;
+	rtrn -1;
 }
 
-::gpk::s2_t processEquipInput(::klib::ENTITY_TYPE entityType, const ::klib::SInput& frameInput, const ::klib::SGamePlayer& player, ::gpk::s2_t offsetY)
+::gpk::s2_t processEquipInput(::klib::ENTITY_TYPE entityType, cnst ::klib::SInput& frameInput, cnst ::klib::SGamePlayer& player, ::gpk::s2_t offsetY)
 {
 	::gpk::s2_t tempRow = -1;
 
@@ -271,25 +271,25 @@ template <typename _tEntity>
 	case ::klib::ENTITY_TYPE_WEAPON		:
 	case ::klib::ENTITY_TYPE_ARMOR		:
 	case ::klib::ENTITY_TYPE_ACCESSORY	:	tempRow = ::mouseOverList(frameInput, player.Inventory.GetCount(entityType), 1, offsetY + 1 + entityType, AGENT_ROW_WIDTH);
-	default:
+	dflt:
 		break;
 	}
 
-	return tempRow;
+	rtrn tempRow;
 }
 
-::gpk::s2_t			drawEquipDetail		(const ::klib::SEntityTables & tables, ::klib::ENTITY_TYPE entityType, ::gpk::gchar display, ::gpk::gu16 textAttributes, const ::klib::CCharacter& agent, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX) {
-	const ::gpk::vcc					labelSelectedEquip = ::gpk::get_value_label(entityType);
+::gpk::s2_t			drawEquipDetail		(cnst ::klib::SEntityTables & tables, ::klib::ENTITY_TYPE entityType, ::gpk::gchar display, ::gpk::gu16 textAttributes, cnst ::klib::CCharacter& agent, ::gpk::s2_t offsetY, ::gpk::s2_t offsetX) {
+	cnst ::gpk::vcc					labelSelectedEquip = ::gpk::get_value_label(entityType);
 	switch(entityType) {
 	case ::klib::ENTITY_TYPE_CHARACTER	:	displayDetailedAgentSlot(tables, display, textAttributes, offsetY, offsetX, agent, (::klib::ASCII_COLOR_INDEX_YELLOW << 4)| ::klib::ASCII_COLOR_INDEX_BLUE );	break;
 	case ::klib::ENTITY_TYPE_PROFESSION	:	::drawEquipDetail(display, textAttributes, offsetY, offsetX, labelSelectedEquip, agent.CurrentEquip.Profession, tables.Profession	); break;
 	case ::klib::ENTITY_TYPE_WEAPON		:	::drawEquipDetail(display, textAttributes, offsetY, offsetX, labelSelectedEquip, agent.CurrentEquip.Weapon	, tables.Weapon		); break;
 	case ::klib::ENTITY_TYPE_ARMOR		:	::drawEquipDetail(display, textAttributes, offsetY, offsetX, labelSelectedEquip, agent.CurrentEquip.Armor		, tables.Armor		); break;
 	case ::klib::ENTITY_TYPE_ACCESSORY	:	::drawEquipDetail(display, textAttributes, offsetY, offsetX, labelSelectedEquip, agent.CurrentEquip.Accessory	, tables.Accessory	); break;
-	default:
+	dflt:
 		break;
 	}
-	return 0;
+	rtrn 0;
 }
 
 ::gpk::s2_t drawWelcomeGUI(::klib::SGame& instanceGame) {
@@ -299,8 +299,8 @@ template <typename _tEntity>
 
 	::gpk::s2_t								startY					= 1;
 
-	static ::gpk::s2_t						selectedEquip			= -1;
-	static ::gpk::s2_t						selectedAgent			= -1;
+	sttc ::gpk::s2_t						selectedEquip			= -1;
+	sttc ::gpk::s2_t						selectedAgent			= -1;
 	::gpk::b8_t								bHandledKey				= false;
 
 	::klib::SGamePlayer					& player				= instanceGame.Players[::klib::PLAYER_INDEX_USER];
@@ -312,7 +312,7 @@ template <typename _tEntity>
 	::gpk::s2_t								indexRow				= -1;
 	startY							+= 2;
 	for(::gpk::u2_t iAgent=0; iAgent < player.Tactical.Squad.Agents.size(); ++iAgent) {
-		const ::gpk::s2_t						offsetY					= startY + ((agentsDisplayed)*10);
+		cnst ::gpk::s2_t						offsetY					= startY + ((agentsDisplayed)*10);
 		if(player.Tactical.Squad.Agents[iAgent] == -1 && iAgent > 0 && player.Tactical.Squad.Agents[iAgent - 1] == -1)
 			break;
 
@@ -347,7 +347,7 @@ template <typename _tEntity>
 						case ::klib::ENTITY_TYPE_WEAPON		:	instanceGame.Events.push_back({::klib::GAME_EVENT_CONFIRM, {::klib::GAME_STATE_MENU_EQUIPMENT, ::klib::GAME_SUBSTATE_WEAPON		}, (::gpk::u3_t)player.Tactical.Squad.Agents[iAgent] | (((::gpk::u3_t)indexRow) << 32)}); break;//::klib::equipIfResearchedWeapon		(instanceGame.Messages, player, instanceGame.EntityTables, iAgent, (int16_t)indexRow); break;
 						case ::klib::ENTITY_TYPE_ARMOR		:	instanceGame.Events.push_back({::klib::GAME_EVENT_CONFIRM, {::klib::GAME_STATE_MENU_EQUIPMENT, ::klib::GAME_SUBSTATE_ARMOR		}, (::gpk::u3_t)player.Tactical.Squad.Agents[iAgent] | (((::gpk::u3_t)indexRow) << 32)}); break;//::klib::equipIfResearchedArmor		(instanceGame.Messages, player, instanceGame.EntityTables, iAgent, (int16_t)indexRow); break;
 						case ::klib::ENTITY_TYPE_ACCESSORY	:	instanceGame.Events.push_back({::klib::GAME_EVENT_CONFIRM, {::klib::GAME_STATE_MENU_EQUIPMENT, ::klib::GAME_SUBSTATE_ACCESSORY	}, (::gpk::u3_t)player.Tactical.Squad.Agents[iAgent] | (((::gpk::u3_t)indexRow) << 32)}); break;//::klib::equipIfResearchedAccessory	(instanceGame.Messages, player, instanceGame.EntityTables, iAgent, (int16_t)indexRow); break;
-						default:
+						dflt:
 							break;
 						}
 						selectedAgent = -1;
@@ -356,14 +356,14 @@ template <typename _tEntity>
 					}
 					else {//if(tempRow != -1)
 						::gpk::s2_t offsetX = 45*2;
-						const ::gpk::vcc			labelSelectedEquip = ::gpk::get_value_label(selectedEntityType);
+						cnst ::gpk::vcc			labelSelectedEquip = ::gpk::get_value_label(selectedEntityType);
 						switch(selectedEntityType) {
 						case ::klib::ENTITY_TYPE_CHARACTER	:	if(player.Tactical.Army[indexRow]) displayDetailedAgentSlot(instanceGame.EntityTables, display, textAttributes, startY, offsetX, *player.Tactical.Army[indexRow], (::klib::ASCII_COLOR_INDEX_YELLOW << 4)| ::klib::ASCII_COLOR_INDEX_BLUE);	break;
 						case ::klib::ENTITY_TYPE_PROFESSION	:	drawEquipDetail(display, textAttributes, startY, offsetX, labelSelectedEquip, player.Inventory.Profession	[indexRow].Entity, instanceGame.EntityTables.Profession	);	break;
 						case ::klib::ENTITY_TYPE_WEAPON		:	drawEquipDetail(display, textAttributes, startY, offsetX, labelSelectedEquip, player.Inventory.Weapon		[indexRow].Entity, instanceGame.EntityTables.Weapon		);	break;
 						case ::klib::ENTITY_TYPE_ARMOR		:	drawEquipDetail(display, textAttributes, startY, offsetX, labelSelectedEquip, player.Inventory.Armor		[indexRow].Entity, instanceGame.EntityTables.Armor		);	break;
 						case ::klib::ENTITY_TYPE_ACCESSORY	:	drawEquipDetail(display, textAttributes, startY, offsetX, labelSelectedEquip, player.Inventory.Accessory	[indexRow].Entity, instanceGame.EntityTables.Accessory	);	break;
-						default:
+						dflt:
 							break;
 						}
 					}
@@ -418,10 +418,10 @@ template <typename _tEntity>
 
 	// Score
 	//drawScore(display, (display.Depth>>1)-(display.Depth>>2), display.Width>>2, player.Score);
-	return 0;
+	rtrn 0;
 }
 
-::klib::SGameState								drawWelcome			(::klib::SGame& instanceGame, const ::klib::SGameState& returnValue) {
+::klib::SGameState								drawWelcome			(::klib::SGame& instanceGame, cnst ::klib::SGameState& returnValue) {
 	instanceGame.GlobalDisplay.Clear();
 
 	::gpk::apod<::gpk::sc_t>					textToPrint			= ::gpk::view_const_string{"Welcome back commander "};
@@ -431,7 +431,7 @@ template <typename _tEntity>
 	::gpk::s2_t										lineOffset			= (display.metrics().y >> 1) - 1;
 	::gpk::s2_t										columnOffset		=  display.metrics().x / 2 - (::gpk::s2_t)textToPrint.size() / 2;
 
-	static ::klib::SMessageSlow					slowMessage;
+	sttc ::klib::SMessageSlow					slowMessage;
 	::gpk::b8_t										bDonePrinting		= ::klib::getMessageSlow(slowMessage, textToPrint, instanceGame.FrameTimer.LastTimeSeconds);
 	columnOffset							= printfToGridColored(display.Color.View, display.DepthStencil, ::klib::ASCII_COLOR_INDEX_GREEN, lineOffset, columnOffset, ::klib::SCREEN_LEFT, "%s", slowMessage);
 
@@ -439,9 +439,9 @@ template <typename _tEntity>
 		drawWelcomeGUI(instanceGame);
 
 		// Menu
-		static ::klib::SMenuHeader<::klib::SGameState>	menuControlCenter	({::klib::GAME_STATE_MENU_MAIN}, ::gpk::view_const_string{"Control Center"}, 28);
+		sttc ::klib::SMenuHeader<::klib::SGameState>	menuControlCenter	({::klib::GAME_STATE_MENU_MAIN}, ::gpk::view_const_string{"Control Center"}, 28);
 		::gpk::b8_t											bInCourse			= ::gpk::bit_true(instanceGame.Flags, ::klib::GAME_FLAGS_TACTICAL) || ::gpk::bit_true(instanceGame.Flags, ::klib::GAME_FLAGS_TACTICAL_REMOTE);
-		return ::klib::drawMenu(display.Color.View, display.DepthStencil.begin(), menuControlCenter, ::gpk::view<const ::klib::SMenuItem<::klib::SGameState>>{(bInCourse) ? ::klib::optionsControlCenterMissionInCourse : ::klib::optionsControlCenter}, instanceGame.FrameInput, returnValue);
+		rtrn ::klib::drawMenu(display.Color.View, display.DepthStencil.begin(), menuControlCenter, ::gpk::view<cnst ::klib::SMenuItem<::klib::SGameState>>{(bInCourse) ? ::klib::optionsControlCenterMissionInCourse : ::klib::optionsControlCenter}, instanceGame.FrameInput, returnValue);
 	}
-	return returnValue;
+	rtrn returnValue;
 };

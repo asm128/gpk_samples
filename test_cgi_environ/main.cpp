@@ -2,7 +2,7 @@
 #include "gpk_string_helper.h"
 #include "gpk_process.h"
 
-static	::gpk::error_t								generate_output_qs				(::gpk::SCGIRuntimeValues & runtimeValues, ::gpk::apod<::gpk::sc_t> & output)				{
+sttc	::gpk::err_t								generate_output_qs				(::gpk::SCGIRuntimeValues & runtimeValues, ::gpk::apod<::gpk::sc_t> & output)				{
 	::gpk::apod<::gpk::sc_t>									buffer							= {};
 	::gpk::view_const_string								querystring;
 	::gpk::array_obj<::gpk::TKeyValConstString>				environBlockViews;
@@ -14,7 +14,7 @@ static	::gpk::error_t								generate_output_qs				(::gpk::SCGIRuntimeValues & r
 
 	output.push_back('{');
 	for(::gpk::u2_t iEnviron = 0; iEnviron < runtimeValues.QueryStringKeyVals.size(); ++iEnviron) {
-		const ::gpk::TKeyValConstString							& keyval						= runtimeValues.QueryStringKeyVals[iEnviron];
+		cnst ::gpk::TKeyValConstString							& keyval						= runtimeValues.QueryStringKeyVals[iEnviron];
 		if(iEnviron > 0)
 			output.push_back(',');
 		::gpk::apod<::gpk::sc_t>								key				= keyval.Key;
@@ -26,16 +26,16 @@ static	::gpk::error_t								generate_output_qs				(::gpk::SCGIRuntimeValues & r
 	output.push_back('}');
 
 	output.push_back('}');
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::error_t								generate_output_cgi_env			(::gpk::apod<::gpk::sc_t> & output, ::gpk::view<const ::gpk::TKeyValConstString> environViews)					{
+sttc	::gpk::err_t								generate_output_cgi_env			(::gpk::apod<::gpk::sc_t> & output, ::gpk::view<cnst ::gpk::TKeyValConstString> environViews)					{
 	::gpk::apod<::gpk::sc_t>									buffer							= {};
 	output.push_back('{');
 	::gpk::u2_t												iComma							= 0;
 	for(::gpk::u2_t iCGIEnviron	= 0; iCGIEnviron	< ::gpk::size(::gpk::cgi_environ)	; ++iCGIEnviron	)
 	for(::gpk::u2_t iEnviron		= 0; iEnviron		< environViews.size()		; ++iEnviron	) {
-		const ::gpk::TKeyValConstString							& keyval						= environViews[iEnviron];
+		cnst ::gpk::TKeyValConstString							& keyval						= environViews[iEnviron];
 		if(::gpk::cgi_environ[iCGIEnviron] == keyval.Key) {
 			if(iComma > 0)
 				output.push_back(',');
@@ -48,14 +48,14 @@ static	::gpk::error_t								generate_output_cgi_env			(::gpk::apod<::gpk::sc_t>
 		}
 	}
 	output.push_back('}');
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::error_t								generate_output_process_env		(::gpk::apod<::gpk::sc_t> & output, ::gpk::view<const ::gpk::TKeyValConstString> environViews)					{
+sttc	::gpk::err_t								generate_output_process_env		(::gpk::apod<::gpk::sc_t> & output, ::gpk::view<cnst ::gpk::TKeyValConstString> environViews)					{
 	::gpk::apod<::gpk::sc_t>									buffer							= {};
 	output.push_back('{');
 	for(::gpk::u2_t iEnviron = 0; iEnviron < environViews.size(); ++iEnviron) {
-		const ::gpk::TKeyValConstString							& keyval						= environViews[iEnviron];
+		cnst ::gpk::TKeyValConstString							& keyval						= environViews[iEnviron];
 		if(iEnviron > 0)
 			output.push_back(',');
 		::gpk::apod<::gpk::sc_t>								key								= keyval.Key;
@@ -64,10 +64,10 @@ static	::gpk::error_t								generate_output_process_env		(::gpk::apod<::gpk::sc
 		output.append(buffer.begin(), sprintf_s(buffer.begin(), buffer.size(), "\n\"%s\" : \"%s\"", key.begin(), keyval.Val.begin()));
 	}
 	output.push_back('}');
-	return 0;
+	rtrn 0;
 }
 
-		::gpk::error_t								generate_output					(::gpk::SCGIRuntimeValues & runtimeValues, ::gpk::apod<::gpk::sc_t> & output)					{
+		::gpk::err_t								generate_output					(::gpk::SCGIRuntimeValues & runtimeValues, ::gpk::apod<::gpk::sc_t> & output)					{
 	output.append(::gpk::view_const_string{"\r\n"});
 	output.push_back('[');
 	output.push_back('{');
@@ -132,20 +132,20 @@ static	::gpk::error_t								generate_output_process_env		(::gpk::apod<::gpk::sc
 	}
 	output.append(buffer.begin(), sprintf_s(buffer.begin(), buffer.size(), "\n \"content_body_\" : {\"u0\" : %u, \"u1\" : %u, \"text\" : %s }", runtimeValues.Content.Length, runtimeValues.Content.Body.size(), runtimeValues.Content.Body.begin()));
 	output.append(buffer.begin(), sprintf_s(buffer.begin(), buffer.size(), "\n%s\n", "}]"));
-	return output.size();
+	rtrn output.size();
 }
 
-static ::gpk::error_t								cgiMain							(::gpk::s2_t argc, ::gpk::sc_t** argv, ::gpk::sc_t**envv)		{
+sttc ::gpk::err_t								cgiMain							(::gpk::s2_t argc, ::gpk::sc_t** argv, ::gpk::sc_t**envv)		{
 	(void)(envv);
 	::gpk::SCGIRuntimeValues								runtimeValues;
-	::gpk::cgiRuntimeValuesLoad(runtimeValues, {(const ::gpk::sc_t**)argv, (::gpk::u2_t)argc});
+	::gpk::cgiRuntimeValuesLoad(runtimeValues, {(cnst ::gpk::sc_t**)argv, (::gpk::u2_t)argc});
 	::gpk::apod<::gpk::sc_t>								output							= ::gpk::vcs{"Content-type: application/json\r\n"};
 	::generate_output(runtimeValues, output);
 	printf("%s", output.begin());
-	return 0;
+	rtrn 0;
 }
 
-::gpk::s2_t													main							(::gpk::s2_t argc, ::gpk::sc_t** argv, ::gpk::sc_t**envv)		{ return ::cgiMain(argc, argv, envv); }
+::gpk::s2_t													main							(::gpk::s2_t argc, ::gpk::sc_t** argv, ::gpk::sc_t**envv)		{ rtrn ::cgiMain(argc, argv, envv); }
 
 #ifdef GPK_WINDOWS
 ::gpk::s2_t WINAPI											WinMain
@@ -155,6 +155,6 @@ static ::gpk::error_t								cgiMain							(::gpk::s2_t argc, ::gpk::sc_t** argv
 	,	_In_		::gpk::s2_t			nShowCmd
 	) {
 	(void)hInstance, (void)hPrevInstance, (void)lpCmdLine, (void)nShowCmd;
-	return ::cgiMain(__argc, __argv, environ);
+	rtrn ::cgiMain(__argc, __argv, environ);
 }
 #endif

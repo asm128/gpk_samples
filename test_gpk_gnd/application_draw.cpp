@@ -6,25 +6,25 @@
 #include "gpk_line3.h"
 
 
-namespace gpk
+nmsp gpk
 {
 	template<typename _tCoord>
-	static	::gpk::error_t	drawTriangle
+	sttc	::gpk::err_t	drawTriangle
 		( ::gpk::gu32					& targetDepth
-		, const ::gpk::minmaxf2_t		& fNearFar
-		, const ::gpk::tri3<_tCoord>	& triangle
+		, cnst ::gpk::minmaxf2_t		& fNearFar
+		, cnst ::gpk::tri3<_tCoord>	& triangle
 		, ::gpk::apod<::gpk::n2s1_t>		& out_Points
 		, ::gpk::apod<::gpk::trif32>	& triangleWeights
 		) {
 		::gpk::s2_t						pixelsDrawn			= 0;
-		const ::gpk::n2u2_t			& _targetMetrics	= targetDepth.metrics();
+		cnst ::gpk::n2u2_t			& _targetMetrics	= targetDepth.metrics();
 		::gpk::n2f2_t				areaMin				= {(::gpk::f2_t)::gpk::min(::gpk::min(triangle.A.x, triangle.B.x), triangle.C.x), (::gpk::f2_t)::gpk::min(::gpk::min(triangle.A.y, triangle.B.y), triangle.C.y)};
 		::gpk::n2f2_t				areaMax				= {(::gpk::f2_t)::gpk::max(::gpk::max(triangle.A.x, triangle.B.x), triangle.C.x), (::gpk::f2_t)::gpk::max(::gpk::max(triangle.A.y, triangle.B.y), triangle.C.y)};
-		const ::gpk::f2_t					xStop				= ::gpk::min(areaMax.x, (::gpk::f2_t)_targetMetrics.x);
+		cnst ::gpk::f2_t					xStop				= ::gpk::min(areaMax.x, (::gpk::f2_t)_targetMetrics.x);
 		for(::gpk::f2_t y = ::gpk::max(areaMin.y, 0.f), yStop = ::gpk::min(areaMax.y, (::gpk::f2_t)_targetMetrics.y); y < yStop; ++y)
 		for(::gpk::f2_t x = ::gpk::max(areaMin.x, 0.f); x < xStop; ++x) {
-			const ::gpk::n2s2_t			cellCurrent			= {(::gpk::s2_t)x, (::gpk::s2_t)y};
-			const ::gpk::tri2i32		triangle2D			=
+			cnst ::gpk::n2s2_t			cellCurrent			= {(::gpk::s2_t)x, (::gpk::s2_t)y};
+			cnst ::gpk::tri2i32		triangle2D			=
 				{ {(::gpk::s2_t)triangle.A.x, (::gpk::s2_t)triangle.A.y}
 				, {(::gpk::s2_t)triangle.B.x, (::gpk::s2_t)triangle.B.y}
 				, {(::gpk::s2_t)triangle.C.x, (::gpk::s2_t)triangle.C.y}
@@ -36,7 +36,7 @@ namespace gpk
 				if(w0 <= -1 || w1 <= -1 || w2 <= -1) // ---- If p is on or inside all edges, render pixel.
 					continue;
 			}
-			const ::gpk::n2<::gpk::f2_t>		cellCurrentF								= {x, y};
+			cnst ::gpk::n2<::gpk::f2_t>		cellCurrentF								= {x, y};
 			::gpk::tri<::gpk::f2_t>			proportions									=
 				{ ::gpk::orient2d3d({triangle.C, triangle.B}, cellCurrentF)	// notice how having to type "template" every time before "Cast" totally defeats the purpose of the template. I really find this rule very stupid and there is no situation in which the compiler is unable to resolve it from the code it already has.
 				, ::gpk::orient2d3d({triangle.A, triangle.C}, cellCurrentF)
@@ -64,64 +64,64 @@ namespace gpk
 				++pixelsDrawn;
 			}
 		}
-		return pixelsDrawn;
+		rtrn pixelsDrawn;
 	}
 }
-					::gpk::error_t										drawPixelGND
+					::gpk::err_t										drawPixelGND
 	( ::gpk::SRenderCache		& renderCache
 	, ::gpk::bgra				& targetColorCell
-	, const ::gpk::trif32		& pixelWeights
-	, const ::gpk::tri3f32		& positions
-	, const ::gpk::tri2f32		& uvs
-	, const ::gpk::g8bgra		& textureColors
+	, cnst ::gpk::trif32		& pixelWeights
+	, cnst ::gpk::tri3f32		& positions
+	, cnst ::gpk::tri2f32		& uvs
+	, cnst ::gpk::g8bgra		& textureColors
 	, ::gpk::s2_t					iTriangle
-	, const ::gpk::n3f3_t		& lightDir
-	, const ::gpk::rgbaf		& diffuseColor
-	, const ::gpk::rgbaf		& ambientColor
-	, const ::gpk::view<const ::gpk::SLightInfoRSW>	& lights
+	, cnst ::gpk::n3f3_t		& lightDir
+	, cnst ::gpk::rgbaf		& diffuseColor
+	, cnst ::gpk::rgbaf		& ambientColor
+	, cnst ::gpk::view<cnst ::gpk::SLightInfoRSW>	& lights
 	) {	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
-	const ::gpk::tri3<::gpk::f2_t>												& normals									= renderCache.TransformedNormalsVertex[iTriangle];
+	cnst ::gpk::tri3<::gpk::f2_t>												& normals									= renderCache.TransformedNormalsVertex[iTriangle];
 	::gpk::tri3<::gpk::f3_t>													weightedNormals								=
 		{ normals.A.Cast<::gpk::f3_t>() * pixelWeights.A
 		, normals.B.Cast<::gpk::f3_t>() * pixelWeights.B
 		, normals.C.Cast<::gpk::f3_t>() * pixelWeights.C
 		};
-	const ::gpk::n3<::gpk::f3_t>												interpolatedNormal							= (weightedNormals.A + weightedNormals.B + weightedNormals.C).Normalize();
+	cnst ::gpk::n3<::gpk::f3_t>												interpolatedNormal							= (weightedNormals.A + weightedNormals.B + weightedNormals.C).Normalize();
 	::gpk::rgbaf															directionalColor							= diffuseColor * interpolatedNormal.Dot(lightDir);
-	const ::gpk::n2<::gpk::u2_t>												textureMetrics								= textureColors.metrics();
-	const ::gpk::n2<::gpk::f3_t>												uv											=
+	cnst ::gpk::n2<::gpk::u2_t>												textureMetrics								= textureColors.metrics();
+	cnst ::gpk::n2<::gpk::f3_t>												uv											=
 		{ uvs.A.x * pixelWeights.A + uvs.B.x * pixelWeights.B + uvs.C.x * pixelWeights.C
 		, uvs.A.y * pixelWeights.A + uvs.B.y * pixelWeights.B + uvs.C.y * pixelWeights.C
 		};
-	const ::gpk::tri3<::gpk::f3_t>												weightedPositions							=
+	cnst ::gpk::tri3<::gpk::f3_t>												weightedPositions							=
 		{ positions.A.Cast<::gpk::f3_t>() * pixelWeights.A
 		, positions.B.Cast<::gpk::f3_t>() * pixelWeights.B
 		, positions.C.Cast<::gpk::f3_t>() * pixelWeights.C
 		};
 
-	const ::gpk::n3<::gpk::f3_t>												interpolatedPosition						= weightedPositions.A + weightedPositions.B + weightedPositions.C;
+	cnst ::gpk::n3<::gpk::f3_t>												interpolatedPosition						= weightedPositions.A + weightedPositions.B + weightedPositions.C;
 	::gpk::bgra															interpolatedBGRA;
 	::gpk::rgbaf															lightColor									= {0, 0, 0, 1}; //((::gpk::RED * pixelWeights.A) + (::gpk::GREEN * pixelWeights.B) + (::gpk::BLUE * pixelWeights.C));
 	if( 0 == textureMetrics.x
 	 ||	0 == textureMetrics.y
 	 ) {
 		for(::gpk::u2_t iLight = 0; iLight < lights.size(); ++iLight) {
-			const ::gpk::SLightInfoRSW													& rswLight									= lights[iLight];
+			cnst ::gpk::SLightInfoRSW													& rswLight									= lights[iLight];
 			::gpk::n3f2_t														rswColor									= rswLight.Color * (1.0 - (rswLight.Position.Cast<::gpk::f3_t>() - interpolatedPosition).Length() / 10.0);
 			lightColor																+= ::gpk::rgbaf(rswColor.x, rswColor.y, rswColor.z, 1.0f) / 2.0;
 		}
 		interpolatedBGRA														= (directionalColor + lightColor + (ambientColor / 2.0)).Clamp();
 	}
 	else {
-		const ::gpk::n2<::gpk::s2_t>												uvcoords									=
+		cnst ::gpk::n2<::gpk::s2_t>												uvcoords									=
 			{ (::gpk::s2_t)((::gpk::u2_t)(uv.x * textureMetrics.x) % textureMetrics.x)
 			, (::gpk::s2_t)((::gpk::u2_t)(uv.y * textureMetrics.y) % textureMetrics.y)
 			};
-		const ::gpk::rgbaf													& srcTexel									= textureColors[uvcoords.y][uvcoords.x];
+		cnst ::gpk::rgbaf													& srcTexel									= textureColors[uvcoords.y][uvcoords.x];
 		if (srcTexel == ::gpk::rgbaf{ ::gpk::bgra{0xFF, 0, 0xFF, 0xFF} })
-			return 1;
+			rtrn 1;
 		for(::gpk::u2_t iLight = 0, lightCount = lights.size(); iLight < lightCount; ++iLight) {
-			const ::gpk::SLightInfoRSW													& rswLight									= lights[rand() % lights.size()];
+			cnst ::gpk::SLightInfoRSW													& rswLight									= lights[rand() % lights.size()];
 			::gpk::f3_t																		distFactor									= 1.0 - (rswLight.Position.Cast<::gpk::f3_t>() - interpolatedPosition).Length() / 10.0;
 			if(distFactor > 0) {
 				::gpk::n3f2_t														rswColor									= rswLight.Color * distFactor;
@@ -131,24 +131,24 @@ namespace gpk
 		interpolatedBGRA														= (srcTexel * directionalColor + lightColor + srcTexel * (ambientColor / 2.0)).Clamp();
 	}
 	if( targetColorCell == interpolatedBGRA )
-		return 1;
+		rtrn 1;
 
 	targetColorCell															= interpolatedBGRA;
-	return 0;
+	rtrn 0;
 }
 
-static				::gpk::error_t										transformTriangles
-	( const ::gpk::view<::gpk::tri<::gpk::u2_t>>	& vertexIndexList
-	, const ::gpk::view<::gpk::n3f2_t>				& vertices
-	, const ::gpk::minmaxf2_t									& nearFar
-	, const ::gpk::m4<::gpk::f2_t>									& xWorld
-	, const ::gpk::m4<::gpk::f2_t>									& xWV
-	, const ::gpk::m4<::gpk::f2_t>									& xProjection
-	, const ::gpk::n2<::gpk::s2_t>									& targetMetrics
+sttc				::gpk::err_t										transformTriangles
+	( cnst ::gpk::view<::gpk::tri<::gpk::u2_t>>	& vertexIndexList
+	, cnst ::gpk::view<::gpk::n3f2_t>				& vertices
+	, cnst ::gpk::minmaxf2_t									& nearFar
+	, cnst ::gpk::m4<::gpk::f2_t>									& xWorld
+	, cnst ::gpk::m4<::gpk::f2_t>									& xWV
+	, cnst ::gpk::m4<::gpk::f2_t>									& xProjection
+	, cnst ::gpk::n2<::gpk::s2_t>									& targetMetrics
 	, ::gpk::SRenderCache											& out_transformed
 	) {	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
 	for(::gpk::u2_t iTriangle = 0, triCount = vertexIndexList.size(); iTriangle < triCount; ++iTriangle) {
-		const ::gpk::tri<::gpk::u2_t>										& vertexIndices								= vertexIndexList[iTriangle];
+		cnst ::gpk::tri<::gpk::u2_t>										& vertexIndices								= vertexIndexList[iTriangle];
 		::gpk::tri3<::gpk::f2_t>													triangle3DWorld								=
 			{	vertices[vertexIndices.A]
 			,	vertices[vertexIndices.B]
@@ -175,17 +175,17 @@ static				::gpk::error_t										transformTriangles
 		gpk_necall(out_transformed.Triangle3dWorld		.push_back(triangle3DWorld)			, "Out of memory?");
 		gpk_necall(out_transformed.Triangle3dIndices	.push_back(iTriangle)				, "Out of memory?");
 	}
-	return 0;
+	rtrn 0;
 }
 
-static				::gpk::error_t										transformNormals
-	( const ::gpk::view<::gpk::tri<::gpk::u2_t>>	& vertexIndexList
-	, const ::gpk::view<::gpk::n3f2_t>				& normals
-	, const ::gpk::m4<::gpk::f2_t>									& xWorld
+sttc				::gpk::err_t										transformNormals
+	( cnst ::gpk::view<::gpk::tri<::gpk::u2_t>>	& vertexIndexList
+	, cnst ::gpk::view<::gpk::n3f2_t>				& normals
+	, cnst ::gpk::m4<::gpk::f2_t>									& xWorld
 	, ::gpk::SRenderCache											& renderCache
 	) {	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
 		for(::gpk::u2_t iTriangle = 0, triCount = renderCache.Triangle3dIndices.size(); iTriangle < triCount; ++iTriangle) { // transform normals
-			const ::gpk::tri<::gpk::u2_t>										& vertexIndices								= vertexIndexList[renderCache.Triangle3dIndices[iTriangle]];
+			cnst ::gpk::tri<::gpk::u2_t>										& vertexIndices								= vertexIndexList[renderCache.Triangle3dIndices[iTriangle]];
 			::gpk::tri3<::gpk::f2_t>													triangle3DWorldNormals						=
 				{ normals[vertexIndices.A]
 				, normals[vertexIndices.B]
@@ -200,22 +200,22 @@ static				::gpk::error_t										transformNormals
 			//vertNormalsTri.C.y *= -1;
 		}
 
-	return 0;
+	rtrn 0;
 }
 
-static	::gpk::error_t		drawTriangles
-	( const ::gpk::view<::gpk::triu32>				& vertexIndexList
-	, const ::gpk::view<::gpk::n3f2_t>				& vertices
-	, const ::gpk::view<::gpk::n2f2_t>				& uvs
-	, const ::gpk::g8bgra							& textureView
-	, const ::gpk::minmaxf2_t						& nearFar
-	, const ::gpk::n3f2_t							& lightDir
+sttc	::gpk::err_t		drawTriangles
+	( cnst ::gpk::view<::gpk::triu32>				& vertexIndexList
+	, cnst ::gpk::view<::gpk::n3f2_t>				& vertices
+	, cnst ::gpk::view<::gpk::n2f2_t>				& uvs
+	, cnst ::gpk::g8bgra							& textureView
+	, cnst ::gpk::minmaxf2_t						& nearFar
+	, cnst ::gpk::n3f2_t							& lightDir
 	, ::gpk::SRenderCache							& renderCache
 	, ::gpk::gu32									& targetDepthView
 	, ::gpk::g8bgra									& targetView
-	, const ::gpk::rgbaf							& diffuseColor
-	, const ::gpk::rgbaf							& ambientColor
-	, const ::gpk::view<const ::gpk::SLightInfoRSW>	& lights
+	, cnst ::gpk::rgbaf							& diffuseColor
+	, cnst ::gpk::rgbaf							& ambientColor
+	, cnst ::gpk::view<cnst ::gpk::SLightInfoRSW>	& lights
 	, ::gpk::u2_t										* pixelsDrawn
 	, ::gpk::u2_t										* pixelsSkipped
 	, ::gpk::b8_t											wireframe
@@ -224,26 +224,26 @@ static	::gpk::error_t		drawTriangles
 		for(::gpk::u2_t iTriangle = 0, triCount = renderCache.Triangle3dIndices.size(); iTriangle < triCount; ++iTriangle) { //
 			renderCache.TrianglePixelCoords.clear();
 			renderCache.TrianglePixelWeights.clear();
-			const ::gpk::tri3<::gpk::f2_t>												& tri3DToDraw								= renderCache.Triangle3dToDraw[iTriangle];
+			cnst ::gpk::tri3<::gpk::f2_t>												& tri3DToDraw								= renderCache.Triangle3dToDraw[iTriangle];
 			es_if(errored(::gpk::drawTriangle(targetDepthView, nearFar, tri3DToDraw, renderCache.TrianglePixelCoords, renderCache.TrianglePixelWeights)));
 			++renderCache.TrianglesDrawn;
-			const ::gpk::tri<::gpk::u2_t>										& vertexIndices								= vertexIndexList[renderCache.Triangle3dIndices[iTriangle]];
-			const ::gpk::tri3<::gpk::f2_t>												triangle3DPositions							=
+			cnst ::gpk::tri<::gpk::u2_t>										& vertexIndices								= vertexIndexList[renderCache.Triangle3dIndices[iTriangle]];
+			cnst ::gpk::tri3<::gpk::f2_t>												triangle3DPositions							=
 				{ vertices[vertexIndices.A]
 				, vertices[vertexIndices.B]
 				, vertices[vertexIndices.C]
 				};
-			const ::gpk::tri2<::gpk::f2_t>												triangle3DUVs								=
+			cnst ::gpk::tri2<::gpk::f2_t>												triangle3DUVs								=
 				{ uvs[vertexIndices.A]
 				, uvs[vertexIndices.B]
 				, uvs[vertexIndices.C]
 				};
 
 			for(::gpk::u2_t iPixel = 0, pixCount = renderCache.TrianglePixelCoords.size(); iPixel < pixCount; ++iPixel) {
-				const ::gpk::n2<::gpk::s1_t>												& pixelCoord								= renderCache.TrianglePixelCoords	[iPixel];
-				const ::gpk::tri<::gpk::f2_t>												& pixelWeights								= renderCache.TrianglePixelWeights	[iPixel];
+				cnst ::gpk::n2<::gpk::s1_t>												& pixelCoord								= renderCache.TrianglePixelCoords	[iPixel];
+				cnst ::gpk::tri<::gpk::f2_t>												& pixelWeights								= renderCache.TrianglePixelWeights	[iPixel];
 				if(false == wireframe) {
-					if(0 == ::drawPixelGND(renderCache, targetView[pixelCoord.y][pixelCoord.x], pixelWeights, triangle3DPositions, triangle3DUVs, textureView, iTriangle, lightDir.Cast<::gpk::f3_t>(), diffuseColor, ambientColor, ::gpk::view<const ::gpk::SLightInfoRSW>{lights.begin(), ::gpk::min(lights.size(), 8U)}))
+					if(0 == ::drawPixelGND(renderCache, targetView[pixelCoord.y][pixelCoord.x], pixelWeights, triangle3DPositions, triangle3DUVs, textureView, iTriangle, lightDir.Cast<::gpk::f3_t>(), diffuseColor, ambientColor, ::gpk::view<cnst ::gpk::SLightInfoRSW>{lights.begin(), ::gpk::min(lights.size(), 8U)}))
 						++*pixelsDrawn;
 					else
 						++*pixelsSkipped;
@@ -255,16 +255,16 @@ static	::gpk::error_t		drawTriangles
 				es_if(errored(::gpk::drawLine(targetView.metrics().Cast<::gpk::u1_t>(), ::gpk::line3<::gpk::f2_t>{renderCache.Triangle3dToDraw[iTriangle].C, renderCache.Triangle3dToDraw[iTriangle].A}, renderCache.WireframePixelCoords)));
 			}
 		}
-	return 0;
+	rtrn 0;
 }
 
-					::gpk::error_t										updateTransforms							(::gpk::SSceneTransforms & transforms, ::gpk::SSceneCamera& camera, ::gpk::n2<::gpk::u2_t> targetMetrics)											{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
+					::gpk::err_t										updateTransforms							(::gpk::SSceneTransforms & transforms, ::gpk::SSceneCamera& camera, ::gpk::n2<::gpk::u2_t> targetMetrics)											{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
 	::gpk::m4<::gpk::f2_t>														& finalProjection							= transforms.FinalProjection	;
 	::gpk::m4<::gpk::f2_t>														& fieldOfView								= transforms.FieldOfView		;
 	::gpk::m4<::gpk::f2_t>														& mviewport									= transforms.Viewport			;
 	fieldOfView.FieldOfView(camera.Angle * ::gpk::math_pi, targetMetrics.x / (::gpk::f3_t)targetMetrics.y, camera.NearFar);
 	mviewport.ViewportRH(targetMetrics.Cast<::gpk::u1_t>());
-	const ::gpk::n2<::gpk::s2_t>												screenCenter								= {(::gpk::s2_t)targetMetrics.x / 2, (::gpk::s2_t)targetMetrics.y / 2};
+	cnst ::gpk::n2<::gpk::s2_t>												screenCenter								= {(::gpk::s2_t)targetMetrics.x / 2, (::gpk::s2_t)targetMetrics.y / 2};
 	finalProjection															= fieldOfView * mviewport;
 	transforms.FinalProjectionInverse										= finalProjection.GetInverse();
 
@@ -276,40 +276,40 @@ static	::gpk::error_t		drawTriangles
 	cameraVectors.Up														= cameraVectors.Front	.Cross(cameraVectors.Right).Normalize();
 	viewMatrix.View3D(camera.Points.Position, cameraVectors.Right, cameraVectors.Up, cameraVectors.Front);
 	//viewMatrix.LookAt(camera.Points.Position, {(app.GNDData.Metrics.Size.x / 2.0f), 0, -(app.GNDData.Metrics.Size.y / 2.0f)}, {0, 1, 0});
-	return 0;
+	rtrn 0;
 }
 
-					::gpk::error_t										drawGND
+					::gpk::err_t										drawGND
 	( ::gpk::SRenderCache							& renderCache
 	, ::gpk::SSceneTransforms						& transforms
 	, ::gpk::SSceneCamera							& camera
 	, ::gpk::rtbgra8d32								& target
-	, const ::gpk::SModelPivot<::gpk::f2_t>				& modelPivot
-	, const ::gpk::n3f2_t							& lightDir
-	, const ::gpk::SModelGND						& modelGND
-	, const ::gpk::SRSWWorldLight					& directionalLight
-	, const ::gpk::view<const ::gpk::img8bgra>		& textures
-	, const ::gpk::view<const ::gpk::SLightInfoRSW>	& lights
+	, cnst ::gpk::SModelPivot<::gpk::f2_t>				& modelPivot
+	, cnst ::gpk::n3f2_t							& lightDir
+	, cnst ::gpk::SModelGND						& modelGND
+	, cnst ::gpk::SRSWWorldLight					& directionalLight
+	, cnst ::gpk::view<cnst ::gpk::img8bgra>		& textures
+	, cnst ::gpk::view<cnst ::gpk::SLightInfoRSW>	& lights
 	, ::gpk::b8_t											wireframe
 	) {	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
 	::gpk::g8bgra											& offscreen									= target.Color.View;
-	const ::gpk::n2<::gpk::u2_t>												& offscreenMetrics							= offscreen.metrics();
+	cnst ::gpk::n2<::gpk::u2_t>												& offscreenMetrics							= offscreen.metrics();
 	::updateTransforms(transforms, camera, offscreenMetrics);
 
-	const ::gpk::m4<::gpk::f2_t>												& projection								= transforms.FinalProjection	;
-	const ::gpk::m4<::gpk::f2_t>												& viewMatrix								= transforms.View				;
+	cnst ::gpk::m4<::gpk::f2_t>												& projection								= transforms.FinalProjection	;
+	cnst ::gpk::m4<::gpk::f2_t>												& viewMatrix								= transforms.View				;
 
 	::gpk::m4<::gpk::f2_t>														xRotation									= {};
 	xRotation.Identity();
 	::gpk::m4<::gpk::f2_t>														xWorld										= {};
 	xWorld.Identity();
-	const ::gpk::minmaxf2_t														& nearFar									= camera.NearFar;
+	cnst ::gpk::minmaxf2_t														& nearFar									= camera.NearFar;
 	::gpk::u2_t																	& pixelsDrawn								= renderCache.PixelsDrawn	= 0;
 	::gpk::u2_t																	& pixelsSkipped								= renderCache.PixelsSkipped	= 0;
 	renderCache.WireframePixelCoords.clear();
 	renderCache.TrianglesDrawn												= 0;
-	const ::gpk::rgbaf													ambient										= {directionalLight.Ambient.x, directionalLight.Ambient.y, directionalLight.Ambient.z, 1};
-	const ::gpk::rgbaf													diffuse										= {directionalLight.Diffuse.x, directionalLight.Diffuse.y, directionalLight.Diffuse.z, 1};
+	cnst ::gpk::rgbaf													ambient										= {directionalLight.Ambient.x, directionalLight.Ambient.y, directionalLight.Ambient.z, 1};
+	cnst ::gpk::rgbaf													diffuse										= {directionalLight.Diffuse.x, directionalLight.Diffuse.y, directionalLight.Diffuse.z, 1};
 	xWorld		.Scale			(modelPivot.Scale, true);
 	xRotation	.Identity();
 	xRotation	.SetOrientation	(modelPivot.Orientation);
@@ -317,14 +317,14 @@ static	::gpk::error_t		drawTriangles
 	xWorld		.SetTranslation	(modelPivot.Position, false);
 	for(::gpk::u2_t iGNDTexture = 0; iGNDTexture < textures.size(); ++iGNDTexture) {
 		for(::gpk::u2_t iFacingDirection = 0; iFacingDirection < 6; ++iFacingDirection) {
-			const ::gpk::g8bgra									& gndNodeTexture							= textures[iGNDTexture].View;
-			const ::gpk::SModelNodeGND													& gndNode									= modelGND.Nodes[textures.size() * iFacingDirection + iGNDTexture];
+			cnst ::gpk::g8bgra									& gndNodeTexture							= textures[iGNDTexture].View;
+			cnst ::gpk::SModelNodeGND													& gndNode									= modelGND.Nodes[textures.size() * iFacingDirection + iGNDTexture];
 			::gpk::clear
 				( renderCache.Triangle3dWorld
 				, renderCache.Triangle3dToDraw
 				, renderCache.Triangle3dIndices
 				);
-			const ::gpk::m4<::gpk::f2_t>												xWV											= xWorld * viewMatrix;
+			cnst ::gpk::m4<::gpk::f2_t>												xWV											= xWorld * viewMatrix;
 			transformTriangles	(gndNode.VertexIndices, gndNode.Vertices, nearFar, xWorld, xWV, projection, offscreenMetrics.Cast<::gpk::s2_t>(), renderCache);
 			gpk_necall(renderCache.TransformedNormalsVertex.resize(renderCache.Triangle3dIndices.size()), "Out of memory?");
 			transformNormals	(gndNode.VertexIndices, gndNode.Normals, xWorld, renderCache);
@@ -332,9 +332,9 @@ static	::gpk::error_t		drawTriangles
 		}
 	}
 
-	static	const ::gpk::bgra												color										= ::gpk::YELLOW;
+	stcs ::gpk::bgra												color										= ::gpk::YELLOW;
 	for(::gpk::u2_t iPixel = 0, pixCount = renderCache.WireframePixelCoords.size(); iPixel < pixCount; ++iPixel) {
-		const ::gpk::n2<::gpk::s1_t>												& pixelCoord								= renderCache.WireframePixelCoords[iPixel];
+		cnst ::gpk::n2<::gpk::s1_t>												& pixelCoord								= renderCache.WireframePixelCoords[iPixel];
 		if( offscreen[pixelCoord.y][pixelCoord.x] != color ) {
 			offscreen[pixelCoord.y][pixelCoord.x]								= color;
 			++pixelsDrawn;
@@ -342,5 +342,5 @@ static	::gpk::error_t		drawTriangles
 		else
 			++pixelsSkipped;
 	}
-	return (::gpk::error_t)pixelsDrawn;
+	rtrn (::gpk::err_t)pixelsDrawn;
 }

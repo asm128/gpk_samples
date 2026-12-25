@@ -8,7 +8,7 @@
 #ifndef CED_DEMO_08_H_298837492837
 #define CED_DEMO_08_H_298837492837
 
-struct STextOverlay {
+stct STextOverlay {
 	::gpk::SCoord3<::gpk::f2_t>								LightVector0			= {-15, 50, -15};
 
 	::gpk::SCoord3<::gpk::f2_t>								CameraTarget			= {0, 0, 0};
@@ -16,12 +16,12 @@ struct STextOverlay {
 	::gpk::SCoord3<::gpk::f2_t>								CameraUp				= {0, 0, 1};
 	::gpk::SGeometryQuads								GeometryLetters	[256]	= {};
 
-	static constexpr	const ::gpk::SCoord3<::gpk::f2_t>		ControlTranslation		= {0, 0, 20.0f};
-	static constexpr	const ::gpk::SCoord2<::gpk::u2_t>	MetricsLetter			= {12, 12};
-	static constexpr	const ::gpk::SCoord2<::gpk::u2_t>	MetricsMap				= {16, 16};
+	stxp	cnst ::gpk::SCoord3<::gpk::f2_t>		ControlTranslation		= {0, 0, 20.0f};
+	stxp	cnst ::gpk::SCoord2<::gpk::u2_t>	MetricsLetter			= {12, 12};
+	stxp	cnst ::gpk::SCoord2<::gpk::u2_t>	MetricsMap				= {16, 16};
 };
 
-struct SApplication {
+stct SApplication {
 				::gpk::SFramework													Framework;
 				::gpk::ptr_obj<::gpk::SRenderTarget<::gpk::SColorBGRA, ::gpk::u2_t>>	Offscreen					= {};
 

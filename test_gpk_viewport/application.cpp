@@ -13,7 +13,7 @@
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 
 // Vertex coordinates for cube faces
-stacxpr	const ::gpk::tri3<::gpk::f2_t>					modelPositionsVertices	[12]						=
+stxp	cnst ::gpk::tri3<::gpk::f2_t>					modelPositionsVertices	[12]						=
 	{ {{1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}}	// Right	- first			?? I have no idea if this is correct lol
 	, {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {1.0f, 1.0f, 0.0f}}	// Right	- second		?? I have no idea if this is correct lol
 
@@ -33,7 +33,7 @@ stacxpr	const ::gpk::tri3<::gpk::f2_t>					modelPositionsVertices	[12]						=
 	, {{1.0f, 1.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 1.0f, 1.0f}}	// Top		- second
 	};
 
-stacxpr	const ::gpk::tri3<::gpk::f2_t>						modelNormalVectors		[12]						=
+stxp	cnst ::gpk::tri3<::gpk::f2_t>						modelNormalVectors		[12]						=
 	{ {{0.0f, 0.0f, -1.0f}	, {0.0f, 0.0f, -1.0f}	, {0.0f, 0.0f, -1.0f}}	// Right	- first			?? I have no idea if this is correct lol
 	, {{0.0f, 0.0f, -1.0f}	, {0.0f, 0.0f, -1.0f}	, {0.0f, 0.0f, -1.0f}}	// Right	- second		?? I have no idea if this is correct lol
 //		{					, , 										}
@@ -54,12 +54,12 @@ stacxpr	const ::gpk::tri3<::gpk::f2_t>						modelNormalVectors		[12]						=
 	};
 
 template<typename _tIndex, typename _tValue>
-					::gpk::error_t									indexValues									(const ::gpk::view<const _tValue> & in_values, ::gpk::array_pod<_tIndex> & out_indices, ::gpk::array_pod<_tValue> & out_values, ::gpk::array_pod<_tIndex> & out_remap){
+					::gpk::err_t									indexValues									(cnst ::gpk::view<cnst _tValue> & in_values, ::gpk::array_pod<_tIndex> & out_indices, ::gpk::array_pod<_tValue> & out_values, ::gpk::array_pod<_tIndex> & out_remap){
 	for(::gpk::u2_t iValue = 0; iValue < in_values.size(); ++iValue) {
 		::gpk::b8_t																	bFound										= false;
-		const _tValue															& in_value									= in_values[iValue];
+		cnst _tValue															& in_value									= in_values[iValue];
 		for(::gpk::u2_t iValueIndexed = 0; iValueIndexed < out_values.size(); ++iValueIndexed) {
-			const _tValue															& out_value									= out_values[iValueIndexed];
+			cnst _tValue															& out_value									= out_values[iValueIndexed];
 			if(in_value == out_value) {
 				bFound																= true;
 				out_indices	.push_back((_tIndex)iValueIndexed);
@@ -74,11 +74,11 @@ template<typename _tIndex, typename _tValue>
 			out_remap	.push_back((_tIndex)iValue);
 		}
 	}
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			cleanup		(::gme::SApplication & app)						{ return ::gpk::mainWindowDestroy(app.Framework.RootWindow); }
-::gpk::error_t			setup		(::gme::SApplication & app)						{
+::gpk::err_t			cleanup		(::gme::SApplication & app)						{ rtrn ::gpk::mainWindowDestroy(app.Framework.RootWindow); }
+::gpk::err_t			setup		(::gme::SApplication & app)						{
 	app.Buffer3D.create();
 	::gpk::SFramework				& framework									= app.Framework;
 	::gpk::SWindow					& mainWindow								= framework.RootWindow;
@@ -154,7 +154,7 @@ template<typename _tIndex, typename _tValue>
 	controlTable.Placement	[viewport->IdGUIControl	].Area.Size				= {640, 480};
 	controlTable.Images		[viewport->IdClient		].ImageInvertY			= true;
 
-	stacxpr const ::gpk::n3f2_t							cubeCenter									= {0.5f, 0.5f, 0.5f};
+	stxp cnst ::gpk::n3f2_t							cubeCenter									= {0.5f, 0.5f, 0.5f};
 	::gpk::array_pod<::gpk::u0_t>												& remap										= app.ModelGeometry.PositionRemap;
 	::indexValues({&modelPositionsVertices[0].A, ::gpk::size(modelPositionsVertices) * 3}, app.ModelGeometry.Positions.Indices, app.ModelGeometry.Positions.Values, remap);
 	for(::gpk::u2_t iVertex = 0; iVertex < app.ModelGeometry.Positions.Values.size(); ++iVertex) {
@@ -162,11 +162,11 @@ template<typename _tIndex, typename _tValue>
 		vertexToTransform													-= cubeCenter;
 	}
 	app.ModelGeometry.NormalsVertex.Values									= modelNormalVectors;
-	return 0;
+	rtrn 0;
 }
 
-::gpk::error_t			update				(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
-	static ::gpk::STimer		timer;
+::gpk::err_t			update				(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+	sttc ::gpk::STimer		timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
 		::std::lock_guard			lock			(app.LockRender);
@@ -177,8 +177,8 @@ template<typename _tIndex, typename _tValue>
 
 	::gpk::SGUI					& gui			= *framework.GUI;
 	::gpk::acid					toProcess		= {};
-	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { return one_if(iControl == app.IdExit); }))
-		return 1;
+	if(1 == ::gpk::guiProcessControls(gui, [&app](::gpk::cid_t iControl) { rtrn one_if(iControl == app.IdExit); }))
+		rtrn 1;
 
 	app.DialogMain.Update();
 
@@ -189,7 +189,7 @@ template<typename _tIndex, typename _tValue>
 	{
 		::std::lock_guard														lockViewport								(app.LockViewport);
 		scene.Projection.Identity();
-		static	::gpk::f2_t															cameraRotation								= 0;
+		sttc	::gpk::f2_t															cameraRotation								= 0;
 		scene.Camera																= {{10, 5, 0}, {}};
 		scene.LightPos															= scene.Camera.Position;
 		cameraRotation														+= (::gpk::f2_t)framework.RootWindow.Input->MouseCurrent.Deltas.x / 5.0f;
@@ -199,7 +199,7 @@ template<typename _tIndex, typename _tValue>
 		scene.ViewMatrix.LookAt(scene.Camera.Position, scene.Camera.Target, scene.CameraUp);
 		::gpk::pobj<::gpk::SDialogViewport>									viewport									= {};
 		app.DialogMain.Controls[app.Viewport].as(viewport);
-		const ::gpk::n2u2_t											& offscreenMetrics							= gui.Controls.Placement[viewport->IdClient].Area.Size.Cast<::gpk::u2_t>();
+		cnst ::gpk::n2u2_t											& offscreenMetrics							= gui.Controls.Placement[viewport->IdClient].Area.Size.Cast<::gpk::u2_t>();
 		scene.Projection.FieldOfView(.25 * ::gpk::math_pi, offscreenMetrics.x / (::gpk::f3_t)offscreenMetrics.y, nearFar);
 		scene.Projection															= scene.ViewMatrix * scene.Projection;
 		scene.LightPos.Normalize();
@@ -218,24 +218,24 @@ template<typename _tIndex, typename _tValue>
 	//warning_printf("Update time: %f.", (float)timer.LastTimeSeconds);
 	gui.Controls.Text[app.IdFrameRateUpdate].Text							= app.StringFrameRateUpdate;
 	::gpk::controlMetricsInvalidate(gui, app.IdFrameRateUpdate);
-	return 0;
+	rtrn 0;
 }
 
 
-::gpk::error_t			draw			(::gme::SApplication & app)							{
-	static ::gpk::STimer		timer;
+::gpk::err_t			draw			(::gme::SApplication & app)							{
+	sttc ::gpk::STimer		timer;
 	::gpk::SFramework			& framework		= app.Framework;
 	::gpk::SGUI					& gui			= *framework.GUI;
 
 	::gpk::pobj<::gpk::rtbgra8d32>	buffer3d	= app.Buffer3D;
 	::gpk::pobj<::gpk::SDialogViewport>	viewport	= {};
 	app.DialogMain.Controls[app.Viewport].as(viewport);
-	const ::gpk::n2<::gpk::u1_t>											& offscreenMetrics							= gui.Controls.Placement[viewport->IdClient].Area.Size.Cast<::gpk::u1_t>();
+	cnst ::gpk::n2<::gpk::u1_t>											& offscreenMetrics							= gui.Controls.Placement[viewport->IdClient].Area.Size.Cast<::gpk::u1_t>();
 	buffer3d->resize(offscreenMetrics.Cast<::gpk::u2_t>(), {0, 0, 0, 0}, (::gpk::u2_t)-1);
 
 	::gpk::array_pod<::gpk::tri3<::gpk::f2_t>>								& triangle3dList							= app.VertexCache.Triangle3dTransformed	;
 	::gpk::array_pod<::gpk::bgra>										& triangle3dColorList						= app.VertexCache.Triangle3dColorList	;
-	const ::gpk::u2_t															countTriangles								= app.ModelGeometry.Positions.Indices.size() / 3;
+	cnst ::gpk::u2_t															countTriangles								= app.ModelGeometry.Positions.Indices.size() / 3;
 	triangle3dList		.resize(countTriangles);
 	triangle3dColorList	.resize(countTriangles * 3);
 	::gpk::m4<::gpk::f2_t>													projection									;
@@ -258,7 +258,7 @@ template<typename _tIndex, typename _tValue>
 	}
 	::gpk::array_pod<::gpk::tri2<::gpk::s2_t>>							triangle2dList								= {};
 	triangle2dList.resize(countTriangles);
-	const ::gpk::n2<::gpk::s2_t>											screenCenter								= {(::gpk::s2_t)offscreenMetrics.x / 2, (::gpk::s2_t)offscreenMetrics.y / 2};
+	cnst ::gpk::n2<::gpk::s2_t>											screenCenter								= {(::gpk::s2_t)offscreenMetrics.x / 2, (::gpk::s2_t)offscreenMetrics.y / 2};
 	for(::gpk::u2_t iTriangle = 0; iTriangle < countTriangles; ++iTriangle) { // Maybe the scale
 		::gpk::tri3<::gpk::f2_t>												& transformedTriangle3D						= triangle3dList[iTriangle];
 		::gpk::tri2<::gpk::s2_t>												& transformedTriangle2D						= triangle2dList[iTriangle];
@@ -317,5 +317,5 @@ template<typename _tIndex, typename _tValue>
 	timer.Frame();
 	snprintf(app.StringFrameRateRender, ::gpk::size(app.StringFrameRateRender), "Last frame time (render): %fs.", (::gpk::f2_t)timer.LastTimeSeconds);
 	::gpk::controlTextSet(gui, app.IdFrameRateRender, app.StringFrameRateRender);
-	return 0;
+	rtrn 0;
 }

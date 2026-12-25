@@ -22,7 +22,7 @@
 #include <Windows.h>
 
 // Sets up initial equipment and items for the player to carry or wear.
-void											initPlayerCharacter								(const ::klib::SEntityTables & tables, klib::CCharacter& adventurer, const ::gpk::vcc& name);
+void											initPlayerCharacter								(cnst ::klib::SEntityTables & tables, klib::CCharacter& adventurer, cnst ::gpk::vcc& name);
 
 // This function seeds the rand() and enters the tavern() after initializing the player.
 // If the player leaves the tavern() it means the game was requested to close.
@@ -50,7 +50,7 @@ void											initPlayerCharacter								(const ::klib::SEntityTables & tables,
 	::klib::CCharacter									* pAdventurer									= new ::klib::CCharacter(4, 50, 1, 100, {1,4}, {}, {klib::COMBAT_STATUS_NONE, klib::COMBAT_STATUS_STUN}, {adventurerName.data(), (::gpk::u2_t)adventurerName.size()});
 	::klib::CCharacter									& adventurer									= *pAdventurer;
 
-	static const ::klib::SMenuItem<::gpk::s2_t>				playAgainMenu[]									=
+	stcs ::klib::SMenuItem<::gpk::s2_t>				playAgainMenu[]									=
 		{	{ 1, "Yes"	}
 		,	{ 0, "No"	}
 		};
@@ -75,7 +75,7 @@ void											initPlayerCharacter								(const ::klib::SEntityTables & tables,
 		printf("\n-- Game Over! --\n");
 		::displayScore(adventurer.Score);
 
-		bPlayAgain										= ::displayMenu("Play again? ..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{playAgainMenu}) ? true : false;
+		bPlayAgain										= ::displayMenu("Play again? ..", ::gpk::view<cnst ::klib::SMenuItem<::gpk::s2_t>>{playAgainMenu}) ? true : false;
 	}
 
 	if( pAdventurer )
@@ -85,7 +85,7 @@ void											initPlayerCharacter								(const ::klib::SEntityTables & tables,
 }
 
 //
-void											createPlayerCharacter							(klib::CCharacter& adventurer, const ::gpk::vcc& name)			{
+void											createPlayerCharacter							(klib::CCharacter& adventurer, cnst ::gpk::vcc& name)			{
 	::klib::CCharacter									* tempadventurer								= new klib::CCharacter(4, 50, 1, 100, {1,4}, {}, {klib::COMBAT_STATUS_NONE, klib::COMBAT_STATUS_STUN}, name);
 	adventurer										= *tempadventurer;
 	delete(tempadventurer);
@@ -102,7 +102,7 @@ void											researchEquipped								(klib::CCharacter& agent)										{
 }
 
 //
-void											initPlayerCharacter								(const ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer, const ::gpk::vcc& name)			{
+void											initPlayerCharacter								(cnst ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer, cnst ::gpk::vcc& name)			{
 	::createPlayerCharacter(adventurer, name);
 	::klib::SCharacterEquip								& currentEquip									= adventurer.CurrentEquip;
 	adventurer.Goods.CompletedResearch				= klib::SCharacterResearch();
@@ -163,5 +163,5 @@ void											initPlayerCharacter								(const ::klib::SEntityTables & tables,
 	,	_In_		::gpk::s2_t			/*nShowCmd		*/
 	)
 {
-	return (0 > main(__argc, __argv)) ? EXIT_FAILURE : EXIT_SUCCESS;
+	rtrn (0 > main(__argc, __argv)) ? EXIT_FAILURE : EXIT_SUCCESS;
 }
