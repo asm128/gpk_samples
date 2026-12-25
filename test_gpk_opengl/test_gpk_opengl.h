@@ -12,7 +12,7 @@ struct SApplication {
 	::gpk::imgmonou64	TextureFontMonochrome	= {};
 	::gpk::SGUI			GUI						= {};
 	::gpk::tri3f32		CubePositions[12]		= {};
-	::gpk::s2_t				IdViewport				= -1;
+	int32_t				IdViewport				= -1;
 
 	HDC					DrawingContext			= {};
 	HGLRC				GLRenderContext			= {}; 

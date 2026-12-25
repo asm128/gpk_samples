@@ -10,7 +10,7 @@
 namespace klib
 {
 	// We can use 3 bits for the substate modifier and 5 bits for the substate itself?
-	enum GAME_SUBSTATE_MODIFIER : ::gpk::u0_t
+	enum GAME_SUBSTATE_MODIFIER : uint8_t
 		{	GAME_SUBSTATE_MODIFIER_MAIN						= 0x00
 		,	GAME_SUBSTATE_MODIFIER_SMALL					= 0x01
 		,	GAME_SUBSTATE_MODIFIER_REGULAR					= 0x02
@@ -20,7 +20,7 @@ namespace klib
 		,	GAME_SUBSTATE_MODIFIER_SECONDARY				= 0x10
 		};
 
-	enum GAME_SUBSTATE : ::gpk::s0_t
+	enum GAME_SUBSTATE : int8_t
 		{	GAME_SUBSTATE_MAIN								= 0
 		,	GAME_SUBSTATE_CHARACTER							= 1
 		,	GAME_SUBSTATE_PROFESSION						= 2
@@ -39,7 +39,7 @@ namespace klib
 		,	GAME_SUBSTATE_INVENTORY							= 15
 		};
 
-	enum GAME_STATE : ::gpk::u0_t
+	enum GAME_STATE : uint8_t
 		{	GAME_STATE_MENU_MAIN							= 0
 		,	GAME_STATE_MENU_CONTROL_CENTER
 		,	GAME_STATE_MENU_LAN_MISSION
@@ -185,7 +185,7 @@ namespace klib
 		,	{ { GAME_STATE_MEMORIAL				}, "Memorial"					}
 		};
 
-	enum TURN_ACTION : ::gpk::s0_t
+	enum TURN_ACTION : int8_t
 		{	TURN_ACTION_MAIN
 		,	TURN_ACTION_ATTACK
 		,	TURN_ACTION_ITEM
@@ -226,7 +226,7 @@ namespace klib
 		};
 
 	// -- 13
-	static	const ::klib::SMenuItem<::gpk::s2_t>			optionsAreYouSure						[] =
+	static	const ::klib::SMenuItem<int32_t>			optionsAreYouSure						[] =
 		{	{ 1, "Yes"	}
 		,	{ 0, "No"	}
 		};

@@ -10,19 +10,19 @@
 namespace klib
 {
 
-	void				drawFireBackground			( ::klib::SWeightedDisplay & display, ::gpk::f3_t lastTimeSeconds, ::gpk::u2_t disturbance = 2, ::gpk::u2_t disappearChanceDivisor=10, ::gpk::b8_t bReverse=false, ::gpk::b8_t bDontSlowdown=true );
+	void				drawFireBackground			( ::klib::SWeightedDisplay & display, double lastTimeSeconds, uint32_t disturbance = 2, uint32_t disappearChanceDivisor=10, bool bReverse=false, bool bDontSlowdown=true );
 
-	template<typename _tCell, ::gpk::uP_t _LineCount>
-	SGameState			drawCredits					(_tCell * display, ::gpk::u2_t width, ::gpk::u2_t depth, ::gpk::f3_t lastFrameTime, const ::gpk::view_const_string (&namesCredits)[_LineCount], const SGameState & returnValue) {
-		static ::gpk::f3_t			offset						= (::gpk::f3_t)depth;
-		::gpk::s2_t					curLine						= (::gpk::s2_t)offset;
-		static ::gpk::s2_t			maxDifference				= curLine;
-		::gpk::s2_t					curDifference				= curLine;
-		::gpk::f3_t					bbHeight					= (::gpk::f3_t)depth;
+	template<typename _tCell, size_t _LineCount>
+	SGameState			drawCredits					(_tCell * display, uint32_t width, uint32_t depth, double lastFrameTime, const ::gpk::view_const_string (&namesCredits)[_LineCount], const SGameState & returnValue) {
+		static double			offset						= (double)depth;
+		int32_t					curLine						= (int32_t)offset;
+		static int32_t			maxDifference				= curLine;
+		int32_t					curDifference				= curLine;
+		double					bbHeight					= (double)depth;
 
-		for(::gpk::u2_t i=0, count = (::gpk::u2_t)::gpk::size(namesCredits); i < count && curLine < bbHeight; ++i)
+		for(uint32_t i=0, count = (uint32_t)::gpk::size(namesCredits); i < count && curLine < bbHeight; ++i)
 			if((curLine+=2) >= 0)
-				printfToRect((::gpk::sc_t*)display, width, depth, curLine, 0, ::klib::SCREEN_CENTER, "%s", namesCredits[i].begin());
+				printfToRect((char*)display, width, depth, curLine, 0, ::klib::SCREEN_CENTER, "%s", namesCredits[i].begin());
 
 		maxDifference			= ::gpk::max(curLine - curDifference, maxDifference);
 
@@ -34,8 +34,8 @@ namespace klib
 		return returnValue;
 	}
 
-	template<typename _tCell, ::gpk::uP_t _LineCount>
-	SGameState drawCredits(::gpk::grid<_tCell> display, ::gpk::f3_t lastFrameTime, const ::gpk::view_const_string (&namesCredits)[_LineCount], const SGameState & returnValue) {
+	template<typename _tCell, size_t _LineCount>
+	SGameState drawCredits(::gpk::grid<_tCell> display, double lastFrameTime, const ::gpk::view_const_string (&namesCredits)[_LineCount], const SGameState & returnValue) {
 		return ::klib::drawCredits(&display[0][0], display.metrics().x, display.metrics().y, lastFrameTime, namesCredits, returnValue);
 	}
 

@@ -24,7 +24,7 @@ namespace klib
 		,	const ::klib::SEntityContainer	<_EntityType> & playerInventory
 		,	const ::klib::SResearchGroup	<_EntityType> & researchCompleted
 		) {
-		for(::gpk::u2_t iSlot = 0; iSlot < playerInventory.Slots.size(); ++iSlot) {
+		for(uint32_t iSlot = 0; iSlot < playerInventory.Slots.size(); ++iSlot) {
 			const _EntityType								& entity					= playerInventory[iSlot].Entity;
 			::klib::addIfResearched(researchableItems, entity, researchCompleted);
 		}
@@ -57,13 +57,13 @@ namespace klib
 		,	const _EntityType										& entity
 		,	const ::klib::SResearchGroup<_EntityType>				& researchCompleted
 		,	const ::gpk::view		<const SEntityResearch>		& queuedResearch
-		,	::gpk::b8_t													bIsParallelDefinition
-		,	::gpk::b8_t													bIsParallelModifier
+		,	bool													bIsParallelDefinition
+		,	bool													bIsParallelModifier
 		) {
 		stacxpr	const ENTITY_TYPE			curType					= entity.getType();
 		if(entity.Definition && -1 == researchCompleted.Definitions.FindElement(entity.Definition) && (bIsParallelDefinition || entity.Definition <= (researchCompleted.MaxResearch.Definition+1)) ) {
-			::gpk::b8_t											bNotFound				= true;
-			for(::gpk::u2_t i=0, count = (::gpk::u2_t)queuedResearch.size(); i<count; ++i) {
+			bool											bNotFound				= true;
+			for(uint32_t i=0, count = (uint32_t)queuedResearch.size(); i<count; ++i) {
 				const SEntityResearch							& queuedStuff			= queuedResearch[i];
 				if(queuedStuff.Type == curType && queuedStuff.Entity.Definition == entity.Definition) {
 					bNotFound									= false;	// we just don't add it if it's already added
@@ -76,8 +76,8 @@ namespace klib
 		}
 
 		if(entity.Modifier && -1 == researchCompleted.Modifiers.FindElement(entity.Modifier) && (bIsParallelModifier || entity.Modifier <= (researchCompleted.MaxResearch.Modifier+1)) ) {
-			::gpk::b8_t											bNotFound					= true;
-			for(::gpk::u2_t i=0, count = (::gpk::u2_t)queuedResearch.size(); i<count; ++i) {
+			bool											bNotFound					= true;
+			for(uint32_t i=0, count = (uint32_t)queuedResearch.size(); i<count; ++i) {
 				const SEntityResearch							& queuedStuff				= queuedResearch[i];
 				if(queuedStuff.Type == curType && queuedStuff.Entity.Modifier == entity.Modifier) {
 					bNotFound									= false;	// we just don't add it if it's already added
@@ -97,10 +97,10 @@ namespace klib
 		,	const ::klib::SEntityContainer	<_EntityType>			& playerInventory
 		,	const ::klib::SResearchGroup	<_EntityType>			& researchCompleted
 		,	const ::gpk::view			<const SEntityResearch>	& queuedResearch
-		,	::gpk::b8_t													bIsParallelDefinition
-		,	::gpk::b8_t													bIsParallelModifier
+		,	bool													bIsParallelDefinition
+		,	bool													bIsParallelModifier
 		) {
-		for(::gpk::u2_t iSlot = 0; iSlot < playerInventory.Slots.size(); ++iSlot) {
+		for(uint32_t iSlot = 0; iSlot < playerInventory.Slots.size(); ++iSlot) {
 			const _EntityType							& entity				= playerInventory[iSlot].Entity;
 			::klib::addIfResearchable(researchableItems, entity, researchCompleted, queuedResearch, bIsParallelDefinition, bIsParallelModifier);
 		}
@@ -113,8 +113,8 @@ namespace klib
 		,	const ::klib::SEntityContainer	<_EntityType>			& agentInventory
 		,	const ::klib::SResearchGroup	<_EntityType>			& researchCompleted
 		,	const ::gpk::view			<const SEntityResearch>	& queuedResearch
-		,	::gpk::b8_t													bIsParallelDefinition
-		,	::gpk::b8_t													bIsParallelModifier
+		,	bool													bIsParallelDefinition
+		,	bool													bIsParallelModifier
 		) {
 		::klib::addIfResearchable		(researchableItems, equippedEntity, researchCompleted, queuedResearch, bIsParallelDefinition, bIsParallelModifier);
 		::klib::generateResearchableList(researchableItems, agentInventory, researchCompleted, queuedResearch, bIsParallelDefinition, bIsParallelModifier);
@@ -127,8 +127,8 @@ namespace klib
 		,	const ::klib::SEntityContainer	<_EntityType>			& agentInventory
 		,	const ::klib::SResearchGroup	<_EntityType>			& researchCompleted
 		,	const ::gpk::view			<const SEntityResearch>	& queuedResearch
-		,	::gpk::b8_t													bIsParallelDefinition
-		,	::gpk::b8_t													bIsParallelModifier
+		,	bool													bIsParallelDefinition
+		,	bool													bIsParallelModifier
 		) {
 		::klib::generateResearchableList(researchableItems, agentInventory, researchCompleted, queuedResearch, bIsParallelDefinition, bIsParallelModifier);
 	}
@@ -136,7 +136,7 @@ namespace klib
 	void										completeProduction
 		(	SEntityContainer<_tEntity>				& playerInventory
 		,	const ::klib::SEntity					& entity
-		,	::gpk::array_pod<::gpk::sc_t>				& messageSuccess
+		,	::gpk::array_pod<char>				& messageSuccess
 		,	const ::klib::SEntityTable<_tEntity>	& entityTable
 		) {
 		playerInventory.AddElement(entity);
@@ -149,7 +149,7 @@ namespace klib
 		(	const SEntityResearch			& selectedChoice
 		,	::klib::SEntity					& maxResearch
 		,	SResearchGroup<_EntityType>		& researchCompleted
-		,	::gpk::array_pod<::gpk::sc_t>		& successMessage
+		,	::gpk::array_pod<char>		& successMessage
 		) {
 		if(selectedChoice.IsModifier) {
 			researchCompleted.Modifiers.AddElement(selectedChoice.Entity.Modifier);
@@ -165,19 +165,19 @@ namespace klib
 	}
 
 	//-------------------------------------------------------------------------------------------
-	static inline	void						acknowledgeResearch				(const ::klib::SEntityResearch& selectedChoice, ::klib::SPlayerProjects& playerProjects, ::gpk::array_pod<::gpk::sc_t> & successMessage)	{
+	static inline	void						acknowledgeResearch				(const ::klib::SEntityResearch& selectedChoice, ::klib::SPlayerProjects& playerProjects, ::gpk::array_pod<char> & successMessage)	{
 		playerProjects.EnqueueResearch(selectedChoice);
 		successMessage								= selectedChoice.Name;
 		successMessage.append_string(" research has begun. Research cost: ");
-		::gpk::sc_t											cost	[32];
+		char											cost	[32];
 		sprintf_s(cost, "%lli", selectedChoice.PriceUnit - selectedChoice.PricePaid);
 		successMessage.append_string(cost);
 	}
-	static inline	void						acknowledgeProduction			(const ::klib::SEntityResearch& selectedChoice, ::klib::SPlayerProjects& playerProjects, ::gpk::array_pod<::gpk::sc_t> & successMessage)	{
+	static inline	void						acknowledgeProduction			(const ::klib::SEntityResearch& selectedChoice, ::klib::SPlayerProjects& playerProjects, ::gpk::array_pod<char> & successMessage)	{
 		playerProjects.EnqueueProduction(selectedChoice);
 		successMessage								= selectedChoice.Name;
 		successMessage.append_string(" production has begun. Cost: ");
-		::gpk::sc_t											cost	[32];
+		char											cost	[32];
 		sprintf_s(cost, "%lli", selectedChoice.PriceUnit - selectedChoice.PricePaid);
 		successMessage.append_string(cost);
 	}

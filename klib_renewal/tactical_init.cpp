@@ -43,11 +43,11 @@
 #include "klib_random_generator.h"
 
 template<typename _tCell>
-void												fillCellsFromNoise									(::gpk::grid<_tCell> grid, const _tCell & value, ::gpk::s3_t seed, ::gpk::s2_t diceFaces=10)														{
+void												fillCellsFromNoise									(::gpk::grid<_tCell> grid, const _tCell & value, int64_t seed, int32_t diceFaces=10)														{
 	_tCell													* cells												= grid.begin();
-	for(::gpk::u2_t i = 0, count = grid.size();  i < count; ++i) {
-		::gpk::f3_t													noise												= ::gpk::noiseNormal1D(i + 1, seed);
-		::gpk::s2_t													dice												= ::gpk::s2_t(noise * diceFaces);
+	for(uint32_t i = 0, count = grid.size();  i < count; ++i) {
+		double													noise												= ::gpk::noiseNormal1D(i + 1, seed);
+		int32_t													dice												= int32_t(noise * diceFaces);
 		if(0 == dice)
 			cells[i]											= value;
 	}
@@ -57,24 +57,24 @@ void												fillCellsFromNoise									(::gpk::grid<_tCell> grid, const _tCe
 
 void												deployCampaignAgents
 	( ::klib::STacticalPlayer							& player
-	, const ::gpk::s0_t										playerIndex
+	, const int8_t										playerIndex
 	, ::klib::STacticalSetup							& tacticalSetup
 	, const ::gpk::grid<::klib::STopologyDetail>	terrainTopology
 	, ::klib::SEntityTiles								& terrainEntities
 	)
 {
-	const ::gpk::u2_t											terrainWidth										= terrainTopology.metrics().x
+	const uint32_t											terrainWidth										= terrainTopology.metrics().x
 		,													terrainDepth										= terrainTopology.metrics().y
 		;
 
 	const ::klib::TEAM_TYPE									teamId												= tacticalSetup.TeamPerPlayer[playerIndex];
-	const ::gpk::s2_t											squadSize											= tacticalSetup.SquadSize[playerIndex];
-	::gpk::s3_t													seed												= tacticalSetup.Seed + playerIndex;
+	const int32_t											squadSize											= tacticalSetup.SquadSize[playerIndex];
+	int64_t													seed												= tacticalSetup.Seed + playerIndex;
 
-	const ::gpk::s2_t											rangeX												= terrainWidth / 5;
-	const ::gpk::s2_t											rangeZ												= terrainDepth / 5;
+	const int32_t											rangeX												= terrainWidth / 5;
+	const int32_t											rangeZ												= terrainDepth / 5;
 
-	for(::gpk::u2_t iAgent = 0, agentCount = squadSize; iAgent < agentCount; iAgent++)	{
+	for(uint32_t iAgent = 0, agentCount = squadSize; iAgent < agentCount; iAgent++)	{
 		if(player.Squad.Agents[iAgent] == -1)
 			continue;
 
@@ -83,24 +83,24 @@ void												deployCampaignAgents
 		if(!playerAgent.IsAlive())
 			continue;
 
-		::gpk::n3<::gpk::s2_t>									agentPosition										= {0,0,0};
+		::gpk::n3<int32_t>									agentPosition										= {0,0,0};
 		if(::klib::isRelevantTeam(teamId))  {
-			agentPosition.x										= 1 + (::gpk::s2_t)(rangeX * ::gpk::noiseNormal1D(iAgent, seed			) );
-			agentPosition.z										= 1 + (::gpk::s2_t)(rangeZ * ::gpk::noiseNormal1D(iAgent, seed << 8	) );
+			agentPosition.x										= 1 + (int32_t)(rangeX * ::gpk::noiseNormal1D(iAgent, seed			) );
+			agentPosition.z										= 1 + (int32_t)(rangeZ * ::gpk::noiseNormal1D(iAgent, seed << 8	) );
 			if(teamId == ::klib::TEAM_TYPE_ENEMY) {
 				agentPosition.x										+= terrainWidth - rangeX - 2;
 				agentPosition.z										+= terrainDepth - rangeZ - 2;
 			}
 		}
 		else {
-			agentPosition.x										= 1 + (::gpk::s2_t)((terrainWidth - 1) * ::gpk::noiseNormal1D(iAgent, seed)	);
-			agentPosition.z										= 1 + (::gpk::s2_t)((terrainDepth - 1) * ::gpk::noiseNormal1D(iAgent, seed<<8)	);
+			agentPosition.x										= 1 + (int32_t)((terrainWidth - 1) * ::gpk::noiseNormal1D(iAgent, seed)	);
+			agentPosition.z										= 1 + (int32_t)((terrainDepth - 1) * ::gpk::noiseNormal1D(iAgent, seed<<8)	);
 		}
-		::gpk::b8_t check0 = true;
-		::gpk::b8_t check1 = true;
-		::gpk::b8_t check2 = true;
-		::gpk::b8_t check3 = true;
-		::gpk::b8_t check4 = true;
+		bool check0 = true;
+		bool check1 = true;
+		bool check2 = true;
+		bool check3 = true;
+		bool check4 = true;
 		while( check0
 			|| check1
 			|| check2
@@ -109,16 +109,16 @@ void												deployCampaignAgents
 			)
 		{
 			if(::klib::isRelevantTeam(teamId)) {
-				agentPosition.x										= 1 + (::gpk::s2_t)(rangeX * ::gpk::noiseNormal1D(	(1+iAgent)		* agentPosition.z * (iAgent+agentPosition.x), seed+rangeZ) );
-				agentPosition.z										= 1 + (::gpk::s2_t)(rangeZ * ::gpk::noiseNormal1D(((1+iAgent)<<16)	* agentPosition.x, seed = (::gpk::s2_t)time(0))	);
+				agentPosition.x										= 1 + (int32_t)(rangeX * ::gpk::noiseNormal1D(	(1+iAgent)		* agentPosition.z * (iAgent+agentPosition.x), seed+rangeZ) );
+				agentPosition.z										= 1 + (int32_t)(rangeZ * ::gpk::noiseNormal1D(((1+iAgent)<<16)	* agentPosition.x, seed = (int32_t)time(0))	);
 				if(teamId == ::klib::TEAM_TYPE_ENEMY)  {
 					agentPosition.x										+= terrainWidth-rangeX-2;
 					agentPosition.z										+= terrainDepth-rangeZ-2;
 				}
 			}
 			else {
-				agentPosition.x										= 1+(::gpk::s2_t)((terrainWidth-1) * ::gpk::noiseNormal1D((1+iAgent)*agentPosition.z*(iAgent+agentPosition.x), seed+rangeZ)	);
-				agentPosition.z										= 1+(::gpk::s2_t)((terrainDepth-1) * ::gpk::noiseNormal1D(((1+iAgent)<<16)*agentPosition.x, seed = (::gpk::s2_t)time(0))			);
+				agentPosition.x										= 1+(int32_t)((terrainWidth-1) * ::gpk::noiseNormal1D((1+iAgent)*agentPosition.z*(iAgent+agentPosition.x), seed+rangeZ)	);
+				agentPosition.z										= 1+(int32_t)((terrainDepth-1) * ::gpk::noiseNormal1D(((1+iAgent)<<16)*agentPosition.x, seed = (int32_t)time(0))			);
 			}
 			const ::klib::STopologyDetail							& topologyCell					= terrainTopology[agentPosition.z][agentPosition.x];
 
@@ -136,22 +136,22 @@ void												deployCampaignAgents
 		terrainAgent.TeamId									= teamId;
 		terrainAgent.PlayerIndex							= playerIndex;
 		terrainAgent.SquadIndex								= 0;
-		terrainAgent.AgentIndex								= (::gpk::s0_t)iAgent;
+		terrainAgent.AgentIndex								= (int8_t)iAgent;
 
 		//playerAgent.Recalculate();
-		player.Squad.ActionsLeft[iAgent].Moves				= (::gpk::s0_t)playerAgent.FinalPoints.Fitness.Movement;
+		player.Squad.ActionsLeft[iAgent].Moves				= (int8_t)playerAgent.FinalPoints.Fitness.Movement;
 	}
 }
 
-void												generateTopology									(::gpk::grid<::klib::STopologyDetail>	terrainTopology, ::gpk::s3_t seed )		{
+void												generateTopology									(::gpk::grid<::klib::STopologyDetail>	terrainTopology, int64_t seed )		{
 	//const uint32_t											terrainWidth										= terrainTopology.metrics().x
 	//	,													terrainDepth										= terrainTopology.metrics().y
 	//	;
-	::fillCellsFromNoise(terrainTopology, {- 1,  0}, (::gpk::s2_t)(seed +  987 + 1), 200);
-	::fillCellsFromNoise(terrainTopology, {-15,  0}, (::gpk::s2_t)(seed + 7331 + 5), 200);
+	::fillCellsFromNoise(terrainTopology, {- 1,  0}, (int32_t)(seed +  987 + 1), 200);
+	::fillCellsFromNoise(terrainTopology, {-15,  0}, (int32_t)(seed + 7331 + 5), 200);
 
 	::klib::STopologyDetail									* cellsHeight										= terrainTopology.begin();
-	for(::gpk::u2_t i=0, count = terrainTopology.size(); i<count; i++)
+	for(uint32_t i=0, count = terrainTopology.size(); i<count; i++)
 		cellsHeight[i].Collision							= cellsHeight[i].Sharp + cellsHeight[i].Smooth;
 }
 //
@@ -159,18 +159,18 @@ void												populateProps
 	( const ::klib::SEntityTable<::klib::SStageProp>	& entityTable
 	, ::gpk::grid<::klib::STopologyDetail>			terrainTopology
 	, ::klib::SEntityTiles								& terrainEntities
-	, ::gpk::s3_t											seed
-	, ::gpk::s3_t											maxCoins
+	, int64_t											seed
+	, int64_t											maxCoins
 	)
 {
-	const ::gpk::u2_t											terrainWidth										= terrainTopology.metrics().x
+	const uint32_t											terrainWidth										= terrainTopology.metrics().x
 		,													terrainDepth										= terrainTopology.metrics().y
 		;
 
 	static const ::gpk::view_const_string					labelWall											= "Wall";
-	for(::gpk::u2_t z=0; z<terrainDepth; ++z)
-	for(::gpk::u2_t x=0; x<terrainWidth; ++x) {
-		::gpk::f3_t													noise[]												=
+	for(uint32_t z=0; z<terrainDepth; ++z)
+	for(uint32_t x=0; x<terrainWidth; ++x) {
+		double													noise[]												=
 			{	::gpk::noiseNormal1D(z*terrainDepth+x, seed)
 			,	::gpk::noiseNormal1D(z*terrainDepth+x, seed*7187)
 			,	::gpk::noiseNormal1D(z*terrainDepth+x, seed*6719)
@@ -181,24 +181,24 @@ void												populateProps
 			,	::gpk::noiseNormal1D(z*terrainDepth+x, seed*9419)
 			,	::gpk::noiseNormal1D(z*terrainDepth+x, seed*9413)
 			};
-		::gpk::b8_t													bReinforced											= noise[3] > .5;
+		bool													bReinforced											= noise[3] > .5;
 		if( terrainTopology	[z][x].Sharp	< PARTIAL_COVER_HEIGHT
 		 && terrainTopology	[z][x].Smooth	< PARTIAL_COVER_HEIGHT
 		 && (terrainTopology[z][x].Smooth + terrainTopology[z][x].Sharp) < PARTIAL_COVER_HEIGHT
 		 && terrainEntities.Props[z][x].Definition	== -1
 		 && noise[0] > 0.98
 		 ) {
-			::gpk::s1_t													defCheck											= 1+(::gpk::s1_t)(rand() % (entityTable.Definitions.size()-1));
-			terrainEntities.Props[z][x].Definition		= (::gpk::s0_t)defCheck;
+			int16_t													defCheck											= 1+(int16_t)(rand() % (entityTable.Definitions.size()-1));
+			terrainEntities.Props[z][x].Definition		= (int8_t)defCheck;
 			terrainEntities.Props[z][x].Modifier			= bReinforced ? 1 : 0;
 			terrainEntities.Props[z][x].Level				= 1;
 			if(entityTable.Definitions[defCheck].Name == labelWall) {
-				::gpk::u2_t												wallmaxz											= ::gpk::min(z + 3 + ::gpk::u2_t(noise[1]*10), terrainDepth-1);
-				::gpk::u2_t												wallmaxx											= ::gpk::min(x + 3 + ::gpk::u2_t(noise[2]*10), terrainWidth-1);
-				for(::gpk::u2_t wallz=z; wallz<=wallmaxz; ++wallz)	{	if(noise[5] > 0.95 || ::klib::randNoise(9941) > 0.95)	continue;	terrainEntities.Props[wallz]	[x]			.Definition = (::gpk::s0_t)defCheck; terrainEntities.Props[wallz]	[x]			.Modifier = bReinforced ? 1 : 0; terrainEntities.Props[wallz]		[x]			.Level = 1; }
-				for(::gpk::u2_t wallz=z; wallz<=wallmaxz; ++wallz)	{	if(noise[6] > 0.95 || ::klib::randNoise(9941) > 0.95)	continue;	terrainEntities.Props[wallz]	[wallmaxx]	.Definition = (::gpk::s0_t)defCheck; terrainEntities.Props[wallz]	[wallmaxx]	.Modifier = bReinforced ? 1 : 0; terrainEntities.Props[wallz]		[wallmaxx]	.Level = 1; }
-				for(::gpk::u2_t wallx=x; wallx<=wallmaxx; ++wallx)	{	if(noise[7] > 0.95 || ::klib::randNoise(9941) > 0.95)	continue;	terrainEntities.Props[z]		[wallx]		.Definition = (::gpk::s0_t)defCheck; terrainEntities.Props[z]		[wallx]		.Modifier = bReinforced ? 1 : 0; terrainEntities.Props[z]			[wallx]		.Level = 1; }
-				for(::gpk::u2_t wallx=x; wallx<=wallmaxx; ++wallx)	{	if(noise[8] > 0.95 || ::klib::randNoise(9941) > 0.95)	continue;	terrainEntities.Props[wallmaxz]	[wallx]		.Definition = (::gpk::s0_t)defCheck; terrainEntities.Props[wallmaxz]	[wallx]		.Modifier = bReinforced ? 1 : 0; terrainEntities.Props[wallmaxz]	[wallx]		.Level = 1; }
+				uint32_t												wallmaxz											= ::gpk::min(z + 3 + uint32_t(noise[1]*10), terrainDepth-1);
+				uint32_t												wallmaxx											= ::gpk::min(x + 3 + uint32_t(noise[2]*10), terrainWidth-1);
+				for(uint32_t wallz=z; wallz<=wallmaxz; ++wallz)	{	if(noise[5] > 0.95 || ::klib::randNoise(9941) > 0.95)	continue;	terrainEntities.Props[wallz]	[x]			.Definition = (int8_t)defCheck; terrainEntities.Props[wallz]	[x]			.Modifier = bReinforced ? 1 : 0; terrainEntities.Props[wallz]		[x]			.Level = 1; }
+				for(uint32_t wallz=z; wallz<=wallmaxz; ++wallz)	{	if(noise[6] > 0.95 || ::klib::randNoise(9941) > 0.95)	continue;	terrainEntities.Props[wallz]	[wallmaxx]	.Definition = (int8_t)defCheck; terrainEntities.Props[wallz]	[wallmaxx]	.Modifier = bReinforced ? 1 : 0; terrainEntities.Props[wallz]		[wallmaxx]	.Level = 1; }
+				for(uint32_t wallx=x; wallx<=wallmaxx; ++wallx)	{	if(noise[7] > 0.95 || ::klib::randNoise(9941) > 0.95)	continue;	terrainEntities.Props[z]		[wallx]		.Definition = (int8_t)defCheck; terrainEntities.Props[z]		[wallx]		.Modifier = bReinforced ? 1 : 0; terrainEntities.Props[z]			[wallx]		.Level = 1; }
+				for(uint32_t wallx=x; wallx<=wallmaxx; ++wallx)	{	if(noise[8] > 0.95 || ::klib::randNoise(9941) > 0.95)	continue;	terrainEntities.Props[wallmaxz]	[wallx]		.Definition = (int8_t)defCheck; terrainEntities.Props[wallmaxz]	[wallx]		.Modifier = bReinforced ? 1 : 0; terrainEntities.Props[wallmaxz]	[wallx]		.Level = 1; }
 			}
 		}
 		else if(terrainTopology[z][x].Sharp < PARTIAL_COVER_HEIGHT && terrainTopology[z][x].Smooth < PARTIAL_COVER_HEIGHT
@@ -210,11 +210,11 @@ void												populateProps
 	}
 }
 
-static	::gpk::s3_t										getEnemyCoinsForTerrainFun							(::klib::SGame& instanceGame)																	{
-	::gpk::s3_t													maxCoins											= 0;
+static	int64_t										getEnemyCoinsForTerrainFun							(::klib::SGame& instanceGame)																	{
+	int64_t													maxCoins											= 0;
 	::klib::STacticalSetup									& tacticalSetup										= instanceGame.TacticalInfo.Setup;
-	::gpk::s2_t													totalAgents											= 0;
-	for(::gpk::u2_t iTacticalPlayer=0, playerCount = tacticalSetup.TotalPlayers; iTacticalPlayer < playerCount; ++iTacticalPlayer) {
+	int32_t													totalAgents											= 0;
+	for(uint32_t iTacticalPlayer=0, playerCount = tacticalSetup.TotalPlayers; iTacticalPlayer < playerCount; ++iTacticalPlayer) {
 		if(tacticalSetup.Players[iTacticalPlayer] == -1)
 			continue;
 
@@ -222,7 +222,7 @@ static	::gpk::s3_t										getEnemyCoinsForTerrainFun							(::klib::SGame& ins
 		if( enemy.Tactical.Control.Type == ::klib::PLAYER_CONTROL_AI && enemy.Tactical.Control.AIMode != ::klib::PLAYER_AI_TEAMERS )
 			continue;
 
-		for(::gpk::u2_t iAgent=0, count=tacticalSetup.SquadSize[iTacticalPlayer]; iAgent<count; ++iAgent) {
+		for(uint32_t iAgent=0, count=tacticalSetup.SquadSize[iTacticalPlayer]; iAgent<count; ++iAgent) {
 			if(enemy.Tactical.Squad.Agents[iAgent] != -1) {
 				::klib::CCharacter										& characterAgent									= * enemy.Tactical.Army[enemy.Tactical.Squad.Agents[iAgent]];
 				if(characterAgent.IsAlive()) {
@@ -245,17 +245,17 @@ void									recalculateAgentsInRangeAndSight					(::klib::STacticalInfo & tacti
 
 	::gpk::grid<::klib::STopologyDetail>				terrainTopology										= tacticalInfo.Board.Tiles.Terrain.Topology;
 	SEntityTiles											& terrainEntities									= tacticalInfo.Board.Tiles.Entities;
-	::gpk::s3_t													seed												= tacticalInfo.Setup.Seed;
+	int64_t													seed												= tacticalInfo.Setup.Seed;
 
-	::gpk::s3_t													maxCoins											= ::getEnemyCoinsForTerrainFun(instanceGame);
+	int64_t													maxCoins											= ::getEnemyCoinsForTerrainFun(instanceGame);
 
 	::generateTopology(terrainTopology, seed);
 	::populateProps(instanceGame.EntityTables.StageProp, terrainTopology, terrainEntities, seed, maxCoins);
 
 	// We need to deploy the agents after we generated the map so all the player initialization is done before calling this function
-	for(::gpk::u2_t iTacticalPlayer = 0, tacticalPlayerCount = tacticalInfo.Setup.TotalPlayers; iTacticalPlayer<tacticalPlayerCount; ++iTacticalPlayer) {
+	for(uint32_t iTacticalPlayer = 0, tacticalPlayerCount = tacticalInfo.Setup.TotalPlayers; iTacticalPlayer<tacticalPlayerCount; ++iTacticalPlayer) {
 		if(tacticalInfo.Setup.Players[iTacticalPlayer] != -1)
-			::deployCampaignAgents(instanceGame.Players[tacticalInfo.Setup.Players[iTacticalPlayer]].Tactical, (::gpk::s0_t)iTacticalPlayer, tacticalInfo.Setup, terrainTopology, terrainEntities);
+			::deployCampaignAgents(instanceGame.Players[tacticalInfo.Setup.Players[iTacticalPlayer]].Tactical, (int8_t)iTacticalPlayer, tacticalInfo.Setup, terrainTopology, terrainEntities);
 
 	}
 	::recalculateAgentsInRangeAndSight(tacticalInfo, instanceGame.Players);
@@ -263,14 +263,14 @@ void									recalculateAgentsInRangeAndSight					(::klib::STacticalInfo & tacti
 }
 
 
-static	void										initTacticalPlayer									(::klib::SGame& instanceGame, ::gpk::s2_t playerSlot, const ::klib::STacticalSetup& tacticalSetup)			{
+static	void										initTacticalPlayer									(::klib::SGame& instanceGame, int32_t playerSlot, const ::klib::STacticalSetup& tacticalSetup)			{
 	::klib::SGamePlayer										& player											= instanceGame.Players[tacticalSetup.Players[playerSlot]];
 	player.Tactical.Squad.Size							= tacticalSetup.SquadSize	[playerSlot];
 	player.Tactical.Control								= tacticalSetup.Controls	[playerSlot];
 	player.Tactical.Selection							= {0, 0, -1, -1, -1};
 	player.Tactical.Squad.LockedAgent					= -1;
 
-	for(::gpk::u2_t iAgent = 0, count = tacticalSetup.SquadSize[playerSlot]; iAgent<count; ++iAgent) {	// Resize non-human armies.
+	for(uint32_t iAgent = 0, count = tacticalSetup.SquadSize[playerSlot]; iAgent<count; ++iAgent) {	// Resize non-human armies.
 		if(player.Tactical.Squad.Agents[iAgent] == -1)
 			continue;
 
@@ -280,23 +280,23 @@ static	void										initTacticalPlayer									(::klib::SGame& instanceGame, ::
 		const ::klib::SEntityPoints								& agentPoints										= playerAgent.FinalPoints;
 		playerAgent.Points.LifeCurrent						= agentPoints.LifeMax;
 
-		player.Tactical.Squad.ActionsLeft		[iAgent].Moves		= (::gpk::s0_t)agentPoints.Fitness.Movement;
+		player.Tactical.Squad.ActionsLeft		[iAgent].Moves		= (int8_t)agentPoints.Fitness.Movement;
 		player.Tactical.Squad.ActionsLeft		[iAgent].Actions	= 1;
 		player.Tactical.Squad.TargetPositions	[iAgent]			= playerAgent.Position;
 		player.Tactical.Squad.TargetAgents		[iAgent]			= {(::klib::TEAM_TYPE)-1, -1, -1, -1};
 	}
 }
 
-template<::gpk::uP_t _Size>
-::gpk::u2_t											getRelevantTeams									(::klib::SGame& instanceGame, const ::klib::STacticalInfo& tacticalInfo, ::klib::TEAM_TYPE (&teams)[_Size] )	{
-	::gpk::u2_t												teamCount											= 0;
+template<size_t _Size>
+uint32_t											getRelevantTeams									(::klib::SGame& instanceGame, const ::klib::STacticalInfo& tacticalInfo, ::klib::TEAM_TYPE (&teams)[_Size] )	{
+	uint32_t												teamCount											= 0;
 
-	for(::gpk::uP_t iPlayer = 0; iPlayer < _Size; ++iPlayer) {
+	for(size_t iPlayer = 0; iPlayer < _Size; ++iPlayer) {
 		if(!::klib::isRelevantTeam(tacticalInfo.Setup.TeamPerPlayer[iPlayer]))
 			continue;
 
-		::gpk::b8_t													bAdded												= false;
-		for(::gpk::uP_t iPlayerOther=0; iPlayerOther < teamCount; ++iPlayerOther) {
+		bool													bAdded												= false;
+		for(size_t iPlayerOther=0; iPlayerOther < teamCount; ++iPlayerOther) {
 			if(tacticalInfo.Setup.TeamPerPlayer[iPlayer] == teams[iPlayerOther]) {
 				bAdded												= true;
 				break;
@@ -339,10 +339,10 @@ namespace klib
 	GDEFINE_ENUM_VALUE(PLAYER_INDEX, SPECTATOR	, 23);
 }
 
-static	::gpk::b8_t										initFromTacticalSetup								(::klib::SGame& instanceGame, const ::klib::STacticalSetup& tacticalSetup)		{
+static	bool										initFromTacticalSetup								(::klib::SGame& instanceGame, const ::klib::STacticalSetup& tacticalSetup)		{
 	//STacticalInfo											& tacticalInfo										= instanceGame.TacticalInfo;
-	::gpk::u2_t												effectivePlayers									= 0;
-	for(::gpk::u2_t iTacticalPlayer = 0, playerCount = tacticalSetup.TotalPlayers; iTacticalPlayer < playerCount; ++iTacticalPlayer)
+	uint32_t												effectivePlayers									= 0;
+	for(uint32_t iTacticalPlayer = 0, playerCount = tacticalSetup.TotalPlayers; iTacticalPlayer < playerCount; ++iTacticalPlayer)
 		::initTacticalPlayer(instanceGame, effectivePlayers++, tacticalSetup);
 
 	return true;
@@ -392,8 +392,8 @@ static const ::klib::STacticalSetup					tacticalSetupForCampaign							=
 
 void												getDefaultTacticalSetupForCampaign					(::klib::STacticalSetup& tacticalSetup)							{ tacticalSetup = ::tacticalSetupForCampaign; }
 
-::gpk::u2_t											resolveNextPlayer									(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages);
-::gpk::b8_t												initCampaignPlayers									(::klib::SGame & instanceGame)									{
+uint32_t											resolveNextPlayer									(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages);
+bool												initCampaignPlayers									(::klib::SGame & instanceGame)									{
 	::klib::STacticalInfo									& tacticalInfo										= instanceGame.TacticalInfo;
 	::klib::STacticalSetup									& tacticalSetup										= tacticalInfo.Setup;
 	// Team players
@@ -403,14 +403,14 @@ void												getDefaultTacticalSetupForCampaign					(::klib::STacticalSetup& 
 	instanceGame.Players[tacticalSetup.Players[3]].Tactical.Name	= ::gpk::view_const_string{"G1"		};
 
 	// Civilian players
-	for(::gpk::u2_t iTacticalPlayer=0, maxPlayers=tacticalSetup.TotalPlayers; iTacticalPlayer<maxPlayers; ++iTacticalPlayer)
+	for(uint32_t iTacticalPlayer=0, maxPlayers=tacticalSetup.TotalPlayers; iTacticalPlayer<maxPlayers; ++iTacticalPlayer)
 		if(tacticalSetup.Controls[iTacticalPlayer].Type == ::klib::PLAYER_CONTROL_AI && ::gpk::bit_false(tacticalSetup.Controls[iTacticalPlayer].AIMode, ::klib::PLAYER_AI_TEAMERS))
 			instanceGame.Players[tacticalSetup.Players[iTacticalPlayer]].Tactical.Name = ::gpk::get_value_label(tacticalSetup.Controls[iTacticalPlayer].AIMode);
 
 	// Clear selection and reset player stuff relevant to the tactical mode.
 	::klib::STacticalPlayer										& playerUser										= instanceGame.Players[::klib::PLAYER_INDEX_USER].Tactical;
 	// Set up AI player's agents using the main human player as reference in order to determine the level and equipment.
-	for(::gpk::u2_t iPlayer = 0; iPlayer<tacticalSetup.TotalPlayers; ++iPlayer) {
+	for(uint32_t iPlayer = 0; iPlayer<tacticalSetup.TotalPlayers; ++iPlayer) {
 		if(tacticalSetup.Players[iPlayer] == (::klib::PLAYER_INDEX)-1 || tacticalSetup.Players[iPlayer] == ::klib::PLAYER_INDEX_USER)
 			continue;
 
@@ -422,14 +422,14 @@ void												getDefaultTacticalSetupForCampaign					(::klib::STacticalSetup& 
 		if(tacticalSetup.Controls[iPlayer].Type == ::klib::PLAYER_CONTROL_AI && tacticalSetup.Players[iPlayer] != ::klib::PLAYER_INDEX_USER)
 			playerAI.Army.resize(tacticalSetup.SquadSize[iPlayer]);
 
-		::gpk::b8_t													bHeroSet											= true;
-		for(::gpk::u2_t iSquadAgentSlot=0, squadAgentCount=tacticalSetup.SquadSize[iPlayer]; iSquadAgentSlot<squadAgentCount; ++iSquadAgentSlot) {
+		bool													bHeroSet											= true;
+		for(uint32_t iSquadAgentSlot=0, squadAgentCount=tacticalSetup.SquadSize[iPlayer]; iSquadAgentSlot<squadAgentCount; ++iSquadAgentSlot) {
 			if( playerUser.Squad.Agents[iSquadAgentSlot] == -1 || 0 == playerUser.Army[playerUser.Squad.Agents[iSquadAgentSlot]].get_ref()) {
 				playerAI.Squad.Agents[iSquadAgentSlot]				= -1;
 				continue;
 			}
 			else
-				playerAI.Squad.Agents[iSquadAgentSlot]				= (::gpk::s1_t)iSquadAgentSlot;
+				playerAI.Squad.Agents[iSquadAgentSlot]				= (int16_t)iSquadAgentSlot;
 
 			//if( 0 == playerAI.Army[playerAI.Squad.Agents[iSquadAgentSlot]] )
 			//{
@@ -453,14 +453,14 @@ void												getDefaultTacticalSetupForCampaign					(::klib::STacticalSetup& 
 						bHeroSet											= true;
 						agentAI												= ::klib::enemyDefinitions[::gpk::size(::klib::enemyDefinitions)-1];
 						::klib::setupAgent(instanceGame.EntityTables, agentAI, agentAI);
-						agentAI.CurrentEquip.Weapon		.Definition			= (::gpk::s1_t)instanceGame.EntityTables.Weapon		.Definitions.size()-1;
-						agentAI.CurrentEquip.Armor		.Definition			= (::gpk::s1_t)instanceGame.EntityTables.Armor		.Definitions.size()-1;
-						agentAI.CurrentEquip.Profession	.Definition			= (::gpk::s1_t)instanceGame.EntityTables.Profession	.Definitions.size()-1;
-						agentAI.CurrentEquip.Accessory	.Definition			= (::gpk::s1_t)instanceGame.EntityTables.Accessory	.Definitions.size()-1;
-						agentAI.CurrentEquip.Weapon		.Modifier			= (::gpk::s1_t)instanceGame.EntityTables.Weapon		.Modifiers	.size()-1;
-						agentAI.CurrentEquip.Armor		.Modifier			= (::gpk::s1_t)instanceGame.EntityTables.Armor		.Modifiers	.size()-1;
-						agentAI.CurrentEquip.Profession	.Modifier			= (::gpk::s1_t)instanceGame.EntityTables.Profession	.Modifiers	.size()-1;
-						agentAI.CurrentEquip.Accessory	.Modifier			= (::gpk::s1_t)instanceGame.EntityTables.Accessory	.Modifiers	.size()-1;
+						agentAI.CurrentEquip.Weapon		.Definition			= (int16_t)instanceGame.EntityTables.Weapon		.Definitions.size()-1;
+						agentAI.CurrentEquip.Armor		.Definition			= (int16_t)instanceGame.EntityTables.Armor		.Definitions.size()-1;
+						agentAI.CurrentEquip.Profession	.Definition			= (int16_t)instanceGame.EntityTables.Profession	.Definitions.size()-1;
+						agentAI.CurrentEquip.Accessory	.Definition			= (int16_t)instanceGame.EntityTables.Accessory	.Definitions.size()-1;
+						agentAI.CurrentEquip.Weapon		.Modifier			= (int16_t)instanceGame.EntityTables.Weapon		.Modifiers	.size()-1;
+						agentAI.CurrentEquip.Armor		.Modifier			= (int16_t)instanceGame.EntityTables.Armor		.Modifiers	.size()-1;
+						agentAI.CurrentEquip.Profession	.Modifier			= (int16_t)instanceGame.EntityTables.Profession	.Modifiers	.size()-1;
+						agentAI.CurrentEquip.Accessory	.Modifier			= (int16_t)instanceGame.EntityTables.Accessory	.Modifiers	.size()-1;
 						agentAI.CurrentEquip.Weapon		.Level				=
 						agentAI.CurrentEquip.Armor		.Level				=
 						agentAI.CurrentEquip.Profession	.Level				=
@@ -482,7 +482,7 @@ void												getDefaultTacticalSetupForCampaign					(::klib::STacticalSetup& 
 	return false;
 }
 
-::gpk::b8_t						initCampaignGame									(::klib::SGame & instanceGame)											{
+bool						initCampaignGame									(::klib::SGame & instanceGame)											{
 	::klib::STacticalInfo			& tacticalInfo										= instanceGame.TacticalInfo;
 	tacticalInfo.Clear();
 
@@ -494,11 +494,11 @@ void												getDefaultTacticalSetupForCampaign					(::klib::STacticalSetup& 
 	::klib::drawTacticalBoard(instanceGame, tacticalInfo, instanceGame.TacticalDisplay.Screen.Color, instanceGame.TacticalDisplay.Screen.DepthStencil, ::klib::PLAYER_INDEX_USER, ::klib::TEAM_TYPE_CIVILIAN, instanceGame.Players[::klib::PLAYER_INDEX_USER].Tactical.Selection, true);
 
 	instanceGame.Flags			= ::gpk::bit_set(instanceGame.Flags, ::klib::GAME_FLAGS_TACTICAL);
-	tacticalInfo.CurrentPlayer	= (::gpk::s0_t)::resolveNextPlayer(instanceGame.EntityTables, tacticalInfo, instanceGame.Players, instanceGame.Messages);
+	tacticalInfo.CurrentPlayer	= (int8_t)::resolveNextPlayer(instanceGame.EntityTables, tacticalInfo, instanceGame.Players, instanceGame.Messages);
 	return true;
 }
 
-::gpk::b8_t						initTacticalGame									(::klib::SGame& instanceGame) {
+bool						initTacticalGame									(::klib::SGame& instanceGame) {
 	if(instanceGame.Mode == ::klib::GAME_MODE_CAMPAIGN)
 		return ::initCampaignGame(instanceGame);
 

@@ -13,9 +13,9 @@ namespace klib
 							SLifePointsMultiplier		LifeCurrent									= {};
 							SAttackPointsMultiplier		Attack										= {};
 							SFitnessPointsMultiplier	Fitness										= {};
-							::gpk::f3_t						Coins										= 1.0;
-							::gpk::f3_t						PriceBuy									= 1.0;
-							::gpk::f3_t						CostMaintenance								= 1.0;
+							double						Coins										= 1.0;
+							double						PriceBuy									= 1.0;
+							double						CostMaintenance								= 1.0;
 
 		constexpr										SEntityPointsMultiplier						()															= default;
 		constexpr										SEntityPointsMultiplier
@@ -23,9 +23,9 @@ namespace klib
 			,	const SLifePointsMultiplier			& lifeCurrent
 			,	const SAttackPointsMultiplier		& attack
 			,	const SFitnessPointsMultiplier		& fitness
-			,	::gpk::f3_t								coins
-			,	::gpk::f3_t								priceBuy
-			,	::gpk::f3_t								costMaintenance
+			,	double								coins
+			,	double								priceBuy
+			,	double								costMaintenance
 			)
 				: LifeMax				(lifeMax				)
 				, LifeCurrent			(lifeCurrent			)
@@ -36,7 +36,7 @@ namespace klib
 				, CostMaintenance		(costMaintenance		)
 		{}
 
-		inline constexpr	SEntityPointsMultiplier		operator *									(const ::gpk::s2_t level)					const				{ return { LifeMax*level, LifeCurrent*level, Attack*level, Fitness*level, Coins*level, PriceBuy*level, CostMaintenance*level }; }
+		inline constexpr	SEntityPointsMultiplier		operator *									(const int32_t level)					const				{ return { LifeMax*level, LifeCurrent*level, Attack*level, Fitness*level, Coins*level, PriceBuy*level, CostMaintenance*level }; }
 							void						Print										()										const				{
 			printf("- Max Life:\n");		LifeMax		.Print();
 			printf("- Current Life:\n");	LifeCurrent	.Print();
@@ -55,9 +55,9 @@ namespace klib
 							SAttackPoints				Attack			;
 							SFitnessPoints				Fitness			;
 
-							::gpk::s3_t						Coins			;
-							::gpk::s3_t						PriceBuy		;
-							::gpk::s3_t						CostMaintenance	;
+							int64_t						Coins			;
+							int64_t						PriceBuy		;
+							int64_t						CostMaintenance	;
 
 							void						Print										()										const				{
 			printf("- Max Life:\n");			LifeMax		.Print();
@@ -66,18 +66,18 @@ namespace klib
 			printf("- Attack Points:\n");		Attack		.Print();
 			printf("- Fitness Points:\n");		Fitness		.Print();
 
-			printf("- Coins.............: %i.\n", (::gpk::s2_t)Coins);
-			printf("- Buy Price.........: %i.\n", (::gpk::s2_t)PriceBuy);
-			printf("- Maintenance Cost..: %i.\n", (::gpk::s2_t)CostMaintenance);
+			printf("- Coins.............: %i.\n", (int32_t)Coins);
+			printf("- Buy Price.........: %i.\n", (int32_t)PriceBuy);
+			printf("- Maintenance Cost..: %i.\n", (int32_t)CostMaintenance);
 		}
 
 		inline constexpr	SEntityPoints				operator+									(const SEntityPoints& other)			const	noexcept	{ return { LifeMax + other.LifeMax, LifeCurrent + other.LifeCurrent, Attack + other.Attack, Fitness + other.Fitness, Coins + other.Coins, PriceBuy + other.PriceBuy, CostMaintenance + other.CostMaintenance }; }
 		inline constexpr	SEntityPoints				operator-									(const SEntityPoints& other)			const	noexcept	{ return { LifeMax - other.LifeMax, LifeCurrent - other.LifeCurrent, Attack - other.Attack, Fitness - other.Fitness, Coins - other.Coins, PriceBuy - other.PriceBuy, CostMaintenance - other.CostMaintenance }; }
 
 		inline				SEntityPoints				operator*									(const SEntityPointsMultiplier& other)	const	noexcept	{
-			::gpk::f3_t												coins										= Coins				*	other.Coins				;
-			::gpk::f3_t												priceBuy									= PriceBuy			*	other.PriceBuy			;
-			::gpk::f3_t												costMaintenance								= CostMaintenance	*	other.CostMaintenance	;
+			double												coins										= Coins				*	other.Coins				;
+			double												priceBuy									= PriceBuy			*	other.PriceBuy			;
+			double												costMaintenance								= CostMaintenance	*	other.CostMaintenance	;
 
 			coins											= (	coins			< 0 &&	coins			> -1.0) ? -1.000000001 : (	coins			> 0 &&	coins			< 1.0) ?	coins			= 1.000000001 : coins			;
 			priceBuy										= (	priceBuy		< 0 &&	priceBuy		> -1.0) ? -1.000000001 : (	priceBuy		> 0 &&	priceBuy		< 1.0) ?	priceBuy		= 1.000000001 : priceBuy		;
@@ -87,9 +87,9 @@ namespace klib
 					, LifeCurrent				*	other.LifeCurrent
 					, Attack					*	other.Attack
 					, Fitness					*	other.Fitness
-					, (::gpk::s2_t)(coins			)
-					, (::gpk::s2_t)(priceBuy		)
-					, (::gpk::s2_t)(costMaintenance	)
+					, (int32_t)(coins			)
+					, (int32_t)(priceBuy		)
+					, (int32_t)(costMaintenance	)
 					};
 		}
 	};
@@ -100,7 +100,7 @@ namespace klib
 							SEntityStatus				Status			;
 							SEntityGrade				Tech			;
 
-		inline constexpr	::gpk::b8_t						operator==		(const SEntityFlags& other)											const	noexcept	{ return Effect == other.Effect && Status == other.Status && Tech == other.Tech;	}
+		inline constexpr	bool						operator==		(const SEntityFlags& other)											const	noexcept	{ return Effect == other.Effect && Status == other.Status && Tech == other.Tech;	}
 		inline constexpr	SEntityFlags				operator|		(const SEntityFlags& other)											const	noexcept	{ return { Effect | other.Effect, Status | other.Status, Tech | other.Tech };		}
 
 							void						Print			()																	const				{

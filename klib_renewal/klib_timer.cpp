@@ -19,8 +19,8 @@ void							klib::STimer::Frame								()				{
 	++FramesThisSecond;
 	FrameCounterSeconds				+= LastTimeSeconds;
 
-	::gpk::s2_t								totalFrames										= ::gpk::s2_t(FramesThisSecond	/ FrameCounterSeconds);
-	::gpk::s2_t								framesPerSecond									= ::gpk::s2_t(totalFrames		/ FrameCounterSeconds);
+	int32_t								totalFrames										= int32_t(FramesThisSecond	/ FrameCounterSeconds);
+	int32_t								framesPerSecond									= int32_t(totalFrames		/ FrameCounterSeconds);
 	while(FrameCounterSeconds >= 1.0) {
 		FramesLastSecond				= framesPerSecond;
 		FrameCounterSeconds				-= 1.0f;

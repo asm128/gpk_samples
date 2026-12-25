@@ -35,11 +35,11 @@ namespace DX
 
 		// Get elapsed time since the previous Update call.
 		uint64 GetElapsedTicks() const						{ return m_elapsedTicks; }
-		::gpk::f3_t GetElapsedSeconds() const					{ return TicksToSeconds(m_elapsedTicks); }
+		double GetElapsedSeconds() const					{ return TicksToSeconds(m_elapsedTicks); }
 
 		// Get total time since the start of the program.
 		uint64 GetTotalTicks() const						{ return m_totalTicks; }
-		::gpk::f3_t GetTotalSeconds() const						{ return TicksToSeconds(m_totalTicks); }
+		double GetTotalSeconds() const						{ return TicksToSeconds(m_totalTicks); }
 
 		// Get total number of updates since start of the program.
 		uint32 GetFrameCount() const						{ return m_frameCount; }
@@ -48,17 +48,17 @@ namespace DX
 		uint32 GetFramesPerSecond() const					{ return m_framesPerSecond; }
 
 		// Set whether to use fixed or variable timestep mode.
-		void SetFixedTimeStep(::gpk::b8_t isFixedTimestep)			{ m_isFixedTimeStep = isFixedTimestep; }
+		void SetFixedTimeStep(bool isFixedTimestep)			{ m_isFixedTimeStep = isFixedTimestep; }
 
 		// Set how often to call Update when in fixed timestep mode.
 		void SetTargetElapsedTicks(uint64 targetElapsed)	{ m_targetElapsedTicks = targetElapsed; }
-		void SetTargetElapsedSeconds(::gpk::f3_t targetElapsed)	{ m_targetElapsedTicks = SecondsToTicks(targetElapsed); }
+		void SetTargetElapsedSeconds(double targetElapsed)	{ m_targetElapsedTicks = SecondsToTicks(targetElapsed); }
 
 		// Integer format represents time using 10,000,000 ticks per second.
 		static const uint64 TicksPerSecond = 10000000;
 
-		static ::gpk::f3_t TicksToSeconds(uint64 ticks)			{ return static_cast<::gpk::f3_t>(ticks) / TicksPerSecond; }
-		static uint64 SecondsToTicks(::gpk::f3_t seconds)		{ return static_cast<uint64>(seconds * TicksPerSecond); }
+		static double TicksToSeconds(uint64 ticks)			{ return static_cast<double>(ticks) / TicksPerSecond; }
+		static uint64 SecondsToTicks(double seconds)		{ return static_cast<uint64>(seconds * TicksPerSecond); }
 
 		// After an intentional timing discontinuity (for instance a blocking IO operation)
 		// call this to avoid having the fixed timestep logic attempt a set of catch-up 
@@ -177,7 +177,7 @@ namespace DX
 		uint64 m_qpcSecondCounter;
 
 		// Members for configuring fixed timestep mode.
-		::gpk::b8_t m_isFixedTimeStep;
+		bool m_isFixedTimeStep;
 		uint64 m_targetElapsedTicks;
 	};
 }

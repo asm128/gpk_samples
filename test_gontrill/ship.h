@@ -3,7 +3,7 @@
 #ifndef SHIP_H_23627
 #define SHIP_H_23627
 
-enum SHIP_CLASS : ::gpk::s0_t
+enum SHIP_CLASS : int8_t
 	{ SHIP_CLASS_ASSAULT
 	, SHIP_CLASS_INTERCEPTOR
 	, SHIP_CLASS_SAUCER
@@ -17,7 +17,7 @@ enum SHIP_CLASS : ::gpk::s0_t
 struct SShipProperties {
 				::gpk::view_const_string				Name;		
 				SHIP_CLASS								Class;
-				::gpk::f2_t									Speed;
+				float									Speed;
 				SHealthPoints							BaseHealth;
 };
 
@@ -32,20 +32,20 @@ static	const SShipProperties						shipProperties		[]			=
 	};
 
 struct SShipState {
-				::gpk::b8_t									Thrust							: 1;
-				::gpk::b8_t									Firing							: 1;
-				::gpk::b8_t									Brakes							: 1;
+				bool									Thrust							: 1;
+				bool									Firing							: 1;
+				bool									Brakes							: 1;
 };
 
-enum SHIP_CONTROL_TYPE : ::gpk::s0_t
+enum SHIP_CONTROL_TYPE : int8_t
 	{ SHIP_CONTROL_TYPE_USER
 	, SHIP_CONTROL_TYPE_PATTERN
 	, SHIP_CONTROL_TYPE_SEEK
 	};
 
 struct SShip {
-				::gpk::s2_t									PropertiesShip					;
-				::gpk::s2_t									PropertiesWeapon				;
+				int32_t									PropertiesShip					;
+				int32_t									PropertiesWeapon				;
 				SHealthPoints							HealthCurrent					;
 				SHIP_CONTROL_TYPE						ControlType						;
 };

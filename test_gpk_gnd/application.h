@@ -32,14 +32,14 @@ namespace gme // I'm gonna use a different namespace in order to test a few thin
 		::gpk::cid_t					ViewportMinimap					;
 		::gpk::cid_t					IdFrameRateUpdate				= -1;
 		::gpk::cid_t					IdFrameRateRender				= -1;
-		::gpk::sc_t							StringFrameRateUpdate	[256]	= {};
-		::gpk::sc_t							StringFrameRateRender	[256]	= {};
+		char							StringFrameRateUpdate	[256]	= {};
+		char							StringFrameRateRender	[256]	= {};
 
 		::gpk::img8bgra							TextureMinimap					= {};
 		::gpk::aobj<::gpk::img8bgra>			TexturesGND						= {};
-		::gpk::SModelPivot<::gpk::f2_t>				GridPivot						= {};
+		::gpk::SModelPivot<float>				GridPivot						= {};
 		::gpk::SScene							Scene;
-		::gpk::n3f2_t							LightDirection					= {10, 5, 0};
+		::gpk::n3f32							LightDirection					= {10, 5, 0};
 		::gpk::SGNDFileContents					GNDData							= {};
 		::gpk::SRSWFileContents					RSWData							= {};
 		::gpk::aobj<::gpk::SRSMFileContents>	RSMData							= {};

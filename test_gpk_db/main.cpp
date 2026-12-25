@@ -49,14 +49,14 @@ static const ::SSQLOperator		table_operators	[]	=
 	};
 
 struct SUserAccess {
-	::gpk::s2_t									User;
-	::gpk::array_obj<::gpk::s2_t>				Tables;
+	int32_t									User;
+	::gpk::array_obj<int32_t>				Tables;
 	::GPK_SQL_OP							AccessOperation;
 
 };
 
 struct SUser {
-	::gpk::array_obj<::gpk::s2_t>				Tables;
+	::gpk::array_obj<int32_t>				Tables;
 };
 #pragma pack(pop)
 
@@ -66,7 +66,7 @@ struct SDatabase {
 	::gpk::array_obj<::SUserAccess>			UserAccess	;
 };
 
-::gpk::s2_t										main					() {
+int										main					() {
 	::gpk::view_const_string					query					= "SELECT * from databases;";
 	::SDatabase									database				= {};
 	return 0;

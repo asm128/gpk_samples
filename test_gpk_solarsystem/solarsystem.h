@@ -27,8 +27,8 @@ namespace ssg
 		};
 
 	struct SModelPivot {
-		::gpk::n3f2_t						Scale							= {1, 1, 1};
-		::gpk::n3f2_t						Position						= {};
+		::gpk::n3f32						Scale							= {1, 1, 1};
+		::gpk::n3f32						Position						= {};
 	};
 
 	struct SScene {
@@ -39,12 +39,12 @@ namespace ssg
 	};
 
 	struct SEntity {
-		::gpk::s2_t								Parent						;
-		::gpk::s2_t								Geometry					;
-		::gpk::s2_t								Model						;
-		::gpk::s2_t								Images						;
-		::gpk::s2_t								Body						;
-		::gpk::au2_t							Children					;
+		int32_t								Parent						;
+		int32_t								Geometry					;
+		int32_t								Model						;
+		int32_t								Images						;
+		int32_t								Body						;
+		::gpk::au32							Children					;
 	};
 
 	struct SDebris	{
@@ -54,31 +54,31 @@ namespace ssg
 			, {0x80, 0xCF, 0xFF, }
 			//, {0x00, 0x00, 0xFF, }
 			};
-		::gpk::af2_t					Brightness			= {};
+		::gpk::af32					Brightness			= {};
 		::gpk::SParticles3			Particles			= {};
 
-		::gpk::s2_t							Create				(const ::gpk::n3f2_t & position, const ::gpk::n3f2_t & direction, ::gpk::f2_t speed, ::gpk::f2_t brightness)	{
+		int							Create				(const ::gpk::n3f32 & position, const ::gpk::n3f32 & direction, float speed, float brightness)	{
 			Particles.Create(position, direction, speed);
 			return Brightness.push_back(brightness);
 		}
-		::gpk::s2_t							SpawnSpherical		(::gpk::u2_t countDebris, const ::gpk::n3f2_t & position, ::gpk::f2_t speedDebris, ::gpk::f2_t brightness, ::gpk::f2_t offset)	{
-			for(::gpk::u2_t iDebris = 0; iDebris < countDebris; ++iDebris) {
-				::gpk::n3f2_t										direction				= {0, 1 * offset, 0};
+		int							SpawnSpherical		(uint32_t countDebris, const ::gpk::n3f32 & position, float speedDebris, float brightness, float offset)	{
+			for(uint32_t iDebris = 0; iDebris < countDebris; ++iDebris) {
+				::gpk::n3f32										direction				= {0, 1 * offset, 0};
 				direction.RotateX(rand() * (::gpk::math_2pi / RAND_MAX));
 				direction.RotateY(rand() * (::gpk::math_2pi / RAND_MAX));
 				direction.RotateZ(rand() * (::gpk::math_2pi / RAND_MAX));
-				const ::gpk::n3f2_t	newPosition		= position + direction;
+				const ::gpk::n3f32	newPosition		= position + direction;
 				direction.Normalize();
 				Create(newPosition, direction, speedDebris, brightness);
 			}
 			return 0;
 		}
-		::gpk::s2_t							Update				(::gpk::f3_t secondsLastFrame)	{
+		int							Update				(double secondsLastFrame)	{
 			Particles.IntegrateSpeed(secondsLastFrame);
-			const ::gpk::f2_t											fLastFrame			= (::gpk::f2_t)secondsLastFrame;
-			for(::gpk::u2_t iShot = 0; iShot < Particles.Position.size(); ++iShot) {
-				::gpk::f2_t														& speed				= Particles.Speed		[iShot];
-				::gpk::f2_t														& brightness 		= Brightness			[iShot];
+			const float											fLastFrame			= (float)secondsLastFrame;
+			for(uint32_t iShot = 0; iShot < Particles.Position.size(); ++iShot) {
+				float														& speed				= Particles.Speed		[iShot];
+				float														& brightness 		= Brightness			[iShot];
 				brightness												-= fLastFrame;
 				speed													-= fLastFrame * (rand() % 16);
 				if(brightness < 0) {
@@ -101,7 +101,7 @@ namespace ssg
 	};
 
 	::gpk::error_t		solarSystemSetup				(::ssg::SSolarSystemGame & sunsystem);
-	::gpk::error_t		solarSystemUpdate				(::ssg::SSolarSystemGame & sunsystem, ::gpk::f3_t secondsLastFrame, ::gpk::pobj<::gpk::rtbgra8d32> & target);
+	::gpk::error_t		solarSystemUpdate				(::ssg::SSolarSystemGame & sunsystem, double secondsLastFrame, ::gpk::pobj<::gpk::rtbgra8d32> & target);
 
 } // namespace
 

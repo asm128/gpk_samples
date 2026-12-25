@@ -17,7 +17,7 @@ using namespace Windows::Graphics::Display;
 
 // The main function is only used to initialize our IFrameworkView class.
 [Platform::MTAThread]
-::gpk::s2_t main(Platform::Array<Platform::String^>^)
+int main(Platform::Array<Platform::String^>^)
 {
 	auto direct3DApplicationSource = ref new Direct3DApplicationSource();
 	CoreApplication::Run(direct3DApplicationSource);

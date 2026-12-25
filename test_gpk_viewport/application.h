@@ -13,24 +13,24 @@
 namespace gme // I'm gonna use a different namespace in order to test a few things about the macros.
 {
 	struct SVertexCache {
-		::gpk::apod<::gpk::tri3<::gpk::f2_t>>	Triangle3dTransformed			= {};
+		::gpk::apod<::gpk::tri3<float>>	Triangle3dTransformed			= {};
 		::gpk::apod<::gpk::bgra>		Triangle3dColorList				= {};
 	};
 
 	struct SCamera {
-		::gpk::n3f2_t					Position;
-		::gpk::n3f2_t					Target;
-		::gpk::minmaxf2_t				NearFar							= {0.01f , 1000.0f};
+		::gpk::n3f32					Position;
+		::gpk::n3f32					Target;
+		::gpk::minmaxf32				NearFar							= {0.01f , 1000.0f};
 	};
 
 	struct SViewportScene {
-		stacxpr	const ::gpk::n3f2_t		CameraUp						= {0, 1, 0};	// ? cam't remember what is this. Radians? Eulers?
+		stacxpr	const ::gpk::n3f32		CameraUp						= {0, 1, 0};	// ? cam't remember what is this. Radians? Eulers?
 		::gme::SCamera					Camera							= {{10, 5, 0}, {}};
 
-		::gpk::n3f2_t					LightPos						= {10, 5, 0};
+		::gpk::n3f32					LightPos						= {10, 5, 0};
 
-		::gpk::m4<::gpk::f2_t>				Projection						= {};
-		::gpk::m4<::gpk::f2_t>				ViewMatrix						= {};
+		::gpk::m4<float>				Projection						= {};
+		::gpk::m4<float>				ViewMatrix						= {};
 	};
 
 	struct SApplication {
@@ -49,15 +49,15 @@ namespace gme // I'm gonna use a different namespace in order to test a few thin
 		::gpk::cid_t					CheckBox						= -1;
 		::gpk::cid_t					Viewport						= -1;
 		//::gpk::tri3<float>			CubePositions	[12]			= {};
-		::gpk::SModelGeometryIndexed<::gpk::f2_t, ::gpk::u0_t>	ModelGeometry;
+		::gpk::SModelGeometryIndexed<float, uint8_t>	ModelGeometry;
 
 		::gpk::pobj<::gpk::rtbgra8d32>	Buffer3D;
 		SVertexCache					VertexCache;
 
 		::gpk::cid_t					IdFrameRateUpdate				= -1;
 		::gpk::cid_t					IdFrameRateRender				= -1;
-		::gpk::sc_t							StringFrameRateUpdate	[256]	= {};
-		::gpk::sc_t							StringFrameRateRender	[256]	= {};
+		char							StringFrameRateUpdate	[256]	= {};
+		char							StringFrameRateRender	[256]	= {};
 
 		SViewportScene					Scene;
 

@@ -5,7 +5,7 @@
 namespace klib
 {
 #pragma pack(push, 1)
-	static const ::gpk::uc_t			ascii_wall_double				[] = 
+	static const unsigned char			ascii_wall_double				[] = 
 		{	' '				// empty				0
 		,	0xBA			// vertical				1	║
 		,	0xB9			// vertical left		2	╣
@@ -20,7 +20,7 @@ namespace klib
 		,	0xC9			// down right			11	╔
 		}; //" ╝╗╚╔║═╠╣╦╩╬";	
 
-	static const ::gpk::uc_t			ascii_wall_single				[] = 
+	static const unsigned char			ascii_wall_single				[] = 
 		{	' '				// empty				0	
 		,	0xB3			// vertical				1	│
 		,	0xB4			// vertical left		2	┤
@@ -35,7 +35,7 @@ namespace klib
 		,	0xDA			// down right			11	┌
 		}; //" ┘┐└┌│─├┤┬┴┼";	
 
-	static const ::gpk::uc_t			ascii_wall_combined_single		[] = 
+	static const unsigned char			ascii_wall_combined_single		[] = 
 		{	' '				// empty				0
 		,	0xB4			// vertical left	╡	1
 		,	0xBF			// down left		╕	2
@@ -49,7 +49,7 @@ namespace klib
 		,	0xDA			// down right		╒	10
 		}; // "   "										11
 
-	static const ::gpk::uc_t			ascii_wall_combined_reinforced	[] = 
+	static const unsigned char			ascii_wall_combined_reinforced	[] = 
 		{	' '				// empty				0
 		,	180				// vertical left	╢	1
 		,	191				// down left		╖	2
@@ -63,7 +63,7 @@ namespace klib
 		,	218				// down right		╓	10
 		}; 	//											11
 
-	static const ::gpk::uc_t			ascii_wall_solid				[] = 
+	static const unsigned char			ascii_wall_solid				[] = 
 		{	' '				// empty				0
 		,	180				// vertical left	╢	1
 		,	191				// down left		╖	2
@@ -77,7 +77,7 @@ namespace klib
 		,	218				// down right		╓	10
 		}; 	//											11
 
-	enum ASCII_WALL : ::gpk::uc_t
+	enum ASCII_WALL : unsigned char
 		{ ASCII_WALL_NONE							= 0
 		, ASCII_WALL_VERTICAL							// 1
 		, ASCII_WALL_CONNECTION_VERTICAL_LEFT			// 2
@@ -95,32 +95,32 @@ namespace klib
 		};										
 
 	struct SASCIIWallConnection {
-						::gpk::b8_t						Bottom				: 1;
-						::gpk::b8_t						Top					: 1;
-						::gpk::b8_t						Left				: 1;
-						::gpk::b8_t						Right				: 1;
-						::gpk::b8_t						ReinforcedBottom	: 1;
-						::gpk::b8_t						ReinforcedTop		: 1;
-						::gpk::b8_t						ReinforcedLeft		: 1;
-						::gpk::b8_t						ReinforcedRight		: 1;
+						bool						Bottom				: 1;
+						bool						Top					: 1;
+						bool						Left				: 1;
+						bool						Right				: 1;
+						bool						ReinforcedBottom	: 1;
+						bool						ReinforcedTop		: 1;
+						bool						ReinforcedLeft		: 1;
+						bool						ReinforcedRight		: 1;
 	};
 
-	static inline	::gpk::sc_t						resolveASCIIConnectionCross				( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_CROSS				] : ascii_wall_single[ASCII_WALL_CONNECTION_CROSS				]; }
-	static inline	::gpk::sc_t						resolveASCIIConnectionHorizontalUp		( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_HORIZONTAL_UP		] : ascii_wall_single[ASCII_WALL_CONNECTION_HORIZONTAL_UP		]; }
-	static inline	::gpk::sc_t						resolveASCIIConnectionHorizontalDown	( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_HORIZONTAL_DOWN	] : ascii_wall_single[ASCII_WALL_CONNECTION_HORIZONTAL_DOWN		]; }
-	static inline	::gpk::sc_t						resolveASCIIConnectionVerticalRight		( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_VERTICAL_RIGHT		] : ascii_wall_single[ASCII_WALL_CONNECTION_VERTICAL_RIGHT		]; }
-	static inline	::gpk::sc_t						resolveASCIIConnectionVerticalLeft		( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_VERTICAL_LEFT		] : ascii_wall_single[ASCII_WALL_CONNECTION_VERTICAL_LEFT		]; }
-	static inline	::gpk::sc_t						resolveASCIICornerUpRight				( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CORNER_UP_RIGHT				] : ascii_wall_single[ASCII_WALL_CORNER_UP_RIGHT				]; }
-	static inline	::gpk::sc_t						resolveASCIICornerUpLeft				( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CORNER_UP_LEFT				] : ascii_wall_single[ASCII_WALL_CORNER_UP_LEFT					]; }
-	static inline	::gpk::sc_t						resolveASCIICornerDownRight				( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CORNER_DOWN_RIGHT				] : ascii_wall_single[ASCII_WALL_CORNER_DOWN_RIGHT				]; }
-	static inline	::gpk::sc_t						resolveASCIICornerDownLeft				( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CORNER_DOWN_LEFT				] : ascii_wall_single[ASCII_WALL_CORNER_DOWN_LEFT				]; }
-	static inline	::gpk::sc_t						resolveASCIIVertical					( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_VERTICAL						] : ascii_wall_single[ASCII_WALL_VERTICAL						]; }
-	static inline	::gpk::sc_t						resolveASCIIHorizontal					( ::gpk::b8_t bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_HORIZONTAL					] : ascii_wall_single[ASCII_WALL_HORIZONTAL						]; }
+	static inline	char						resolveASCIIConnectionCross				( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_CROSS				] : ascii_wall_single[ASCII_WALL_CONNECTION_CROSS				]; }
+	static inline	char						resolveASCIIConnectionHorizontalUp		( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_HORIZONTAL_UP		] : ascii_wall_single[ASCII_WALL_CONNECTION_HORIZONTAL_UP		]; }
+	static inline	char						resolveASCIIConnectionHorizontalDown	( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_HORIZONTAL_DOWN	] : ascii_wall_single[ASCII_WALL_CONNECTION_HORIZONTAL_DOWN		]; }
+	static inline	char						resolveASCIIConnectionVerticalRight		( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_VERTICAL_RIGHT		] : ascii_wall_single[ASCII_WALL_CONNECTION_VERTICAL_RIGHT		]; }
+	static inline	char						resolveASCIIConnectionVerticalLeft		( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CONNECTION_VERTICAL_LEFT		] : ascii_wall_single[ASCII_WALL_CONNECTION_VERTICAL_LEFT		]; }
+	static inline	char						resolveASCIICornerUpRight				( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CORNER_UP_RIGHT				] : ascii_wall_single[ASCII_WALL_CORNER_UP_RIGHT				]; }
+	static inline	char						resolveASCIICornerUpLeft				( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CORNER_UP_LEFT				] : ascii_wall_single[ASCII_WALL_CORNER_UP_LEFT					]; }
+	static inline	char						resolveASCIICornerDownRight				( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CORNER_DOWN_RIGHT				] : ascii_wall_single[ASCII_WALL_CORNER_DOWN_RIGHT				]; }
+	static inline	char						resolveASCIICornerDownLeft				( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_CORNER_DOWN_LEFT				] : ascii_wall_single[ASCII_WALL_CORNER_DOWN_LEFT				]; }
+	static inline	char						resolveASCIIVertical					( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_VERTICAL						] : ascii_wall_single[ASCII_WALL_VERTICAL						]; }
+	static inline	char						resolveASCIIHorizontal					( bool bIsReinforced, const SASCIIWallConnection& /*connection*/) { return (bIsReinforced) ? ascii_wall_double[ASCII_WALL_HORIZONTAL					] : ascii_wall_single[ASCII_WALL_HORIZONTAL						]; }
 														 
-	static			const ::gpk::uc_t			ascii_fraction	[]						= {' ',	0xFF & 0xAC, 0xFF & 0xAB };	//'¼', '½'};
-	static			const ::gpk::uc_t			ascii_water		[]						= {' ', 0xF7, '~' };						//'≈', '~'};
-	static			const ::gpk::uc_t			ascii_tones		[]						= {' ', 0xB0, 0xB1, 0xB2};	//" ░▒▓";
-	static			const ::gpk::uc_t			ascii_arrow		[]						= {0, 0x11, 0x1F, 0x10, 0x1E};					//" ◄▲►▼";
+	static			const unsigned char			ascii_fraction	[]						= {' ',	0xFF & 0xAC, 0xFF & 0xAB };	//'¼', '½'};
+	static			const unsigned char			ascii_water		[]						= {' ', 0xF7, '~' };						//'≈', '~'};
+	static			const unsigned char			ascii_tones		[]						= {' ', 0xB0, 0xB1, 0xB2};	//" ░▒▓";
+	static			const unsigned char			ascii_arrow		[]						= {0, 0x11, 0x1F, 0x10, 0x1E};					//" ◄▲►▼";
 	//static const char ascii_arrw2[] = " ←↑→↓↕↔↨";
 
 	#define ARROW_LEFT		1
@@ -130,28 +130,28 @@ namespace klib
 	#define ARROW_UPDOWN	5
 	#define ARROW_LEFTRIGHT	6
 
-	static const ::gpk::uc_t					ascii_gender	[]						= {' ', 0x0C, 0x0B, 232};				// " ♀♂Φ";
+	static const unsigned char					ascii_gender	[]						= {' ', 0x0C, 0x0B, 232};				// " ♀♂Φ";
 	#define FEMALE			1
 	#define MALE			2
 	#define HERMAPHRODITE	3
 
 	//static const char ascii_sound[] = "♫";
 
-	static const ::gpk::sc_t							ascii_cards		[]						= {' ', 0x03, 0x04, 0x05, 0x06};				// " ♥♦♣♠";
+	static const char							ascii_cards		[]						= {' ', 0x03, 0x04, 0x05, 0x06};				// " ♥♦♣♠";
 	#define DECK_HEARTS		1
 	#define DECK_DIAMONDS	2
 	#define DECK_CLUBS		3
 	#define DECK_SPADES		4
 
-	static const ::gpk::sc_t							ascii_face		[]						= {' ', 0x01, 0x02};								//" ☺☻";
+	static const char							ascii_face		[]						= {' ', 0x01, 0x02};								//" ☺☻";
 	#define FACE_BLACK	1
 	#define FACE_WHITE	2
 
-	static const ::gpk::sc_t							ascii_button	[]						= {' ', 0x09, 0x0A};							//" ○◙";
+	static const char							ascii_button	[]						= {' ', 0x09, 0x0A};							//" ○◙";
 	#define BUTTON_OFF	1
 	#define BUTTON_ON	2
 
-	static const ::gpk::sc_t							ascii_buttn2	[]						= {' ', 0x07, 0x08};							//" •◘";
+	static const char							ascii_buttn2	[]						= {' ', 0x07, 0x08};							//" •◘";
 	#define BUTTON_OFF	1
 	#define BUTTON_ON	2
 

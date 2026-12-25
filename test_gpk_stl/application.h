@@ -13,7 +13,7 @@ struct SApplication {
 	::gpk::SGUI					GUI						= {};
 	::gpk::apod<::gpk::tri3f32>	CubePositions			= {};
 	::gpk::SSTLFile				STLFile					= {};
-	::gpk::s2_t						IdViewport				= -1;
+	int32_t						IdViewport				= -1;
 
 								SApplication			(::gpk::SRuntimeValues& runtimeValues)			noexcept	: Framework(runtimeValues) {}
 };

@@ -35,7 +35,7 @@ static	::gpk::error_t	loadNetworkConfig		(const ::gpk::SJSONReader & jsonConfig,
 
 static	::gpk::error_t	updateSizeDependentResources(::SApplication & app)											{
 	::gpk::SWindow				& mainWindow			= app.Framework.RootWindow;
-	const ::gpk::n2u1_t			newSize					= mainWindow.Size;
+	const ::gpk::n2u16			newSize					= mainWindow.Size;
 	gpk_necs(mainWindow.BackBuffer->resize(newSize, ::gpk::bgra{0, 0, 0, 0}, 0xFFFFFFFF));
 	mainWindow.Resized		= false;
 	return 0;
@@ -76,12 +76,12 @@ static	::gpk::error_t	processSystemEvent		(::SApplication & app, const ::gpk::SE
 	return 0;
 }
 
-::gpk::error_t			update					(::SApplication & app, ::gpk::b8_t systemRequestedExit) {
+::gpk::error_t			update					(::SApplication & app, bool systemRequestedExit) {
 	::gpk::SFramework			& framework				= app.Framework;
 	::gpk::SWindow				& mainWindow			= app.Framework.RootWindow;
 	::gpk::SGUI					& gui					= *framework.GUI;
 
-	::gpk::b8_t						systemExit				= false;
+	bool						systemExit				= false;
 
 	::gpk::TQueueSystemEvent	eventsToProcess			= mainWindow.EventQueue;
 	gpk_necs(eventsToProcess.append(gui.Controls.EventQueue));
@@ -96,7 +96,7 @@ static	::gpk::error_t	processSystemEvent		(::SApplication & app, const ::gpk::SE
 	rvi_if(::gpk::APPLICATION_STATE_EXIT, systemExit || systemRequestedExit, "%s || %s", ::gpk::bool2char(systemExit) || ::gpk::bool2char(systemRequestedExit));
 
 	::gpk::pau8					payloadCache;
-	app.Server->UDP.Clients.enumerate([&app, &eventsToProcess, &payloadCache](::gpk::u2_t & iClient, ::gpk::pobj<::gpk::SUDPConnection> & client){
+	app.Server->UDP.Clients.enumerate([&app, &eventsToProcess, &payloadCache](uint32_t & iClient, ::gpk::pobj<::gpk::SUDPConnection> & client){
 		eventsToProcess.for_each([&app, &iClient, &client, &payloadCache](::gpk::pobj<::gpk::SEventSystem> & ev){
 			payloadCache.create();
 			gpk_necs(ev->Save(*payloadCache));
@@ -105,16 +105,16 @@ static	::gpk::error_t	processSystemEvent		(::SApplication & app, const ::gpk::SE
 		});
 	});
 
-	::gpk::s2_t						serverResult;
+	int32_t						serverResult;
 	es_if_failed(serverResult = ::gpk::serverUpdate(*app.Server, gui));
 	rvi_if(::gpk::APPLICATION_STATE_EXIT, serverResult == 1, "User requested close. Terminating execution.");
 
 	app.Server->QueueReceived.for_each([&app](::gpk::TUDPQueue & messages) {
-		messages.enumerate([&app](::gpk::u2_t & index, ::gpk::pobj<::gpk::SUDPMessage> & message) {
+		messages.enumerate([&app](uint32_t & index, ::gpk::pobj<::gpk::SUDPMessage> & message) {
 			if(!message)
 				return 0;
 
-			::gpk::vcu0_t						input					= message->Payload;
+			gpk::vcu8						input					= message->Payload;
 			gpk::pobj<gpk::SEventSystem>	newEvent;
 			gpk_necs(newEvent->Load(input));
 			info_printf("Received '%s' from client %i: %s.", ::gpk::get_enum_namep(newEvent->Type), index, ::gpk::get_value_namep(newEvent->Type));
@@ -125,7 +125,7 @@ static	::gpk::error_t	processSystemEvent		(::SApplication & app, const ::gpk::SE
 
 	//-----------------------------
 	::gpk::STimer				& timer					= app.Framework.Timer;
-	::gpk::sc_t						buffer	[256]			= {};
+	char						buffer	[256]			= {};
 	sprintf_s(buffer, "[%u x %u]. FPS: %g. Last frame seconds: %g.", mainWindow.Size.x, mainWindow.Size.y, 1 / timer.LastTimeSeconds, timer.LastTimeSeconds);
 	::HWND						windowHandle			= mainWindow.PlatformDetail.WindowHandle;
 	SetWindowTextA(windowHandle, buffer);
@@ -134,13 +134,13 @@ static	::gpk::error_t	processSystemEvent		(::SApplication & app, const ::gpk::SE
 }
 
 ::gpk::error_t			draw					(::SApplication & app)	{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
-	const ::gpk::n3f2_t			sunlightPos				= ::gpk::calcSunPosition();
-	const ::gpk::f3_t				sunlightFactor			= ::gpk::calcSunlightFactor();
+	const ::gpk::n3f32			sunlightPos				= ::gpk::calcSunPosition();
+	const double				sunlightFactor			= ::gpk::calcSunlightFactor();
 	const ::gpk::rgbaf			clearColor				= ::gpk::interpolate_linear(::gpk::DARKBLUE * .25, ::gpk::LIGHTBLUE * 1.1, sunlightFactor);
 
 	::gpk::SFramework			& framework				= app.Framework;
 	::gpk::prtbgra8d32			backBuffer				= framework.RootWindow.BackBuffer;
-	backBuffer->resize(framework.RootWindow.BackBuffer->Color.metrics(), clearColor, (::gpk::u2_t)-1);
+	backBuffer->resize(framework.RootWindow.BackBuffer->Color.metrics(), clearColor, (uint32_t)-1);
 	gpk_necs(::gpk::guiDraw(*framework.GUI, backBuffer->Color));
 	memcpy(framework.RootWindow.BackBuffer->Color.View.begin(), backBuffer->Color.View.begin(), backBuffer->Color.View.byte_count());
 	//::gpk::grid_mirror_y(framework.RootWindow.BackBuffer->Color.View, backBuffer->Color.View);

@@ -9,14 +9,14 @@
 namespace klib
 {
 #pragma pack(push, 1)
-	enum ITEM_TYPE : ::gpk::u1_t
+	enum ITEM_TYPE : uint16_t
 		{	ITEM_TYPE_UNKNOWN				= 0x00
 		,	ITEM_TYPE_POTION				= 0x01
 		,	ITEM_TYPE_GRENADE				= 0x02
 		,	ITEM_TYPE_BOX					= 0x04
 		};
 
-	enum PROPERTY_TYPE : ::gpk::u2_t
+	enum PROPERTY_TYPE : uint32_t
 		{	PROPERTY_TYPE_NONE				= 0x00000000
 		,	PROPERTY_TYPE_HEALTH			= 0x00000001
 		,	PROPERTY_TYPE_MANA				= 0x00000002
@@ -52,7 +52,7 @@ namespace klib
 	struct CItem {
 		ITEM_TYPE											Type;
 		PROPERTY_TYPE										Property;
-		::gpk::s3_t												Price;
+		int64_t												Price;
 		::gpk::vcc								Name;
 	};
 
@@ -98,12 +98,12 @@ namespace klib
 		, CItemGrade{::gpk::view_const_string{"%s (Huge)"	}}
 		};
 
-	static inline constexpr	::gpk::s2_t						getFinalItemCount					()													{ return (::gpk::s2_t)((::gpk::size(itemDescriptions) - 1) * itemGrades.size()); }
-	static inline			::gpk::s2_t						getItemPrice						(const SItem& item, ::gpk::b8_t bSellPrice=false)			{ return (::gpk::s2_t)( bSellPrice ? (itemDescriptions[item.Definition].Price*item.Level)*.5 : itemDescriptions[item.Definition].Price*item.Level ); }
-							::gpk::array_pod<::gpk::sc_t>	getItemName							(const SItem& item);
+	static inline constexpr	int32_t						getFinalItemCount					()													{ return (int32_t)((::gpk::size(itemDescriptions) - 1) * itemGrades.size()); }
+	static inline			int32_t						getItemPrice						(const SItem& item, bool bSellPrice=false)			{ return (int32_t)( bSellPrice ? (itemDescriptions[item.Definition].Price*item.Level)*.5 : itemDescriptions[item.Definition].Price*item.Level ); }
+							::gpk::array_pod<char>	getItemName							(const SItem& item);
 	struct CItemV2 {
 		ITEM_TYPE											Type;
-		::gpk::s3_t												Price;
+		int64_t												Price;
 		::gpk::vcc								Name;
 	};
 

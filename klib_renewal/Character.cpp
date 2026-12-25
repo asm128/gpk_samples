@@ -36,21 +36,21 @@ void									klib::SCharacter::RecalculateFinalFlags		(const ::klib::SEntityTabl
 	FinalFlags								= result;
 }
 
-void									klib::addStatus								(SCombatStatus& characterStatus, COMBAT_STATUS statusType, ::gpk::s2_t turnCount)	{
-	for(::gpk::s2_t i = 0, count = characterStatus.MaxStatus; i < count; ++i) {
+void									klib::addStatus								(SCombatStatus& characterStatus, COMBAT_STATUS statusType, int32_t turnCount)	{
+	for(int i = 0, count = characterStatus.MaxStatus; i < count; ++i) {
 		const COMBAT_STATUS							bitStatus									=  (COMBAT_STATUS)(1<<i);
 		if(0 == (bitStatus & statusType))
 			continue;
 
-		characterStatus.TurnsLeft[i]			+= (::gpk::s0_t)turnCount;
+		characterStatus.TurnsLeft[i]			+= (int8_t)turnCount;
 		characterStatus.Status					= (COMBAT_STATUS)(characterStatus.Status | bitStatus);
 	}
 }
 
-::gpk::b8_t									klib::isRelevantTeam						(::klib::TEAM_TYPE teamId)														{
+bool									klib::isRelevantTeam						(::klib::TEAM_TYPE teamId)														{
 		stacxpr	const ::klib::TEAM_TYPE			irrelevantTeams[]			= {::klib::TEAM_TYPE_CIVILIAN, ::klib::TEAM_TYPE_SPECTATOR, (::klib::TEAM_TYPE)-1};
-		::gpk::b8_t										bRelevant					= true;
-		for(::gpk::u2_t i=0; i < ::gpk::size(irrelevantTeams); ++i)
+		bool										bRelevant					= true;
+		for(uint32_t i=0; i < ::gpk::size(irrelevantTeams); ++i)
 			if(irrelevantTeams[i] == teamId) {
 				bRelevant								= false;
 				break;

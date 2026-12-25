@@ -5,7 +5,7 @@
 
 #include <cstdio>
 
-::gpk::s2_t xmlTestDoc(::gpk::vcc xmlDoc) {
+int xmlTestDoc(::gpk::vcc xmlDoc) {
 	printf("\nTest XML: %s\n", xmlDoc.begin());
 	printf("-------------------\n");
 
@@ -14,7 +14,7 @@
 	printf("\nNest level: %i", reader.StateRead.NestLevel);
 	printf("\nToken count: %i", reader.Token.size());
 	printf("\nTokens:");
-	for(::gpk::u2_t iToken = 0; iToken < reader.Token.size(); ++iToken) {
+	for(uint32_t iToken = 0; iToken < reader.Token.size(); ++iToken) {
 		printf("\n-------------------");
 		const ::gpk::SXMLToken	& token = reader.Token[iToken];
 		printf("\nType: %i (%s)"		, token.Type, ::gpk::get_value_label(token.Type).begin());
@@ -30,16 +30,16 @@
 	return 0;
 }
 
-::gpk::s2_t xmlTestFile(::gpk::vcs xmlFilename) {
-	::gpk::apod<::gpk::sc_t> testXmlFile = {};
+int xmlTestFile(::gpk::vcs xmlFilename) {
+	::gpk::apod<char> testXmlFile = {};
 	printf("\ntesting file '%s'", ::gpk::toString(xmlFilename).begin());
 	::gpk::fileToMemory(xmlFilename, testXmlFile);
 	return xmlTestDoc(testXmlFile);
 }
 
-::gpk::s2_t main(::gpk::s2_t argc, ::gpk::sc_t** argv) {
+int main(int argc, char** argv) {
 	if(argc > 1) {
-		const ::gpk::vcs testXmlFilename = ::gpk::vcs{argv[1], (::gpk::u2_t)strlen(argv[1])};
+		const ::gpk::vcs testXmlFilename = ::gpk::vcs{argv[1], (uint32_t)strlen(argv[1])};
 	}
 	else {
 		const ::gpk::vcs testXmlFilenames[] =

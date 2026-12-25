@@ -13,4 +13,3 @@
 #include <memory>
 #include <agile.h>
 #include <concrt.h>
-#include "../../gpk/llc/gpk_typeint.h"

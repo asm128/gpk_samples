@@ -16,8 +16,8 @@ void																		research
 	, ::klib::SEntityContainer<_TResearched>		& researchedList
 	, const ::gpk::view<const _TEquipClass>	& table
 	, _TInventory									& adventurerMaxEquip
-	, ::gpk::b8_t											bIsModifier
-	, ::gpk::b8_t											bIsProgressive
+	, bool											bIsModifier
+	, bool											bIsProgressive
 	, const ::gpk::vcc					& itemFormat
 	, const ::gpk::vcc					& allResearchComplete
 	, const ::gpk::vcc					& noResearchAvailable
@@ -32,23 +32,23 @@ void																		research
 	}
 
 	// These variables are obviously to store the menuitems and compose the item menu text
-	static const ::gpk::s2_t															maxItemCount										= 256;
-	static ::gpk::sc_t																		menuItemText	[maxItemCount]						= {};
-	static klib::SMenuItem<::gpk::s2_t>													menuItems		[maxItemCount]						= {};
+	static const int32_t															maxItemCount										= 256;
+	static char																		menuItemText	[maxItemCount]						= {};
+	static klib::SMenuItem<int32_t>													menuItems		[maxItemCount]						= {};
 
 	adventurerMaxEquip.Modifier													= (adventurerMaxEquip.Modifier		> 1) ? adventurerMaxEquip.Modifier		: 1;
 	adventurerMaxEquip.Definition												= (adventurerMaxEquip.Definition	> 1) ? adventurerMaxEquip.Definition	: 1;
 	adventurerMaxEquip.Level													= (adventurerMaxEquip.Level			> 1) ? adventurerMaxEquip.Level			: 1;
 
-	::gpk::s2_t																			menuItemCount										= 0;
-	for( ::gpk::u2_t i=0, count = equipInventory.size(); i<count; ++i ) {
-		::gpk::s2_t																			value												= 0;
-		const ::gpk::sc_t																		* stringLeft										= nullptr
+	int32_t																			menuItemCount										= 0;
+	for( uint32_t i=0, count = equipInventory.size(); i<count; ++i ) {
+		int32_t																			value												= 0;
+		const char																		* stringLeft										= nullptr
 			,																			* stringRight										= nullptr
 			;
 		if(bIsModifier) {
-			::gpk::s2_t																			selectedEntityModifier								= equipInventory[i].Entity.Modifier;
-			if( 0 != selectedEntityModifier && (-1) == researchedList.FindElement((::gpk::s1_t)selectedEntityModifier) ) {
+			int32_t																			selectedEntityModifier								= equipInventory[i].Entity.Modifier;
+			if( 0 != selectedEntityModifier && (-1) == researchedList.FindElement((int16_t)selectedEntityModifier) ) {
 				stringLeft																	= table[selectedEntityModifier].Name.begin();
 				stringRight																	= itemFormat.begin();
 				value																		= selectedEntityModifier;
@@ -66,8 +66,8 @@ void																		research
 				continue;
 		}
 		else {
-			::gpk::s2_t																			selectedEntityDefinition							= equipInventory[i].Entity.Definition;
-			if( 0 != selectedEntityDefinition && (-1) == researchedList.FindElement((::gpk::s1_t)selectedEntityDefinition) ) {
+			int32_t																			selectedEntityDefinition							= equipInventory[i].Entity.Definition;
+			if( 0 != selectedEntityDefinition && (-1) == researchedList.FindElement((int16_t)selectedEntityDefinition) ) {
 				stringRight																	= table[selectedEntityDefinition].Name.begin();
 				stringLeft																	= itemFormat.begin();
 				value																		= selectedEntityDefinition;
@@ -85,8 +85,8 @@ void																		research
 				continue;
 		}
 
-		::gpk::b8_t																		bRequiresInserting										= true;
-		for(::gpk::s2_t j = 0; j < menuItemCount; ++j)
+		bool																		bRequiresInserting										= true;
+		for(int32_t j = 0; j < menuItemCount; ++j)
 			if(menuItems[j].ReturnValue == value) {
 				printf("You seem to have an additional research point for %s.\n", menuItemText);
 				bRequiresInserting														= false;
@@ -105,7 +105,7 @@ void																		research
 	menuItems[menuItemCount++]												= {maxItemCount, "Exit this menu"};
 
 	sprintf_s(menuItemText, "%s", selectItemToResearch.begin());
-	::gpk::s2_t																		selectedValue											= displayMenu(menuItemText, ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{menuItems}, menuItemCount);
+	int32_t																		selectedValue											= displayMenu(menuItemText, ::gpk::view<const ::klib::SMenuItem<int32_t>>{menuItems}, menuItemCount);
 
 	if(maxItemCount == selectedValue) {
 		printf("You exit the labs.\n");
@@ -119,14 +119,14 @@ void																		research
 	else
 		printf(startResearching.begin(), table[selectedValue].Name.begin());
 
-	researchedList.AddElement((::gpk::s1_t)selectedValue);
+	researchedList.AddElement((int16_t)selectedValue);
 
 	if(bIsModifier) {
-		adventurerMaxEquip.Modifier												= ::gpk::max(adventurerMaxEquip.Modifier, (::gpk::s1_t)(selectedValue+1));
+		adventurerMaxEquip.Modifier												= ::gpk::max(adventurerMaxEquip.Modifier, (int16_t)(selectedValue+1));
 		printf(doneResearching.begin(), menuItemText);
 	}
 	else {
-		adventurerMaxEquip.Definition											= ::gpk::max(adventurerMaxEquip.Definition, (::gpk::s1_t)(selectedValue+1));
+		adventurerMaxEquip.Definition											= ::gpk::max(adventurerMaxEquip.Definition, (int16_t)(selectedValue+1));
 		printf(doneResearching.begin(), table[selectedValue].Name.begin());
 	}
 	research

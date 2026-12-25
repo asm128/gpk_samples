@@ -19,17 +19,17 @@ namespace gme // I'm gonna use a different namespace in order to test a few thin
 
 	struct SApplication {
 		::gpk::SFramework													Framework;
-		::gpk::ptr_obj<::gpk::SRenderTarget<::gpk::SColorBGRA, ::gpk::u2_t>>	Offscreen					= {};
+		::gpk::ptr_obj<::gpk::SRenderTarget<::gpk::SColorBGRA, uint32_t>>	Offscreen					= {};
 		::gpk::array_obj<::gpk::SImage<::gpk::SColorBGRA>>					PNGImages					= {};
 
-		::gpk::s2_t																IdExit						= -1;
+		int32_t																IdExit						= -1;
 
 		::std::mutex														LockGUI;
 		::std::mutex														LockRender;
 
 		::rgbg::SGame														CYOA;
-		::gpk::array_pod<::gpk::s2_t>											IdJumps						= {};
-		::gpk::array_pod<::gpk::s2_t>											IdLines						= {};
+		::gpk::array_pod<int32_t>											IdJumps						= {};
+		::gpk::array_pod<int32_t>											IdLines						= {};
 
 		GAME_MODE															ActiveGameMode				= GAME_MODE_CYOA;
 

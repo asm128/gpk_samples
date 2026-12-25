@@ -6,14 +6,14 @@
 
 static	::klib::SGameState				drawResearchMenu				(::klib::SGame& instanceGame, const ::klib::SGameState& returnState) {
 	::klib::SGamePlayer							& player						= instanceGame.Players[::klib::PLAYER_INDEX_USER];
-	::gpk::array_obj<::gpk::apod<::gpk::sc_t>>	& menuItemsText					= player.ResearchablesText;
+	::gpk::array_obj<::gpk::apod<char>>	& menuItemsText					= player.ResearchablesText;
 	::gpk::array_obj<::gpk::vcc>	menuItemsView					= {};
 	menuItemsView.resize(menuItemsText.size());
-	for(::gpk::u2_t i = 0, count = menuItemsText.size(); i < count; ++i)
+	for(uint32_t i = 0, count = menuItemsText.size(); i < count; ++i)
 		menuItemsView[i]						= menuItemsText[i];
 
 	static ::klib::SDrawMenuState				menuState;
-	::gpk::s2_t										selectedChoice					= ::klib::drawMenu
+	int32_t										selectedChoice					= ::klib::drawMenu
 		( menuState
 		, instanceGame.GlobalDisplay.Screen.Color.View
 		, instanceGame.GlobalDisplay.Screen.DepthStencil.begin()
@@ -23,7 +23,7 @@ static	::klib::SGameState				drawResearchMenu				(::klib::SGame& instanceGame, c
 		, -1
 		, 55U
 		);
-	if(selectedChoice == (::gpk::s2_t)menuItemsView.size())
+	if(selectedChoice == (int32_t)menuItemsView.size())
 		return {::klib::GAME_STATE_WELCOME_COMMANDER};
 
 	if(selectedChoice == -1)
@@ -33,13 +33,13 @@ static	::klib::SGameState				drawResearchMenu				(::klib::SGame& instanceGame, c
 	return returnState;
 }
 
-static void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, ::gpk::f3_t lastTimeSeconds, ::gpk::u2_t disturbance=2 ) {
-	::gpk::u2_t					displayWidth				= (::gpk::s2_t)display.Screen.metrics().x;
-	::gpk::u2_t					displayDepth				= (::gpk::s2_t)display.Screen.metrics().y;
+static void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, double lastTimeSeconds, uint32_t disturbance=2 ) {
+	uint32_t					displayWidth				= (int32_t)display.Screen.metrics().x;
+	uint32_t					displayDepth				= (int32_t)display.Screen.metrics().y;
 
-	::gpk::u3_t					seed						= (::gpk::u3_t)(disturbance+lastTimeSeconds * 100000 * (1 + (rand() % 100)));
-	::gpk::u2_t					randBase					= (::gpk::u2_t)(lastTimeSeconds * (disturbance + 654) * 100000);
-	for(::gpk::u2_t x=0; x < displayWidth; ++x)
+	uint64_t					seed						= (uint64_t)(disturbance+lastTimeSeconds * 100000 * (1 + (rand() % 100)));
+	uint32_t					randBase					= (uint32_t)(lastTimeSeconds * (disturbance + 654) * 100000);
+	for(uint32_t x=0; x < displayWidth; ++x)
 		//if(display.DisplayWeights[displayDepth-1][x] == 0)
 		if(	display.Screen[displayDepth-1][x] != '0' &&
 			display.Screen[displayDepth-1][x] != 'o' &&
@@ -56,28 +56,28 @@ static void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, ::gp
 			}
 		}
 
-	for(::gpk::u2_t z=1; z<displayDepth; ++z)
-	for(::gpk::u2_t x=0; x<displayWidth; ++x) {
+	for(uint32_t z=1; z<displayDepth; ++z)
+	for(uint32_t x=0; x<displayWidth; ++x) {
 		if(display.Screen[z][x] == ' ')
 			continue;
 
-		display.DisplayWeights[z][x] += (::gpk::f2_t)(lastTimeSeconds * display.Speed[z][x]);
+		display.DisplayWeights[z][x] += (float)(lastTimeSeconds * display.Speed[z][x]);
 
 		if(display.Speed[z][x] < display.SpeedTarget[z][x])
-			display.Speed[z][x] += (::gpk::f2_t)((display.Speed[z][x] * lastTimeSeconds));
+			display.Speed[z][x] += (float)((display.Speed[z][x] * lastTimeSeconds));
 		else
-			display.Speed[z][x] -= (::gpk::f2_t)((display.Speed[z][x] * lastTimeSeconds));
+			display.Speed[z][x] -= (float)((display.Speed[z][x] * lastTimeSeconds));
 
 		display.Speed[z][x] *= .999f;
 	}
 
-	for(::gpk::u2_t z = 1; z < displayDepth; ++z)
-	for(::gpk::u2_t x = 0; x < displayWidth; ++x) {
+	for(uint32_t z = 1; z < displayDepth; ++z)
+	for(uint32_t x = 0; x < displayWidth; ++x) {
 		if(display.Screen[z][x] == ' ')
 			continue;
 
 		if(display.DisplayWeights[z][x] > 1.0) {
-			::gpk::s2_t randX = (rand()%2) ? rand()%(1+disturbance*2)-disturbance : 0;
+			int randX = (rand()%2) ? rand()%(1+disturbance*2)-disturbance : 0;
 			if(1 == z) {
 				display.Screen			[0][x]	= ' ';
 				display.DisplayWeights	[0][x]	= 0;
@@ -86,7 +86,7 @@ static void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, ::gp
 				display.Screen.DepthStencil	[0][x]	= ::klib::ASCII_COLOR_INDEX_WHITE;
 			}
 			else {
-				::gpk::s2_t									xpos				= ::gpk::min(x + randX, displayWidth - 1);
+				int32_t									xpos				= ::gpk::min(x + randX, displayWidth - 1);
 				if((rand()%10) == 0)  {
 					display.Screen[z-1][xpos]			= ' ';
 					display.DisplayWeights[z-1][xpos]	= 0;
@@ -101,7 +101,7 @@ static void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, ::gp
 					display.Screen.DepthStencil	[z-1][xpos]	= (::gpk::noise1D(randBase+x+x, seed+41203) > 0.0) ? ::klib::ASCII_COLOR_INDEX_DARKGREEN : ::klib::ASCII_COLOR_INDEX_GREEN;
 					display.DisplayWeights	[z-1][xpos]	= 0.00001f;
 					display.Speed			[z-1][xpos]	= display.Speed[z][x];
-					display.SpeedTarget		[z-1][xpos]	= (::gpk::f2_t)::gpk::noiseNormal1D(x, seed) * 20.0f * (z*1.0f/displayDepth)+0.001f;
+					display.SpeedTarget		[z-1][xpos]	= (float)::gpk::noiseNormal1D(x, seed) * 20.0f * (z*1.0f/displayDepth)+0.001f;
 				}
 			}
 
@@ -118,9 +118,9 @@ static void				drawBubblesBackground		( ::klib::SWeightedDisplay & display, ::gp
 	const ::gpk::view_const_string					textToPrint					= "Research center.";
 
 	static ::klib::SMessageSlow						slowMessage;
-	::gpk::b8_t											bDonePrinting				= ::klib::getMessageSlow(slowMessage, textToPrint, instanceGame.FrameTimer.LastTimeSeconds);
-	::gpk::n2<::gpk::u2_t>						position					= instanceGame.TacticalDisplay.Screen.metrics() / 2;
-	const ::gpk::u2_t									messageLen					= (::gpk::u2_t)strlen(slowMessage.Message);
+	bool											bDonePrinting				= ::klib::getMessageSlow(slowMessage, textToPrint, instanceGame.FrameTimer.LastTimeSeconds);
+	::gpk::n2<uint32_t>						position					= instanceGame.TacticalDisplay.Screen.metrics() / 2;
+	const uint32_t									messageLen					= (uint32_t)strlen(slowMessage.Message);
 	memcpy(&instanceGame.TacticalDisplay.Screen[position.y][position.x - (messageLen + 1) / 2], slowMessage.Message, messageLen);
 	if ( !bDonePrinting )
 		return returnState;

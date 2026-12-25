@@ -41,29 +41,29 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 		controlConstraints.AttachSizeToControl	= {app.IdExit, -1};
 		::gpk::controlSetParent(gui, app.IdExit, -1);
 	}
-	srand((::gpk::u2_t)time(0));
+	srand((uint32_t)time(0));
 
-	const ::gpk::n2u2_t							metricsMap						= app.TextOverlay.MetricsMap;
-	const ::gpk::n2u2_t							metricsLetter					= app.TextOverlay.MetricsLetter;
+	const ::gpk::n2u32							metricsMap						= app.TextOverlay.MetricsMap;
+	const ::gpk::n2u32							metricsLetter					= app.TextOverlay.MetricsLetter;
 	::gpk::img8bgra								fontImage;
 	::gpk::pngFileLoad(::gpk::vcs{"../gpk_data/images/Codepage_437_24_12x12.png"}, fontImage);
 	::gpk::grid<::gpk::SGeometryQuads>		viewGeometries					= {app.TextOverlay.GeometryLetters, {16, 16}};
-	const ::gpk::u2_t								imagePitch						= metricsLetter.x * metricsMap.x;
+	const uint32_t								imagePitch						= metricsLetter.x * metricsMap.x;
 
 	::gpk::apod<::gpk::STile>					tiles;
-	for(::gpk::u2_t y = 0; y < metricsMap.y; ++y)
-	for(::gpk::u2_t x = 0; x < metricsMap.x; ++x) {
+	for(uint32_t y = 0; y < metricsMap.y; ++y)
+	for(uint32_t x = 0; x < metricsMap.x; ++x) {
 		tiles.clear();
-		const ::gpk::u2_t								asciiCode			= y * app.TextOverlay.MetricsMap.x + x;
-		const ::gpk::n2u2_t							asciiCoords			= {asciiCode %		metricsMap.x, asciiCode / app.TextOverlay.MetricsMap.x};
-		const ::gpk::u2_t								offsetPixelCoord	= (asciiCoords.y *	metricsLetter.y) * imagePitch + (asciiCoords.x * app.TextOverlay.MetricsLetter.x);
+		const uint32_t								asciiCode			= y * app.TextOverlay.MetricsMap.x + x;
+		const ::gpk::n2u32							asciiCoords			= {asciiCode %		metricsMap.x, asciiCode / app.TextOverlay.MetricsMap.x};
+		const uint32_t								offsetPixelCoord	= (asciiCoords.y *	metricsLetter.y) * imagePitch + (asciiCoords.x * app.TextOverlay.MetricsLetter.x);
 		::gpk::geometryBuildTileListFromImage({&fontImage.Texels[offsetPixelCoord], app.TextOverlay.MetricsLetter}, tiles, app.TextOverlay.MetricsLetter.x * app.TextOverlay.MetricsMap.x);
 		::gpk::geometryBuildGridFromTileList(app.TextOverlay.GeometryLetters[asciiCode], {tiles.begin(), app.TextOverlay.MetricsLetter}, {}, {1, 6.0f, 1});
 	}
 
 
-	stacxpr ::gpk::u2_t		DEFAULT_ASCII_DISPLAY_HEIGHT	= 70;
-	stacxpr ::gpk::u2_t		DEFAULT_ASCII_DISPLAY_WIDTH		= (::gpk::u2_t)(DEFAULT_ASCII_DISPLAY_HEIGHT * 2.666666f);
+	stacxpr uint32_t		DEFAULT_ASCII_DISPLAY_HEIGHT	= 70;
+	stacxpr uint32_t		DEFAULT_ASCII_DISPLAY_WIDTH		= (uint32_t)(DEFAULT_ASCII_DISPLAY_HEIGHT * 2.666666f);
 	::klib::initASCIIScreen(DEFAULT_ASCII_DISPLAY_WIDTH, DEFAULT_ASCII_DISPLAY_HEIGHT);
 
 	app.Game.push_back({});
@@ -77,7 +77,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 	return 0;
 }
 
-::gpk::error_t			update		(SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::error_t			update		(SApplication & app, bool exitSignal)	{
 	::gpk::SFramework				& framework	= app.Framework;
 	//::gpk::STimer															timer;
 	(void)exitSignal;
@@ -94,10 +94,10 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 		return 1;
 
 	if(framework.RootWindow.Resized) {
-		::gpk::m4<::gpk::f2_t>					& matrixProjection	= app.TextOverlay.MatrixProjection;
-		matrixProjection.FieldOfView(::gpk::math_pi * .25, framework.RootWindow.Size.x / (::gpk::f3_t)framework.RootWindow.Size.y, 0.01, 500.0);
-		::gpk::m4<::gpk::f2_t>					matrixViewport		= {};
-		matrixViewport.ViewportLH(framework.RootWindow.Size.Cast<::gpk::u1_t>());
+		::gpk::m4<float>					& matrixProjection	= app.TextOverlay.MatrixProjection;
+		matrixProjection.FieldOfView(::gpk::math_pi * .25, framework.RootWindow.Size.x / (double)framework.RootWindow.Size.y, 0.01, 500.0);
+		::gpk::m4<float>					matrixViewport		= {};
+		matrixViewport.ViewportLH(framework.RootWindow.Size.Cast<uint16_t>());
 		matrixProjection				*= matrixViewport;
 	}
 	::klib::SASCIITarget				target;
@@ -112,13 +112,13 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 	{
 		::std::lock_guard					lock						(app.TacticalServer.Mutex);
 		app.MessagesToProcess.resize(app.TacticalServer.Clients.size());
-		for(::gpk::u2_t iClient = 0, countClients = app.TacticalServer.Clients.size(); iClient < countClients; ++iClient) {
+		for(uint32_t iClient = 0, countClients = app.TacticalServer.Clients.size(); iClient < countClients; ++iClient) {
 			::gpk::pnco<::gpk::SUDPConnection>	client						= app.TacticalServer.Clients[iClient];
 			if(client->State != ::gpk::UDP_CONNECTION_STATE_IDLE || 0 == client->KeyPing)
 				continue;
 			{
 				::std::lock_guard														lockRecv					(client->Queue.MutexReceive);
-				for(::gpk::s2_t iMessage = 0; iMessage < (::gpk::s2_t)client->Queue.Received.size(); ++iMessage) {
+				for(int32_t iMessage = 0; iMessage < (int32_t)client->Queue.Received.size(); ++iMessage) {
 					if(client->Queue.Received[iMessage]->Command.Type == ::gpk::ENDPOINT_COMMAND_TYPE_RESPONSE)
 						continue;
 					::gpk::pobj<::gpk::SUDPMessage>							messageReceived				= client->Queue.Received[iMessage];
@@ -131,13 +131,13 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 		::gpk::sleep(10);
 	}
 
-	static	::gpk::u2_t							currentMessage;
-	::gpk::sc_t										messageToSend	[256]		= {};
-	for(::gpk::u2_t iClient = 0; iClient < app.MessagesToProcess.size(); ++iClient) {
+	static	uint32_t							currentMessage;
+	char										messageToSend	[256]		= {};
+	for(uint32_t iClient = 0; iClient < app.MessagesToProcess.size(); ++iClient) {
 		const ::gpk::apobj<::gpk::SUDPMessage>		& clientQueue				= app.MessagesToProcess[iClient];
-		for(::gpk::u2_t iMessage = 0; iMessage < clientQueue.size(); ++iMessage) {
+		for(uint32_t iMessage = 0; iMessage < clientQueue.size(); ++iMessage) {
 			::gpk::pobj<::gpk::SUDPMessage>				messageReceived				= clientQueue[iMessage];
-			::gpk::vcu0_t									viewPayload					= messageReceived->Payload;
+			::gpk::vcu8									viewPayload					= messageReceived->Payload;
 			info_printf("Server connection %i received: %s.", iClient, viewPayload.begin());
 			{
 				::std::lock_guard							lock						(app.TacticalServer.Mutex);
@@ -163,7 +163,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "VDoP Server");
 	return 0;
 }
 
-::gpk::s2_t													draw					(SApplication & app) {
+int													draw					(SApplication & app) {
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target.create();
 	target->resize(app.Framework.RootWindow.Size, ::gpk::DARKGREEN, 0xFFFFFFFFU);

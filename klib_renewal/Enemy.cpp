@@ -12,13 +12,13 @@ void											setupAgentEquip
 	, const _tEntity								& templateAgentCurrentEquip
 	, const ::klib::SEntityTable<_tEntity>			entityTable
 	) {
-	::gpk::s2_t												defin															= templateAgentCurrentEquip.Definition	;
-	::gpk::s2_t												modif															= templateAgentCurrentEquip.Modifier	;
+	int32_t												defin															= templateAgentCurrentEquip.Definition	;
+	int32_t												modif															= templateAgentCurrentEquip.Modifier	;
 	defin											= ( defin <= 2 ) ? (rand() % 3) + 1 : defin + ((rand() % 3) - 1);
 	modif											= ( modif <= 2 ) ? (rand() % 3) + 1 : modif + ((rand() % 3) - 1);
-	currentEnemyCurrentEquip.Definition				= (::gpk::s1_t)::gpk::max(::gpk::min(defin, (::gpk::s2_t)entityTable.Definitions.size() - 1), 1);
-	currentEnemyCurrentEquip.Modifier				= (::gpk::s1_t)::gpk::max(::gpk::min(modif, (::gpk::s2_t)entityTable.Modifiers	.size() - 1), 1);
-	currentEnemyCurrentEquip.Level					= (::gpk::s1_t)::gpk::max(templateAgentCurrentEquip.Level	+ ((rand() % 3) - 2), 1);
+	currentEnemyCurrentEquip.Definition				= (int16_t)::gpk::max(::gpk::min(defin, (int32_t)entityTable.Definitions.size() - 1), 1);
+	currentEnemyCurrentEquip.Modifier				= (int16_t)::gpk::max(::gpk::min(modif, (int32_t)entityTable.Modifiers	.size() - 1), 1);
+	currentEnemyCurrentEquip.Level					= (int16_t)::gpk::max(templateAgentCurrentEquip.Level	+ ((rand() % 3) - 2), 1);
 }
 
 void											klib::completeAgentResearch										(const ::klib::SEntityTables & tables, ::klib::CCharacter& agent)									{
@@ -30,11 +30,11 @@ void											klib::completeAgentResearch										(const ::klib::SEntityTables
 }
 
 void											klib::setupAgent												(const ::klib::SEntityTables & tables, const CCharacter& adventurer, CCharacter& currentEnemy)	{
-	currentEnemy.Goods.Inventory.Items.AddElement({ 1+::gpk::s1_t(rand()%(::gpk::size(itemDescriptions)-1)), 1+::gpk::s1_t(rand()%(::gpk::size(itemModifiers)-1)), 1+::gpk::s1_t(rand() % (itemGrades.size()-1)) });
+	currentEnemy.Goods.Inventory.Items.AddElement({ 1+int16_t(rand()%(::gpk::size(itemDescriptions)-1)), 1+int16_t(rand()%(::gpk::size(itemModifiers)-1)), 1+int16_t(rand() % (itemGrades.size()-1)) });
 
-	for(::gpk::s2_t iSlot=0, slotCount=adventurer.Goods.Inventory.Items.Slots.size(); iSlot<slotCount; ++iSlot)
-		for(::gpk::s2_t iItemUnit=0, itemUnitCount=adventurer.Goods.Inventory.Items[iSlot].Count; iItemUnit<itemUnitCount; ++iItemUnit)
-			currentEnemy.Goods.Inventory.Items.AddElement({ 1+::gpk::s1_t(rand()%(::gpk::size(itemDescriptions)-1)), 1+::gpk::s1_t(rand()%(::gpk::size(itemModifiers)-1)), ::gpk::s1_t(rand() % itemGrades.size()) });
+	for(int32_t iSlot=0, slotCount=adventurer.Goods.Inventory.Items.Slots.size(); iSlot<slotCount; ++iSlot)
+		for(int32_t iItemUnit=0, itemUnitCount=adventurer.Goods.Inventory.Items[iSlot].Count; iItemUnit<itemUnitCount; ++iItemUnit)
+			currentEnemy.Goods.Inventory.Items.AddElement({ 1+int16_t(rand()%(::gpk::size(itemDescriptions)-1)), 1+int16_t(rand()%(::gpk::size(itemModifiers)-1)), int16_t(rand() % itemGrades.size()) });
 
 	currentEnemy.Goods.CompletedResearch			= SCharacterResearch();
 	setupAgentEquip(currentEnemy.CurrentEquip.Profession	, adventurer.CurrentEquip.	Profession		, tables.Profession	);

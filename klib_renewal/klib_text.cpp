@@ -1,23 +1,23 @@
 #include "klib_text.h"
 
-::gpk::b8_t								klib::getMessageSlow	(::klib::SMessageSlow & message, const ::gpk::sc_t* textToPrint, ::gpk::u2_t sizeToPrint, ::gpk::f3_t lastFrameSeconds, ::gpk::f3_t limit)	{
-	::gpk::view_array<::gpk::sc_t>				_mes					= message.Message;
-	::gpk::s2_t									outputLen				= (::gpk::s2_t)strlen(message.Message);
+bool								klib::getMessageSlow	(::klib::SMessageSlow & message, const char* textToPrint, uint32_t sizeToPrint, double lastFrameSeconds, double limit)	{
+	::gpk::view_array<char>				_mes					= message.Message;
+	int32_t									outputLen				= (int32_t)strlen(message.Message);
 	if(0 == outputLen) {
 		_mes[outputLen++]		= '_';
 		_mes[outputLen]		= '\0';
 	}
-	::gpk::f2_t									& nextTick				= message.NextTick;
-	::gpk::u2_t								& tickCount				= message.TickCount;
+	float									& nextTick				= message.NextTick;
+	uint32_t								& tickCount				= message.TickCount;
 	::gpk::vcc					text					= {textToPrint, sizeToPrint};
-	if(memcmp(message.Message, textToPrint, ::gpk::max(0, ::gpk::min((::gpk::s2_t)sizeToPrint, outputLen - 1)))) {
+	if(memcmp(message.Message, textToPrint, ::gpk::max(0, ::gpk::min((int32_t)sizeToPrint, outputLen - 1)))) {
 		resetCursorString(message.Message);
-		outputLen							= (::gpk::u2_t)strlen(message.Message);
+		outputLen							= (uint32_t)strlen(message.Message);
 	}
-	nextTick							+= (::gpk::f2_t)lastFrameSeconds;
+	nextTick							+= (float)lastFrameSeconds;
 	if(nextTick > limit) {
 		++tickCount;
-		if(outputLen <= (::gpk::s2_t)sizeToPrint) {
+		if(outputLen <= (int32_t)sizeToPrint) {
 			_mes[outputLen - 1]		= text[outputLen - 1];
 			_mes[outputLen]			= '_';
 			_mes[outputLen + 1]		= '\0';
@@ -27,5 +27,5 @@
 			_mes[outputLen - 1]		= (_mes[outputLen - 1] == ' ') ? '_' : ' ';
 	}
 
-	return ( outputLen - 1 == (::gpk::s2_t)sizeToPrint );
+	return ( outputLen - 1 == (int32_t)sizeToPrint );
 }

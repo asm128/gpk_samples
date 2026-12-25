@@ -38,8 +38,8 @@ namespace test_gpk_d3d11
 	private:
 		std::shared_ptr<DX::DeviceResources> m_deviceResources;
 		std::unique_ptr<test_gpk_d3d11Main> m_main;
-		::gpk::b8_t m_windowClosed;
-		::gpk::b8_t m_windowVisible;
+		bool m_windowClosed;
+		bool m_windowVisible;
 	};
 }
 

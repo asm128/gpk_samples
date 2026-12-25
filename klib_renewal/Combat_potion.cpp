@@ -1,18 +1,18 @@
 #include "Item.h"
 #include "Combat.h"
 
-static	::gpk::b8_t							potionRestore						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& potionDrinker, const ::gpk::s2_t potionGrade, const ::gpk::s2_t maxPoints, ::gpk::s2_t& currentPoints, const ::gpk::vcc& pointName)				{
+static	bool							potionRestore						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& potionDrinker, const int32_t potionGrade, const int32_t maxPoints, int32_t& currentPoints, const ::gpk::vcc& pointName)				{
 	if(maxPoints <= currentPoints) {
 		sprintf_s(messages.Aux, "Your %s is full!", pointName.begin());
 		messages.LogAuxMessage();
 		return false;
 	}
-	::gpk::s2_t										lifeFractionBase					= (maxPoints>>3)+1;
-	::gpk::s2_t										lifeFractionExtra					= (maxPoints>>4);
+	int32_t										lifeFractionBase					= (maxPoints>>3)+1;
+	int32_t										lifeFractionExtra					= (maxPoints>>4);
 
-	::gpk::s2_t										itemEffectValue						= lifeFractionBase+(rand()%(lifeFractionExtra+1));
+	int32_t										itemEffectValue						= lifeFractionBase+(rand()%(lifeFractionExtra+1));
 	itemEffectValue							*= potionGrade;
-	::gpk::s2_t										actualPointsRequiredToMax			= maxPoints-currentPoints;
+	int32_t										actualPointsRequiredToMax			= maxPoints-currentPoints;
 	itemEffectValue							= (itemEffectValue < actualPointsRequiredToMax) ? itemEffectValue : actualPointsRequiredToMax;
 	currentPoints							+= itemEffectValue;
 
@@ -23,11 +23,11 @@ static	::gpk::b8_t							potionRestore						(const ::klib::SEntityTables & table
 	return true;
 }
 
-static	::gpk::b8_t							potionAttackBonus					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& potionDrinker, const ::gpk::s2_t potionGrade, ::gpk::s2_t& currentPoints, ::gpk::s2_t& turnsLeft, const ::gpk::vcc& pointName)					{
-	::gpk::s2_t										pointsGainedBase					= 5*potionGrade;
-	::gpk::s2_t										pointsGainedExtra					= pointsGainedBase>>2;
+static	bool							potionAttackBonus					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& potionDrinker, const int32_t potionGrade, int32_t& currentPoints, int32_t& turnsLeft, const ::gpk::vcc& pointName)					{
+	int32_t										pointsGainedBase					= 5*potionGrade;
+	int32_t										pointsGainedExtra					= pointsGainedBase>>2;
 
-	::gpk::s2_t										itemEffectValue						= pointsGainedBase + rand() % (pointsGainedExtra+1);
+	int32_t										itemEffectValue						= pointsGainedBase + rand() % (pointsGainedExtra+1);
 
 	currentPoints							+= itemEffectValue;
 	if(0 == turnsLeft)
@@ -42,7 +42,7 @@ static	::gpk::b8_t							potionAttackBonus					(const ::klib::SEntityTables & ta
 	return true;
 }
 
-::gpk::b8_t									klib::usePotion						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, const ::klib::SItem& itemPotion, CCharacter& potionDrinker)																								{
+bool									klib::usePotion						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, const ::klib::SItem& itemPotion, CCharacter& potionDrinker)																								{
 	if(0 == itemPotion.Level) {
 		sprintf_s(messages.Aux, "The prop potion drank by %s doesn't seem to taste very well...", potionDrinker.Name.begin());
 		messages.LogAuxMessage();
@@ -51,7 +51,7 @@ static	::gpk::b8_t							potionAttackBonus					(const ::klib::SEntityTables & ta
 
 	const CItem									& itemDescription					= itemDescriptions[itemPotion.Definition];
 
-	::gpk::b8_t										bUsedItem							= false;
+	bool										bUsedItem							= false;
 
 	::klib::SLifePoints							& currentPoints						= potionDrinker.Points.LifeCurrent;
 	::klib::SCombatBonus						& drinkerBonus						= potionDrinker.ActiveBonus.Points;

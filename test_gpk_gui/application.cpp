@@ -17,19 +17,19 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	es_if(errored(::gpk::mainWindowCreate(mainWindow, framework.RuntimeValues.PlatformDetail, mainWindow.Input)));
 	::gpk::SGUI					& gui					= *framework.GUI;
 
-	const ::gpk::s2_t				iShades					= 16;
+	const int32_t				iShades					= 16;
 	gui.ThemeDefault		= app.PaletteColumn * iShades + app.PaletteRow;
 	gui.ColorModeDefault	= ::gpk::GUI_COLOR_MODE_3D;
 	::gpk::cid_t				controlTestRoot			= ::gpk::controlCreate(gui);
 	const ::gpk::bgra			colorBase				= (*gui.Colors->Palette)[gui.ThemeDefault];
 	::gpk::memcpy_s(app.Palettes, gui.Colors->DefaultColors.Storage);
-	app.Palettes[::gpk::GUI_CONTROL_PALETTE_NORMAL				]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_NORMAL				;
-	app.Palettes[::gpk::GUI_CONTROL_PALETTE_HOVER				]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_HOVER				;
-	app.Palettes[::gpk::GUI_CONTROL_PALETTE_PRESSED				]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_PRESSED			;
-	app.Palettes[::gpk::GUI_CONTROL_PALETTE_SELECTED			]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_SELECTED			;
-	app.Palettes[::gpk::GUI_CONTROL_PALETTE_SELECTED_HOVER		]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_SELECTED_HOVER		;
-	app.Palettes[::gpk::GUI_CONTROL_PALETTE_SELECTED_PRESSED	]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_SELECTED_PRESSED	;
-	app.Palettes[::gpk::GUI_CONTROL_PALETTE_OUTDATED			]	= (::gpk::u1_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_OUTDATED			;
+	app.Palettes[::gpk::GUI_CONTROL_PALETTE_NORMAL				]	= (uint16_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_NORMAL				;
+	app.Palettes[::gpk::GUI_CONTROL_PALETTE_HOVER				]	= (uint16_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_HOVER				;
+	app.Palettes[::gpk::GUI_CONTROL_PALETTE_PRESSED				]	= (uint16_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_PRESSED			;
+	app.Palettes[::gpk::GUI_CONTROL_PALETTE_SELECTED			]	= (uint16_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_SELECTED			;
+	app.Palettes[::gpk::GUI_CONTROL_PALETTE_SELECTED_HOVER		]	= (uint16_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_SELECTED_HOVER		;
+	app.Palettes[::gpk::GUI_CONTROL_PALETTE_SELECTED_PRESSED	]	= (uint16_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_SELECTED_PRESSED	;
+	app.Palettes[::gpk::GUI_CONTROL_PALETTE_OUTDATED			]	= (uint16_t)gui.Colors->Palettes.push_back({colorBase, {}, {}, {}, {}, {}, ::gpk::RED, {}, {}, {}, });// gui.DefaultColors.CONTROL_OUTDATED			;
 
 	::gpk::SControlPlacement	& controlRoot			= gui.Controls.Placement[controlTestRoot];
 	controlRoot.Area		= {{0, 0}, {320, 240}};
@@ -43,7 +43,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	//gui.Controls.Modes	[controlTestRoot].Design				= true;
 	::gpk::controlSetParent(gui, controlTestRoot, -1);
 
-	for(::gpk::u2_t iChild = 0; iChild < 90; ++iChild) {
+	for(uint32_t iChild = 0; iChild < 90; ++iChild) {
 		::gpk::cid_t					controlTestChild0		= ::gpk::controlCreate(gui);
 		::gpk::SControlPlacement		& control				= gui.Controls.Placement	[controlTestChild0];
 		::gpk::SControlText				& controlText			= gui.Controls.Text		[controlTestChild0];
@@ -51,14 +51,14 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		::gpk::memcpy_s(gui.Controls.Draw[controlTestChild0].Palettes.Storage, app.Palettes);
 
 
-		control		.Area			= {{0, 0}, {(::gpk::s1_t)(800 / 3 / (1 + iChild / 9)), (::gpk::s1_t)(600 / 3 / (1 + iChild / 9))}}; // {32, 32}};//
+		control		.Area			= {{0, 0}, {(int16_t)(800 / 3 / (1 + iChild / 9)), (int16_t)(600 / 3 / (1 + iChild / 9))}}; // {32, 32}};//
 		//control		.Border		= {iChild % 5, iChild % 7, iChild % 11, iChild % 13};
 		control		.Border			= {2, 2, 2, 2};
 		control		.Margin			= {1, 1, 1, 1};
 
-		::gpk::sc_t							buffer [1024]				= {};
-		const ::gpk::s2_t					lenText						= (::gpk::s2_t)sprintf_s(buffer, "(%u)", controlTestChild0);
-		controlText	.Text			= {::gpk::label(buffer).begin(), (::gpk::u2_t)lenText};
+		char							buffer [1024]				= {};
+		const int32_t					lenText						= (int32_t)sprintf_s(buffer, "(%u)", controlTestChild0);
+		controlText	.Text			= {::gpk::label(buffer).begin(), (uint32_t)lenText};
 		//= {0 == (iChild % 4), 0 == (iChild % 5)};
 		gui.Controls.SetDisabled(controlTestChild0,	0 == (iChild % 9));
 		//gui.Controls.States	[controlTestChild0].Mask		&= ~::gpk::GUI_CONTROL_FLAG_Hovered;
@@ -114,7 +114,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		controlText.Text											= "Palette Mode";
 		::gpk::controlSetParent(gui, app.IdNewPalette, 2);
 	}
-	for(::gpk::u2_t iButton = app.IdExit; iButton < gui.Controls.States.size(); ++iButton) {
+	for(uint32_t iButton = app.IdExit; iButton < gui.Controls.States.size(); ++iButton) {
 		::gpk::SControlPlacement										& control				= gui.Controls.Placement[iButton];
 		::gpk::SControlText												& controlText			= gui.Controls.Text[iButton];
 		control.Area												= {{0, 0}, {64, 20}};
@@ -128,46 +128,46 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	gui.Controls.Constraints[app.IdNewPalette	].AttachSizeToText.x	= true;
 
 	//const int32_t													iShadesHalf				= iShades / 2;
-	for(::gpk::u2_t iTone = 0, countTones = gui.Colors->Palette->size() / iShades; iTone < countTones; ++iTone) {
-		for(::gpk::u2_t iShade = 0; iShade < iShades; ++iShade) {
+	for(uint32_t iTone = 0, countTones = gui.Colors->Palette->size() / iShades; iTone < countTones; ++iTone) {
+		for(uint32_t iShade = 0; iShade < iShades; ++iShade) {
 			const ::gpk::cid_t													idPaletteItem			= ::gpk::controlCreate(gui);
 			::gpk::SControlPlacement													& control				= gui.Controls.Placement	[idPaletteItem];
 			::gpk::SControlText												& controlText			= gui.Controls.Text[idPaletteItem];
 			control.Align												= ::gpk::ALIGN_TOP_RIGHT;
-			control.Area												= {{(::gpk::s1_t)(256 - iShade * 12), (::gpk::s1_t)(iTone * 12)}, {12, 12}};
+			control.Area												= {{(int16_t)(256 - iShade * 12), (int16_t)(iTone * 12)}, {12, 12}};
 			//control.Area.Offset											+= {mainWi, 0};
 			//control.Area.Offset											-= {iShades * iShadesHalf - 8, iShades * iShadesHalf - 8};
 			control.Border												= {1, 1, 1, 1};
 			control.Margin												= {1, 1, 1, 1};
-			gui.Controls.Draw[idPaletteItem].ColorTheme											= ::gpk::s1_t(iTone * iShades + iShade + 1);
+			gui.Controls.Draw[idPaletteItem].ColorTheme											= int16_t(iTone * iShades + iShade + 1);
 			controlText.Text											= ".";
 			::gpk::controlSetParent(gui, idPaletteItem, 0);
 		}
 	}
-	for(::gpk::u2_t iShade = 0; iShade < iShades; ++iShade) {
+	for(uint32_t iShade = 0; iShade < iShades; ++iShade) {
 		const ::gpk::cid_t													idPaletteRow		= ::gpk::controlCreate(gui);
 		::gpk::SControlPlacement													& controlRow		= gui.Controls.Placement	[idPaletteRow];
 		::gpk::SControlText												& controlRowText	= gui.Controls.Text[idPaletteRow];
 		controlRow.Align											= ::gpk::ALIGN_TOP_RIGHT;
-		controlRow.Area												= {{(::gpk::s1_t)(256 - iShade * 12), -12}, {12, 12}};
+		controlRow.Area												= {{(int16_t)(256 - iShade * 12), -12}, {12, 12}};
 		controlRow.Border											= {1, 1, 1, 1};
 		controlRow.Margin											= {1, 1, 1, 1};
-		gui.Controls.Draw[idPaletteRow].ColorTheme										= ::gpk::s1_t(iShade + 1);
+		gui.Controls.Draw[idPaletteRow].ColorTheme										= int16_t(iShade + 1);
 		controlRowText.Text											= app.RowText[iShade];
 		//gui.Controls.Constraints[idPaletteRow].AttachSizeToText.x	= true;
 		::gpk::controlSetParent(gui, idPaletteRow, 0);
 	}
-	for(::gpk::u2_t iTone = 0, countTones = gui.Colors->Palette->size() / iShades; iTone < countTones; ++iTone) {
+	for(uint32_t iTone = 0, countTones = gui.Colors->Palette->size() / iShades; iTone < countTones; ++iTone) {
 		const ::gpk::cid_t													idPaletteRow		= ::gpk::controlCreate(gui);
 		::gpk::SControlPlacement													& controlRow		= gui.Controls.Placement	[idPaletteRow];
 		::gpk::SControlText												& controlRowText	= gui.Controls.Text[idPaletteRow];
 		controlRow.Align												= ::gpk::ALIGN_TOP_RIGHT;
-		controlRow.Area												= {{(::gpk::s1_t)256+12, (::gpk::s1_t)(iTone * 12)}, {12, 12}};
+		controlRow.Area												= {{(int16_t)256+12, (int16_t)(iTone * 12)}, {12, 12}};
 		//control.Area.Offset										+= {mainWi, 0};
 		//control.Area.Offset										-= {iShades * iShadesHalf - 8, iShades * iShadesHalf - 8};
 		controlRow.Border											= {1, 1, 1, 1};
 		controlRow.Margin											= {1, 1, 1, 1};
-		gui.Controls.Draw[idPaletteRow].ColorTheme										= ::gpk::s1_t(iTone * iShades + 0 + 1);
+		gui.Controls.Draw[idPaletteRow].ColorTheme										= int16_t(iTone * iShades + 0 + 1);
 		controlRowText.Text											= app.RowText[iTone];
 		gui.Controls.Constraints[idPaletteRow].AttachSizeToText.x	= true;
 		::gpk::controlSetParent(gui, idPaletteRow, 0);
@@ -230,7 +230,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	return 0;
 }
 
-::gpk::error_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::error_t			update		(::gme::SApplication & app, bool exitSignal)	{
 	//::gpk::STimer															timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -247,7 +247,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 			if(iControl == app.IdExit)
 				return 1;
 			else if(iControl == app.IdMode) {
-				for(::gpk::u2_t iChild = 0; iChild < gui.Controls.States.size(); ++iChild)
+				for(uint32_t iChild = 0; iChild < gui.Controls.States.size(); ++iChild)
 					gui.Controls.Draw[iChild].ColorMode							= gui.Controls.Draw[iChild].ColorMode == ::gpk::GUI_COLOR_MODE_Flat ? ::gpk::GUI_COLOR_MODE_3D : ::gpk::GUI_COLOR_MODE_Flat;
 			}
 			else if(iControl == app.IdTheme) {
@@ -256,14 +256,14 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 					gui.ThemeDefault												= 0;
 			}
 			else if(iControl == app.IdNewPalette) {
-				for(::gpk::u2_t iChild = 0; iChild < gui.Controls.States.size(); ++iChild)
+				for(uint32_t iChild = 0; iChild < gui.Controls.States.size(); ++iChild)
 					gui.Controls.Draw[iChild].UseNewPalettes						= gui.Controls.Draw[iChild].UseNewPalettes ? 0 : 1;
 			}
 			else if(iControl > app.IdMode) {
-				gui.Controls.Draw[5].ColorTheme								= ::gpk::s1_t(iControl - app.IdNewPalette);
-				if(gui.Controls.Draw[5].ColorTheme >= (::gpk::s2_t)gui.Colors->Palette->size())
+				gui.Controls.Draw[5].ColorTheme								= int16_t(iControl - app.IdNewPalette);
+				if(gui.Controls.Draw[5].ColorTheme >= (int32_t)gui.Colors->Palette->size())
 					gui.Controls.Draw[5].ColorTheme								= 10;
-				for(::gpk::u2_t iChild = 0; iChild < gui.Controls.Children[5].size(); ++iChild)
+				for(uint32_t iChild = 0; iChild < gui.Controls.Children[5].size(); ++iChild)
 					gui.Controls.Draw[gui.Controls.Children[5][iChild]].ColorTheme = gui.Controls.Draw[5].ColorTheme;
 			}
 			return 0;
@@ -281,7 +281,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	::gpk::STimer					timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target.create();
-	target->resize(app.Framework.RootWindow.Size, {0xFF, 0x40, 0x7F, 0xFF}, (::gpk::u2_t)-1);
+	target->resize(app.Framework.RootWindow.Size, {0xFF, 0x40, 0x7F, 0xFF}, (uint32_t)-1);
 	//::gpk::clearTarget(*target);
 	{
 		::std::lock_guard				lock					(app.LockGUI);

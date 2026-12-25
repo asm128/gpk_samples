@@ -13,15 +13,15 @@
 
 #include "gpk_app_impl.h"
 
-stacxpr	const ::gpk::u2_t										ASCII_SCREEN_WIDTH							= 132	;
-stacxpr	const ::gpk::u2_t										ASCII_SCREEN_HEIGHT							= 50	;
+stacxpr	const uint32_t										ASCII_SCREEN_WIDTH							= 132	;
+stacxpr	const uint32_t										ASCII_SCREEN_HEIGHT							= 50	;
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::SApplication, "Title");
 
 					::SApplication										* g_ApplicationInstance						= 0;
 
 static				::gpk::error_t										updateSizeDependentResources				(::SApplication& app)											{
-	const ::gpk::n2<::gpk::u1_t>												newSize										= app.Framework.RootWindow.Size;
+	const ::gpk::n2<uint16_t>												newSize										= app.Framework.RootWindow.Size;
 	::gpk::updateSizeDependentTarget(app.Framework.RootWindow.BackBuffer->Color, newSize);
 	::gpk::updateSizeDependentTarget(app.Framework.RootWindow.BackBuffer->DepthStencil, newSize);
 	return 0;
@@ -46,12 +46,12 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 	::gpk::stlFileLoad("Base Flat v5.stl", stlFile);
 	app.CubePositions.resize(stlFile.Triangles.size());
 
-	stacxpr const ::gpk::n3f2_t								cubeCenter									= {0.5f, 0.5f, 0.5f};
-	for(::gpk::u2_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
-		::gpk::tri3<::gpk::f2_t>													& transformedTriangle						= app.CubePositions[iTriangle];
+	stacxpr const ::gpk::n3f32								cubeCenter									= {0.5f, 0.5f, 0.5f};
+	for(uint32_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
+		::gpk::tri3<float>													& transformedTriangle						= app.CubePositions[iTriangle];
 		transformedTriangle														= stlFile.Triangles[iTriangle].Triangle;
 
-		::gpk::f2_t a = transformedTriangle.A.z
+		float a = transformedTriangle.A.z
 			, b = transformedTriangle.B.z
 			, c = transformedTriangle.C.z
 			;
@@ -62,7 +62,7 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 		transformedTriangle.B.y = b;
 		transformedTriangle.C.y = c;
 
-		::gpk::n3f2_t	triangleSwap = transformedTriangle.B;
+		::gpk::n3f32	triangleSwap = transformedTriangle.B;
 		transformedTriangle.B = transformedTriangle.C;
 		transformedTriangle.C = triangleSwap;
 
@@ -77,7 +77,7 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 	return 0;
 }
 
-::gpk::error_t			update		(::SApplication& app, ::gpk::b8_t systemRequestedExit)					{
+::gpk::error_t			update		(::SApplication& app, bool systemRequestedExit)					{
 	retval_ginfo_if(1, systemRequestedExit, "Exiting because the runtime asked for close. We could also ignore this value and just continue execution if we don't want to exit.");
 	::gpk::error_t																frameworkResult								= ::gpk::updateFramework(app.Framework);
 	ree_if(errored(frameworkResult), "Unknown error.");
@@ -86,7 +86,7 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 	//-----------------------------
 	::gpk::STimer																& timer										= app.Framework.Timer;
 	::gpk::SWindow					& mainWindow								= app.Framework.RootWindow;
-	::gpk::sc_t																		buffer		[256]							= {};
+	char																		buffer		[256]							= {};
 	sprintf_s(buffer, "[%u x %u]. FPS: %g. Last frame seconds: %g.", mainWindow.Size.x, mainWindow.Size.y, 1 / timer.LastTimeSeconds, timer.LastTimeSeconds);
 	::HWND																		windowHandle								= mainWindow.PlatformDetail.WindowHandle;
 	SetWindowText(windowHandle, buffer);
@@ -95,15 +95,15 @@ static				::gpk::error_t										updateSizeDependentResources				(::SApplicatio
 
 
 struct SCamera {
-	::gpk::n3f2_t		Position, Target;
+	::gpk::n3f32		Position, Target;
 };
 
 ::gpk::error_t			draw		(::SApplication& app)											{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
 	::gpk::SFramework			& framework									= app.Framework;
 	::gpk::SWindow				& mainWindow								= framework.RootWindow;
 
-	::gpk::pobj<::gpk::rt<::gpk::bgra, ::gpk::u2_t>>			backBuffer;
-	backBuffer->resize(mainWindow.BackBuffer->Color.metrics(), 0xFF000080, (::gpk::u2_t)-1);
+	::gpk::pobj<::gpk::rt<::gpk::bgra, uint32_t>>			backBuffer;
+	backBuffer->resize(mainWindow.BackBuffer->Color.metrics(), 0xFF000080, (uint32_t)-1);
 
 	::gpk::SSTLFile				& stlFile									= app.STLFile;
 
@@ -112,61 +112,61 @@ struct SCamera {
 	::gpk::a8bgra				triangle3dColorList							= {};
 	triangle3dList.resize(app.CubePositions.size());
 	triangle3dColorList.resize(app.CubePositions.size());
-	::gpk::m4<::gpk::f2_t>			projection									= {};
-	::gpk::m4<::gpk::f2_t>			viewMatrix									= {};
+	::gpk::m4<float>			projection									= {};
+	::gpk::m4<float>			viewMatrix									= {};
 	projection.Identity();
 	::gpk::SFrameInfo			& frameInfo									= framework.FrameInfo;
-	const ::gpk::n3f2_t			tilt										= {10, };	// ? cam't remember what is this. Radians? Eulers?
-	const ::gpk::n3f2_t			rotation									= {0, (::gpk::f2_t)frameInfo.FrameMeter.FrameNumber / 100, 0};
+	const ::gpk::n3f32			tilt										= {10, };	// ? cam't remember what is this. Radians? Eulers?
+	const ::gpk::n3f32			rotation									= {0, (float)frameInfo.FrameMeter.FrameNumber / 100, 0};
 
-	::gpk::minmaxf2_t											nearFar										= {0.01f , 1000.0f};
+	::gpk::minmaxf32											nearFar										= {0.01f , 1000.0f};
 
-	stacxpr const ::gpk::n3f2_t			cameraUp									= {0, 1, 0};	// ? cam't remember what is this. Radians? Eulers?
+	stacxpr const ::gpk::n3f32			cameraUp									= {0, 1, 0};	// ? cam't remember what is this. Radians? Eulers?
 	::SCamera												camera										= {{150, 75, 0}, {}};
-	::gpk::n3f2_t									lightPos									= {150, 75, 0};
-	static ::gpk::f2_t											cameraRotation								= 0;
-	cameraRotation										+= (::gpk::f2_t)mainWindow.Input->MouseCurrent.Deltas.x / 5.0f;
+	::gpk::n3f32									lightPos									= {150, 75, 0};
+	static float											cameraRotation								= 0;
+	cameraRotation										+= (float)mainWindow.Input->MouseCurrent.Deltas.x / 5.0f;
 	//camera.Position	.RotateY(cameraRotation);
 	camera.Position	.RotateY(frameInfo.Microseconds.Total / 1000000.0f);
 	lightPos		.RotateY(frameInfo.Microseconds.Total /  500000.0f * -2);
 	viewMatrix.LookAt(camera.Position, camera.Target, cameraUp);
-	const ::gpk::n2<::gpk::u2_t>												& offscreenMetrics							= backBuffer->Color.View.metrics();
-	projection.FieldOfView(.25 * ::gpk::math_pi, offscreenMetrics.x / (::gpk::f3_t)offscreenMetrics.y, nearFar);
+	const ::gpk::n2<uint32_t>												& offscreenMetrics							= backBuffer->Color.View.metrics();
+	projection.FieldOfView(.25 * ::gpk::math_pi, offscreenMetrics.x / (double)offscreenMetrics.y, nearFar);
 	projection																= viewMatrix * projection;
 	lightPos.Normalize();
 
-	::gpk::m4<::gpk::f2_t>														viewport									= {};
+	::gpk::m4<float>														viewport									= {};
 	viewport._11															= 2.0f / offscreenMetrics.x;
 	viewport._22															= 2.0f / offscreenMetrics.y;
-	viewport._33															= 1.0f / (::gpk::f2_t)(nearFar.Max - nearFar.Min);
-	viewport._43															= (::gpk::f2_t)(-nearFar.Min * ( 1.0f / (nearFar.Max - nearFar.Min) ));
+	viewport._33															= 1.0f / (float)(nearFar.Max - nearFar.Min);
+	viewport._43															= (float)(-nearFar.Min * ( 1.0f / (nearFar.Max - nearFar.Min) ));
 	viewport._44															= 1.0f;
 	projection																= projection * viewport.GetInverse();
-	for(::gpk::u2_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
-		::gpk::tri3<::gpk::f2_t>													& transformedTriangle						= triangle3dList[iTriangle];
+	for(uint32_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
+		::gpk::tri3<float>													& transformedTriangle						= triangle3dList[iTriangle];
 		transformedTriangle														= app.CubePositions[iTriangle];
 		::gpk::transform(transformedTriangle, projection);
 	}
-	::gpk::array_pod<::gpk::tri2<::gpk::s2_t>>								triangle2dList								= {};
+	::gpk::array_pod<::gpk::tri2<int32_t>>								triangle2dList								= {};
 	triangle2dList.resize(app.CubePositions.size());
-	const ::gpk::n2<::gpk::s2_t>												screenCenter								= {(::gpk::s2_t)offscreenMetrics.x / 2, (::gpk::s2_t)offscreenMetrics.y / 2};
-	for(::gpk::u2_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) { // Maybe the scale
-		::gpk::tri3<::gpk::f2_t>													& transformedTriangle3D						= triangle3dList[iTriangle];
-		::gpk::tri2<::gpk::s2_t>													& transformedTriangle2D						= triangle2dList[iTriangle];
-		transformedTriangle2D.A													= {(::gpk::s2_t)transformedTriangle3D.A.x, (::gpk::s2_t)transformedTriangle3D.A.y};
-		transformedTriangle2D.B													= {(::gpk::s2_t)transformedTriangle3D.B.x, (::gpk::s2_t)transformedTriangle3D.B.y};
-		transformedTriangle2D.C													= {(::gpk::s2_t)transformedTriangle3D.C.x, (::gpk::s2_t)transformedTriangle3D.C.y};
+	const ::gpk::n2<int32_t>												screenCenter								= {(int32_t)offscreenMetrics.x / 2, (int32_t)offscreenMetrics.y / 2};
+	for(uint32_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) { // Maybe the scale
+		::gpk::tri3<float>													& transformedTriangle3D						= triangle3dList[iTriangle];
+		::gpk::tri2<int32_t>													& transformedTriangle2D						= triangle2dList[iTriangle];
+		transformedTriangle2D.A													= {(int32_t)transformedTriangle3D.A.x, (int32_t)transformedTriangle3D.A.y};
+		transformedTriangle2D.B													= {(int32_t)transformedTriangle3D.B.x, (int32_t)transformedTriangle3D.B.y};
+		transformedTriangle2D.C													= {(int32_t)transformedTriangle3D.C.x, (int32_t)transformedTriangle3D.C.y};
 		::gpk::translate(transformedTriangle2D, screenCenter);
 	}
 
-	for(::gpk::u2_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
-		::gpk::f3_t																		lightFactor									= stlFile.Triangles[iTriangle].Normal.Dot(lightPos);
+	for(uint32_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
+		double																		lightFactor									= stlFile.Triangles[iTriangle].Normal.Dot(lightPos);
 		triangle3dColorList[iTriangle]											= (::gpk::RED * lightFactor).Clamp();
 	}
-	::gpk::array_pod<::gpk::n3s2_t>									trianglePixelCoords;
-	::gpk::array_pod<::gpk::n3s2_t>									wireframePixelCoords;
-	::gpk::n3f2_t cameraFront = (camera.Target - camera.Position).Normalize();
-	for(::gpk::u2_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
+	::gpk::array_pod<::gpk::n3i32>									trianglePixelCoords;
+	::gpk::array_pod<::gpk::n3i32>									wireframePixelCoords;
+	::gpk::n3f32 cameraFront = (camera.Target - camera.Position).Normalize();
+	for(uint32_t iTriangle = 0; iTriangle < app.CubePositions.size(); ++iTriangle) {
 		//double																		lightFactor									= stlFile.Triangles[iTriangle].Normal.Dot(cameraFront);
 		//if(lightFactor > 0)
 		//	continue;

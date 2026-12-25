@@ -16,32 +16,32 @@ struct SConfigBuild {
 struct SBuildConfig {
 	::gpk::vcs			PathConfig						= {};
 	::gpk::vcs			FilenameConfig					= {};
-	::gpk::apod<::gpk::sc_t>	JsonConfigOfBuild				= {};
+	::gpk::apod<char>	JsonConfigOfBuild				= {};
 	::gpk::SJSONReader	TreeConfigOfBuild				= {};
 };
 
-static	::gpk::error_t					buildSources					(const ::SBuildConfig & app, const ::gpk::view<::gpk::array_pod<::gpk::sc_t>> & listOfSourceFileNames) {
+static	::gpk::error_t					buildSources					(const ::SBuildConfig & app, const ::gpk::view<::gpk::array_pod<char>> & listOfSourceFileNames) {
 	(void)app;
-	::gpk::sc_t										bufferFormat [4096]				= {};
-	for(::gpk::u2_t iFile = 0; iFile < listOfSourceFileNames.size(); ++iFile) {
-		const ::gpk::apod<::gpk::sc_t>						& sourceFileName				= listOfSourceFileNames[iFile];
+	char										bufferFormat [4096]				= {};
+	for(uint32_t iFile = 0; iFile < listOfSourceFileNames.size(); ++iFile) {
+		const ::gpk::apod<char>						& sourceFileName				= listOfSourceFileNames[iFile];
 		sprintf_s(bufferFormat, "Source to build: %%.%us.", sourceFileName.size());
 		info_printf(bufferFormat, sourceFileName.begin());
 	}
 	return 0;
 }
 
-static	::gpk::error_t					buildProjects					(const ::SBuildConfig & app, ::gpk::s2_t indexOfBuildObject, const ::gpk::vcs & projectCollection, const ::gpk::view_const_string & extension) {
+static	::gpk::error_t					buildProjects					(const ::SBuildConfig & app, int32_t indexOfBuildObject, const ::gpk::vcs & projectCollection, const ::gpk::view_const_string & extension) {
 	::gpk::SPathContents						treeOfSolution;
-	::gpk::s2_t										indexLibNode					= ::gpk::jsonObjectValueGet(*app.TreeConfigOfBuild[indexOfBuildObject], app.TreeConfigOfBuild.View, projectCollection);
+	int32_t										indexLibNode					= ::gpk::jsonObjectValueGet(*app.TreeConfigOfBuild[indexOfBuildObject], app.TreeConfigOfBuild.View, projectCollection);
 	if(-1 == indexLibNode)
 		info_printf("No projects found for this configuration.");
 	else {
 		info_printf("- * -- Building %s sources with %s extension -- * -", projectCollection.begin(), extension.begin());
 		const ::gpk::SJSONNode						& collectionNode				= *app.TreeConfigOfBuild[indexLibNode];
-		::gpk::aobj<::gpk::apod<::gpk::sc_t>>				listOfSourceFileNames			= {};
-		::gpk::apod<::gpk::sc_t>							pathToLibSources				= {};
-		for(::gpk::u2_t iChild = 0, countChild = collectionNode.Children.size(); iChild < countChild; ++iChild) {
+		::gpk::aobj<::gpk::apod<char>>				listOfSourceFileNames			= {};
+		::gpk::apod<char>							pathToLibSources				= {};
+		for(uint32_t iChild = 0, countChild = collectionNode.Children.size(); iChild < countChild; ++iChild) {
 			listOfSourceFileNames.clear();
 			pathToLibSources						= app.PathConfig;
 			if(pathToLibSources[pathToLibSources.size() - 1] != '/')
@@ -49,12 +49,12 @@ static	::gpk::error_t					buildProjects					(const ::SBuildConfig & app, ::gpk::
 			pathToLibSources.append(app.TreeConfigOfBuild.View[collectionNode.Children[iChild]->ObjectIndex]);
 			pathToLibSources.push_back(0);
 			info_printf("-- Sources path: '%s'.", pathToLibSources.begin());
-			::gpk::aobj<::gpk::apod<::gpk::sc_t>>			listOfAllFileNames;
+			::gpk::aobj<::gpk::apod<char>>			listOfAllFileNames;
 			gpk_necall(::gpk::pathList({pathToLibSources.begin(), pathToLibSources.size() - 1}, listOfAllFileNames, false), "%s", "Unknown error.");
-			for(::gpk::u2_t iFile = 0; iFile < listOfAllFileNames.size(); ++iFile) {
+			for(uint32_t iFile = 0; iFile < listOfAllFileNames.size(); ++iFile) {
 				::gpk::vcs									fileName						= {listOfAllFileNames[iFile].begin(), listOfAllFileNames[iFile].size()};
-				::gpk::s2_t										offsetExtensionExpected			= ((::gpk::s2_t)fileName.size() - (::gpk::s2_t)extension.size());
-				::gpk::s2_t										offsetExtensionFound			= ::gpk::find_sequence_pod(extension, fileName);
+				int32_t										offsetExtensionExpected			= ((int32_t)fileName.size() - (int32_t)extension.size());
+				int32_t										offsetExtensionFound			= ::gpk::find_sequence_pod(extension, fileName);
 				if(offsetExtensionExpected == offsetExtensionFound)
 					listOfSourceFileNames.push_back(fileName);
 			}
@@ -67,8 +67,8 @@ static	::gpk::error_t					buildProjects					(const ::SBuildConfig & app, ::gpk::
 static	::gpk::error_t	buildConfig						(const SBuildConfig & app) {
 	const ::gpk::vcs			extension						= ".cpp";
 	::gpk::pnco<::gpk::SJSONNode>	rootJSONArray				= app.TreeConfigOfBuild[0];
-	for(::gpk::u2_t iBuild = 0, countBuilds = ::gpk::jsonArraySize(*rootJSONArray); iBuild < countBuilds; ++iBuild) {
-		const ::gpk::s2_t				indexOfBuildObject				= ::gpk::jsonArrayValueGet(*rootJSONArray, iBuild);
+	for(uint32_t iBuild = 0, countBuilds = ::gpk::jsonArraySize(*rootJSONArray); iBuild < countBuilds; ++iBuild) {
+		const int32_t				indexOfBuildObject				= ::gpk::jsonArrayValueGet(*rootJSONArray, iBuild);
 		e_if(::gpk::failed(::buildProjects(app, indexOfBuildObject, "libs", extension)));
 		e_if(::gpk::failed(::buildProjects(app, indexOfBuildObject, "dlls", extension)));
 		e_if(::gpk::failed(::buildProjects(app, indexOfBuildObject, "exes", extension)));
@@ -76,7 +76,7 @@ static	::gpk::error_t	buildConfig						(const SBuildConfig & app) {
 	return 0;
 }
 
-static	::gpk::s2_t				appMain			(::gpk::vcs filenameConfig)			{
+static	int				appMain			(::gpk::vcs filenameConfig)			{
 	{ // Build single configuration
 		SBuildConfig				configBuild					= {};
 		configBuild.FilenameConfig	= filenameConfig;
@@ -97,8 +97,8 @@ static	::gpk::s2_t				appMain			(::gpk::vcs filenameConfig)			{
 				, ::gpk::toString(configBuild.PathConfig		).begin()
 				, ::gpk::toString(configBuild.JsonConfigOfBuild	).begin()
 			);
-			::gpk::s2_t						indexOfLastSlash			= ::gpk::findLastSlash(configBuild.FilenameConfig);
-			configBuild.PathConfig	= (-1 == indexOfLastSlash) ? "./" : ::gpk::view_const_string{configBuild.FilenameConfig.begin(), (::gpk::u2_t)indexOfLastSlash};
+			int32_t						indexOfLastSlash			= ::gpk::findLastSlash(configBuild.FilenameConfig);
+			configBuild.PathConfig	= (-1 == indexOfLastSlash) ? "./" : ::gpk::view_const_string{configBuild.FilenameConfig.begin(), (uint32_t)indexOfLastSlash};
 			gpk_necall	(::buildConfig(configBuild)
 				, "Build failed. Configuration file: %s. Path: %s. Contents:\n%s"
 				, ::gpk::toString(configBuild.FilenameConfig	).begin()
@@ -110,7 +110,7 @@ static	::gpk::s2_t				appMain			(::gpk::vcs filenameConfig)			{
 	return 0;
 }
 
-::gpk::s2_t						main			(::gpk::s2_t argc, ::gpk::sc_t** argv)			{
+int						main			(int argc, char** argv)			{
 	ree_if(argc < 2, "USAGE: \n\t%s [path/to/solution]", argv[0]);
-	return ::appMain({argv[1], (::gpk::u2_t)-1});
+	return ::appMain({argv[1], (uint32_t)-1});
 }

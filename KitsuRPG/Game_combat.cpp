@@ -5,9 +5,9 @@
 
 #include "GameMenu.h"
 
-::gpk::b8_t																	useItems					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & message, ::klib::CCharacter& user, ::klib::CCharacter& target, ::gpk::b8_t bIsAIControlled);	// While in combat, displays a list of the available items to use.
+bool																	useItems					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & message, ::klib::CCharacter& user, ::klib::CCharacter& target, bool bIsAIControlled);	// While in combat, displays a list of the available items to use.
 
-::gpk::b8_t																	escape						(const ::gpk::vcc & escaperName, ::klib::SCharacterScore& escaperScore)									{
+bool																	escape						(const ::gpk::vcc & escaperName, ::klib::SCharacterScore& escaperScore)									{
 	printf("%s tries to escape!\n", escaperName.begin());
 	if ((rand() % 100) < 30) {
 		++escaperScore.EscapesSucceeded;
@@ -20,9 +20,9 @@
 	return false;
 }
 
-void																	assignDrops					(const ::klib::SEntityTables & tables, ::klib::CCharacter& winner, ::klib::CCharacter& loser, ::gpk::b8_t bIsAIControlled)								{
+void																	assignDrops					(const ::klib::SEntityTables & tables, ::klib::CCharacter& winner, ::klib::CCharacter& loser, bool bIsAIControlled)								{
 	printf("%s is dead!\n", loser.Name.begin());
-	::gpk::s3_t																		drop						= rand() % ::gpk::max(1LL, loser.Points.Coins >> 2);
+	int64_t																		drop						= rand() % ::gpk::max(1LL, loser.Points.Coins >> 2);
 
 	if(bIsAIControlled)
 		drop																	= loser.Points.Coins-drop;
@@ -30,10 +30,10 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 	printf("\n%s dropped %lli coins!!\n", loser.Name.begin(), drop);
 	winner	.Points.Coins													+= drop;
 	loser	.Points.Coins													-= drop;
-	for(::gpk::u2_t i=0; i<loser.Goods.Inventory.Items.Slots.size(); i++)
+	for(uint32_t i=0; i<loser.Goods.Inventory.Items.Slots.size(); i++)
 		if( 0 == (rand()%2) ) {
 			const ::klib::SEntitySlot<klib::SItem>										& itemDrop					= loser.Goods.Inventory.Items[i];
-			::gpk::array_pod<::gpk::sc_t>													itemDropName				= klib::getItemName(itemDrop.Entity);
+			::gpk::array_pod<char>													itemDropName				= klib::getItemName(itemDrop.Entity);
 			if(winner.Goods.Inventory.Items.AddElement(itemDrop.Entity)) {
 				printf("\n%s dropped %s!!\n", loser.Name.begin(), itemDropName.begin());
 				loser.Goods.Inventory.Items.DecreaseEntity(i);
@@ -43,16 +43,16 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 			}
 		}
 
-	::gpk::array_pod<::gpk::sc_t>													loserWeaponName				= klib::getEntityName(tables.Weapon, loser.CurrentEquip.Weapon);
+	::gpk::array_pod<char>													loserWeaponName				= klib::getEntityName(tables.Weapon, loser.CurrentEquip.Weapon);
 	if( 0 == (rand()%2) ) {
 		printf("%s recovers %s level %u from %s.\n", winner.Name.begin(), loserWeaponName.begin(), loser.CurrentEquip.Armor.Level, loser.Name.begin());
 		::klib::SWeapon																oldWinnerWeapon				= winner.CurrentEquip.Weapon;
 		winner.Goods.Inventory.Weapon.AddElement(loser.CurrentEquip.Weapon);
 
 		::klib::SWeapon																loserNewWeapon				=
-			{	1 + (rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerWeapon.Definition	)	))
-			,	1 + (rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerWeapon.Modifier		)	))
-			,	1 + (rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerWeapon.Level		)	))
+			{	1 + (rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerWeapon.Definition	)	))
+			,	1 + (rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerWeapon.Modifier		)	))
+			,	1 + (rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerWeapon.Level		)	))
 			};
 
 		if(loserNewWeapon.Definition || loserNewWeapon.Modifier || loserNewWeapon.Level > 1)
@@ -63,16 +63,16 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 	else
 		printf("%s doesn't get to recover %s from %s.\n", winner.Name.begin(), loserWeaponName.begin(), loser.Name.begin());
 
-	::gpk::array_pod<::gpk::sc_t>													loserAccessoryName			= ::klib::getEntityName(tables.Accessory, loser.CurrentEquip.Accessory);
+	::gpk::array_pod<char>													loserAccessoryName			= ::klib::getEntityName(tables.Accessory, loser.CurrentEquip.Accessory);
 	if( 0 == (rand()%2) ) {
 		printf("%s recovers %s level %u from %s.\n", winner.Name.begin(), loserAccessoryName.begin(), loser.CurrentEquip.Accessory.Level, loser.Name.begin());
 		::klib::SAccessory															oldWinnerAccessory			= winner.CurrentEquip.Accessory;
 		winner.Goods.Inventory.Accessory.AddElement(loser.CurrentEquip.Accessory);
 
 		::klib::SAccessory															loserNewAccessory			=
-			{	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerAccessory.Definition	)	))
-			,	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerAccessory.Modifier		)	))
-			,	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerAccessory.Level			)	))
+			{	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerAccessory.Definition	)	))
+			,	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerAccessory.Modifier		)	))
+			,	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerAccessory.Level			)	))
 			};
 
 		if(loserNewAccessory.Definition || loserNewAccessory.Modifier || loserNewAccessory.Level > 1)
@@ -83,16 +83,16 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 	else
 		printf("%s doesn't get to recover %s from %s.\n", winner.Name.begin(), loserAccessoryName.begin(), loser.Name.begin());
 
-	::gpk::array_pod<::gpk::sc_t>													loserArmorName				= ::klib::getEntityName(tables.Armor, loser.CurrentEquip.Armor);
+	::gpk::array_pod<char>													loserArmorName				= ::klib::getEntityName(tables.Armor, loser.CurrentEquip.Armor);
 	if( 0 == (rand()%2) ) {
 		printf("%s recovers %s level %u from %s.\n", winner.Name.begin(), loserArmorName.begin(), loser.CurrentEquip.Armor.Level, loser.Name.begin());
 		::klib::SArmor																oldWinnerArmor				= winner.CurrentEquip.Armor;
 		winner.Goods.Inventory.Armor.AddElement(loser.CurrentEquip.Armor);
 
 		::klib::SArmor																loserNewArmor				=
-			{	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerArmor.Definition	)))
-			,	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerArmor.Modifier		)))
-			,	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerArmor.Level			)))
+			{	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerArmor.Definition	)))
+			,	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerArmor.Modifier		)))
+			,	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerArmor.Level			)))
 			};
 
 		if(loserNewArmor.Definition || loserNewArmor.Modifier || loserNewArmor.Level > 1)
@@ -103,16 +103,16 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 	else
 		printf("%s doesn't get to recover %s from %s.\n", winner.Name.begin(), loserArmorName.begin(), loser.Name.begin());
 
-	::gpk::array_pod<::gpk::sc_t>													loserVehicleName			= ::klib::getEntityName(tables.Vehicle, loser.CurrentEquip.Vehicle);
+	::gpk::array_pod<char>													loserVehicleName			= ::klib::getEntityName(tables.Vehicle, loser.CurrentEquip.Vehicle);
 	if( 0 == (rand()%2) ) {
 		printf("%s recovers %s level %u from %s.\n", winner.Name.begin(), loserVehicleName.begin(), loser.CurrentEquip.Vehicle.Level, loser.Name.begin());
 		::klib::SVehicle															oldWinnerVehicle			= winner.CurrentEquip.Vehicle;
 		winner.Goods.Inventory.Vehicle.AddElement(loser.CurrentEquip.Vehicle);
 
 		::klib::SVehicle															loserNewVehicle				=
-			{	1 + (rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerVehicle.Definition	)))
-			,	1 + (rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerVehicle.Modifier	)))
-			,	1 + (rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerVehicle.Level		)))
+			{	1 + (rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerVehicle.Definition	)))
+			,	1 + (rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerVehicle.Modifier	)))
+			,	1 + (rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerVehicle.Level		)))
 			};
 
 		if(loserNewVehicle.Definition || loserNewVehicle.Modifier || loserNewVehicle.Level > 1)
@@ -123,16 +123,16 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 	else
 		printf("%s doesn't get to recover %s from %s.\n", winner.Name.begin(), loserVehicleName.begin(), loser.Name.begin());
 
-	::gpk::array_pod<::gpk::sc_t>													loserFacilityName			= ::klib::getEntityName(tables.Facility, loser.CurrentEquip.Facility);
+	::gpk::array_pod<char>													loserFacilityName			= ::klib::getEntityName(tables.Facility, loser.CurrentEquip.Facility);
 	if( 0 == (rand()%2) ) {
 		printf("%s recovers %s level %u from %s.\n", winner.Name.begin(), loserFacilityName.begin(), loser.CurrentEquip.Facility.Level, loser.Name.begin());
 		klib::SFacility																oldWinnerFacility			= winner.CurrentEquip.Facility;
 		winner.Goods.Inventory.Facility.AddElement(loser.CurrentEquip.Facility);
 
 		klib::SFacility																loserNewFacility			=
-			{	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerFacility.Definition	)	))
-			,	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerFacility.Modifier		)	))
-			,	1+(rand() % ::gpk::max((::gpk::s1_t)2, (::gpk::s1_t)(oldWinnerFacility.Level		)	))
+			{	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerFacility.Definition	)	))
+			,	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerFacility.Modifier		)	))
+			,	1+(rand() % ::gpk::max((int16_t)2, (int16_t)(oldWinnerFacility.Level		)	))
 			};
 
 		//if(loserNewFacility.Index || loserNewFacility.Modifier || loserNewFacility.Level > 1)
@@ -143,7 +143,7 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 	else
 		printf("%s doesn't get to recover %s from %s.\n", winner.Name.begin(), loserFacilityName.begin(), loser.Name.begin());
 
-	::gpk::array_pod<::gpk::sc_t>													loserProfessionName			= ::klib::getEntityName(tables.Profession, loser.CurrentEquip.Profession);
+	::gpk::array_pod<char>													loserProfessionName			= ::klib::getEntityName(tables.Profession, loser.CurrentEquip.Profession);
 	if(rand()%2) {
 		printf("%s recovers a %s level %u from %s.\n", winner.Name.begin(), loserProfessionName.begin(), loser.CurrentEquip.Profession.Level, loser.Name.begin());
 		winner.Goods.Inventory.Profession.AddElement(loser.CurrentEquip.Profession);
@@ -153,7 +153,7 @@ void																	assignDrops					(const ::klib::SEntityTables & tables, ::kl
 
 	::klib::SProfession															oldLoserProfession			= loser.CurrentEquip.Profession;
 
-	::gpk::b8_t																		bLowestFall					= true;
+	bool																		bLowestFall					= true;
 	if(loser.CurrentEquip.Profession.Modifier	)	{ bLowestFall = false; --loser.CurrentEquip.Profession.Modifier	; };
 	if(loser.CurrentEquip.Profession.Level > 1	)	{ bLowestFall = false; --loser.CurrentEquip.Profession.Level	; };
 	if( bLowestFall )
@@ -202,7 +202,7 @@ enum TURN_OUTCOME
 	,	TURN_OUTCOME_CANCEL
 	};
 
-::gpk::b8_t																	useSkills					(::klib::CCharacter& attacker, ::klib::CCharacter& target)												{
+bool																	useSkills					(::klib::CCharacter& attacker, ::klib::CCharacter& target)												{
 	printf("\n");
 	printf("Skills are not implemented yet.\n");
 	(void)attacker; (void)target;
@@ -211,7 +211,7 @@ enum TURN_OUTCOME
 
 void																	senseMenu					(const ::klib::SEntityTables & tables, ::klib::CCharacter& enemy)																				{
 	// This is the main loop of the game and queries for user input until the exit option is selected.
-	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]				=
+	static const ::klib::SMenuItem<int>											tavernOptions[]				=
 		{ {  1,	"Inspect enemy weapon"		}
 		, {  2,	"Inspect enemy accessory"	}
 		, {  3,	"Inspect enemy armor"		}
@@ -223,7 +223,7 @@ void																	senseMenu					(const ::klib::SEntityTables & tables, ::klib
 		};
 
 	while (true) { // Wait for exit request
-		::gpk::s2_t																			tavernChoice				= displayMenu(::gpk::view_const_string{"You wonder about what to do next.."}, ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
+		int																			tavernChoice				= displayMenu(::gpk::view_const_string{"You wonder about what to do next.."}, ::gpk::view<const ::klib::SMenuItem<int>>{tavernOptions});
 
 		// Interpret user input.
 			 if( 1 == tavernChoice )	{	displayWeapon					(tables, enemy);									}	//
@@ -240,7 +240,7 @@ void																	senseMenu					(const ::klib::SEntityTables & tables, ::klib
 	}
 }
 
-TURN_OUTCOME															characterTurn				(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::TURN_ACTION combatOption, klib::CCharacter& attacker, klib::CCharacter& target, ::gpk::b8_t bIsAIControlled)	{
+TURN_OUTCOME															characterTurn				(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::TURN_ACTION combatOption, klib::CCharacter& attacker, klib::CCharacter& target, bool bIsAIControlled)	{
 	// If the action is valid then we execute it and break the current while() so the attack turn executes.
 	TURN_OUTCOME																outcome						= TURN_OUTCOME_CANCEL;
 	if(TURN_ACTION_ATTACK == combatOption) {
@@ -275,7 +275,7 @@ TURN_OUTCOME															characterTurn				(const ::klib::SEntityTables & table
 }
 
 static	void															printStatuses				(const ::klib::CCharacter& character, ::klib::SGameMessages & messages)																	{
-	for(::gpk::u2_t iStatus = 0, statusCount = character.ActiveBonus.Status.MaxStatus; iStatus < statusCount; ++iStatus) {
+	for(uint32_t iStatus = 0, statusCount = character.ActiveBonus.Status.MaxStatus; iStatus < statusCount; ++iStatus) {
 		::klib::COMBAT_STATUS														statusBit					= (::klib::COMBAT_STATUS)(1 << iStatus);
 		if(0 == (statusBit & character.ActiveBonus.Status.Status))
 			continue;
@@ -378,12 +378,12 @@ TURN_OUTCOME															enemyTurn					(const ::klib::SEntityTables & tables, 
 	return turnOutcome;
 }
 
-::gpk::b8_t																	combatContinues				(TURN_OUTCOME turnOutcome, ::gpk::s2_t adventurerHP, ::gpk::s2_t enemyHP)												{
+bool																	combatContinues				(TURN_OUTCOME turnOutcome, int adventurerHP, int enemyHP)												{
 	return !( TURN_OUTCOME_ESCAPE == turnOutcome || 0 >= adventurerHP || 0 >= enemyHP );
 }
 
 //5736	// gasty.bellino@gmail.com
-void																	combat						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& adventurer, ::gpk::s2_t enemyType)														{
+void																	combat						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& adventurer, int32_t enemyType)														{
 	if(adventurer.Points.LifeCurrent.Health <= 1) {
 		printf("You don't have enough health to engage in combat. Please go rest and come back later.\n");
 		return;
@@ -408,7 +408,7 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 		else
 			turnOutcome															= playerTurn(tables, messages, adventurer, currentEnemy);
 
-		for(::gpk::u2_t iMessage = 0; iMessage < messages.UserLog.size(); ++iMessage)
+		for(uint32_t iMessage = 0; iMessage < messages.UserLog.size(); ++iMessage)
 			printf("%s", messages.UserLog[iMessage].Message.begin());
 		messages.UserLog.clear();
 		if(!combatContinues(turnOutcome, adventurer.Points.LifeCurrent.Health, currentEnemy.Points.LifeCurrent.Health))
@@ -422,7 +422,7 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 		}
 		else
 			turnOutcome															= enemyTurn(tables, messages, currentEnemy, adventurer);
-		for(::gpk::u2_t iMessage = 0; iMessage < messages.UserLog.size(); ++iMessage)
+		for(uint32_t iMessage = 0; iMessage < messages.UserLog.size(); ++iMessage)
 			printf("%s", messages.UserLog[iMessage].Message.begin());
 		messages.UserLog.clear();
 	}
@@ -433,22 +433,22 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 		delete(pEnemy);
 }
 
-::gpk::s2_t																	selectItemsPlayer						(::klib::CCharacter& user)														{
-	::gpk::s2_t indexInventory = user.Goods.Inventory.Items.size();	// this initial value exits the menu
+int32_t																	selectItemsPlayer						(::klib::CCharacter& user)														{
+	int32_t indexInventory = user.Goods.Inventory.Items.size();	// this initial value exits the menu
 
-	::klib::SMenuItem<::gpk::s2_t>													itemOptions[4096]						= {};
-	::gpk::sc_t																		itemOption[128]							= {};
-	for(::gpk::u2_t i = 0; i < user.Goods.Inventory.Items.size(); ++i) {
-		const ::gpk::array_pod<::gpk::sc_t>												itemName								= ::klib::getItemName(user.Goods.Inventory.Items[i].Entity);
+	::klib::SMenuItem<int32_t>													itemOptions[4096]						= {};
+	char																		itemOption[128]							= {};
+	for(uint32_t i = 0; i < user.Goods.Inventory.Items.size(); ++i) {
+		const ::gpk::array_pod<char>												itemName								= ::klib::getItemName(user.Goods.Inventory.Items[i].Entity);
 		sprintf_s(itemOption, "- x%.2u %s", user.Goods.Inventory.Items[i].Count, itemName.begin());
 		itemOptions[i].ReturnValue												= i;
  		itemOptions[i].Text														= itemOption;
 	}
 	itemOptions[user.Goods.Inventory.Items.size()].ReturnValue				= user.Goods.Inventory.Items.size();
 	itemOptions[user.Goods.Inventory.Items.size()].Text						= "Back to combat options";
-	indexInventory															= displayMenu(user.Goods.Inventory.Items.size() + 1, "Select an item to use", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{itemOptions});
+	indexInventory															= displayMenu(user.Goods.Inventory.Items.size() + 1, "Select an item to use", ::gpk::view<const ::klib::SMenuItem<int32_t>>{itemOptions});
 
-	if(indexInventory == (::gpk::s2_t)user.Goods.Inventory.Items.Slots.size())	// exit option
+	if(indexInventory == (int32_t)user.Goods.Inventory.Items.Slots.size())	// exit option
 		indexInventory															= user.Goods.Inventory.Items.size();	// Exit menu
 	else if (user.Goods.Inventory.Items[indexInventory].Count <= 0) {
 		printf("You don't have anymore of that. Use something else...\n");
@@ -468,7 +468,7 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 		{
 			// if we reached here it means that the input was valid so we select the description and exit the loop
 			const ::gpk::view_const_string												userMessage			= "You don't need to use %s!\n";
-			const ::gpk::array_pod<::gpk::sc_t>												itemName			= ::klib::getItemName(user.Goods.Inventory.Items[indexInventory].Entity);
+			const ::gpk::array_pod<char>												itemName			= ::klib::getItemName(user.Goods.Inventory.Items[indexInventory].Entity);
 			printf(userMessage.begin(), itemName.begin());
 			indexInventory															= user.Goods.Inventory.Items.size();
 		}
@@ -477,8 +477,8 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 }
 
 
-::gpk::s2_t																	selectItemsAI				(::klib::CCharacter& user)														{
-	::gpk::s2_t																		indexInventory				= (::gpk::s2_t)(rand() % user.Goods.Inventory.Items.size());
+int32_t																	selectItemsAI				(::klib::CCharacter& user)														{
+	int32_t																		indexInventory				= (int32_t)(rand() % user.Goods.Inventory.Items.size());
 
 	const ::klib::SItem															& entityItem				= user.Goods.Inventory.Items[indexInventory].Entity;
 	const ::klib::CItem															& itemDescription			= klib::itemDescriptions[entityItem.Definition];
@@ -492,7 +492,7 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 	)
 	{
 		const ::gpk::view_const_string												userMessage											= "The enemy changes his mind about consuming %s because it doens't seem to be necessary!\n\n";
-		const ::gpk::array_pod<::gpk::sc_t>												itemName											= klib::getItemName(user.Goods.Inventory.Items[indexInventory].Entity);
+		const ::gpk::array_pod<char>												itemName											= klib::getItemName(user.Goods.Inventory.Items[indexInventory].Entity);
 		printf(userMessage.begin(), itemName.begin());
 		indexInventory															= user.Goods.Inventory.Items.size();
 	}
@@ -502,15 +502,15 @@ void																	combat						(const ::klib::SEntityTables & tables, ::klib::
 
 
 // This function returns true if an item was used or false if the menu was exited without doing anything.
-::gpk::b8_t																	useItems					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& user, klib::CCharacter& target, ::gpk::b8_t bIsAIControlled)								{
-	::gpk::u2_t																	indexInventory				= ~0U;
-	static const ::gpk::uP_t															inventorySize				= user.Goods.Inventory.Items.Slots.size();
+bool																	useItems					(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, ::klib::CCharacter& user, klib::CCharacter& target, bool bIsAIControlled)								{
+	uint32_t																	indexInventory				= ~0U;
+	static const size_t															inventorySize				= user.Goods.Inventory.Items.Slots.size();
 	if(0 == user.Goods.Inventory.Items.size()) {
 		printf("%s has no items in the inventory.\n", user.Name.begin());
 		return false;
 	}
 
-	::gpk::b8_t																		bUsedItem					= false;
+	bool																		bUsedItem					= false;
 	if(!bIsAIControlled) {
 		indexInventory															= selectItemsPlayer(user);
 		if(indexInventory < user.Goods.Inventory.Items.size())

@@ -17,13 +17,13 @@ namespace test_gpk_d3d11
 		void Update(DX::StepTimer const& timer);
 		void Render();
 		void StartTracking();
-		void TrackingUpdate(::gpk::f2_t positionX);
+		void TrackingUpdate(float positionX);
 		void StopTracking();
-		::gpk::b8_t IsTracking() { return m_tracking; }
+		bool IsTracking() { return m_tracking; }
 
 
 	private:
-		void Rotate(::gpk::f2_t radians);
+		void Rotate(float radians);
 
 	private:
 		// Cached pointer to device resources.
@@ -42,9 +42,9 @@ namespace test_gpk_d3d11
 		uint32	m_indexCount;
 
 		// Variables used with the rendering loop.
-		::gpk::b8_t	m_loadingComplete;
-		::gpk::f2_t	m_degreesPerSecond;
-		::gpk::b8_t	m_tracking;
+		bool	m_loadingComplete;
+		float	m_degreesPerSecond;
+		bool	m_tracking;
 	};
 }
 

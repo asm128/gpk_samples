@@ -17,7 +17,7 @@ namespace DX
 		void SetWindow(Windows::UI::Core::CoreWindow^ window);
 		void SetLogicalSize(Windows::Foundation::Size logicalSize);
 		void SetCurrentOrientation(Windows::Graphics::Display::DisplayOrientations currentOrientation);
-		void SetDpi(::gpk::f2_t dpi);
+		void SetDpi(float dpi);
 		void ValidateDevice();
 		void HandleDeviceLost();
 		void RegisterDeviceNotify(IDeviceNotify* deviceNotify);
@@ -29,7 +29,7 @@ namespace DX
 
 		// The size of the render target, in dips.
 		Windows::Foundation::Size	GetLogicalSize() const					{ return m_logicalSize; }
-		::gpk::f2_t						GetDpi() const							{ return m_effectiveDpi; }
+		float						GetDpi() const							{ return m_effectiveDpi; }
 
 		// D3D Accessors.
 		ID3D11Device3*				GetD3DDevice() const					{ return m_d3dDevice.Get(); }
@@ -87,10 +87,10 @@ namespace DX
 		Windows::Foundation::Size						m_logicalSize;
 		Windows::Graphics::Display::DisplayOrientations	m_nativeOrientation;
 		Windows::Graphics::Display::DisplayOrientations	m_currentOrientation;
-		::gpk::f2_t											m_dpi;
+		float											m_dpi;
 
 		// This is the DPI that will be reported back to the app. It takes into account whether the app supports high resolution screens or not.
-		::gpk::f2_t m_effectiveDpi;
+		float m_effectiveDpi;
 
 		// Transforms used for display orientation.
 		D2D1::Matrix3x2F	m_orientationTransform2D;

@@ -9,30 +9,30 @@ namespace klib {
 	void									drawEntityDetail
 		( ::gpk::gchar									display
 		, ::gpk::gu16								textAttributes
-		, ::gpk::s2_t													offsetY
-		, ::gpk::s2_t													offsetX
+		, int32_t													offsetY
+		, int32_t													offsetX
 		, const SEntity												& entity
 		, const SEntityTable<_TEntity>								& table
 		, const ::gpk::vcc								& entityTypeName
 		) {
-		::gpk::apod<::gpk::sc_t>					nameAndLevelText					= ::gpk::view_const_string{"-- "};
+		::gpk::apod<char>					nameAndLevelText					= ::gpk::view_const_string{"-- "};
 		nameAndLevelText.append(entityTypeName);
 		nameAndLevelText.append_string(": ");
-		lineToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN , offsetY++, offsetX, ::klib::SCREEN_LEFT, nameAndLevelText.begin(), (::gpk::u2_t)nameAndLevelText.size());
+		lineToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_GREEN , offsetY++, offsetX, ::klib::SCREEN_LEFT, nameAndLevelText.begin(), (uint32_t)nameAndLevelText.size());
 		nameAndLevelText						= ::klib::getEntityName(table, entity);
 		nameAndLevelText.append_string(" Lv. ");
-		::gpk::sc_t										level [32];
+		char										level [32];
 		sprintf_s(level, "%i", entity.Level);
 		nameAndLevelText.append_string(level);
 
-		lineToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_YELLOW, ++offsetY, offsetX, ::klib::SCREEN_LEFT, nameAndLevelText.begin(), (::gpk::u2_t)nameAndLevelText.size());
+		lineToGridColored(display, textAttributes, ::klib::ASCII_COLOR_INDEX_YELLOW, ++offsetY, offsetX, ::klib::SCREEN_LEFT, nameAndLevelText.begin(), (uint32_t)nameAndLevelText.size());
 
 		const SEntityPoints							entityPoints						= ::klib::getEntityPoints(table, entity);
-		stacxpr	const ::gpk::sc_t				formatPoints	[]					= "%-21.21s: %-10.10s";
-		stacxpr	const ::gpk::sc_t				formatCoins		[]					= "%-21.21s: %-11.11s";
-		::gpk::sc_t										formattedGauge	[32]				= {};
+		stacxpr	const char				formatPoints	[]					= "%-21.21s: %-10.10s";
+		stacxpr	const char				formatCoins		[]					= "%-21.21s: %-11.11s";
+		char										formattedGauge	[32]				= {};
 		offsetY									+= 2;
-		::gpk::b8_t										blankLine							= false;
+		bool										blankLine							= false;
 		if(entityPoints.LifeMax.Health				) { sprintf_s(formattedGauge, "%i", entityPoints.LifeMax.Health	);	printfToGrid(display, offsetY++	, offsetX, ::klib::SCREEN_LEFT, formatPoints, "Max Health"	, formattedGauge); blankLine = true; }
 		if(entityPoints.LifeMax.Shield				) { sprintf_s(formattedGauge, "%i", entityPoints.LifeMax.Shield	);	printfToGrid(display, offsetY++	, offsetX, ::klib::SCREEN_LEFT, formatPoints, "Max Shield"	, formattedGauge); blankLine = true; }
 		if(entityPoints.LifeMax.Mana				) { sprintf_s(formattedGauge, "%i", entityPoints.LifeMax.Mana	);	printfToGrid(display, offsetY++	, offsetX, ::klib::SCREEN_LEFT, formatPoints, "Max Mana"	, formattedGauge); blankLine = true; }
@@ -62,7 +62,7 @@ namespace klib {
 		if(blankLine)
 			offsetY									+= 1;
 		blankLine								= false;
-		::gpk::u1_t									color;//
+		uint16_t									color;//
 		if(entityPoints.Coins				)	{ sprintf_s(formattedGauge, "%lli", entityPoints.Coins				);	::klib::printfToGrid(display, offsetY, offsetX, ::klib::SCREEN_LEFT, formatCoins	, "Coins per turn"		, formattedGauge);	valueToGrid(textAttributes, offsetY, offsetX+23, ::klib::SCREEN_LEFT, &(color = (entityPoints.Coins >= 0) ? ::klib::ASCII_COLOR_INDEX_ORANGE : ::klib::ASCII_COLOR_INDEX_RED), 1, 11);	blankLine = true; }
 		if(blankLine)
 			offsetY									+= 1;

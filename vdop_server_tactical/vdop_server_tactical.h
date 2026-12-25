@@ -12,24 +12,24 @@
 #define CED_DEMO_08_H_23627
 
 struct SDrawCache {
-	::gpk::apod<::gpk::n2<::gpk::s2_t>>			PixelCoords				= {};
-	::gpk::apod<::gpk::tri<::gpk::f2_t>>	PixelVertexWeights		= {};
-	::gpk::apod<::gpk::n3f2_t>			LightPointsModel		= {};
+	::gpk::apod<::gpk::n2<int32_t>>			PixelCoords				= {};
+	::gpk::apod<::gpk::tri<float>>	PixelVertexWeights		= {};
+	::gpk::apod<::gpk::n3f32>			LightPointsModel		= {};
 	::gpk::apod<::gpk::bgra>				LightColorsModel		= {};
 };
 
 struct STextOverlay {
-	::gpk::n3f2_t						LightVector0			= {-15, 50, -15};
-	::gpk::n3f2_t						CameraTarget			= {0, 0, 0};
-	::gpk::n3f2_t						CameraPosition			= {.0001f, 1000.1f, -0.00001f};
-	::gpk::n3f2_t						CameraUp				= {0, 0, 1};
+	::gpk::n3f32						LightVector0			= {-15, 50, -15};
+	::gpk::n3f32						CameraTarget			= {0, 0, 0};
+	::gpk::n3f32						CameraPosition			= {.0001f, 1000.1f, -0.00001f};
+	::gpk::n3f32						CameraUp				= {0, 0, 1};
 	::gpk::SGeometryQuads					GeometryLetters	[256]	= {};
-	::gpk::m4<::gpk::f2_t>						MatrixProjection		= {};
+	::gpk::m4<float>						MatrixProjection		= {};
 	::SDrawCache							DrawCache				= {};
 
-	stacxpr	::gpk::n3f2_t				ControlTranslation		= {0, 0, 20.0f};
-	stacxpr	::gpk::n2<::gpk::u2_t>				MetricsLetter			= {12, 12};
-	stacxpr	::gpk::n2<::gpk::u2_t>				MetricsMap				= {16, 16};
+	stacxpr	::gpk::n3f32				ControlTranslation		= {0, 0, 20.0f};
+	stacxpr	::gpk::n2<uint32_t>				MetricsLetter			= {12, 12};
+	stacxpr	::gpk::n2<uint32_t>				MetricsMap				= {16, 16};
 };
 
 namespace klib
@@ -62,8 +62,8 @@ namespace klib
 
 		::std::mutex								PlayerMutex						= {};
 		::std::mutex								ServerTimeMutex					= {};
-		::gpk::u3_t									ServerTime						= 0;
-		::gpk::s3_t										Seed							= 0;
+		uint64_t									ServerTime						= 0;
+		int64_t										Seed							= 0;
 
 		void										ClearDisplays					()																						{
 			TacticalDisplay	.Clear();
@@ -87,7 +87,7 @@ namespace klib
 
 struct SApplication {
 	::gpk::SFramework								Framework;
-	::gpk::pobj<::gpk::rt<::gpk::bgra, ::gpk::u2_t>>	Offscreen			= {};
+	::gpk::pobj<::gpk::rt<::gpk::bgra, uint32_t>>	Offscreen			= {};
 
 	::gpk::cid_t					IdExit				= -1;
 

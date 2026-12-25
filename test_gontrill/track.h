@@ -4,7 +4,7 @@
 #define TRACK_H_23627
 
 #pragma pack(push, 1)
-enum TRACK_EVENT_TYPE : ::gpk::s2_t
+enum TRACK_EVENT_TYPE : int32_t
 	{ TRACK_EVENT_TYPE_ENEMY			= 0
 	, TRACK_EVENT_TYPE_SOUND_START
 	, TRACK_EVENT_TYPE_SOUND_STOP
@@ -16,17 +16,17 @@ enum TRACK_EVENT_TYPE : ::gpk::s2_t
 	};
 
 struct STrackEvent {
-						::gpk::f2_t										TimeStart							;
-						::gpk::f2_t										Duration							;
-						::gpk::s2_t										PayloadId							;
+						float										TimeStart							;
+						float										Duration							;
+						int32_t										PayloadId							;
 						TRACK_EVENT_TYPE							Type								;
 };
 #pragma pack(pop)
 
 struct STrackEventTable {
-						::gpk::array_pod<::gpk::f2_t				>		EventTimeStart						;
-						::gpk::array_pod<::gpk::f2_t				>		EventDuration						;
-						::gpk::array_pod<::gpk::s2_t			>		EventPayloadId						;
+						::gpk::array_pod<float				>		EventTimeStart						;
+						::gpk::array_pod<float				>		EventDuration						;
+						::gpk::array_pod<int32_t			>		EventPayloadId						;
 						::gpk::array_pod<TRACK_EVENT_TYPE	>		EventType							;
 
 						void										Clear								()									noexcept		{ ::gpk::clear(EventTimeStart, EventDuration, EventPayloadId, EventType); }
@@ -41,8 +41,8 @@ struct STrackEventTable {
 
 #pragma pack(push, 1)
 struct STrackState {
-						::gpk::f2_t										TimeElapsed;
-						::gpk::s2_t										LastEvent;
+						float										TimeElapsed;
+						int32_t										LastEvent;
 };
 #pragma pack(pop)
 

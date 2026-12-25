@@ -3,9 +3,9 @@
 #include "klib_ascii_color.h"
 #include "gpk_rect2.h"
 
-::gpk::error_t				klib::asciiTargetCreate							(::klib::SASCIITarget& console, ::gpk::u2_t width, ::gpk::u2_t height)		{
-	console.Characters							= {(::gpk::u0_t *)::gpk::gpk_malloc(sizeof(::gpk::u0_t ) * width * height), width, height};
-	console.Colors								= {(::gpk::u1_t*)::gpk::gpk_malloc(sizeof(::gpk::u1_t) * width * height), width, height};
+::gpk::error_t				klib::asciiTargetCreate							(::klib::SASCIITarget& console, uint32_t width, uint32_t height)		{
+	console.Characters							= {(uint8_t *)::gpk::gpk_malloc(sizeof(uint8_t ) * width * height), width, height};
+	console.Colors								= {(uint16_t*)::gpk::gpk_malloc(sizeof(uint16_t) * width * height), width, height};
 	return 0;
 }
 ::gpk::error_t				klib::asciiTargetDestroy						(::klib::SASCIITarget& console)											{
@@ -13,8 +13,8 @@
 	if(console.Colors		.begin()) ::gpk::gpk_free(console.Colors		.begin());
 	return 0;
 }
-::gpk::error_t				klib::asciiTargetClear							(::klib::SASCIITarget& console, ::gpk::u0_t character, ::gpk::u1_t color)		{
-	::gpk::drawRectangle(console.Characters	, character	, ::gpk::rect2<::gpk::u2_t>{{}, console.Characters	.metrics()});
-	::gpk::drawRectangle(console.Colors		, color		, ::gpk::rect2<::gpk::u2_t>{{}, console.Colors		.metrics()});
+::gpk::error_t				klib::asciiTargetClear							(::klib::SASCIITarget& console, uint8_t character, uint16_t color)		{
+	::gpk::drawRectangle(console.Characters	, character	, ::gpk::rect2<uint32_t>{{}, console.Characters	.metrics()});
+	::gpk::drawRectangle(console.Colors		, color		, ::gpk::rect2<uint32_t>{{}, console.Colors		.metrics()});
 	return 0;
 }

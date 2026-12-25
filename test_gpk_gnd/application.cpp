@@ -59,7 +59,7 @@
 		::gpk::controlSetParent(gui, app.IdFrameRateRender, -1);
 	}
 
-	::gpk::pobj<::gpk::SDialogTuner<::gpk::u0_t>>								tuner						= {};
+	::gpk::pobj<::gpk::SDialogTuner<uint8_t>>								tuner						= {};
 	app.NumericTuner													= ::gpk::tunerCreate(app.DialogMain, tuner);
 	tuner->ValueLimits.Min												= 100;
 	tuner->ValueLimits.Max												= 200;
@@ -83,27 +83,27 @@
 
 	//---------------------------
 
-	stacxpr ::gpk::sc_t													ragnaPath	[]								= "\\data_2005\\data\\";
+	stacxpr char													ragnaPath	[]								= "\\data_2005\\data\\";
 
-	::gpk::sc_t																		temp		[512]							= {};
+	char																		temp		[512]							= {};
 	::gpk::SRSWFileContents														& rswData									= app.RSWData;
 	//sprintf_s(temp, "%s%s%s", ragnaPath, "", "in_sphinx1.rsw");						gpk_necall(::gpk::rswFileLoad(rswData						, ::gpk::view_const_string(temp)), "Error");
 	sprintf_s(temp, "%s%s%s", ragnaPath, "", "alberta.rsw");					gpk_necall(::gpk::rswFileLoad(rswData		, ::gpk::view_const_string(temp)), "Error");
 	sprintf_s(temp, "%s%s%s", ragnaPath, "", &rswData.GNDFilename[0]);			gpk_necall(::gpk::gndFileLoad(app.GNDData	, ::gpk::view_const_string(temp)), "Error");
 	app.RSMData.resize(rswData.RSWModels.size());
-	for(::gpk::u2_t iRSM = 0; iRSM < (::gpk::u2_t)rswData.RSWModels.size(); ++iRSM){
+	for(uint32_t iRSM = 0; iRSM < (uint32_t)rswData.RSWModels.size(); ++iRSM){
 		::gpk::SRSMFileContents														& rsmData									= app.RSMData[iRSM];
 		sprintf_s(temp, "%s%s%s", ragnaPath, "model\\", &rswData.RSWModels[iRSM].Filename[0]);
 		ef_if(errored(::gpk::rsmFileLoad(rsmData, ::gpk::vcs(temp))), "Failed to load file: %s.", temp);
 	}
-	for(::gpk::u2_t iLight = 0; iLight < rswData.RSWLights.size(); ++iLight) {
+	for(uint32_t iLight = 0; iLight < rswData.RSWLights.size(); ++iLight) {
 		rswData.RSWLights[iLight].Position										*= 1.0 / app.GNDData.Metrics.TileScale;
-		rswData.RSWLights[iLight].Position										+= ::gpk::n3f2_t{app.GNDData.Metrics.Size.x / 2.0f, 0.0f, (app.GNDData.Metrics.Size.y / 2.0f)};
+		rswData.RSWLights[iLight].Position										+= ::gpk::n3f32{app.GNDData.Metrics.Size.x / 2.0f, 0.0f, (app.GNDData.Metrics.Size.y / 2.0f)};
 		rswData.RSWLights[iLight].Position.y									*= -1;
 	}
 
 	app.TexturesGND.resize(app.GNDData.TextureNames.size());
-	for(::gpk::u2_t iTex = 0; iTex < app.GNDData.TextureNames.size(); ++ iTex) {
+	for(uint32_t iTex = 0; iTex < app.GNDData.TextureNames.size(); ++ iTex) {
 		sprintf_s(temp, "%s%s%s", ragnaPath, "texture\\", &app.GNDData.TextureNames[iTex][0]);
 		ef_if(errored(::gpk::bmpFileLoad(::gpk::view_const_string(temp), app.TexturesGND[iTex])), "Not found? %s.", temp);
 	}
@@ -111,17 +111,17 @@
 	app.GNDModel.Nodes.resize(app.GNDData.TextureNames.size() * 6);
 	app.GNDModel.TileMapping.resize(app.GNDData.Metrics.Size);
 	::gpk::grid<::gpk::STileGeometryGND>									tileGeometryView							= {app.GNDData.lstTileGeometryData.begin(), app.GNDData.Metrics.Size};
-	for(::gpk::u2_t iTex = 0, texCount = app.GNDData.TextureNames.size(); iTex < texCount; ++iTex) {
-		::gpk::s2_t indexTop	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_TOP		; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_TOP	, iTex, app.GNDModel.Nodes[indexTop		], app.GNDModel.TileMapping.View), "");
-		::gpk::s2_t indexFront	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_FRONT	; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_FRONT	, iTex, app.GNDModel.Nodes[indexFront	], app.GNDModel.TileMapping.View), "");
-		::gpk::s2_t indexRight	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_RIGHT	; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_RIGHT	, iTex, app.GNDModel.Nodes[indexRight	], app.GNDModel.TileMapping.View), "");
+	for(uint32_t iTex = 0, texCount = app.GNDData.TextureNames.size(); iTex < texCount; ++iTex) {
+		int32_t indexTop	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_TOP		; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_TOP	, iTex, app.GNDModel.Nodes[indexTop		], app.GNDModel.TileMapping.View), "");
+		int32_t indexFront	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_FRONT	; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_FRONT	, iTex, app.GNDModel.Nodes[indexFront	], app.GNDModel.TileMapping.View), "");
+		int32_t indexRight	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_RIGHT	; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_RIGHT	, iTex, app.GNDModel.Nodes[indexRight	], app.GNDModel.TileMapping.View), "");
 		//int32_t indexBottom	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_BOTTOM	; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_BOTTOM	, iTex, app.GNDModel.Nodes[indexBottom	], app.GNDModel.TileMapping.View), "");
-		::gpk::s2_t indexBack	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_BACK		; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_BACK	, iTex, app.GNDModel.Nodes[indexBack	], app.GNDModel.TileMapping.View), "");
-		::gpk::s2_t indexLeft	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_LEFT		; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_LEFT	, iTex, app.GNDModel.Nodes[indexLeft	], app.GNDModel.TileMapping.View), "");
+		int32_t indexBack	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_BACK		; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_BACK	, iTex, app.GNDModel.Nodes[indexBack	], app.GNDModel.TileMapping.View), "");
+		int32_t indexLeft	= iTex + app.GNDData.TextureNames.size() * ::gpk::TILE_FACE_FACING_LEFT		; gpk_necall(::gpk::gndGenerateFaceGeometry(app.GNDData.lstTileTextureData, app.GNDData.lstTileGeometryData, app.GNDData.Metrics,::gpk::TILE_FACE_FACING_LEFT	, iTex, app.GNDModel.Nodes[indexLeft	], app.GNDModel.TileMapping.View), "");
 	}
 	// Blend normals.
-	for(::gpk::u2_t y = 0; y < app.GNDData.Metrics.Size.y - 1; ++y)
-	for(::gpk::u2_t x = 0; x < app.GNDData.Metrics.Size.x - 1; ++x) {
+	for(uint32_t y = 0; y < app.GNDData.Metrics.Size.y - 1; ++y)
+	for(uint32_t x = 0; x < app.GNDData.Metrics.Size.x - 1; ++x) {
 		const ::gpk::STileGeometryGND	& tileGeometry0			= tileGeometryView[y][x];
 		const ::gpk::STileGeometryGND	& tileGeometry1			= tileGeometryView[y][x + 1];
 		const ::gpk::STileGeometryGND	& tileGeometry2			= tileGeometryView[y + 1][x];
@@ -130,16 +130,16 @@
 		const ::gpk::STileMapping		& tileMapping1			= app.GNDModel.TileMapping.View[y + 0][x + 1];
 		const ::gpk::STileMapping		& tileMapping2			= app.GNDModel.TileMapping.View[y + 1][x + 0];
 		const ::gpk::STileMapping		& tileMapping3			= app.GNDModel.TileMapping.View[y + 1][x + 1];
-		const ::gpk::b8_t						processTile0			= (tileGeometry0.SkinMapping.SkinIndexTop != -1);// && (app.GNDData.lstTileTextureData[tileGeometry0.SkinMapping.SkinIndexTop].TextureIndex != -1);
-		const ::gpk::b8_t						processTile1			= (tileGeometry1.SkinMapping.SkinIndexTop != -1) && tileGeometry0.SkinMapping.SkinIndexFront == -1;// && (app.GNDData.lstTileTextureData[tileGeometry1.SkinMapping.SkinIndexTop].TextureIndex != -1);
-		const ::gpk::b8_t						processTile2			= (tileGeometry2.SkinMapping.SkinIndexTop != -1) && tileGeometry0.SkinMapping.SkinIndexRight == -1;// && (app.GNDData.lstTileTextureData[tileGeometry2.SkinMapping.SkinIndexTop].TextureIndex != -1);
-		const ::gpk::b8_t						processTile3			= (tileGeometry3.SkinMapping.SkinIndexTop != -1) && (tileGeometry0.SkinMapping.SkinIndexFront == -1 && tileGeometry0.SkinMapping.SkinIndexRight == -1);// && (app.GNDData.lstTileTextureData[tileGeometry3.SkinMapping.SkinIndexTop].TextureIndex != -1);
-		const ::gpk::s2_t					texIndex0				= processTile0 ? app.GNDData.lstTileTextureData[tileGeometry0.SkinMapping.SkinIndexTop].TextureIndex : -1;
-		const ::gpk::s2_t					texIndex1				= processTile1 ? app.GNDData.lstTileTextureData[tileGeometry1.SkinMapping.SkinIndexTop].TextureIndex : -1;
-		const ::gpk::s2_t					texIndex2				= processTile2 ? app.GNDData.lstTileTextureData[tileGeometry2.SkinMapping.SkinIndexTop].TextureIndex : -1;
-		const ::gpk::s2_t					texIndex3				= processTile3 ? app.GNDData.lstTileTextureData[tileGeometry3.SkinMapping.SkinIndexTop].TextureIndex : -1;
-		::gpk::n3f2_t					normal					= {};
-		::gpk::u2_t						divisor					= 0;
+		const bool						processTile0			= (tileGeometry0.SkinMapping.SkinIndexTop != -1);// && (app.GNDData.lstTileTextureData[tileGeometry0.SkinMapping.SkinIndexTop].TextureIndex != -1);
+		const bool						processTile1			= (tileGeometry1.SkinMapping.SkinIndexTop != -1) && tileGeometry0.SkinMapping.SkinIndexFront == -1;// && (app.GNDData.lstTileTextureData[tileGeometry1.SkinMapping.SkinIndexTop].TextureIndex != -1);
+		const bool						processTile2			= (tileGeometry2.SkinMapping.SkinIndexTop != -1) && tileGeometry0.SkinMapping.SkinIndexRight == -1;// && (app.GNDData.lstTileTextureData[tileGeometry2.SkinMapping.SkinIndexTop].TextureIndex != -1);
+		const bool						processTile3			= (tileGeometry3.SkinMapping.SkinIndexTop != -1) && (tileGeometry0.SkinMapping.SkinIndexFront == -1 && tileGeometry0.SkinMapping.SkinIndexRight == -1);// && (app.GNDData.lstTileTextureData[tileGeometry3.SkinMapping.SkinIndexTop].TextureIndex != -1);
+		const int32_t					texIndex0				= processTile0 ? app.GNDData.lstTileTextureData[tileGeometry0.SkinMapping.SkinIndexTop].TextureIndex : -1;
+		const int32_t					texIndex1				= processTile1 ? app.GNDData.lstTileTextureData[tileGeometry1.SkinMapping.SkinIndexTop].TextureIndex : -1;
+		const int32_t					texIndex2				= processTile2 ? app.GNDData.lstTileTextureData[tileGeometry2.SkinMapping.SkinIndexTop].TextureIndex : -1;
+		const int32_t					texIndex3				= processTile3 ? app.GNDData.lstTileTextureData[tileGeometry3.SkinMapping.SkinIndexTop].TextureIndex : -1;
+		::gpk::n3f32					normal					= {};
+		uint32_t						divisor					= 0;
 		if(processTile0) { ++divisor; ::gpk::SModelNodeGND & gndNode0 = app.GNDModel.Nodes[texIndex0]; normal += gndNode0.Normals[tileMapping0.VerticesTop[3]]; }
 		if(processTile1) { ++divisor; ::gpk::SModelNodeGND & gndNode1 = app.GNDModel.Nodes[texIndex1]; normal += gndNode1.Normals[tileMapping1.VerticesTop[2]]; }
 		if(processTile2) { ++divisor; ::gpk::SModelNodeGND & gndNode2 = app.GNDModel.Nodes[texIndex2]; normal += gndNode2.Normals[tileMapping2.VerticesTop[1]]; }
@@ -158,10 +158,10 @@
 
 	::gpk::SGNDFileContents					& gndData									= app.GNDData;
 		// -- Generate minimap
-	::gpk::minmax<::gpk::f2_t>					heightMinMax								= {};
-	for(::gpk::u2_t iTile = 0; iTile < gndData.lstTileGeometryData.size(); ++iTile)
+	::gpk::minmax<float>					heightMinMax								= {};
+	for(uint32_t iTile = 0; iTile < gndData.lstTileGeometryData.size(); ++iTile)
 		if(gndData.lstTileGeometryData[iTile].SkinMapping.SkinIndexTop != -1) {
-			for(::gpk::u2_t iHeight = 0; iHeight < 4; ++iHeight) {
+			for(uint32_t iHeight = 0; iHeight < 4; ++iHeight) {
 				heightMinMax.Max			= ::gpk::max(gndData.lstTileGeometryData[iTile].fHeight[iHeight] * -1, heightMinMax.Max);
 				heightMinMax.Min			= ::gpk::min(gndData.lstTileGeometryData[iTile].fHeight[iHeight] * -1, heightMinMax.Min);
 			}
@@ -170,14 +170,14 @@
 	minimapTemp.resize(gndData.Metrics.Size);
 
 	::gpk::g8bgra				& minimapView								= minimapTemp.View;
-	const ::gpk::f2_t					heightRange									= heightMinMax.Max - heightMinMax.Min;
-	for(::gpk::u2_t y = 0, yMax = minimapView.metrics().y; y < yMax; ++y)
-	for(::gpk::u2_t x = 0, xMax = minimapView.metrics().x; x < xMax; ++x) {
-		::gpk::f2_t						fAverageHeight								= 0;
-		for(::gpk::u2_t iHeight = 0; iHeight < 4; ++iHeight)
+	const float					heightRange									= heightMinMax.Max - heightMinMax.Min;
+	for(uint32_t y = 0, yMax = minimapView.metrics().y; y < yMax; ++y)
+	for(uint32_t x = 0, xMax = minimapView.metrics().x; x < xMax; ++x) {
+		float						fAverageHeight								= 0;
+		for(uint32_t iHeight = 0; iHeight < 4; ++iHeight)
 			fAverageHeight			+= tileGeometryView[y][x].fHeight[iHeight] * -1;
 		fAverageHeight			*= .25f;
-		::gpk::f2_t						colorRatio										= (fAverageHeight - heightMinMax.Min) / heightRange;
+		float						colorRatio										= (fAverageHeight - heightMinMax.Min) / heightRange;
 		//minimapView[y][minimapView.metrics().x - 1 - x]							= ((fAverageHeight < 0) ? ::gpk::WHITE : ::gpk::BLUE) * colorRatio;
 		minimapView[minimapView.metrics().y - 1 - y][x]							= ::gpk::WHITE * colorRatio;
 	}
@@ -189,7 +189,7 @@
 	controlTable.Placement	[viewport->IdGUIControl].Area.Offset	= {0, 0};
 	controlTable.Placement	[viewport->IdGUIControl].Align			= ::gpk::ALIGN_RIGHT;
 	controlTable.Images	[viewport->IdClient].ImageInvertY		= true;
-	::gpk::viewportAdjustSize(controlTable.Placement[viewport->IdGUIControl].Area.Size, minimapTemp.metrics().Cast<::gpk::s1_t>() * 2);
+	::gpk::viewportAdjustSize(controlTable.Placement[viewport->IdGUIControl].Area.Size, minimapTemp.metrics().Cast<int16_t>() * 2);
 	controlTable.Images	[viewport->IdClient].Image				= app.TextureMinimap.View;
 	controlTable.Images	[viewport->IdClient].ImageAlign			= ::gpk::ALIGN_TOP_LEFT;
 
@@ -218,7 +218,7 @@
 	return 0;
 }
 
-::gpk::error_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
+::gpk::error_t			update		(::gme::SApplication & app, bool exitSignal)	{
 	::gpk::STimer															timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -237,16 +237,16 @@
 
 	//----------------------------------------------
 	::gpk::SFrameInfo			& frameInfo			= framework.FrameInfo;
-	::gpk::b8_t						updateProjection	= false;
+	bool						updateProjection	= false;
 	::gpk::SWindow				& mainWindow		= framework.RootWindow;
 	if(mainWindow.Input->KeyboardCurrent.KeyState[VK_ADD		])	{ updateProjection = true; app.Scene.Camera.Angle += frameInfo.Seconds.LastFrame; }
 	if(mainWindow.Input->KeyboardCurrent.KeyState[VK_SUBTRACT	])	{ updateProjection = true; app.Scene.Camera.Angle -= frameInfo.Seconds.LastFrame; }
-	if(mainWindow.Input->KeyboardCurrent.KeyState['Q'])				{ updateProjection = true; app.Scene.Camera.Points.Position.x += (::gpk::f2_t)frameInfo.Seconds.LastFrame * 10; }
-	if(mainWindow.Input->KeyboardCurrent.KeyState['E'])				{ updateProjection = true; app.Scene.Camera.Points.Position.x -= (::gpk::f2_t)frameInfo.Seconds.LastFrame * 10; }
-	if(mainWindow.Input->KeyboardCurrent.KeyState['W'])				{ updateProjection = true; app.Scene.Camera.Points.Position.y += (::gpk::f2_t)frameInfo.Seconds.LastFrame * 10; }
-	if(mainWindow.Input->KeyboardCurrent.KeyState['S'])				{ updateProjection = true; app.Scene.Camera.Points.Position.y -= (::gpk::f2_t)frameInfo.Seconds.LastFrame * 10; }
-	if(mainWindow.Input->KeyboardCurrent.KeyState['A'])				{ updateProjection = true; app.Scene.Camera.Points.Position.z += (::gpk::f2_t)frameInfo.Seconds.LastFrame * 10; }
-	if(mainWindow.Input->KeyboardCurrent.KeyState['D'])				{ updateProjection = true; app.Scene.Camera.Points.Position.z -= (::gpk::f2_t)frameInfo.Seconds.LastFrame * 10; }
+	if(mainWindow.Input->KeyboardCurrent.KeyState['Q'])				{ updateProjection = true; app.Scene.Camera.Points.Position.x += (float)frameInfo.Seconds.LastFrame * 10; }
+	if(mainWindow.Input->KeyboardCurrent.KeyState['E'])				{ updateProjection = true; app.Scene.Camera.Points.Position.x -= (float)frameInfo.Seconds.LastFrame * 10; }
+	if(mainWindow.Input->KeyboardCurrent.KeyState['W'])				{ updateProjection = true; app.Scene.Camera.Points.Position.y += (float)frameInfo.Seconds.LastFrame * 10; }
+	if(mainWindow.Input->KeyboardCurrent.KeyState['S'])				{ updateProjection = true; app.Scene.Camera.Points.Position.y -= (float)frameInfo.Seconds.LastFrame * 10; }
+	if(mainWindow.Input->KeyboardCurrent.KeyState['A'])				{ updateProjection = true; app.Scene.Camera.Points.Position.z += (float)frameInfo.Seconds.LastFrame * 10; }
+	if(mainWindow.Input->KeyboardCurrent.KeyState['D'])				{ updateProjection = true; app.Scene.Camera.Points.Position.z -= (float)frameInfo.Seconds.LastFrame * 10; }
 
 	//------------------------------------------------ Camera
 	::gpk::SCameraPoints														& camera									= app.Scene.Camera.Points;
@@ -257,15 +257,15 @@
 	//	const double																zoomWeight									= framework.Input->MouseCurrent.Deltas.z * (framework.Input->KeyboardCurrent.KeyState[VK_SHIFT] ? 10 : 1) / 240.;
 	//	camera.Position															+= zoomVector * zoomWeight * .5;
 	//}
-	camera.Target																= {app.TextureMinimap.metrics().x / 2.0f, 0, -(::gpk::s2_t)app.TextureMinimap.metrics().y / 2.0f};
+	camera.Target																= {app.TextureMinimap.metrics().x / 2.0f, 0, -(int32_t)app.TextureMinimap.metrics().y / 2.0f};
 	//------------------------------------------------ Lights
-	::gpk::n3f2_t														& lightDir									= app.LightDirection;
+	::gpk::n3f32														& lightDir									= app.LightDirection;
 	lightDir.RotateY(frameInfo.Microseconds.LastFrame / 1000000.0f);
 	lightDir.Normalize();
 
 	::gpk::SRSWFileContents														& rswData									= app.RSWData;
-	const ::gpk::n3f2_t													halfMapDir									= ::gpk::n3f2_t{app.GNDData.Metrics.Size.x / 2.0f, 0.0f, (app.GNDData.Metrics.Size.y / 2.0f)};
-	for(::gpk::u2_t iLight = 0; iLight < rswData.RSWLights.size(); ++iLight) {
+	const ::gpk::n3f32													halfMapDir									= ::gpk::n3f32{app.GNDData.Metrics.Size.x / 2.0f, 0.0f, (app.GNDData.Metrics.Size.y / 2.0f)};
+	for(uint32_t iLight = 0; iLight < rswData.RSWLights.size(); ++iLight) {
 		rswData.RSWLights[iLight].Position										-= halfMapDir;
 		rswData.RSWLights[iLight].Position.RotateY(frameInfo.Seconds.LastFrame);
 		rswData.RSWLights[iLight].Position										+= halfMapDir;
@@ -279,16 +279,16 @@
 	app.DialogMain.Controls[app.SliderH].as(slider);
 	::gpk::pobj<::gpk::SDialogViewport>									viewport									= {};
 	app.DialogMain.Controls[app.ViewportMinimap].as(viewport);
-	gui.Controls.Images[viewport->IdClient].ImageOffset.x				= (::gpk::s1_t)slider->ValueCurrent;
+	gui.Controls.Images[viewport->IdClient].ImageOffset.x				= (int16_t)slider->ValueCurrent;
 	::gpk::controlMetricsInvalidate(gui, slider->IdGUIControl);
 
 	app.DialogMain.Controls[app.SliderV].as(slider);
-	gui.Controls.Images[viewport->IdClient].ImageOffset.y				= (::gpk::s1_t)slider->ValueCurrent;
+	gui.Controls.Images[viewport->IdClient].ImageOffset.y				= (int16_t)slider->ValueCurrent;
 	::gpk::controlMetricsInvalidate(gui, slider->IdGUIControl);
 
 
 	timer.Frame();
-	sprintf_s(app.StringFrameRateUpdate, "Last frame time (update): %fs.", (::gpk::f2_t)timer.LastTimeSeconds);
+	sprintf_s(app.StringFrameRateUpdate, "Last frame time (update): %fs.", (float)timer.LastTimeSeconds);
 	//warning_printf("Update time: %f.", (float)timer.LastTimeSeconds);
 	gui.Controls.Text[app.IdFrameRateUpdate].Text							= app.StringFrameRateUpdate;
 	::gpk::controlMetricsInvalidate(gui, app.IdFrameRateUpdate);
@@ -301,13 +301,13 @@
 	, ::gpk::SSceneTransforms					& transforms
 	, ::gpk::SSceneCamera						& camera
 	, ::gpk::SWindow::TOffscreen				& target
-	, const ::gpk::SModelPivot<::gpk::f2_t>			& modelPivot
-	, const ::gpk::n3f2_t						& lightDir
+	, const ::gpk::SModelPivot<float>			& modelPivot
+	, const ::gpk::n3f32						& lightDir
 	, const ::gpk::SModelGND					& modelGND
 	, const ::gpk::SRSWWorldLight				& directionalLight
 	, const ::gpk::view<const ::gpk::img8bgra>	& textures
 	, const ::gpk::view<const ::gpk::SLightInfoRSW>	& lights
-	, ::gpk::b8_t											wireframe
+	, bool											wireframe
 	);
 ::gpk::error_t			draw		(::gme::SApplication & app)							{
 	::gpk::STimer															timer;
@@ -316,14 +316,14 @@
 	static ::gpk::rtbgra8d32				buffer3D;
 	::gpk::pobj<::gpk::SDialogViewport>									viewport									= {};
 	app.DialogMain.Controls[app.Viewport].as(viewport);
-	const ::gpk::n2<::gpk::u2_t>											& offscreenMetrics							= gui.Controls.Placement[viewport->IdClient].Area.Size.Cast<::gpk::u2_t>();
+	const ::gpk::n2<uint32_t>											& offscreenMetrics							= gui.Controls.Placement[viewport->IdClient].Area.Size.Cast<uint32_t>();
 
 	buffer3D.resize(offscreenMetrics, {0, 0, 0, 0}, 0xFFFFFFFF);
 	gui.Controls.Images[viewport->IdClient].Image						= buffer3D.Color.View;
 	::gpk::pobj<::gpk::SDialogCheckBox>			checkbox;
 	app.DialogMain.Controls[app.CheckBox].as(checkbox);
 
-	::gpk::s2_t 																pixelsDrawn0								= drawGND(app.RenderCache, app.Scene.Transforms, app.Scene.Camera, buffer3D, app.GridPivot, app.LightDirection, app.GNDModel, app.RSWData.Light, app.TexturesGND, app.RSWData.RSWLights, checkbox->Checked);
+	int32_t 																pixelsDrawn0								= drawGND(app.RenderCache, app.Scene.Transforms, app.Scene.Camera, buffer3D, app.GridPivot, app.LightDirection, app.GNDModel, app.RSWData.Light, app.TexturesGND, app.RSWData.RSWLights, checkbox->Checked);
 	es_if(errored(pixelsDrawn0));
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target.create();
@@ -341,7 +341,7 @@
 		app.Offscreen														= target;
 	}
 	timer.Frame();
-	sprintf_s(app.StringFrameRateRender, "Last frame time (render): %fs.", (::gpk::f2_t)timer.LastTimeSeconds);
+	sprintf_s(app.StringFrameRateRender, "Last frame time (render): %fs.", (float)timer.LastTimeSeconds);
 	gui.Controls.Text[app.IdFrameRateRender].Text							= app.StringFrameRateRender;
 	::gpk::controlMetricsInvalidate(gui, app.IdFrameRateRender);
 	return 0;

@@ -18,14 +18,14 @@ namespace DisplayMetrics
 	// games attempt to render at 60 frames per second at full fidelity.
 	// The decision to render at full fidelity across all platforms and form factors
 	// should be deliberate.
-	static const ::gpk::b8_t SupportHighResolutions = false;
+	static const bool SupportHighResolutions = false;
 
 	// The default thresholds that define a "high resolution" display. If the thresholds
 	// are exceeded and SupportHighResolutions is false, the dimensions will be scaled
 	// by 50%.
-	static const ::gpk::f2_t DpiThreshold = 192.0f;		// 200% of standard desktop display.
-	static const ::gpk::f2_t WidthThreshold = 1920.0f;	// 1080p width.
-	static const ::gpk::f2_t HeightThreshold = 1080.0f;	// 1080p height.
+	static const float DpiThreshold = 192.0f;		// 200% of standard desktop display.
+	static const float WidthThreshold = 1920.0f;	// 1080p width.
+	static const float HeightThreshold = 1080.0f;	// 1080p height.
 };
 
 // Constants used to calculate screen rotations
@@ -239,7 +239,7 @@ void DX::DeviceResources::CreateWindowSizeDependentResources()
 	// orientation, the dimensions must be reversed.
 	DXGI_MODE_ROTATION displayRotation = ComputeDisplayRotation();
 
-	::gpk::b8_t swapDimensions = displayRotation == DXGI_MODE_ROTATION_ROTATE90 || displayRotation == DXGI_MODE_ROTATION_ROTATE270;
+	bool swapDimensions = displayRotation == DXGI_MODE_ROTATION_ROTATE90 || displayRotation == DXGI_MODE_ROTATION_ROTATE270;
 	m_d3dRenderTargetSize.Width = swapDimensions ? m_outputSize.Height : m_outputSize.Width;
 	m_d3dRenderTargetSize.Height = swapDimensions ? m_outputSize.Width : m_outputSize.Height;
 
@@ -457,8 +457,8 @@ void DX::DeviceResources::UpdateRenderTargetSize()
 	// and allow the GPU to scale the output when it is presented.
 	if (!DisplayMetrics::SupportHighResolutions && m_dpi > DisplayMetrics::DpiThreshold)
 	{
-		::gpk::f2_t width = DX::ConvertDipsToPixels(m_logicalSize.Width, m_dpi);
-		::gpk::f2_t height = DX::ConvertDipsToPixels(m_logicalSize.Height, m_dpi);
+		float width = DX::ConvertDipsToPixels(m_logicalSize.Width, m_dpi);
+		float height = DX::ConvertDipsToPixels(m_logicalSize.Height, m_dpi);
 
 		// When the device is in portrait orientation, height > width. Compare the
 		// larger dimension against the width threshold and the smaller dimension
@@ -505,7 +505,7 @@ void DX::DeviceResources::SetLogicalSize(Windows::Foundation::Size logicalSize)
 }
 
 // This method is called in the event handler for the DpiChanged event.
-void DX::DeviceResources::SetDpi(::gpk::f2_t dpi)
+void DX::DeviceResources::SetDpi(float dpi)
 {
 	if (dpi != m_dpi)
 	{

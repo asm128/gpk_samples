@@ -5,11 +5,11 @@
 #endif
 
 ::gpk::error_t												klib::pollInput									(::klib::SInput& input)		{
-	stacxpr	const ::gpk::u2_t								keyCount										= ::klib::SInput::KeyCount;
-	stacxpr	const ::gpk::u2_t								buttonCount										= ::klib::SInput::ButtonCount;
+	stacxpr	const uint32_t								keyCount										= ::klib::SInput::KeyCount;
+	stacxpr	const uint32_t								buttonCount										= ::klib::SInput::ButtonCount;
 	memcpy(input.PreviousKeys, input.Keys, keyCount);
 #if defined(GPK_WINDOWS)
-	for(::gpk::u2_t i=0; i<keyCount; i++)
+	for(uint32_t i=0; i<keyCount; i++)
 		input.Keys[i]												= ::GetAsyncKeyState(i) ? 1 : 0;
 #else
 #	error "Not implemented."

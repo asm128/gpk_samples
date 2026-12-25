@@ -17,11 +17,11 @@
 	ship1State.Firing														= inputSystem.KeyboardCurrent.KeyState[VK_NUMPAD1] != 0;
 	ship1State.Thrust														= inputSystem.KeyboardCurrent.KeyState[VK_NUMPAD2] != 0;
 	ship1State.Brakes														= inputSystem.KeyboardCurrent.KeyState[VK_NUMPAD3] != 0;
-	for(::gpk::u2_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip)
+	for(uint32_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip)
 		gameInstance.Ships.Direction[iShip]										= {};
 
-	::gpk::n2<::gpk::f2_t>														& ship0Direction							= gameInstance.Ships.Direction[0];
-	::gpk::n2<::gpk::f2_t>														& ship1Direction							= gameInstance.Ships.Direction[1];
+	::gpk::n2<float>														& ship0Direction							= gameInstance.Ships.Direction[0];
+	::gpk::n2<float>														& ship1Direction							= gameInstance.Ships.Direction[1];
 	//if(inputSystem.KeyboardCurrent.KeyState['W'			]) ship0Direction.y	+= 1;
 	//if(inputSystem.KeyboardCurrent.KeyState['S'			]) ship0Direction.y	-= 1;
 	if(inputSystem.KeyboardCurrent.KeyState['W'			]) ship0Direction.y	-= 1;
@@ -32,7 +32,7 @@
 	if(inputSystem.KeyboardCurrent.KeyState[VK_DOWN		]) ship1Direction.y	-= 1;
 	if(inputSystem.KeyboardCurrent.KeyState[VK_RIGHT	]) ship1Direction.x	+= 1;
 	if(inputSystem.KeyboardCurrent.KeyState[VK_LEFT		]) ship1Direction.x	-= 1;
-	for(::gpk::u2_t iWeaponSelect = 0, weaponCount = ::gpk::min(::gpk::size(::weaponProperties), 11U); iWeaponSelect < weaponCount; ++iWeaponSelect) {
+	for(uint32_t iWeaponSelect = 0, weaponCount = ::gpk::min(::gpk::size(::weaponProperties), 11U); iWeaponSelect < weaponCount; ++iWeaponSelect) {
 		if(inputSystem.KeyboardCurrent.KeyState['0' + iWeaponSelect]) {
 			gameInstance.Ships.Weapon[0].IndexProperties							= iWeaponSelect;
 			break;
@@ -44,15 +44,15 @@
 	if(inputSystem.KeyDown(VK_F2))
 		app.Debugging											= !app.Debugging;
 
-	for(::gpk::u2_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip)
+	for(uint32_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip)
 		gameInstance.Ships.Direction[iShip].InPlaceNormalize();
 	return 0;
 }
 
 struct SAABBCache {
-	::gpk::line2<::gpk::f2_t>	RectangleSegments	[4]		= {};
-	::gpk::n2<::gpk::f2_t>	CollisionPoints		[4]		= {};
-	::gpk::b8_t				Collision			[4]		= {};
+	::gpk::line2<float>	RectangleSegments	[4]		= {};
+	::gpk::n2<float>	CollisionPoints		[4]		= {};
+	bool				Collision			[4]		= {};
 };
 
 template<typename _tCoord>
@@ -60,7 +60,7 @@ static				::gpk::error_t										checkLaserCollision
 	( const ::gpk::line2<_tCoord>				& projectilePath
 	, ::SAABBCache								& aabbCache
 	, const ::gpk::n2<_tCoord>				& posXHair
-	, ::gpk::f2_t										halfSizeBox
+	, float										halfSizeBox
 	, ::gpk::array_pod<::gpk::n2<_tCoord>>	& collisionPoints
 	)
 { // Check powerup
@@ -71,11 +71,11 @@ static				::gpk::error_t										checkLaserCollision
 		, aabbCache.RectangleSegments[3]
 		);
 	::gpk::error_t																result										= 0;
-	for(::gpk::u2_t iSeg = 0; iSeg < 4; ++iSeg) {
+	for(uint32_t iSeg = 0; iSeg < 4; ++iSeg) {
 		::gpk::n2<_tCoord>														& collision									= aabbCache.CollisionPoints[iSeg];
 		if(1 == ::gpk::segment_segment_intersect(projectilePath, aabbCache.RectangleSegments[iSeg], collision)) {
-			::gpk::b8_t																		bFound										= false;
-			for(::gpk::u2_t iS2 = 0; iS2 < iSeg; ++iS2) {
+			bool																		bFound										= false;
+			for(uint32_t iS2 = 0; iS2 < iSeg; ++iS2) {
 				if(collision == aabbCache.CollisionPoints[iS2]) {
 					bFound																	= true;
 					info_printf("Discarded collision point.");
@@ -92,13 +92,13 @@ static				::gpk::error_t										checkLaserCollision
 	return result;
 }
 
-template <::gpk::uP_t _sizeAlive>
-					::gpk::error_t										updateLineOfFire							(::SApplication & app, ::SAABBCache& aabbCache, ::gpk::u2_t iShip, ::gpk::f2_t halfSizeBox, const ::gpk::line2<::gpk::f2_t>& projectilePath, const ::gpk::array_static<::gpk::n2<::gpk::f2_t>, _sizeAlive>& positions, const ::SArrayElementState<_sizeAlive>& alive)	{
+template <size_t _sizeAlive>
+					::gpk::error_t										updateLineOfFire							(::SApplication & app, ::SAABBCache& aabbCache, uint32_t iShip, float halfSizeBox, const ::gpk::line2<float>& projectilePath, const ::gpk::array_static<::gpk::n2<float>, _sizeAlive>& positions, const ::SArrayElementState<_sizeAlive>& alive)	{
 	::SGame																		& gameInstance								= app.Game;
-	for(::gpk::u2_t iEnemy = 0; iEnemy < alive.size(); ++iEnemy) {
+	for(uint32_t iEnemy = 0; iEnemy < alive.size(); ++iEnemy) {
 		if(0 == alive[iEnemy])
 			continue;
-		const ::gpk::n2<::gpk::f2_t>													& posEnemy									= positions[iEnemy];
+		const ::gpk::n2<float>													& posEnemy									= positions[iEnemy];
 		if(1 == ::checkLaserCollision(projectilePath, aabbCache, posEnemy, halfSizeBox, app.StuffToDraw.CollisionPoints))
 			gameInstance.Ships.LineOfFire[iShip]										= true;
 	}
@@ -107,28 +107,28 @@ template <::gpk::uP_t _sizeAlive>
 					::gpk::error_t										updateShips									(::SApplication & app)			{
 	::gpk::SFramework				& framework									= app.Framework;
 	::SGame																		& gameInstance			 					= app.Game;
-	const ::gpk::n2<::gpk::u2_t>												& offscreenMetrics							= framework.RootWindow.BackBuffer->Color.View.metrics();
-	for(::gpk::u2_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) { // Update ship positions
+	const ::gpk::n2<uint32_t>												& offscreenMetrics							= framework.RootWindow.BackBuffer->Color.View.metrics();
+	for(uint32_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) { // Update ship positions
 		if(0 == gameInstance.Ships.Alive[iShip])
 			continue;
-		::gpk::n2<::gpk::f2_t>														& shipPosition								= gameInstance.Ships.Position[iShip];
+		::gpk::n2<float>														& shipPosition								= gameInstance.Ships.Position[iShip];
 		const ::SShipState															& shipState									= gameInstance.Ships.States[iShip];
-		shipPosition															+= gameInstance.Ships.Direction[iShip] * (::gpk::f2_t)(framework.FrameInfo.Seconds.LastFrame * 100) *
+		shipPosition															+= gameInstance.Ships.Direction[iShip] * (float)(framework.FrameInfo.Seconds.LastFrame * 100) *
 			(shipState.Brakes ? .25f : (shipState.Thrust ? 2 : 1));
-		shipPosition.x															= ::gpk::clamped(shipPosition.x, .1f, (::gpk::f2_t)offscreenMetrics.x - 1);
-		shipPosition.y															= ::gpk::clamped(shipPosition.y, .1f, (::gpk::f2_t)offscreenMetrics.y - 1);
+		shipPosition.x															= ::gpk::clamped(shipPosition.x, .1f, (float)offscreenMetrics.x - 1);
+		shipPosition.y															= ::gpk::clamped(shipPosition.y, .1f, (float)offscreenMetrics.y - 1);
 
-		::gpk::n2<::gpk::f2_t>														& crosshairPosition							= gameInstance.PositionCrosshair[iShip];
-		crosshairPosition														= shipPosition + ::gpk::n2<::gpk::f2_t>{96,};
-		crosshairPosition.x														= ::gpk::min(crosshairPosition.x, (::gpk::f2_t)offscreenMetrics.x);
+		::gpk::n2<float>														& crosshairPosition							= gameInstance.PositionCrosshair[iShip];
+		crosshairPosition														= shipPosition + ::gpk::n2<float>{96,};
+		crosshairPosition.x														= ::gpk::min(crosshairPosition.x, (float)offscreenMetrics.x);
 	}
 
-	for(::gpk::u2_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {	// --- Calculate line of fire and set state accordingly. This causes Draw() to draw the crosshair in the right mode.
+	for(uint32_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {	// --- Calculate line of fire and set state accordingly. This causes Draw() to draw the crosshair in the right mode.
 		if(0 == gameInstance.Ships.Alive[iShip])
 			continue;
-		::gpk::n2<::gpk::f2_t>														& shipPosition								= gameInstance.Ships.Position[iShip];
+		::gpk::n2<float>														& shipPosition								= gameInstance.Ships.Position[iShip];
 		::SAABBCache																aabbCache;
-		::gpk::line2<::gpk::f2_t>														projectilePath								= {shipPosition, shipPosition + ::gpk::n2<::gpk::f2_t>{10000, }};
+		::gpk::line2<float>														projectilePath								= {shipPosition, shipPosition + ::gpk::n2<float>{10000, }};
 		projectilePath.A.y														-= 1;
 		projectilePath.B.y														-= 1;
 		gameInstance.Ships.LineOfFire[iShip]										= false;
@@ -137,14 +137,14 @@ template <::gpk::uP_t _sizeAlive>
 	}
 
 	// Pick up powerups
-	for(::gpk::u2_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {	// --- Calculate line of fire and set state accordingly. This causes Draw() to draw the crosshair in the right mode.
+	for(uint32_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {	// --- Calculate line of fire and set state accordingly. This causes Draw() to draw the crosshair in the right mode.
 		if(0 == gameInstance.Ships.Alive[iShip])
 			continue;
-		for(::gpk::u2_t iPow = 0, powCount = gameInstance.Powerups.Alive.size(); iPow < powCount; ++iPow) {	// --- Calculate line of fire and set state accordingly. This causes Draw() to draw the crosshair in the right mode.
+		for(uint32_t iPow = 0, powCount = gameInstance.Powerups.Alive.size(); iPow < powCount; ++iPow) {	// --- Calculate line of fire and set state accordingly. This causes Draw() to draw the crosshair in the right mode.
 			if(0 == gameInstance.Powerups.Alive[iPow])
 				continue;
 
-			::gpk::f2_t																		collisionDistance							= (app.Game.HalfWidthShip + app.Game.HalfWidthPowerup);
+			float																		collisionDistance							= (app.Game.HalfWidthShip + app.Game.HalfWidthPowerup);
 			if((gameInstance.Powerups.Position[iPow] - gameInstance.Ships.Position[iShip]).LengthSquared() > (collisionDistance * collisionDistance))
 				continue;
 			::SPowerup																	& powerup									= gameInstance.Powerups.Type[iPow];
@@ -172,9 +172,9 @@ template <::gpk::uP_t _sizeAlive>
 			gameInstance.Powerups.Alive[iPow]										= 0;
 
 		}
-		::gpk::n2<::gpk::f2_t>														& shipPosition								= gameInstance.Ships.Position[iShip];
+		::gpk::n2<float>														& shipPosition								= gameInstance.Ships.Position[iShip];
 		::SAABBCache																aabbCache;
-		::gpk::line2<::gpk::f2_t>														projectilePath								= {shipPosition, shipPosition + ::gpk::n2<::gpk::f2_t>{10000, }};
+		::gpk::line2<float>														projectilePath								= {shipPosition, shipPosition + ::gpk::n2<float>{10000, }};
 		projectilePath.A.y														-= 1;
 		projectilePath.B.y														-= 1;
 		gameInstance.Ships.LineOfFire[iShip]										= false;
@@ -185,22 +185,22 @@ template <::gpk::uP_t _sizeAlive>
 }
 
 
-					::gpk::error_t										removeDeadParticles							(::SApplication::TIntegrator & particleIntegrator, ::gpk::array_pod<::SApplication::TParticleInstance> & particleInstances, const ::gpk::n2<::gpk::u2_t> & offscreenViewMetrics)											{
+					::gpk::error_t										removeDeadParticles							(::SApplication::TIntegrator & particleIntegrator, ::gpk::array_pod<::SApplication::TParticleInstance> & particleInstances, const ::gpk::n2<uint32_t> & offscreenViewMetrics)											{
 	typedef	::SApplication::TParticleInstance									TParticleInstance;
-	for(::gpk::u2_t iParticle = 0; iParticle < particleInstances.size(); ++iParticle) {
+	for(uint32_t iParticle = 0; iParticle < particleInstances.size(); ++iParticle) {
 		typedef	::SApplication::TParticle											TParticle;
 		TParticleInstance															& particleInstance							= particleInstances[iParticle];
 		TParticle																	& particleNext								= particleIntegrator.ParticleNext	[particleInstance.IndexParticlePhysics];
 		TParticle																	& particleCurrent							= particleIntegrator.Particle		[particleInstance.IndexParticlePhysics];
-		const ::gpk::b8_t																	nextPosOutOfRange
-			= (	((::gpk::u2_t)particleNext.Position.x) >= offscreenViewMetrics.x
-			||	((::gpk::u2_t)particleNext.Position.y) >= offscreenViewMetrics.y
+		const bool																	nextPosOutOfRange
+			= (	((uint32_t)particleNext.Position.x) >= offscreenViewMetrics.x
+			||	((uint32_t)particleNext.Position.y) >= offscreenViewMetrics.y
 			);
-		const ::gpk::b8_t																	currentPosOutOfRange
-			= (	((::gpk::u2_t)particleCurrent.Position.x) >= offscreenViewMetrics.x
-			||	((::gpk::u2_t)particleCurrent.Position.y) >= offscreenViewMetrics.y
+		const bool																	currentPosOutOfRange
+			= (	((uint32_t)particleCurrent.Position.x) >= offscreenViewMetrics.x
+			||	((uint32_t)particleCurrent.Position.y) >= offscreenViewMetrics.y
 			);
-		const ::gpk::b8_t																	instanceTimeout
+		const bool																	instanceTimeout
 			=  (particleInstance.Binding.TimeLived >=	  .125 && particleInstance.Binding.Type == PARTICLE_TYPE_SHIP_THRUST)
 			|| (particleInstance.Binding.TimeLived >=		1. && particleInstance.Binding.Type == PARTICLE_TYPE_DEBRIS		)
 			|| (particleInstance.Binding.TimeLived >=	99999. && particleInstance.Binding.Type == PARTICLE_TYPE_PROJECTILE	)
@@ -214,12 +214,12 @@ template <::gpk::uP_t _sizeAlive>
 	return 0;
 }
 
-static				::gpk::error_t										updateEffectParticles						(::gpk::f2_t lastFrameSeconds, ::SApplication::TIntegrator & particleIntegrator, ::gpk::array_pod<::SApplication::TParticleInstance> & particleInstances, ::gpk::array_pod<::SParticleToDraw> & particlesToDraw)											{
+static				::gpk::error_t										updateEffectParticles						(float lastFrameSeconds, ::SApplication::TIntegrator & particleIntegrator, ::gpk::array_pod<::SApplication::TParticleInstance> & particleInstances, ::gpk::array_pod<::SParticleToDraw> & particlesToDraw)											{
 	typedef	::SApplication::TParticleInstance									TParticleInstance;
-	for(::gpk::u2_t iParticle = 0; iParticle < particleInstances.size(); ++iParticle) {
+	for(uint32_t iParticle = 0; iParticle < particleInstances.size(); ++iParticle) {
 		TParticleInstance															& particleInstance							= particleInstances[iParticle];
-		::gpk::s2_t																		physicsId									= particleInstance.IndexParticlePhysics;
-		const ::SParticleToDraw														particleToDraw								= {physicsId, (::gpk::s2_t)iParticle, particleInstance.Binding.TimeLived, particleIntegrator.Particle[physicsId].Position.Cast<::gpk::s2_t>()};
+		int32_t																		physicsId									= particleInstance.IndexParticlePhysics;
+		const ::SParticleToDraw														particleToDraw								= {physicsId, (int32_t)iParticle, particleInstance.Binding.TimeLived, particleIntegrator.Particle[physicsId].Position.Cast<int32_t>()};
 		particlesToDraw.push_back(particleToDraw);
 		particleInstance.Binding.TimeLived										+= lastFrameSeconds;
 	}
@@ -228,7 +228,7 @@ static				::gpk::error_t										updateEffectParticles						(::gpk::f2_t lastFr
 
 static				::gpk::error_t										integrateParticleVelocity					(::SApplication& app)											{
 	::gpk::SFramework				& framework									= app.Framework;
-	const ::gpk::f2_t																	lastFrameSeconds							= (::gpk::f2_t)framework.FrameInfo.Seconds.LastFrame;
+	const float																	lastFrameSeconds							= (float)framework.FrameInfo.Seconds.LastFrame;
 	ree_if(errored(app.ParticleSystemThrust			.Integrator.Integrate(lastFrameSeconds, framework.FrameInfo.Seconds.LastFrameHalfSquared)), "Not sure why would this fail.");
 	ree_if(errored(app.ParticleSystemDebris			.Integrator.Integrate(lastFrameSeconds, framework.FrameInfo.Seconds.LastFrameHalfSquared)), "Not sure why would this fail.");
 	ree_if(errored(app.ParticleSystemProjectiles	.Integrator.Integrate(lastFrameSeconds, framework.FrameInfo.Seconds.LastFrameHalfSquared)), "Not sure why would this fail.");
@@ -246,12 +246,12 @@ static				::gpk::error_t										integrateParticleVelocity					(::SApplication&
 		, app.StuffToDraw.Thrust
 		, app.StuffToDraw.Stars
 		);
-	const ::gpk::n2<::gpk::u2_t>												& offscreenViewMetrics						= framework.RootWindow.BackBuffer->Color.View.metrics();
+	const ::gpk::n2<uint32_t>												& offscreenViewMetrics						= framework.RootWindow.BackBuffer->Color.View.metrics();
 	gpk_necall(::removeDeadParticles(app.ParticleSystemThrust		.Integrator, app.ParticleSystemThrust		.Instances, offscreenViewMetrics), "???");
 	gpk_necall(::removeDeadParticles(app.ParticleSystemDebris		.Integrator, app.ParticleSystemDebris		.Instances, offscreenViewMetrics), "???");
 	gpk_necall(::removeDeadParticles(app.ParticleSystemProjectiles	.Integrator, app.ParticleSystemProjectiles	.Instances, offscreenViewMetrics), "???");
 	gpk_necall(::removeDeadParticles(app.ParticleSystemStars		.Integrator, app.ParticleSystemStars		.Instances, offscreenViewMetrics), "???");
-	const ::gpk::f2_t																	lastFrameSeconds							= (::gpk::f2_t)framework.FrameInfo.Seconds.LastFrame;
+	const float																	lastFrameSeconds							= (float)framework.FrameInfo.Seconds.LastFrame;
 	::updateEffectParticles(lastFrameSeconds, app.ParticleSystemThrust.Integrator, app.ParticleSystemThrust.Instances, app.StuffToDraw.Thrust);
 	::updateEffectParticles(lastFrameSeconds, app.ParticleSystemDebris.Integrator, app.ParticleSystemDebris.Instances, app.StuffToDraw.Debris);
 	::updateEffectParticles(lastFrameSeconds, app.ParticleSystemStars .Integrator, app.ParticleSystemStars .Instances, app.StuffToDraw.Stars );
@@ -259,13 +259,13 @@ static				::gpk::error_t										integrateParticleVelocity					(::SApplication&
 		typedef	::SApplication::TParticleInstance									TParticleInstance;
 		::SApplication::TIntegrator													& particleIntegrator						= app.ParticleSystemProjectiles.Integrator;
 		::gpk::array_pod<TParticleInstance>											& particleInstances							= app.ParticleSystemProjectiles.Instances;
-		for(::gpk::u2_t iParticle = 0; iParticle < particleInstances.size(); ++iParticle) {
+		for(uint32_t iParticle = 0; iParticle < particleInstances.size(); ++iParticle) {
 			TParticleInstance															& particleInstance							= particleInstances[iParticle];
-			::gpk::s2_t																		physicsId									= particleInstance.IndexParticlePhysics;
+			int32_t																		physicsId									= particleInstance.IndexParticlePhysics;
 			typedef	::SApplication::TParticle											TParticle;
 			TParticle																	& particleNext								= particleIntegrator.ParticleNext	[physicsId];
 			TParticle																	& particleCurrent							= particleIntegrator.Particle		[physicsId];
-			const ::SLaserToDraw														laserToDraw									= {physicsId, (::gpk::s2_t)iParticle, ::gpk::line2<::gpk::f2_t>{particleCurrent.Position, particleNext.Position}};
+			const ::SLaserToDraw														laserToDraw									= {physicsId, (int32_t)iParticle, ::gpk::line2<float>{particleCurrent.Position, particleNext.Position}};
 			app.StuffToDraw.ProjectilePaths.push_back(laserToDraw);
 			particleInstance.Binding.TimeLived										+= lastFrameSeconds;
 		}
@@ -282,19 +282,19 @@ static				::gpk::error_t										addParticle
 	(	::SGameParticle												particleType
 	,	::gpk::array_pod<::gpk::SParticleBinding<_tParticleType>>	& particleInstances
 	,	::SApplication::TIntegrator									& particleIntegrator
-	,	const ::gpk::n2<::gpk::f2_t>									& particlePosition
-	,	const ::gpk::n2<::gpk::f2_t>									& particleDirection
-	,	::gpk::f2_t														speed
+	,	const ::gpk::n2<float>									& particlePosition
+	,	const ::gpk::n2<float>									& particleDirection
+	,	float														speed
 	,	const ::gpk::view<::SApplication::TParticle>			& particleDefinitions
 	)
 {
-	::gpk::s2_t																		indexParticleInstance						= ::gpk::addParticle(particleType, particleInstances, particleIntegrator, particleDefinitions[particleType.Type]);
+	int32_t																		indexParticleInstance						= ::gpk::addParticle(particleType, particleInstances, particleIntegrator, particleDefinitions[particleType.Type]);
 	ree_if(errored(indexParticleInstance), "Cannot create particle instance.");
 	::gpk::SParticleBinding<_tParticleType>										& newInstance								= particleInstances[indexParticleInstance];
 	::SApplication::TParticle													& newParticle								= particleIntegrator.Particle[newInstance.IndexParticlePhysics];
 	newParticle.Position													= particlePosition;
-	::gpk::n2<::gpk::f2_t>														newDirection								= particleDirection;
-	const ::gpk::f2_t																	value										= .5;
+	::gpk::n2<float>														newDirection								= particleDirection;
+	const float																	value										= .5;
 	switch(particleType.Type) {
 	default							: break;
 	case ::PARTICLE_TYPE_SHIP_THRUST:
@@ -306,9 +306,9 @@ static				::gpk::error_t										addParticle
 	return indexParticleInstance;
 }
 
-static				::gpk::error_t										addProjectile								(::SGame & gameInstance, ::gpk::s2_t iShip, PLAYER_TYPE playerType, WEAPON_TYPE weaponType, ::gpk::f2_t projectileSpeed)					{
-	::gpk::view_bit<::gpk::u3_t>												& projectilesAlive							= gameInstance.Projectiles.Alive;
-	::gpk::u2_t																	iProjectile									= ::firstUnused(gameInstance.Projectiles.Alive);
+static				::gpk::error_t										addProjectile								(::SGame & gameInstance, int32_t iShip, PLAYER_TYPE playerType, WEAPON_TYPE weaponType, float projectileSpeed)					{
+	::gpk::view_bit<uint64_t>												& projectilesAlive							= gameInstance.Projectiles.Alive;
+	uint32_t																	iProjectile									= ::firstUnused(gameInstance.Projectiles.Alive);
 	rew_if(iProjectile == -1, "Not enough space for storing new projectile.");
 	projectilesAlive[iProjectile]											= 1;
 	::SProjectile																& projectile							= gameInstance.Projectiles.Projectiles[iProjectile] = {};
@@ -321,13 +321,13 @@ static				::gpk::error_t										addProjectile								(::SGame & gameInstance, 
 	return iProjectile;
 }
 
-template <::gpk::uP_t _sizeAlive>
+template <size_t _sizeAlive>
 static				::gpk::error_t										updateSpawnShots
 	( ::SApplication											& app
 	, const ::gpk::view<::SApplication::TParticle>		& particleDefinitions
-	, ::gpk::u2_t													maxShips
-	, const ::gpk::array_static<::gpk::n2<::gpk::f2_t>, _sizeAlive>	& positions
-	, ::gpk::array_static<::gpk::f3_t, _sizeAlive>					& weaponDelay
+	, uint32_t													maxShips
+	, const ::gpk::array_static<::gpk::n2<float>, _sizeAlive>	& positions
+	, ::gpk::array_static<double, _sizeAlive>					& weaponDelay
 	, const ::gpk::array_static<::SWeapon, _sizeAlive>			& weapons
 	, const ::gpk::array_static<::SShipState, _sizeAlive>		& shipState
 	, const ::SArrayElementState<_sizeAlive>					& alive
@@ -338,10 +338,10 @@ static				::gpk::error_t										updateSpawnShots
 	::SGame																		& gameInstance								= app.Game;
 	::gpk::array_pod<::SApplication::TParticleInstance>							& particleInstances							= app.ParticleSystemProjectiles.Instances;
 	::SApplication::TIntegrator													& particleIntegrator						= app.ParticleSystemProjectiles.Integrator;
-	for(::gpk::u2_t iShip = 0, shipCount = maxShips; iShip < shipCount; ++iShip) {
+	for(uint32_t iShip = 0, shipCount = maxShips; iShip < shipCount; ++iShip) {
 		if(0 == alive[iShip])
 			continue;
-		::gpk::u2_t																	textureIndex								= (playerType == PLAYER_TYPE_PLAYER) ? GAME_TEXTURE_SHIP0 + iShip : GAME_TEXTURE_ENEMY;
+		uint32_t																	textureIndex								= (playerType == PLAYER_TYPE_PLAYER) ? GAME_TEXTURE_SHIP0 + iShip : GAME_TEXTURE_ENEMY;
 		weaponDelay[iShip]														+= framework.FrameInfo.Seconds.LastFrame;
 		const ::SWeapon																& weapon										= weapons[iShip];
 		if(shipState[iShip].Firing && (weapon.IndexProperties != -1)) { // Add lasers / bullets.
@@ -354,15 +354,15 @@ static				::gpk::error_t										updateSpawnShots
 				gameParticle.Type														= PARTICLE_TYPE_PROJECTILE;
 				gameParticle.Lit														= true;
 				gameParticle.TypePlayer													= playerType;
-				gameParticle.IndexWeapon												= (::gpk::s0_t)weapons[iShip].IndexProperties;
+				gameParticle.IndexWeapon												= (int8_t)weapons[iShip].IndexProperties;
 				gameParticle.TypeWeapon													= ::weaponProperties[gameParticle.IndexWeapon].TypeWeapon;
-				const ::gpk::n2<::gpk::f2_t>														textureShipMetrics							= app.Processed[textureIndex].View.metrics().Cast<::gpk::f2_t>();
-				const ::gpk::n2<::gpk::f2_t>														weaponParticleOffset						= {textureShipMetrics.x - (textureShipMetrics.x - app.TextureCenters[textureIndex].x), -1};
-				const ::gpk::n2<::gpk::f2_t>														shotDirection								= (playerType == PLAYER_TYPE_PLAYER) ? ::gpk::n2<::gpk::f2_t>{1.0f, 0.0f} :
+				const ::gpk::n2<float>														textureShipMetrics							= app.Processed[textureIndex].View.metrics().Cast<float>();
+				const ::gpk::n2<float>														weaponParticleOffset						= {textureShipMetrics.x - (textureShipMetrics.x - app.TextureCenters[textureIndex].x), -1};
+				const ::gpk::n2<float>														shotDirection								= (playerType == PLAYER_TYPE_PLAYER) ? ::gpk::n2<float>{1.0f, 0.0f} :
 					(gameInstance.Ships.Position[rand() % gameInstance.ShipsPlaying] - gameInstance.Enemies.Position[iShip]).InPlaceNormalize();
-				::gpk::s2_t																		projectileIndex								= ::addProjectile(gameInstance, iShip, gameParticle.TypePlayer, gameParticle.TypeWeapon, weaponProp.Speed);
+				int32_t																		projectileIndex								= ::addProjectile(gameInstance, iShip, gameParticle.TypePlayer, gameParticle.TypeWeapon, weaponProp.Speed);
 				cef_if(errored(projectileIndex), "Projectile storage is full. Cannot add projectile.");
-				::gpk::s2_t																		particleIndex								= ::addParticle(gameParticle, particleInstances, particleIntegrator, positions[iShip] + weaponParticleOffset, shotDirection, weaponProp.Speed, particleDefinitions);
+				int32_t																		particleIndex								= ::addParticle(gameParticle, particleInstances, particleIntegrator, positions[iShip] + weaponParticleOffset, shotDirection, weaponProp.Speed, particleDefinitions);
 				ef_if(errored(particleIndex), "Particle storage is full. Cannot add projectile particle.");
 			}
 		}
@@ -383,18 +383,18 @@ static				::gpk::error_t										updateSpawnShots
 	{
 		::gpk::array_pod<::SApplication::TParticleInstance>							& particleInstances							= app.ParticleSystemThrust.Instances;
 		::SApplication::TIntegrator													& particleIntegrator						= app.ParticleSystemThrust.Integrator;
-		for(::gpk::u2_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {
+		for(uint32_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {
 			if(0 == gameInstance.Ships.Alive[iShip])
 				continue;
 			if(app.EffectsDelay.Thrust > .01) { // Add thrust particles.
-				for(::gpk::s2_t i = 0, particleCountToSpawn = 1 + rand() % 4; i < particleCountToSpawn; ++i) {
+				for(int32_t i = 0, particleCountToSpawn = 1 + rand() % 4; i < particleCountToSpawn; ++i) {
 					::SGameParticle																gameParticle;
 					gameParticle.OwnerIndex													= iShip;
 					gameParticle.TimeLived													= 0;
 					gameParticle.Type														= PARTICLE_TYPE_SHIP_THRUST;
 					gameParticle.TypePlayer													= PLAYER_TYPE_PLAYER;
 					gameParticle.Lit														= 0 == (rand() % 2);
-					::addParticle(gameParticle, particleInstances, particleIntegrator, gameInstance.Ships.Position[iShip] + app.PSOffsetFromShipCenter.Cast<::gpk::f2_t>(), gameInstance.Ships.Direction[iShip] * -1.0, (::gpk::f2_t)(rand() % 400) + (gameInstance.Ships.States[iShip].Thrust ? 400 : 0), particleDefinitions);
+					::addParticle(gameParticle, particleInstances, particleIntegrator, gameInstance.Ships.Position[iShip] + app.PSOffsetFromShipCenter.Cast<float>(), gameInstance.Ships.Direction[iShip] * -1.0, (float)(rand() % 400) + (gameInstance.Ships.States[iShip].Thrust ? 400 : 0), particleDefinitions);
 				}
 			}
 		}
@@ -405,8 +405,8 @@ static				::gpk::error_t										updateSpawnShots
 		app.EffectsDelay.Star									+= framework.FrameInfo.Seconds.LastFrame;
 		if( app.EffectsDelay.Star > .1 ) {
 			app.EffectsDelay.Star									= 0;
-			::gpk::b8_t																		bFastStarFromThrust							= false;
-			for(::gpk::u2_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {
+			bool																		bFastStarFromThrust							= false;
+			for(uint32_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {
 				if(0 == gameInstance.Ships.Alive[iShip])
 					continue;
 				if (gameInstance.Ships.States[iShip].Thrust) {
@@ -418,7 +418,7 @@ static				::gpk::error_t										updateSpawnShots
 			gameParticle.TimeLived													= 0;
 			gameParticle.Type														= PARTICLE_TYPE_STAR;
 			gameParticle.Lit														= 0 == rand() % 3;
-			::addParticle(gameParticle, particleInstances, particleIntegrator, {offscreen.View.metrics().x - 1.0f, (::gpk::f2_t)(rand() % offscreen.View.metrics().y)}, {-1, 0}, (::gpk::f2_t)(rand() % (bFastStarFromThrust ? 400 : 75)) + 25, particleDefinitions);
+			::addParticle(gameParticle, particleInstances, particleIntegrator, {offscreen.View.metrics().x - 1.0f, (float)(rand() % offscreen.View.metrics().y)}, {-1, 0}, (float)(rand() % (bFastStarFromThrust ? 400 : 75)) + 25, particleDefinitions);
 		}
 	}
 	::updateSpawnShots(app, particleDefinitions, gameInstance.ShipsPlaying			, gameInstance.Ships	.Position, gameInstance.Ships	.WeaponDelay, gameInstance.Ships	.Weapon, gameInstance.Ships		.States, gameInstance.Ships		.Alive, PLAYER_TYPE_PLAYER	);
@@ -428,8 +428,8 @@ static				::gpk::error_t										updateSpawnShots
 
 					::gpk::error_t										removeDeadStuff								(::SApplication& app)					{
 	::SGame																		& gameInstance								= app.Game;
-	::gpk::view_bit<::gpk::u3_t>												& projectilesAlive							= gameInstance.Projectiles.Alive;
-	for(::gpk::u2_t iProjectile = 0, projectileCount = projectilesAlive.size(); iProjectile < projectileCount; ++iProjectile) {
+	::gpk::view_bit<uint64_t>												& projectilesAlive							= gameInstance.Projectiles.Alive;
+	for(uint32_t iProjectile = 0, projectileCount = projectilesAlive.size(); iProjectile < projectileCount; ++iProjectile) {
 		if(projectilesAlive[iProjectile]) {
 			::SProjectile																& projectile								= gameInstance.Projectiles.Projectiles[iProjectile];
 			projectile.TimeLived													+= app.Framework.FrameInfo.Seconds.LastFrame;
@@ -442,8 +442,8 @@ static				::gpk::error_t										updateSpawnShots
 	return 0;
 }
 
-static				::gpk::error_t										spawnPowOfRandomType						(::SGame & gameInstance, ::gpk::n2<::gpk::f2_t> powPosition)			{
-	::gpk::s2_t																		indexToSpawnPow								= firstUnused(gameInstance.Powerups.Alive);
+static				::gpk::error_t										spawnPowOfRandomType						(::SGame & gameInstance, ::gpk::n2<float> powPosition)			{
+	int32_t																		indexToSpawnPow								= firstUnused(gameInstance.Powerups.Alive);
 	ree_if(indexToSpawnPow == -1, "Not enough space to spawn more pows!");
 	gameInstance.Powerups.Alive		[indexToSpawnPow]						= 1;
 	gameInstance.Powerups.Position	[indexToSpawnPow]						= powPosition;
@@ -470,14 +470,14 @@ static				::gpk::error_t										spawnPowOfRandomType						(::SGame & gameInsta
 	app.StuffToDraw.CollisionPoints.clear();
 	::SAABBCache																aabbCache;
 	::gpk::array_pod<::SApplication::TParticleInstance>							& particleInstances							= app.ParticleSystemProjectiles.Instances;
-	for(::gpk::u2_t iProjectilePath = 0, projectilePathCount = app.StuffToDraw.ProjectilePaths.size(); iProjectilePath < projectilePathCount; ++iProjectilePath) {
+	for(uint32_t iProjectilePath = 0, projectilePathCount = app.StuffToDraw.ProjectilePaths.size(); iProjectilePath < projectilePathCount; ++iProjectilePath) {
 		const ::SLaserToDraw														& laserToDraw								= app.StuffToDraw.ProjectilePaths[iProjectilePath];
-		const ::gpk::line2<::gpk::f2_t>													& projectilePath							= laserToDraw.Segment;
-		for(::gpk::u2_t iPow = 0; iPow < gameInstance.Powerups.Alive.size(); ++iPow) { // Check powerup
+		const ::gpk::line2<float>													& projectilePath							= laserToDraw.Segment;
+		for(uint32_t iPow = 0; iPow < gameInstance.Powerups.Alive.size(); ++iPow) { // Check powerup
 			if(0 == gameInstance.Powerups.Alive[iPow])
 				continue;
-			const ::gpk::n2<::gpk::f2_t>													& posPowerup								= gameInstance.Powerups.Position[iPow];
-			::gpk::f2_t																		halfSizeBox									= (::gpk::f2_t)app.TextureCenters[GAME_TEXTURE_POWCORESQUARE].x;
+			const ::gpk::n2<float>													& posPowerup								= gameInstance.Powerups.Position[iPow];
+			float																		halfSizeBox									= (float)app.TextureCenters[GAME_TEXTURE_POWCORESQUARE].x;
 			if(1 == ::checkLaserCollision(projectilePath, aabbCache, posPowerup, halfSizeBox, app.StuffToDraw.CollisionPoints)) {
 
 			}
@@ -488,16 +488,16 @@ static				::gpk::error_t										spawnPowOfRandomType						(::SGame & gameInsta
 			: gameInstance.Enemies	.Weapon[particleInstance.Binding.OwnerIndex]
 			;
 		if(particleInstance.Binding.TypePlayer == PLAYER_TYPE_PLAYER) {
-			for(::gpk::u2_t iEnemy = 0; iEnemy < gameInstance.Enemies.Alive.size(); ++iEnemy) { // Check enemy
+			for(uint32_t iEnemy = 0; iEnemy < gameInstance.Enemies.Alive.size(); ++iEnemy) { // Check enemy
 				if(0 == gameInstance.Enemies.Alive[iEnemy])
 					continue;
-				const ::gpk::n2<::gpk::f2_t>													& posEnemy									= gameInstance.Enemies.Position[iEnemy];
-				const ::gpk::f2_t																	halfSizeBox									= (::gpk::f2_t)app.TextureCenters[GAME_TEXTURE_ENEMY].x;
+				const ::gpk::n2<float>													& posEnemy									= gameInstance.Enemies.Position[iEnemy];
+				const float																	halfSizeBox									= (float)app.TextureCenters[GAME_TEXTURE_ENEMY].x;
 				::SHealthPoints																& enemyHealth								= gameInstance.Enemies.Health[iEnemy];
 				if(1 == ::checkLaserCollision(projectilePath, aabbCache, posEnemy, halfSizeBox, app.StuffToDraw.CollisionPoints)) {
-					::gpk::f2_t																		damegePorportion							= ::gpk::max(.5f, (rand() % 0x7FFF) / (65535.0f/2));
-					enemyHealth.Health														-= (::gpk::s2_t)(::weaponProperties[weapon.IndexProperties].Damage * (1.0f - damegePorportion));
-					enemyHealth.Shield														-= (::gpk::s2_t)(::weaponProperties[weapon.IndexProperties].Damage * damegePorportion);
+					float																		damegePorportion							= ::gpk::max(.5f, (rand() % 0x7FFF) / (65535.0f/2));
+					enemyHealth.Health														-= (int32_t)(::weaponProperties[weapon.IndexProperties].Damage * (1.0f - damegePorportion));
+					enemyHealth.Shield														-= (int32_t)(::weaponProperties[weapon.IndexProperties].Damage * damegePorportion);
 					if(enemyHealth.Health < 0) enemyHealth.Health								= 0;
 					if(enemyHealth.Shield < 0) enemyHealth.Shield								= 0;
 					particleInstance.Binding.TimeLived										= 9999999.f;
@@ -509,9 +509,9 @@ static				::gpk::error_t										spawnPowOfRandomType						(::SGame & gameInsta
 						::spawnPowOfRandomType(gameInstance, gameInstance.Enemies.Position[iEnemy]);
 					continue;
 				}
-				stacxpr const ::gpk::n2<::gpk::f2_t>								reference									= {1, 0};
-				::gpk::n2<::gpk::f2_t>														vector;
-				for(::gpk::u2_t iGhost = 0; iGhost < 5; ++iGhost) {
+				stacxpr const ::gpk::n2<float>								reference									= {1, 0};
+				::gpk::n2<float>														vector;
+				for(uint32_t iGhost = 0; iGhost < 5; ++iGhost) {
 					vector																	= reference * (64 * sin(app.Framework.FrameInfo.Seconds.Total));
 					vector.Rotate(::gpk::math_2pi / 5 * iGhost + gameInstance.Enemies.TimeLived[iEnemy]);
 					if(1 == ::checkLaserCollision(projectilePath, aabbCache, posEnemy + vector, halfSizeBox, app.StuffToDraw.CollisionPoints)) {
@@ -521,16 +521,16 @@ static				::gpk::error_t										spawnPowOfRandomType						(::SGame & gameInsta
 			}
 		}
 		else {
-			for(::gpk::u2_t iShip = 0; iShip < gameInstance.Ships.Alive.size(); ++iShip) { // Check enemy
+			for(uint32_t iShip = 0; iShip < gameInstance.Ships.Alive.size(); ++iShip) { // Check enemy
 				if(0 == gameInstance.Ships.Alive[iShip])
 					continue;
-				const ::gpk::n2<::gpk::f2_t>													& posEnemy									= gameInstance.Ships.Position[iShip];
-				const ::gpk::f2_t																	halfSizeBox									= (::gpk::f2_t)app.TextureCenters[GAME_TEXTURE_SHIP0 + iShip].x;
+				const ::gpk::n2<float>													& posEnemy									= gameInstance.Ships.Position[iShip];
+				const float																	halfSizeBox									= (float)app.TextureCenters[GAME_TEXTURE_SHIP0 + iShip].x;
 				::SHealthPoints																& enemyHealth								= gameInstance.Ships.Health[iShip];
 				if(1 == ::checkLaserCollision(projectilePath, aabbCache, posEnemy, halfSizeBox, app.StuffToDraw.CollisionPoints)) {
-					::gpk::f2_t																		damegePorportion							= ::gpk::max(.5f, (rand() % 5001) / 5000.0f);
-					enemyHealth.Health														-= (::gpk::s2_t)(weaponProperties[weapon.IndexProperties].Speed * (1.0f - damegePorportion));
-					enemyHealth.Shield														-= (::gpk::s2_t)(weaponProperties[weapon.IndexProperties].Speed * damegePorportion);
+					float																		damegePorportion							= ::gpk::max(.5f, (rand() % 5001) / 5000.0f);
+					enemyHealth.Health														-= (int32_t)(weaponProperties[weapon.IndexProperties].Speed * (1.0f - damegePorportion));
+					enemyHealth.Shield														-= (int32_t)(weaponProperties[weapon.IndexProperties].Speed * damegePorportion);
 					if(enemyHealth.Health < 0) enemyHealth.Health								= 0;
 					if(enemyHealth.Shield < 0) enemyHealth.Shield								= 0;
 				}
@@ -542,44 +542,44 @@ static				::gpk::error_t										spawnPowOfRandomType						(::SGame & gameInsta
 		}
 	}
 
-	for(::gpk::u2_t iCollision = 0, collisionCount = app.StuffToDraw.CollisionPoints.size(); iCollision < collisionCount; ++iCollision)
-		for(::gpk::u2_t i=0; i < 10; ++i) {
-			::gpk::n2<::gpk::f2_t>	angle	= {(::gpk::f2_t)-(rand() % 20) - 10, (::gpk::f2_t)(rand() % 20 - 1 - 10)};
+	for(uint32_t iCollision = 0, collisionCount = app.StuffToDraw.CollisionPoints.size(); iCollision < collisionCount; ++iCollision)
+		for(uint32_t i=0; i < 10; ++i) {
+			::gpk::n2<float>	angle	= {(float)-(rand() % 20) - 10, (float)(rand() % 20 - 1 - 10)};
 			angle.InPlaceNormalize();
 			::SGameParticle																gameParticle;
 			gameParticle.TimeLived													= 0;
 			gameParticle.Type														= PARTICLE_TYPE_DEBRIS;
 			gameParticle.Lit														= 0 == (rand()% 2);
 			gameParticle.TypePlayer													= PLAYER_TYPE_PLAYER;
-			::addParticle(gameParticle, app.ParticleSystemDebris.Instances, app.ParticleSystemDebris.Integrator, app.StuffToDraw.CollisionPoints[iCollision], angle, (::gpk::f2_t)(rand() % 400) + 100, particleDefinitions);
+			::addParticle(gameParticle, app.ParticleSystemDebris.Instances, app.ParticleSystemDebris.Integrator, app.StuffToDraw.CollisionPoints[iCollision], angle, (float)(rand() % 400) + 100, particleDefinitions);
 		}
 	return 0;
 }
 
 					::gpk::error_t										updateGUI									(::SApplication& app)					{
 	::SGame																		& gameInstance								= app.Game;
-	for(::gpk::u2_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {	//  ------ update crosshair collision points with lasers
+	for(uint32_t iShip = 0, shipCount = gameInstance.ShipsPlaying; iShip < shipCount; ++iShip) {	//  ------ update crosshair collision points with lasers
 		if(0 == gameInstance.Ships.Alive[iShip])
 			continue;
-		const ::gpk::n2<::gpk::f2_t>													& posXHair									= gameInstance.PositionCrosshair[iShip];
-		for(::gpk::u2_t iProjectilePath = 0, projectilePathCount = app.StuffToDraw.ProjectilePaths.size(); iProjectilePath < projectilePathCount; ++iProjectilePath) {
+		const ::gpk::n2<float>													& posXHair									= gameInstance.PositionCrosshair[iShip];
+		for(uint32_t iProjectilePath = 0, projectilePathCount = app.StuffToDraw.ProjectilePaths.size(); iProjectilePath < projectilePathCount; ++iProjectilePath) {
 			const ::SLaserToDraw														& laserToDraw								= app.StuffToDraw.ProjectilePaths[iProjectilePath];
 			const ::SApplication::TParticleInstance										& particleInstance							= app.ParticleSystemProjectiles.Instances[laserToDraw.IndexParticleInstance];
 			if(particleInstance.Binding.OwnerIndex != iShip || particleInstance.Binding.TypePlayer != PLAYER_TYPE_PLAYER)
 				continue;
-			::gpk::f2_t																		halfSizeBox									= gameInstance.HalfWidthCrosshair;
-			const ::gpk::line2<::gpk::f2_t>													verticalSegments[]							=
-				{ {posXHair + ::gpk::n2<::gpk::f2_t>{ halfSizeBox - 1, halfSizeBox - 1}, posXHair + ::gpk::n2<::gpk::f2_t>{ halfSizeBox - 1	,-halfSizeBox}}
-				, {posXHair + ::gpk::n2<::gpk::f2_t>{-halfSizeBox	, halfSizeBox - 1}, posXHair + ::gpk::n2<::gpk::f2_t>{-halfSizeBox		,-halfSizeBox}}
+			float																		halfSizeBox									= gameInstance.HalfWidthCrosshair;
+			const ::gpk::line2<float>													verticalSegments[]							=
+				{ {posXHair + ::gpk::n2<float>{ halfSizeBox - 1, halfSizeBox - 1}, posXHair + ::gpk::n2<float>{ halfSizeBox - 1	,-halfSizeBox}}
+				, {posXHair + ::gpk::n2<float>{-halfSizeBox	, halfSizeBox - 1}, posXHair + ::gpk::n2<float>{-halfSizeBox		,-halfSizeBox}}
 				};
-			const ::gpk::line2<::gpk::f2_t>													& projectilePath							= laserToDraw.Segment;
-			::gpk::n2<::gpk::f2_t>														collisions	[::gpk::size(verticalSegments)]	= {};
-			for(::gpk::u2_t iSeg = 0; iSeg < ::gpk::size(verticalSegments); ++iSeg) {
-				::gpk::n2<::gpk::f2_t>														& collision									= collisions		[iSeg];
-				const ::gpk::line2<::gpk::f2_t>													& segSelected								= verticalSegments	[iSeg];
+			const ::gpk::line2<float>													& projectilePath							= laserToDraw.Segment;
+			::gpk::n2<float>														collisions	[::gpk::size(verticalSegments)]	= {};
+			for(uint32_t iSeg = 0; iSeg < ::gpk::size(verticalSegments); ++iSeg) {
+				::gpk::n2<float>														& collision									= collisions		[iSeg];
+				const ::gpk::line2<float>													& segSelected								= verticalSegments	[iSeg];
 				if(1 == ::gpk::line_line_intersect(projectilePath, segSelected, collision)) {
-					::gpk::b8_t																		bFound										= false;
-					for(::gpk::u2_t iS2 = 0; iS2 < iSeg; ++iS2) {
+					bool																		bFound										= false;
+					for(uint32_t iS2 = 0; iS2 < iSeg; ++iS2) {
 						if(collision == collisions[iS2]) {
 							bFound																	= true;
 							info_printf("Discarded collision point.");
@@ -603,32 +603,32 @@ static				::gpk::error_t										spawnPowOfRandomType						(::SGame & gameInsta
 // 0 -------------------------- 6
 //   --------------------------
 //         9    10     11
-static				const ::gpk::array_static<::gpk::n2<::gpk::s2_t>, 12>		spawnerPositions								= {
-	{ {(::gpk::s2_t)0 - 8, (::gpk::s2_t)GAME_SCREEN_SIZE.y / 4 * 1}						// -- Left
-	, {(::gpk::s2_t)0 - 8, (::gpk::s2_t)GAME_SCREEN_SIZE.y / 4 * 2}
-	, {(::gpk::s2_t)0 - 8, (::gpk::s2_t)GAME_SCREEN_SIZE.y / 4 * 3}
+static				const ::gpk::array_static<::gpk::n2<int32_t>, 12>		spawnerPositions								= {
+	{ {(int32_t)0 - 8, (int32_t)GAME_SCREEN_SIZE.y / 4 * 1}						// -- Left
+	, {(int32_t)0 - 8, (int32_t)GAME_SCREEN_SIZE.y / 4 * 2}
+	, {(int32_t)0 - 8, (int32_t)GAME_SCREEN_SIZE.y / 4 * 3}
 
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x / 4 * 1, (::gpk::s2_t)GAME_SCREEN_SIZE.y	+ 8}	// Top
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x / 4 * 2, (::gpk::s2_t)GAME_SCREEN_SIZE.y	+ 8}
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x / 4 * 3, (::gpk::s2_t)GAME_SCREEN_SIZE.y	+ 8}
+	, {(int32_t)GAME_SCREEN_SIZE.x / 4 * 1, (int32_t)GAME_SCREEN_SIZE.y	+ 8}	// Top
+	, {(int32_t)GAME_SCREEN_SIZE.x / 4 * 2, (int32_t)GAME_SCREEN_SIZE.y	+ 8}
+	, {(int32_t)GAME_SCREEN_SIZE.x / 4 * 3, (int32_t)GAME_SCREEN_SIZE.y	+ 8}
 
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x + 8, (::gpk::s2_t)GAME_SCREEN_SIZE.y / 4 * 1}	// Right
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x + 8, (::gpk::s2_t)GAME_SCREEN_SIZE.y / 4 * 2}
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x + 8, (::gpk::s2_t)GAME_SCREEN_SIZE.y / 4 * 3}
+	, {(int32_t)GAME_SCREEN_SIZE.x + 8, (int32_t)GAME_SCREEN_SIZE.y / 4 * 1}	// Right
+	, {(int32_t)GAME_SCREEN_SIZE.x + 8, (int32_t)GAME_SCREEN_SIZE.y / 4 * 2}
+	, {(int32_t)GAME_SCREEN_SIZE.x + 8, (int32_t)GAME_SCREEN_SIZE.y / 4 * 3}
 
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x / 4 * 1	, (::gpk::s2_t)0 - 8}					// Bottom
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x / 4 * 2	, (::gpk::s2_t)0 - 8}
-	, {(::gpk::s2_t)GAME_SCREEN_SIZE.x / 4 * 3	, (::gpk::s2_t)0 - 8}
+	, {(int32_t)GAME_SCREEN_SIZE.x / 4 * 1	, (int32_t)0 - 8}					// Bottom
+	, {(int32_t)GAME_SCREEN_SIZE.x / 4 * 2	, (int32_t)0 - 8}
+	, {(int32_t)GAME_SCREEN_SIZE.x / 4 * 3	, (int32_t)0 - 8}
 	}
 };
 
-static				::gpk::error_t												spawnEnemy										(::SGame & gameInstance, ::gpk::s2_t spawnerIndex, const ::gpk::n2<::gpk::u2_t> & offscreenMetrics)			{
-	::gpk::s2_t																				indexToSpawnEnemy								= firstUnused(gameInstance.Enemies.Alive);
+static				::gpk::error_t												spawnEnemy										(::SGame & gameInstance, int32_t spawnerIndex, const ::gpk::n2<uint32_t> & offscreenMetrics)			{
+	int32_t																				indexToSpawnEnemy								= firstUnused(gameInstance.Enemies.Alive);
 	ree_if(indexToSpawnEnemy == -1, "Not enough space in enemy container to spawn more enemies!");
 	gameInstance.Enemies.Alive			[indexToSpawnEnemy]							= 1;
-	gameInstance.Enemies.Position		[indexToSpawnEnemy]							= spawnerPositions[spawnerIndex % 12].Cast<::gpk::f2_t>();//{offscreenMetrics.x - 1.0f, (float)(rand() % offscreenMetrics.y)};
+	gameInstance.Enemies.Position		[indexToSpawnEnemy]							= spawnerPositions[spawnerIndex % 12].Cast<float>();//{offscreenMetrics.x - 1.0f, (float)(rand() % offscreenMetrics.y)};
 	gameInstance.Enemies.Health			[indexToSpawnEnemy]							= {5000, 5000};
-	gameInstance.Enemies.Weapon			[indexToSpawnEnemy]							= {(::gpk::s2_t)(MAX_PLAYER_WEAPONS + (rand() % (::gpk::size(::weaponProperties) - MAX_PLAYER_WEAPONS)))};
+	gameInstance.Enemies.Weapon			[indexToSpawnEnemy]							= {(int32_t)(MAX_PLAYER_WEAPONS + (rand() % (::gpk::size(::weaponProperties) - MAX_PLAYER_WEAPONS)))};
 	gameInstance.Enemies.WeaponDelay	[indexToSpawnEnemy]							= 0;
 	gameInstance.Enemies.States			[indexToSpawnEnemy].Firing					= true;
 	++gameInstance.CountEnemies;
@@ -638,22 +638,22 @@ static				::gpk::error_t												spawnEnemy										(::SGame & gameInstance,
 
 					::gpk::error_t												updateEnemies									(::SApplication & app)			{
 	::gpk::SFramework				& framework										= app.Framework;
-	const ::gpk::n2<::gpk::u2_t>														& offscreenMetrics								= framework.RootWindow.BackBuffer->Color.View.metrics();
+	const ::gpk::n2<uint32_t>														& offscreenMetrics								= framework.RootWindow.BackBuffer->Color.View.metrics();
 	::SGame																				& gameInstance									= app.Game;
 	gameInstance.GhostTimer															+= framework.FrameInfo.Seconds.LastFrame;
-	static ::gpk::f2_t																		timerSpawn										= 0;
-	timerSpawn																		+= (::gpk::f2_t)framework.FrameInfo.Seconds.LastFrame;
+	static float																		timerSpawn										= 0;
+	timerSpawn																		+= (float)framework.FrameInfo.Seconds.LastFrame;
 	if(timerSpawn > 5.5) {
 		timerSpawn																		= 0;
 		gpk_necall(::spawnEnemy(gameInstance, rand() % ::gpk::size(spawners), offscreenMetrics), "Something prevented to add more enemies. Probably a static limit on the container.");
 	}
-	for(::gpk::u2_t iEnemy = 0; iEnemy < gameInstance.Enemies.Alive.size(); ++iEnemy) {
+	for(uint32_t iEnemy = 0; iEnemy < gameInstance.Enemies.Alive.size(); ++iEnemy) {
 		if(0 == gameInstance.Enemies.Alive[iEnemy])
 			continue;
-		::gpk::f2_t																		& timerPath									= gameInstance.Enemies.TimerPath[iEnemy];
+		float																		& timerPath									= gameInstance.Enemies.TimerPath[iEnemy];
 		gameInstance.Enemies.SkillTimer[iEnemy]									+= framework.FrameInfo.Seconds.LastFrame;
-		timerPath																+= (::gpk::f2_t)framework.Timer.LastTimeSeconds;
-		::gpk::u2_t																	& enemyPathStep								= gameInstance.Enemies.PathStep[iEnemy];
+		timerPath																+= (float)framework.Timer.LastTimeSeconds;
+		uint32_t																	& enemyPathStep								= gameInstance.Enemies.PathStep[iEnemy];
 		if(timerPath > 10.0f) {
 			timerPath																= 0;
 			++enemyPathStep;
@@ -661,9 +661,9 @@ static				::gpk::error_t												spawnEnemy										(::SGame & gameInstance,
 				enemyPathStep															= 0;
 		}
 		{
-			::gpk::n2<::gpk::f2_t>														& enemyPosition								= gameInstance.Enemies.Position[iEnemy];
-			const ::gpk::n2<::gpk::f2_t>													& pathTarget								= gameInstance.PathEnemy[enemyPathStep];
-			::gpk::n2<::gpk::f2_t>														directionEnemy								= (pathTarget - enemyPosition);
+			::gpk::n2<float>														& enemyPosition								= gameInstance.Enemies.Position[iEnemy];
+			const ::gpk::n2<float>													& pathTarget								= gameInstance.PathEnemy[enemyPathStep];
+			::gpk::n2<float>														directionEnemy								= (pathTarget - enemyPosition);
 			if(directionEnemy.LengthSquared() < 0.5) {
 				timerPath																= 0;
 				++enemyPathStep;
@@ -672,7 +672,7 @@ static				::gpk::error_t												spawnEnemy										(::SGame & gameInstance,
 			}
 			else {
 				directionEnemy.InPlaceNormalize();
-				enemyPosition															+= directionEnemy * (::gpk::f2_t)(framework.FrameInfo.Seconds.LastFrame * 100);// * (app.ShipState.Brakes ? .25f : (app.ShipState.Thrust ? 2 : 1));
+				enemyPosition															+= directionEnemy * (float)(framework.FrameInfo.Seconds.LastFrame * 100);// * (app.ShipState.Brakes ? .25f : (app.ShipState.Thrust ? 2 : 1));
 			}
 		}
 	}

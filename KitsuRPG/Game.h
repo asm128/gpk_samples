@@ -17,14 +17,14 @@ void																displayProfession							(const ::klib::SEntityTables & table
 void																displayFacility								(const ::klib::SEntityTables & tables, const klib::CCharacter			& adventurer);	//
 void																displayScore								(const ::klib::SCharacterScore	& adventurer);	// Displays the player's character points and statistics.
 void																displayInventory							(const ::klib::SEntityContainer<klib::SItem>& inventory, const ::gpk::vcc& characterName);
-template <::gpk::uP_t _Size1, ::gpk::uP_t _Size2>
-::gpk::s2_t																displayInventoryMenu						(klib::CCharacter& adventurer, const ::gpk::sc_t (&menuTitle)[_Size1], const ::gpk::sc_t (&exitOption)[_Size2], ::gpk::b8_t bPrintPrice=false, ::gpk::b8_t bSellPrice=true)			{
-	::klib::SMenuItem<::gpk::s2_t>												itemOptions	[4096+1]						= {};
-	::gpk::sc_t																	itemOption	[128]							= {};
-	for(::gpk::u2_t i=0; i<adventurer.Goods.Inventory.Items.Slots.size(); ++i) {
+template <size_t _Size1, size_t _Size2>
+int32_t																displayInventoryMenu						(klib::CCharacter& adventurer, const char (&menuTitle)[_Size1], const char (&exitOption)[_Size2], bool bPrintPrice=false, bool bSellPrice=true)			{
+	::klib::SMenuItem<int32_t>												itemOptions	[4096+1]						= {};
+	char																	itemOption	[128]							= {};
+	for(uint32_t i=0; i<adventurer.Goods.Inventory.Items.Slots.size(); ++i) {
 		const ::klib::SItem														& itemEntity								= adventurer.Goods.Inventory.Items[i].Entity;
-		const ::gpk::array_pod<::gpk::sc_t>											itemName									= ::klib::getItemName(itemEntity);
-		::gpk::s2_t																	finalPrice									= ::klib::getItemPrice(itemEntity, bSellPrice);
+		const ::gpk::array_pod<char>											itemName									= ::klib::getItemName(itemEntity);
+		int32_t																	finalPrice									= ::klib::getItemPrice(itemEntity, bSellPrice);
 
 		if(bPrintPrice)
 			sprintf_s(itemOption, "%i coins each - x%.2u %s", finalPrice, adventurer.Goods.Inventory.Items[i].Count, itemName.begin());
@@ -37,10 +37,10 @@ template <::gpk::uP_t _Size1, ::gpk::uP_t _Size2>
 	itemOptions[adventurer.Goods.Inventory.Items.Slots.size()].ReturnValue	= adventurer.Goods.Inventory.Items.Slots.size();
 	itemOptions[adventurer.Goods.Inventory.Items.Slots.size()].Text			= exitOption;
 
-	return displayMenu(adventurer.Goods.Inventory.Items.Slots.size() + 1, menuTitle, ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{itemOptions});
+	return displayMenu(adventurer.Goods.Inventory.Items.Slots.size() + 1, menuTitle, ::gpk::view<const ::klib::SMenuItem<int32_t>>{itemOptions});
 }
 
 // Combat is executed from the mercenary job menu and executes the battle turns until one of the combatants is dead.
-void																combat										(const ::klib::SEntityTables & tables, struct klib::SGameMessages & messages, klib::CCharacter& adventurer, ::gpk::s2_t enemyType);
+void																combat										(const ::klib::SEntityTables & tables, struct klib::SGameMessages & messages, klib::CCharacter& adventurer, int32_t enemyType);
 
 #endif // __GAME_H__99823740927349023649827346982734__
