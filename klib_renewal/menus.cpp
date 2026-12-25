@@ -15,7 +15,7 @@ CONSOLE_FONT_INFOEX							getFontParams			() {
 
 ::klib::SGameState							processMenuReturn		(const ::klib::SGameState& returnValue_) {
 	::klib::SGameState								returnValue;
-	static bool										bSmallFonts				= false;
+	static ::gpk::b8_t										bSmallFonts				= false;
 
 	static const HANDLE								hConsoleOut				= ::GetStdHandle( STD_OUTPUT_HANDLE );
 	static CONSOLE_FONT_INFOEX						infoFont				= ::getFontParams();
@@ -76,7 +76,7 @@ static	void						drawTacticalMap						(::klib::SGame& instanceGame, ::gpk::gchar
 	//::klib::resetCursorString(instanceGame.SlowMessage);
 
 	::klib::SGamePlayer						& playerUser						= instanceGame.Players[::klib::PLAYER_INDEX_USER];
-	int64_t									playCost							= 0;
+	::gpk::s3_t									playCost							= 0;
 	switch(newState.State) {
 	case ::klib::GAME_STATE_TACTICAL_CONTROL	: instanceGame.Messages.StateMessage = ::gpk::view_const_string{"Tactical control"	}; break;
 	case ::klib::GAME_STATE_MENU_LAN_MISSION	: instanceGame.Messages.StateMessage = ::gpk::view_const_string{"LAN mission setup"	}; break;
@@ -124,7 +124,7 @@ static	void						drawTacticalMap						(::klib::SGame& instanceGame, ::gpk::gchar
 static	void							updateState					(::klib::SGame& instanceGame, const ::klib::SGameState& newState) {
 	if(newState.State == ::klib::GAME_STATE_START_MISSION && newState.State != instanceGame.State.State) {
 		::klib::SGamePlayer							& player					= instanceGame.Players[::klib::PLAYER_INDEX_USER];
-		int64_t										playCost					= ::klib::missionCost(player, player.Tactical.Squad, player.Tactical.Squad.Size);
+		::gpk::s3_t										playCost					= ::klib::missionCost(player, player.Tactical.Squad, player.Tactical.Squad.Size);
 
 		if( player.Tactical.Money < playCost ){
 			instanceGame.Messages.UserError			= ::gpk::view_const_string{"You don't have enough money to start a mission with the current squad setup."};
@@ -164,7 +164,7 @@ static	void							updateState					(::klib::SGame& instanceGame, const ::klib::SG
 	static ::klib::SMenuHeader<::klib::SGameState>	menuConfig			( {::klib::GAME_STATE_MENU_MAIN			},	"Options"		, 26);
 	static ::klib::SMenuHeader<::klib::SGameState>	menuSell			( {::klib::GAME_STATE_WELCOME_COMMANDER	},	"Sell"			);
 
-	::gpk::SRenderTarget<char, uint16_t>			& globalDisplay		= instanceGame.GlobalDisplay.Screen;
+	::gpk::SRenderTarget<::gpk::sc_t, ::gpk::u1_t>			& globalDisplay		= instanceGame.GlobalDisplay.Screen;
 
 
 	switch(instanceGame.State.State) {

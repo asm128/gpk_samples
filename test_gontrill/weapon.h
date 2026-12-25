@@ -3,7 +3,7 @@
 #ifndef WEAPON_H_23627
 #define WEAPON_H_23627
 
-enum WEAPON_TYPE : int8_t
+enum WEAPON_TYPE : ::gpk::s0_t
 	{ WEAPON_TYPE_ARROW					= 0
 	, WEAPON_TYPE_BULLET
 	, WEAPON_TYPE_LASER
@@ -30,12 +30,12 @@ struct SWeaponProperties {
 			::gpk::view_const_string				Name;		
 			WEAPON_TYPE								TypeWeapon;
 			SHOT_TYPE								TypeShot;
-			float									Speed;
-			float									Delay;
-			int32_t									Damage;
+			::gpk::f2_t									Speed;
+			::gpk::f2_t									Delay;
+			::gpk::s2_t									Damage;
 };
 
-static	const int								MAX_PLAYER_WEAPONS					= 100;
+static	const ::gpk::s2_t								MAX_PLAYER_WEAPONS					= 100;
 static	const SWeaponProperties					weaponProperties	[]				=   
 	{	{"Bow"				, WEAPON_TYPE_ARROW		, SHOT_TYPE_SINGLE,  800.f, 0.4f / 2, 2500}
 	,	{"Gun"				, WEAPON_TYPE_BULLET	, SHOT_TYPE_SINGLE,  900.f, 0.2f / 2, 2000}

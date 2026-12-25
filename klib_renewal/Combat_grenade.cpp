@@ -28,7 +28,7 @@ COMBAT_STATUS getGrenadeStatusFromProperty(PROPERTY_TYPE grenadeProperty) {
 	return result;
 }
 
-bool										klib::useGrenade						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, const SItem& itemGrenade, CCharacter& thrower, CCharacter& target)											{
+::gpk::b8_t										klib::useGrenade						(const ::klib::SEntityTables & tables, ::klib::SGameMessages & messages, const SItem& itemGrenade, CCharacter& thrower, CCharacter& target)											{
 	const CItem										& itemDescription						= itemDescriptions[itemGrenade.Definition];
 
 	if(0 == itemGrenade.Level) {
@@ -36,11 +36,11 @@ bool										klib::useGrenade						(const ::klib::SEntityTables & tables, ::kli
 		return true;
 	}
 
-	const int										itemGrade								= itemGrenade.Level;
+	const ::gpk::s2_t										itemGrade								= itemGrenade.Level;
 
 	// Currently the hit chance for all the grenade types are calculated with the same formula.
-	int												lotteryRange							= 60+(10*itemGrade);	// calculate hit chance from item grade
-	int												lotteryResult							= ::rand()%100;
+	::gpk::s2_t												lotteryRange							= 60+(10*itemGrade);	// calculate hit chance from item grade
+	::gpk::s2_t												lotteryResult							= ::rand()%100;
 
 	thrower.Recalculate(tables),
 	target .Recalculate(tables);
@@ -48,18 +48,18 @@ bool										klib::useGrenade						(const ::klib::SEntityTables & tables, ::kli
 	const SEntityPoints								& finalPointsThrower					= thrower	.FinalPoints;
 	const SEntityPoints								& finalPointsTarget						= target	.FinalPoints;
 
-	int32_t											itemEffectValue							= int32_t(finalPointsTarget .LifeMax.Health*(0.2f*itemGrade));
-	int32_t											itemEffectValueSelf						= int32_t(finalPointsThrower.LifeMax.Health*(0.2f*itemGrade)) >> 1;
+	::gpk::s2_t											itemEffectValue							= ::gpk::s2_t(finalPointsTarget .LifeMax.Health*(0.2f*itemGrade));
+	::gpk::s2_t											itemEffectValueSelf						= ::gpk::s2_t(finalPointsThrower.LifeMax.Health*(0.2f*itemGrade)) >> 1;
 
 	ATTACK_TARGET									hitTarget								= ATTACK_TARGET_MISS;
-	::gpk::apod<char>						itemName								= ::klib::getItemName(itemGrenade);
+	::gpk::apod<::gpk::sc_t>						itemName								= ::klib::getItemName(itemGrenade);
 	::sprintf_s(messages.Aux, "%s throws %s to %s.", thrower.Name.begin(), itemName.begin(), target.Name.begin());
 	messages.LogAuxMessage();
-	bool											bAddStatus								= false;
+	::gpk::b8_t											bAddStatus								= false;
 
 	PROPERTY_TYPE									grenadeProperty							= itemDescription.Property;
 	COMBAT_STATUS									grenadeStatus							= ::getGrenadeStatusFromProperty(grenadeProperty);
-	const ::gpk::apod<char>					targetArmorName							= ::klib::getEntityName(tables.Armor, target.CurrentEquip.Armor);
+	const ::gpk::apod<::gpk::sc_t>					targetArmorName							= ::klib::getEntityName(tables.Armor, target.CurrentEquip.Armor);
 	switch(grenadeProperty) {
 	case PROPERTY_TYPE_SMOKE		:
 	case PROPERTY_TYPE_STUN			:

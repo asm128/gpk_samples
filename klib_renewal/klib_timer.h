@@ -49,9 +49,9 @@ namespace klib
 
 	// --- This thing is to provide high-precision
 	struct STimer : public ::gpk::STimer {
-		double					FramesLastSecond		= 0;
-		double					FrameCounterSeconds		= 0.0;				// The following are to get the FPS.
-		int64_t					FramesThisSecond		= 0;
+		::gpk::f3_t					FramesLastSecond		= 0;
+		::gpk::f3_t					FrameCounterSeconds		= 0.0;				// The following are to get the FPS.
+		::gpk::s3_t					FramesThisSecond		= 0;
 
 		inline					STimer					()								{ Reset(); }
 

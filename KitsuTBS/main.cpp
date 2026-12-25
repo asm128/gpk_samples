@@ -1,15 +1,15 @@
 #include "draw.h"
 
-int											main							(int /*argc*/, char ** /*argv*/) {
+::gpk::s2_t											main							(::gpk::s2_t /*argc*/, ::gpk::sc_t ** /*argv*/) {
 #if defined(DEBUG) || defined(_DEBUG)
-	int												tmp								= _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF|_CRTDBG_LEAK_CHECK_DF);//|_CRTDBG_DELAY_FREE_MEM_DF);
+	::gpk::s2_t												tmp								= _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF|_CRTDBG_LEAK_CHECK_DF);//|_CRTDBG_DELAY_FREE_MEM_DF);
 	// Clear the upper 16 bits and OR in the desired freqency
 	//tmp = (tmp & 0x0000FFFF) | _CRTDBG_CHECK_EVERY_16_DF;
 	// Set the new bits
 	_CrtSetDbgFlag(tmp);
 #endif
-	stacxpr	const uint32_t				ASCII_DISPLAY_HEIGHT			= 64;
-	stacxpr	const uint32_t				ASCII_DISPLAY_WIDTH				= ((uint32_t)(ASCII_DISPLAY_HEIGHT * 2.666666f));
+	stacxpr	const ::gpk::u2_t				ASCII_DISPLAY_HEIGHT			= 64;
+	stacxpr	const ::gpk::u2_t				ASCII_DISPLAY_WIDTH				= ((::gpk::u2_t)(ASCII_DISPLAY_HEIGHT * 2.666666f));
 	::klib::initASCIIScreen(ASCII_DISPLAY_WIDTH, ASCII_DISPLAY_HEIGHT);
 
 	::gpk::pobj<::klib::SGame>					pInstancedGame					= {};
@@ -35,11 +35,11 @@ int											main							(int /*argc*/, char ** /*argv*/) {
 	return 0;
 }
 
-int WINAPI									WinMain
+::gpk::s2_t WINAPI									WinMain
 	(	_In_		HINSTANCE	// hInstance
 	,	_In_opt_	HINSTANCE	// hPrevInstance
 	,	_In_		LPSTR		// lpCmdLine
-	,	_In_		int			// nShowCmd
+	,	_In_		::gpk::s2_t			// nShowCmd
 	) {
 	if(0 > ::main(__argc, __argv))
 		return EXIT_FAILURE;

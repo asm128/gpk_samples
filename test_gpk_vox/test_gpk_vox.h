@@ -9,10 +9,10 @@ struct SApplication {
 	::gpk::SFramework													Framework									;
 
 	::gpk::array_obj<::gpk::SVoxelGeometry>								VOXModels									= {};
-	::gpk::array_obj<::gpk::SVoxelMap<uint8_t>>							VOXModelMaps								= {};
+	::gpk::array_obj<::gpk::SVoxelMap<::gpk::u0_t>>							VOXModelMaps								= {};
 	::gpk::array_obj<::gpk::vcc>										VOXModelNames								= {};
 
-	int32_t																IdViewport									= -1;
+	::gpk::s2_t																IdViewport									= -1;
 	::gpk::pobj<::gpk::rtbgra8d32>	BackBuffer;
 
 	HDC																	DrawingContext								= {};

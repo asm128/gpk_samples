@@ -42,8 +42,8 @@ namespace klib
 		::klib::SEntityContainer<::klib::SStageProp	>	StageProp;
 		::klib::SEntityContainer<::klib::SItem		>	Items;
 
-		int32_t											GetCount				(ENTITY_TYPE entityType) const	{
-			int32_t result = 0;
+		::gpk::s2_t											GetCount				(ENTITY_TYPE entityType) const	{
+			::gpk::s2_t result = 0;
 			switch(entityType) {
 			//case ::klib::ENTITY_TYPE_CHARACTER	:	return
 			case ::klib::ENTITY_TYPE_PROFESSION	: result = Profession	.Slots.size(); break;
@@ -80,7 +80,7 @@ namespace klib
 							SCharacterGoods				Goods					= {};
 
 														SCharacter				()													= default;
-														SCharacter				(int maxHP, int hitChance, int attack, int coins, SFitnessPoints speed, SEntityEffect characterEffect, SEntityStatus characterStatus )
+														SCharacter				(::gpk::s2_t maxHP, ::gpk::s2_t hitChance, ::gpk::s2_t attack, ::gpk::s2_t coins, SFitnessPoints speed, SEntityEffect characterEffect, SEntityStatus characterStatus )
 			: Points	({{maxHP}, {maxHP}, {hitChance, attack, {}, 0, 0}, speed, coins, coins, coins / 10})
 			, Flags		({characterEffect, characterStatus})
 			, Gauges	({{maxHP, maxHP}, {0, 0}, {0, 0}})
@@ -90,9 +90,9 @@ namespace klib
 							void						RecalculateFinalFlags	(const ::klib::SEntityTables & tables);
 							void						Recalculate				(const ::klib::SEntityTables & tables)				{ RecalculateFinalPoints(tables); RecalculateFinalFlags(tables);	}
 
-		inline				bool						CanMove					()								const	noexcept	{ return IsAlive() && !DidLoseTurn();					}
-		inline				bool						IsAlive					()								const	noexcept	{ return Points.LifeCurrent.Health > 0;					}
-							bool						DidLoseTurn				()								const	noexcept	{
+		inline				::gpk::b8_t						CanMove					()								const	noexcept	{ return IsAlive() && !DidLoseTurn();					}
+		inline				::gpk::b8_t						IsAlive					()								const	noexcept	{ return Points.LifeCurrent.Health > 0;					}
+							::gpk::b8_t						DidLoseTurn				()								const	noexcept	{
 			return ::gpk::bit_true(ActiveBonus.Status.Status, COMBAT_STATUS_SLEEP		)
 				|| ::gpk::bit_true(ActiveBonus.Status.Status, COMBAT_STATUS_STUN		)
 				|| ::gpk::bit_true(ActiveBonus.Status.Status, COMBAT_STATUS_SHOCK		)
@@ -111,11 +111,11 @@ namespace klib
 	}
 	class CCharacter : public SCharacter {
 	public:
-						::gpk::n3<int32_t>			Position				= {};
-						::gpk::apod<char>		Name					= ::gpk::view_const_string{"Unnamed"};
+						::gpk::n3<::gpk::s2_t>			Position				= {};
+						::gpk::apod<::gpk::sc_t>		Name					= ::gpk::view_const_string{"Unnamed"};
 
 														CCharacter				()						= default;
-														CCharacter				(int maxHP, int hitChance, int attack, int coins, SFitnessPoints speed, SEntityEffect characterEffect, SEntityStatus characterStatus, const ::gpk::vcc& name)
+														CCharacter				(::gpk::s2_t maxHP, ::gpk::s2_t hitChance, ::gpk::s2_t attack, ::gpk::s2_t coins, SFitnessPoints speed, SEntityEffect characterEffect, SEntityStatus characterStatus, const ::gpk::vcc& name)
 		: SCharacter	(maxHP, hitChance, attack, coins, speed, characterEffect, characterStatus)
 		, Position		({})
 		, Name			(name)
@@ -124,7 +124,7 @@ namespace klib
 	class CDeadCharacter {
 	public:
 						::klib::SCharacterScore			Score					= {};
-						::gpk::apod<char>		Name					= "Unnamed";
+						::gpk::apod<::gpk::sc_t>		Name					= "Unnamed";
 
 		inline											CDeadCharacter			()									= default;
 		inline											CDeadCharacter			(const CCharacter& deadCharacter)
@@ -140,7 +140,7 @@ namespace klib
 		agentCompletedResearch.MaxResearch.Modifier		= (agentCompletedResearch.MaxResearch.Modifier		> itemToResearch.Modifier	) ? agentCompletedResearch.MaxResearch.Modifier		: itemToResearch.Modifier	;
 	}
 	template <typename _EntityType>
-	int32_t											equipRestriction
+	::gpk::s2_t											equipRestriction
 		( const _EntityType								& entity
 		, const ::klib::SResearchGroup<_EntityType>		& playerCompletedResearch
 		, const ::klib::SResearchGroup<_EntityType>		& agentCompletedResearch
@@ -152,10 +152,10 @@ namespace klib
 		return 0;
 	}
 	template <typename _EntityType>
-	int32_t											equipRestriction
+	::gpk::s2_t											equipRestriction
 		( ::klib::SGameMessages							& messages
 		, ::klib::SEntityContainer<_EntityType>			& playerInventory
-		, int32_t										selectedChoice
+		, ::gpk::s2_t										selectedChoice
 		, const ::klib::SEntityTable<_EntityType>		& table
 		, const ::klib::SResearchGroup<_EntityType>		& playerCompletedResearch
 		, const ::klib::SResearchGroup<_EntityType>		& agentCompletedResearch
@@ -170,7 +170,7 @@ namespace klib
 				messages.UserError.append(table.Definitions[selectedItem.Definition].Name);
 				break;
 			case 2:
-				char												modifierName[72]	= {};
+				::gpk::sc_t												modifierName[72]	= {};
 				sprintf_s(modifierName, table.Modifiers[selectedItem.Modifier].Name.begin(), modifierTypeName.begin());
 				messages.UserError.append_string(modifierName);
 				break;
@@ -183,7 +183,7 @@ namespace klib
 	template <typename _EntityType>
 	::gpk::error_t									equipForced
 		( const ::klib::SEntityTables					& tables
-		, int32_t										selectedChoice
+		, ::gpk::s2_t										selectedChoice
 		, ::klib::SEntityContainer<_EntityType>			& playerInventory
 		, SEntity										& agentEquippedEntity
 		, ::klib::CCharacter							& playerAgent
@@ -197,8 +197,8 @@ namespace klib
 		messages.UserSuccess		= ::gpk::view_const_string{"You equipped "};
 		messages.UserSuccess.append(::klib::getEntityName(table, selectedItem));
 		messages.UserSuccess.append_string(" Lv. ");
-		char												level	[32]	= {};
-		sprintf_s(level, "%i", (int32_t)selectedItem.Level);
+		::gpk::sc_t												level	[32]	= {};
+		sprintf_s(level, "%i", (::gpk::s2_t)selectedItem.Level);
 		messages.UserSuccess.append_string(level);
 		messages.UserSuccess.append_string(" to ");
 		messages.UserSuccess.append(playerAgent.Name);
@@ -208,9 +208,9 @@ namespace klib
 	}
 
 	template <typename _EntityType>
-	bool														equipIfResearched
+	::gpk::b8_t														equipIfResearched
 		( const ::klib::SEntityTables					& tables
-		, int32_t										selectedChoice
+		, ::gpk::s2_t										selectedChoice
 		, CCharacter									& playerAgent
 		, ::klib::SEntityContainer<_EntityType>			& playerInventory
 		, _EntityType									& agentEquippedEntity

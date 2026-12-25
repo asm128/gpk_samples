@@ -7,10 +7,10 @@
 
 struct SSpawnerConfig {
 			::gpk::view_const_string					Name;
-			float										DelaySpawn;
-			float										DelayWave;
-			uint32_t									EnemiesPerWave;
-			bool										Loop;
+			::gpk::f2_t										DelaySpawn;
+			::gpk::f2_t										DelayWave;
+			::gpk::u2_t									EnemiesPerWave;
+			::gpk::b8_t										Loop;
 			WEAPON_TYPE									TypeWeapon;
 			SHIP_CLASS									TypeShip;
 };

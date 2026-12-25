@@ -15,7 +15,7 @@ namespace test_gpk_d3d11
 		~test_gpk_d3d11Main();
 		void CreateWindowSizeDependentResources();
 		void Update();
-		bool Render();
+		::gpk::b8_t Render();
 
 		// IDeviceNotify
 		virtual void OnDeviceLost();

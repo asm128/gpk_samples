@@ -14,8 +14,8 @@
 
 // Looks into a research container for the requested technology and equips the entity in equippedEntity if the research is complete.
 template<typename _tEntity>
-bool																	equipEntityIfResearched
-	( uint32_t									slotIndex
+::gpk::b8_t																	equipEntityIfResearched
+	( ::gpk::u2_t									slotIndex
 	, ::klib::SEntityContainer		<_tEntity>	& entityContainer
 	, const ::klib::SResearchGroup	<_tEntity>	& completedResearchPlayer
 	, const ::klib::SResearchGroup	<_tEntity>	& completedResearchAgent
@@ -31,7 +31,7 @@ bool																	equipEntityIfResearched
 	if(slotIndex >= entityContainer.size()) //invalid index do nothing.
 		return false;
 
-	bool																		bCancel											= false;
+	::gpk::b8_t																		bCancel											= false;
 	if( 0 < entityContainer[slotIndex].Entity.Definition && (-1) == completedResearchPlayer.Definitions.FindElement(entityContainer[slotIndex].Entity.Definition) && (-1) == completedResearchAgent.Definitions.FindElement(entityContainer[slotIndex].Entity.Definition)) {
 		bCancel																	= true;
 		printf(cantAccessDefinitionError.begin(), table.Definitions[entityContainer[slotIndex].Entity.Definition].Name.begin());	//
@@ -39,7 +39,7 @@ bool																	equipEntityIfResearched
 
 	if( 0 < entityContainer[slotIndex].Entity.Modifier	&& (-1) == completedResearchPlayer.Modifiers.FindElement(entityContainer[slotIndex].Entity.Modifier) && (-1) == completedResearchAgent.Modifiers.FindElement(entityContainer[slotIndex].Entity.Modifier)) {
 		bCancel																	= true;
-		static char																	itemText	[128]								= {};
+		static ::gpk::sc_t																	itemText	[128]								= {};
 		sprintf_s(itemText, table.Modifiers[entityContainer[slotIndex].Entity.Modifier].Name.begin(), researchTypeString.begin());
 		printf(cantAccessModifierError.begin(), itemText);
 	}
@@ -76,18 +76,18 @@ void																	equipEntityMenu
 		return;
 	}
 
-	static char																	menuItemText[256]							= {};
-	static ::klib::SMenuItem<int16_t>											menuItems	[256]							= {};
-	int32_t																		menuItemCount								= 0;
+	static ::gpk::sc_t																	menuItemText[256]							= {};
+	static ::klib::SMenuItem<::gpk::s1_t>											menuItems	[256]							= {};
+	::gpk::s2_t																		menuItemCount								= 0;
 
-	for(int32_t i=0, count = characterInventory.size(); i<count; ++i) {
+	for(::gpk::s2_t i=0, count = characterInventory.size(); i<count; ++i) {
 		sprintf_s(menuItemText, "x%.02i: %s level %u", characterInventory[i].Count, ::klib::getEntityName(table, characterInventory[i].Entity).begin(), characterInventory[i].Entity.Level);
-		menuItems[menuItemCount++]												= {(int16_t)i, menuItemText};
+		menuItems[menuItemCount++]												= {(::gpk::s1_t)i, menuItemText};
 	}
 
 	printf(currentlyCarryingMessage.begin(), ::klib::getEntityName(table, currentEntity).begin(), currentEntity.Level);
 	menuItems[menuItemCount++]												= {256, "Exit this menu"};
-	int32_t																		selectedValue								= displayMenu(selectYourChoiceMessage, ::gpk::view<const ::klib::SMenuItem<int16_t>>{menuItems}, menuItemCount);
+	::gpk::s2_t																		selectedValue								= displayMenu(selectYourChoiceMessage, ::gpk::view<const ::klib::SMenuItem<::gpk::s1_t>>{menuItems}, menuItemCount);
 	if(selectedValue == 256)
 		return;
 
@@ -209,11 +209,11 @@ void																	researchVehicleModifier						(const ::klib::SEntityTable<::
 void																	researchFacilityDefinition					(const ::klib::SEntityTable<::klib::SFacility	> & table, ::klib::CCharacter& adventurer);
 void																	researchFacilityModifier					(const ::klib::SEntityTable<::klib::SFacility	> & table, ::klib::CCharacter& adventurer);
 
-static const char														optionNotSupported[]						= "Option not supported yet. Please select a valid option.\n";
+static const ::gpk::sc_t														optionNotSupported[]						= "Option not supported yet. Please select a valid option.\n";
 
 void																	labs										(const ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
 	// This is the main loop of the game and queries for user input until the exit option is selected.
-	static const ::klib::SMenuItem<int>											tavernOptions[]								=
+	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
 	{ { 0, "Research new weapons"						}
 	, { 1, "Research new sciences"						}
 	, { 2, "Research new accessories"					}
@@ -230,7 +230,7 @@ void																	labs										(const ::klib::SEntityTables & tables, ::klib
 	};
 
 	while (true) { // Wait for exit request
-		int																			tavernChoice								= displayMenu("You take a look at your collected samples..", ::gpk::view<const ::klib::SMenuItem<int32_t>>{tavernOptions});
+		::gpk::s2_t																			tavernChoice								= displayMenu("You take a look at your collected samples..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 			 if( 0	== tavernChoice ) {	researchWeaponDefinition		(tables.Weapon		, adventurer);	}	//
 		else if( 1	== tavernChoice ) {	researchWeaponModifier			(tables.Weapon		, adventurer);	}	//
@@ -252,7 +252,7 @@ void																	labs										(const ::klib::SEntityTables & tables, ::klib
 }
 
 void																	inspect										(const ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
-	static const ::klib::SMenuItem<int>											tavernOptions[]								=
+	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
 	{ { 0,	"Inspect equipped weapon"		}
 	, { 1,	"Inspect equipped accessory"	}
 	, { 2,	"Inspect equipped armor"		}
@@ -264,7 +264,7 @@ void																	inspect										(const ::klib::SEntityTables & tables, ::k
 	};
 
 	while (true) { // Wait for exit request
-		int																			tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<int32_t>>{tavernOptions});
+		::gpk::s2_t																			tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 		// Interpret user input.
 			 if( 0 == tavernChoice ) {	displayWeapon		(tables, adventurer);	}	//
@@ -283,7 +283,7 @@ void																	inspect										(const ::klib::SEntityTables & tables, ::k
 
 void																	arsenal										(const ::klib::SEntityTables & entityTables, ::klib::CCharacter& adventurer)						{
 	// This is the main loop of the game and queries for user input until the exit option is selected.
-	static const ::klib::SMenuItem<int>											tavernOptions[]								=
+	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
 		{ {  0,	"Select agent for the next mission"		}
 		, {  1,	"Equip weapon"							}
 		, {  2,	"Equip accessory"						}
@@ -294,7 +294,7 @@ void																	arsenal										(const ::klib::SEntityTables & entityTable
 		};
 
 	while (true) { // Wait for exit request
-		int																			tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<int32_t>>{tavernOptions});
+		::gpk::s2_t																			tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 		// Interpret user input.
 			 if( 0 == tavernChoice ) {	menuEquipProfession	(entityTables.Profession, adventurer);	}	//
@@ -312,14 +312,14 @@ void																	arsenal										(const ::klib::SEntityTables & entityTable
 
 void																	sell										(::klib::CCharacter& adventurer)						{
 	while (true) {	// break the loop to leave the shop
-		int32_t indexInventory = displayInventoryMenu(adventurer, "Select an item to sell", "Back to tavern");
-		if(indexInventory == (int32_t)adventurer.Goods.Inventory.Items.size()) {	// exit option
+		::gpk::s2_t indexInventory = displayInventoryMenu(adventurer, "Select an item to sell", "Back to tavern");
+		if(indexInventory == (::gpk::s2_t)adventurer.Goods.Inventory.Items.size()) {	// exit option
 			indexInventory														= adventurer.Goods.Inventory.Items.size();	// Exit menu
 			break;
 		}
 		else {
 			const ::klib::SItem& itemEntity = adventurer.Goods.Inventory.Items[indexInventory].Entity;
-			int32_t itemPrice =  getItemPrice(itemEntity, true);
+			::gpk::s2_t itemPrice =  getItemPrice(itemEntity, true);
 			adventurer.Points.Coins += itemPrice;
 			adventurer.Goods.Inventory.Items.DecreaseEntity(indexInventory);
 			printf("You sold %s and got paid %i coins for it.\n", getItemName(itemEntity).begin(), itemPrice);
@@ -335,7 +335,7 @@ void																	rest										(const ::klib::SEntityTables & tables, ::klib
 
 void																	tavern										(const ::klib::SEntityTables & entityTables, ::klib::CCharacter& adventurer)						{
 	// This is the main loop of the game and queries for user input until the exit option is selected.
-	static const ::klib::SMenuItem<int>											tavernOptions[]								=
+	static const ::klib::SMenuItem<::gpk::s2_t>											tavernOptions[]								=
 		{ {	0, "Rest"						}
 		, {	1, "Look for a mercenary job"	}
 		, {	2, "Go to arsenal"				}
@@ -348,7 +348,7 @@ void																	tavern										(const ::klib::SEntityTables & entityTables
 		};
 
 	while (true) { // Wait for exit request
-		int																		tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<int32_t>>{tavernOptions});
+		::gpk::s2_t																		tavernChoice								= displayMenu("You wonder about what to do next..", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{tavernOptions});
 
 			 if( 0 == tavernChoice ) {	::rest				(entityTables, adventurer);	}
 		else if( 1 == tavernChoice ) {	mercenaryJob		(entityTables, adventurer);	}
@@ -367,10 +367,10 @@ void																	tavern										(const ::klib::SEntityTables & entityTables
 
 void																	mercenaryJob								(const ::klib::SEntityTables & tables, ::klib::CCharacter& adventurer)						{
 	// Build menu items.
-	static const size_t															enemyCount									= ::gpk::size(klib::enemyDefinitions);
-	char																		t		[64];
-	klib::SMenuItem<int32_t>		jobOptions[enemyCount];
-	for(int32_t i=0, count = enemyCount-1; i<count; ++i) {
+	static const ::gpk::uP_t															enemyCount									= ::gpk::size(klib::enemyDefinitions);
+	::gpk::sc_t																		t		[64];
+	klib::SMenuItem<::gpk::s2_t>		jobOptions[enemyCount];
+	for(::gpk::s2_t i=0, count = enemyCount-1; i<count; ++i) {
 		jobOptions[i].ReturnValue												= i+1;
 		sprintf_s(t, "Level %i", i+1);
 		jobOptions[i].Text														= ::gpk::view_const_string{t};
@@ -378,7 +378,7 @@ void																	mercenaryJob								(const ::klib::SEntityTables & tables, 
 	jobOptions[enemyCount-1].ReturnValue									= enemyCount;
 	jobOptions[enemyCount-1].Text											= "Back to tavern";
 
-	const int32_t																enemyType									= displayMenu("You decide to enroll for a mercenary job", ::gpk::view<const ::klib::SMenuItem<int32_t>>{jobOptions});
+	const ::gpk::s2_t																enemyType									= displayMenu("You decide to enroll for a mercenary job", ::gpk::view<const ::klib::SMenuItem<::gpk::s2_t>>{jobOptions});
 
 	if(enemyCount == enemyType)	// This option cancels the loop which causes to exit to the tavern.
 		printf("Welcome back, %s.\n", adventurer.Name.begin());
@@ -390,22 +390,22 @@ void																	mercenaryJob								(const ::klib::SEntityTables & tables, 
 }
 
 
-template<size_t _Size>
-static int																initializeItemMenu							(::klib::SMenuItem<klib::SItem>(&menuItems)[_Size])	{
-	char																		itemOption[128]								= {};
-	static const size_t															descriptionCount							= ::gpk::size(klib::itemDescriptions);
-	static const size_t															gradeCount									= ::klib::itemGrades.size();
-	for(int32_t indexItem = 0, itemCount = descriptionCount - 1; indexItem < itemCount; ++indexItem) {
-		const int32_t																indexDefinition								= (int32_t)indexItem + 1;
-		for(int32_t grade = 0; grade < gradeCount; ++grade) {
-			const int32_t																finalMenuItemIndex							= indexItem * gradeCount + grade;
-			menuItems[finalMenuItemIndex].ReturnValue								= { (int16_t)indexDefinition, 0, (int16_t)grade };
-			const ::gpk::array_pod<char>												itemName									= ::klib::getItemName( menuItems[finalMenuItemIndex].ReturnValue );
-			sprintf_s(itemOption, "- $%.2u Coins - %s", (int32_t)klib::getItemPrice(menuItems[finalMenuItemIndex].ReturnValue), itemName.begin());
+template<::gpk::uP_t _Size>
+static ::gpk::s2_t																initializeItemMenu							(::klib::SMenuItem<klib::SItem>(&menuItems)[_Size])	{
+	::gpk::sc_t																		itemOption[128]								= {};
+	static const ::gpk::uP_t															descriptionCount							= ::gpk::size(klib::itemDescriptions);
+	static const ::gpk::uP_t															gradeCount									= ::klib::itemGrades.size();
+	for(::gpk::s2_t indexItem = 0, itemCount = descriptionCount - 1; indexItem < itemCount; ++indexItem) {
+		const ::gpk::s2_t																indexDefinition								= (::gpk::s2_t)indexItem + 1;
+		for(::gpk::s2_t grade = 0; grade < gradeCount; ++grade) {
+			const ::gpk::s2_t																finalMenuItemIndex							= indexItem * gradeCount + grade;
+			menuItems[finalMenuItemIndex].ReturnValue								= { (::gpk::s1_t)indexDefinition, 0, (::gpk::s1_t)grade };
+			const ::gpk::array_pod<::gpk::sc_t>												itemName									= ::klib::getItemName( menuItems[finalMenuItemIndex].ReturnValue );
+			sprintf_s(itemOption, "- $%.2u Coins - %s", (::gpk::s2_t)klib::getItemPrice(menuItems[finalMenuItemIndex].ReturnValue), itemName.begin());
 			menuItems[finalMenuItemIndex].Text										= itemOption;
 		}
 	}
-	menuItems[klib::getFinalItemCount()].ReturnValue						= { (int16_t)klib::getFinalItemCount(), 0, 0 };
+	menuItems[klib::getFinalItemCount()].ReturnValue						= { (::gpk::s1_t)klib::getFinalItemCount(), 0, 0 };
 	menuItems[klib::getFinalItemCount()].Text								= "Leave the bar";
 	return 0;
 }
@@ -413,11 +413,11 @@ static int																initializeItemMenu							(::klib::SMenuItem<klib::SIte
 void																	bar											(::klib::CCharacter& adventurer)						{
 	printf("\nDo you want to buy some drinks?\n\n");
 
-	static const size_t															menuItemCount								= klib::getFinalItemCount()+1;
+	static const ::gpk::uP_t															menuItemCount								= klib::getFinalItemCount()+1;
 	static klib::SMenuItem<klib::SItem>											itemOptions[menuItemCount];
-	static const int															initialized									= ::initializeItemMenu(itemOptions);
+	static const ::gpk::s2_t															initialized									= ::initializeItemMenu(itemOptions);
 
-	char																		menuTitle[128]								= {};
+	::gpk::sc_t																		menuTitle[128]								= {};
 	while (true) {	// break the loop in order to leave the shop
 		sprintf_s(menuTitle, "You have %lli coins", adventurer.Points.Coins);
 		const ::klib::SItem															selectedItem								= ::displayMenu(menuTitle, ::gpk::view<const ::klib::SMenuItem<::klib::SItem>>{itemOptions});
@@ -426,8 +426,8 @@ void																	bar											(::klib::CCharacter& adventurer)						{
 			break;
 		}
 		else {
-			int																		itemPrice									= klib::getItemPrice(selectedItem);	// Get a copy of this value because we use it very often.
-			const ::gpk::array_pod<char>											itemName									= klib::getItemName(selectedItem);
+			::gpk::s2_t																		itemPrice									= klib::getItemPrice(selectedItem);	// Get a copy of this value because we use it very often.
+			const ::gpk::array_pod<::gpk::sc_t>											itemName									= klib::getItemName(selectedItem);
 
 			// Check first for conditions that prevent from acquiring the item
 			if(adventurer.Points.Coins < itemPrice)
@@ -496,7 +496,7 @@ void																	displayInventory							(const ::klib::SEntityContainer<klib
 	printf("\n-- %s's inventory --\n", characterName.begin());
 	if(inventory.size()) {
 		printf("You look at the remaining supplies...\n");
-		for (unsigned int i = 0; i < inventory.size(); i++)
+		for (::gpk::u2_t i = 0; i < inventory.size(); i++)
 			printf("%u: x%.2u %s.\n", i + 1, inventory[i].Count, ::klib::getItemName(inventory[i].Entity).begin());
 	}
 	printf("\n");

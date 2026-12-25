@@ -52,17 +52,17 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 			::gpk::vcs						jsonPort					= {};
 			wf_if(errored(::gpk::jsonExpressionResolve(::gpk::vcs{"application.test_udp_client.remote_port"}, jsonReader, 0, jsonPort)), "Failed to load config from json! Last contents found: %s.", jsonPort.begin())
 			else {
-				uint64_t						port;
+				::gpk::u3_t						port;
 				::gpk::parseIntegerDecimal(jsonPort, port);
-				app.LobbyClient.Client.AddressConnect.Port	= (uint16_t)port;
-				info_printf("Remote port: %u.", (uint32_t)port);
+				app.LobbyClient.Client.AddressConnect.Port	= (::gpk::u1_t)port;
+				info_printf("Remote port: %u.", (::gpk::u2_t)port);
 			}
 		}
 	} 
 	//::gpk::clientConnect(app.LobbyClient.Client);
 	return 0;
 }
-::gpk::error_t			update		(::gme::SApplication & app, bool exitSignal)	{
+::gpk::error_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	::gpk::STimer					timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -124,7 +124,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	::gpk::STimer					timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target.create();
-	target->resize(app.Framework.RootWindow.Size, {0xFF, 0x20, 0x6F, 0xCF}, (uint32_t)-1);
+	target->resize(app.Framework.RootWindow.Size, {0xFF, 0x20, 0x6F, 0xCF}, (::gpk::u2_t)-1);
 	app.LobbyClient.Draw(target->Color);
 	//::gpk::clearTarget(*target);
 	{

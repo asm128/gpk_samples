@@ -492,26 +492,26 @@ static const ::gpk::vcs								fileNames []								=
 	, "veh_wagon4.vox"
 	};
 
-int main() {
-	::gpk::au8						fileBytes;
-	::gpk::astatic<char, 256>		pathNameData		= {"../gpk_data"};
-	::gpk::astatic<char, 256>		folderNameVox		= {"vox"};
-	char							pathToLoad[4096]	= {};
-	uint64_t						timeStart			= ::gpk::timeCurrentInMs();
+::gpk::s2_t main() {
+	::gpk::au0_t						fileBytes;
+	::gpk::astatic<::gpk::sc_t, 256>		pathNameData		= {"../gpk_data"};
+	::gpk::astatic<::gpk::sc_t, 256>		folderNameVox		= {"vox"};
+	::gpk::sc_t							pathToLoad[4096]	= {};
+	::gpk::u3_t						timeStart			= ::gpk::timeCurrentInMs();
 	::gpk::apobj<::gpk::SVOXData>	voxModels;
-	for(uint32_t iModel = 0; iModel < ::gpk::size(fileNames); ++iModel) { 
+	for(::gpk::u2_t iModel = 0; iModel < ::gpk::size(fileNames); ++iModel) { 
 		const gpk::vcc					fileName			= fileNames[iModel];
 		sprintf_s(pathToLoad, "%s/%s/%s", pathNameData.Storage, folderNameVox.Storage, fileName.begin());
 		gpk_necs(::gpk::fileToMemory(pathToLoad, fileBytes));
 		gpk_vox_info_printf("Loaded %s.", pathToLoad);
-		::gpk::vcu8						viewBytes			= fileBytes;
+		::gpk::vcu0_t						viewBytes			= fileBytes;
 		::gpk::pobj<::gpk::SVOXData>	& voxFile			= voxModels[voxModels.push_back({})];
 		gpk_necs(voxFile->Load(viewBytes));
 		gpk_vox_info_printf("-------- %s Parsed successfully.", pathToLoad);
 		auto							coord				= voxFile->GetDimensions();
 		gpk_vox_info_printf("Model size: %i, %i, %i.", coord.x, coord.y, coord.z);
 	}
-	uint64_t							timeStop			= ::gpk::timeCurrentInMs();
+	::gpk::u3_t							timeStop			= ::gpk::timeCurrentInMs();
 	error_printf("Total time: %llu ms", timeStop - timeStart);
 	return 0;
 }

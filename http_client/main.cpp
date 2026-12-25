@@ -24,24 +24,24 @@
 #	include <arpa/inet.h>
 #endif
 
-static	::gpk::error_t			httpRequestChunkedJoin			(const ::gpk::vcc & body, ::gpk::apod<char> & joined)		{
-	uint32_t							iBegin							= 0;
-	uint32_t							iStop							= 0;
-	while(iBegin < (int32_t)body.size()) {
+static	::gpk::error_t			httpRequestChunkedJoin			(const ::gpk::vcc & body, ::gpk::apod<::gpk::sc_t> & joined)		{
+	::gpk::u2_t							iBegin							= 0;
+	::gpk::u2_t							iStop							= 0;
+	while(iBegin < (::gpk::s2_t)body.size()) {
 		iBegin							= iStop;
-		iStop							= (uint32_t)::gpk::find('\n', body, iBegin);
+		iStop							= (::gpk::u2_t)::gpk::find('\n', body, iBegin);
 		++iStop;	// skip \n
 		::gpk::view_const_string			strSize;
 		if(iStop <= body.size())
-			strSize						= {&body[iBegin], (uint32_t)iStop - iBegin};
+			strSize						= {&body[iBegin], (::gpk::u2_t)iStop - iBegin};
 		else
 			break;
-		uint64_t							sizeChunk						= 0;
+		::gpk::u3_t							sizeChunk						= 0;
 		::gpk::parseArbitraryBaseInteger(16, "0123456789abcdef", strSize, &sizeChunk);
 		if(0 == sizeChunk)
 			break;
-		joined.append(::gpk::vcc{&body[iStop], (uint32_t)sizeChunk});
-		iStop							+= (uint32_t)sizeChunk;
+		joined.append(::gpk::vcc{&body[iStop], (::gpk::u2_t)sizeChunk});
+		iStop							+= (::gpk::u2_t)sizeChunk;
 		iStop							+= 2;	// skip \n
 	}
 	return 0;
@@ -49,20 +49,20 @@ static	::gpk::error_t			httpRequestChunkedJoin			(const ::gpk::vcc & body, ::gpk
 
 // get sockaddr, IPv4 or IPv6:
 void *							get_in_addr						(sockaddr *sa)			{ return (sa->sa_family == AF_INET) ? &(((struct sockaddr_in*)sa)->sin_addr) : (void*)&(((struct sockaddr_in6*)sa)->sin6_addr); }
-int								main							()						{
+::gpk::s2_t								main							()						{
 	::gpk::tcpipInitialize();
 	::gpk::SIPv4Endpoint						address							= {{192,168,0,2}, 80};
 	addrinfo							hints							= {};
     hints.ai_family					= AF_UNSPEC;
     hints.ai_socktype				= SOCK_STREAM;
-	char								addr[32]						= {};
-	char								port[32]						= {};
+	::gpk::sc_t								addr[32]						= {};
+	::gpk::sc_t								port[32]						= {};
 	sprintf_s(addr, "%u.%u.%u.%u", GPK_IPV4_EXPAND_IP(address));
 	sprintf_s(port, "%u", address.Port);
 	//sprintf_s(temp, "www.tutorialspoint.com");//, GPK_IPV4_EXPAND_IP(address));
 
 	addrinfo							* servinfo						= 0;
-    int32_t								rv								= getaddrinfo(addr, port, &hints, &servinfo);
+    ::gpk::s2_t								rv								= getaddrinfo(addr, port, &hints, &servinfo);
 	ree_if(0 != rv, "getaddrinfo: %s\n", gai_strerror(rv));
 
 	SOCKET								sockfd							= INVALID_SOCKET;
@@ -70,7 +70,7 @@ int								main							()						{
 	addrinfo							* currentServinfo				= 0;
     for(currentServinfo = servinfo; currentServinfo != NULL; currentServinfo = currentServinfo->ai_next) {
         ce_if((sockfd = socket(currentServinfo->ai_family, currentServinfo->ai_socktype, currentServinfo->ai_protocol)) == -1);
-        if (connect(sockfd, currentServinfo->ai_addr, (int)currentServinfo->ai_addrlen) == -1) {
+        if (connect(sockfd, currentServinfo->ai_addr, (::gpk::s2_t)currentServinfo->ai_addrlen) == -1) {
             gpk_safe_closesocket(sockfd);
             error_printf("%s", "client: connect");
             continue;
@@ -79,12 +79,12 @@ int								main							()						{
     }
 
     ree_if(currentServinfo == NULL, "%s", "client: failed to connect\n");
-	char								strAddress	[INET6_ADDRSTRLEN]	= {};
+	::gpk::sc_t								strAddress	[INET6_ADDRSTRLEN]	= {};
     inet_ntop(currentServinfo->ai_family, get_in_addr((struct sockaddr *)currentServinfo->ai_addr), strAddress, ::gpk::size(strAddress));
     printf("client: connecting to %s\n", strAddress);
     freeaddrinfo(servinfo); // all done with this structure
 
-	const char							http_request	[]				=
+	const ::gpk::sc_t							http_request	[]				=
 		"GET /users.exe HTTP/1.1"
 		"\r\nUser-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)"
 		"\r\nHost: 192.168.0.2"//www.tutorialspoint.com"
@@ -94,12 +94,12 @@ int								main							()						{
 		"\r\n"
 		"\r\n"
 		;
-    int									numbytes						= 0;
+    ::gpk::s2_t									numbytes						= 0;
     ree_if(-1 == (numbytes = send(sockfd, http_request, ::gpk::size(http_request), 0)), "%s", "send");
 
-	::gpk::apod<char>				buf								= {};
+	::gpk::apod<::gpk::sc_t>				buf								= {};
 	buf.resize(1024*1024*64);
-	uint32_t							totalBytes						= 0;
+	::gpk::u2_t							totalBytes						= 0;
     while(-1 != (numbytes = recv(sockfd, &buf[totalBytes], buf.size() - totalBytes - 1, 0)) && 0 != numbytes) {
 		totalBytes						+= numbytes;
 		continue;
@@ -109,21 +109,21 @@ int								main							()						{
 		buf.resize(totalBytes);
 	}
 
-	uint32_t							stopOfHeader					= (uint32_t)::gpk::find_sequence_pod(::gpk::vcs{"\r\n\r\n"}, {buf.begin(), buf.size()});
+	::gpk::u2_t							stopOfHeader					= (::gpk::u2_t)::gpk::find_sequence_pod(::gpk::vcs{"\r\n\r\n"}, {buf.begin(), buf.size()});
 	::gpk::vcc				httpheaderReceived				= buf;
 	::gpk::vcc				contentReceived					= {};
 	if(stopOfHeader >= buf.size() - 4)
 		stopOfHeader					= buf.size();
-	info_printf("Header stop at position %u.", (uint32_t)stopOfHeader);
+	info_printf("Header stop at position %u.", (::gpk::u2_t)stopOfHeader);
 
 	::gpk::tolower({buf.begin(), stopOfHeader});
 
 	::gpk::array_obj<::gpk::vcc> headerLines;
-	httpheaderReceived				= {buf.begin(), (uint32_t)stopOfHeader};
+	httpheaderReceived				= {buf.begin(), (::gpk::u2_t)stopOfHeader};
 	::gpk::split(httpheaderReceived, '\n', headerLines);
-	bool								bChunked						= false;
-	for(uint32_t iLine = 0; iLine < headerLines.size(); ++iLine) {
-		::gpk::apod<char>			strLine = headerLines[iLine];
+	::gpk::b8_t								bChunked						= false;
+	for(::gpk::u2_t iLine = 0; iLine < headerLines.size(); ++iLine) {
+		::gpk::apod<::gpk::sc_t>			strLine = headerLines[iLine];
 		strLine.push_back(0);
 		printf("\n%s", strLine.begin());
 		if(0 <= ::gpk::find_sequence_pod(::gpk::vcs{"chunked"}, ::gpk::vcc{strLine}))
@@ -133,7 +133,7 @@ int								main							()						{
 	if(stopOfHeader + 4 < buf.size())
 		contentReceived					= {&buf[stopOfHeader + 4], buf.size() - stopOfHeader + 4};
 
-	::gpk::apod<char>			joined;
+	::gpk::apod<::gpk::sc_t>			joined;
 	if(bChunked) {
 		::httpRequestChunkedJoin(contentReceived, joined);
 		contentReceived					= joined;

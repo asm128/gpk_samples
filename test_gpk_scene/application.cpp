@@ -60,13 +60,13 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "PNG Test");
 	memset
 		( (void*)app.Scene.Renderer.VertexColors[app.Scene.Renderer.Nodes[app.IdModel].VertexColor].begin()
 		, 0xC0
-		, app.Scene.Renderer.VertexColors[app.Scene.Renderer.Nodes[app.IdModel].VertexColor].size() * sizeof(uint32_t)
+		, app.Scene.Renderer.VertexColors[app.Scene.Renderer.Nodes[app.IdModel].VertexColor].size() * sizeof(::gpk::u2_t)
 		);
 	gpk_necall(app.IdModel = (::gpk::cid_t)app.Scene.CreateFromFile("../gpk_data/scene/icon_home/tinker.obj"), "%s", "");
 	return 0;
 }
 
-::gpk::error_t			update			(::gme::SApplication & app, bool exitSignal)	{
+::gpk::error_t			update			(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	//::gpk::STimer				timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -91,8 +91,8 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "PNG Test");
 	//::gpk::STimer															timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target->resize(app.Framework.RootWindow.Size, 0x00102030U, 0xFFFFFFFFU);
-	for(uint32_t y = 0; y < target->Color.View.metrics().y / 3; ++y)
-	for(uint32_t x = 0; x < target->Color.View.metrics().x / 3; ++x) {
+	for(::gpk::u2_t y = 0; y < target->Color.View.metrics().y / 3; ++y)
+	for(::gpk::u2_t x = 0; x < target->Color.View.metrics().x / 3; ++x) {
 		//target->Color.View[y * 3][x * 3]									= uint32_t(::gpk::noise1DBase(y * target->Color.View.metrics().x + x + app.Framework.FrameInfo.Microseconds.Total) + app.Framework.FrameInfo.Seconds.Total) | 0xFF000000;
 	}
 

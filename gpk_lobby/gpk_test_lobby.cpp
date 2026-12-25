@@ -35,28 +35,28 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	controlConstraints.AttachSizeToText.x	= app.IdExit;
 	::gpk::controlSetParent(gui, app.IdExit, -1);
 	::gpk::tcpipInitialize();
-	uint64_t						port						= 9998;
-	uint64_t						adapter						= 0;
+	::gpk::u3_t						port						= 9998;
+	::gpk::u3_t						adapter						= 0;
 	::gpk::vcs						jsonPort					= {};
 	const ::gpk::SJSONReader		& jsonReader				= framework.JSONConfig.Reader;
 	{ // load port from config file
 		wf_if(errored(::gpk::jsonExpressionResolve(::gpk::vcs{"application.gpk_lobby.listen_port"}, jsonReader, 0, jsonPort)), "Failed to load config from json! Last contents found: %s.", jsonPort.begin())
 		else {
 			::gpk::parseIntegerDecimal(jsonPort, port);
-			info_printf("Remote port: %u.", (uint32_t)port);
+			info_printf("Remote port: %u.", (::gpk::u2_t)port);
 		}
 		jsonPort															= {};
 		wf_if(errored(::gpk::jsonExpressionResolve(::gpk::vcs{"application.gpk_lobby.adapter"}, jsonReader, 0, jsonPort)), "Failed to load config from json! Last contents found: %s.", jsonPort.begin())
 		else {
 			::gpk::parseIntegerDecimal(jsonPort, adapter);
-			info_printf("Adapter: %u.", (uint32_t)adapter);
+			info_printf("Adapter: %u.", (::gpk::u2_t)adapter);
 		}
 	}
-	gpk_necall(app.LobbyServer.Start((uint16_t)port, (int16_t)adapter), "port: %i, adapter: %i", port, adapter);
+	gpk_necall(app.LobbyServer.Start((::gpk::u1_t)port, (::gpk::s1_t)adapter), "port: %i, adapter: %i", port, adapter);
 	return 0;
 }
 
-::gpk::error_t			update		(::gme::SApplication & app, bool exitSignal)	{
+::gpk::error_t			update		(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	::gpk::STimer															timer;
 	rvis_if(::gpk::APPLICATION_STATE_EXIT, exitSignal);
 	{
@@ -74,13 +74,13 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	{
 		::std::lock_guard					lock						(app.LobbyServer.Server.Mutex);
 		app.LobbyServer.MessagesToProcess.resize(app.LobbyServer.Server.Clients.size());
-		for(uint32_t iClient = 0, countClients = app.LobbyServer.Server.Clients.size(); iClient < countClients; ++iClient) {
+		for(::gpk::u2_t iClient = 0, countClients = app.LobbyServer.Server.Clients.size(); iClient < countClients; ++iClient) {
 			::gpk::pnco<::gpk::SUDPConnection>	client						= app.LobbyServer.Server.Clients[iClient];
 			if(client->State != ::gpk::UDP_CONNECTION_STATE_IDLE || 0 == client->KeyPing)
 				continue;
 			{
 				::std::lock_guard					lockRecv					(client->Queue.MutexReceive);
-				for(int32_t iMessage = 0; iMessage < (int32_t)client->Queue.Received.size(); ++iMessage) {
+				for(::gpk::s2_t iMessage = 0; iMessage < (::gpk::s2_t)client->Queue.Received.size(); ++iMessage) {
 					if(client->Queue.Received[iMessage]->Command.Type == ::gpk::ENDPOINT_COMMAND_TYPE_RESPONSE)
 						continue;
 					::gpk::pobj<::gpk::SUDPMessage>		messageReceived				= client->Queue.Received[iMessage];
@@ -91,13 +91,13 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 		}
 		::gpk::sleep(10);
 	}
-	static	uint32_t				currentMessage;
-	char							messageToSend	[256]		= {};
-	for(uint32_t iClient = 0; iClient < app.LobbyServer.MessagesToProcess.size(); ++iClient) {
+	static	::gpk::u2_t				currentMessage;
+	::gpk::sc_t							messageToSend	[256]		= {};
+	for(::gpk::u2_t iClient = 0; iClient < app.LobbyServer.MessagesToProcess.size(); ++iClient) {
 		const ::gpk::aobj<::gpk::pobj<::gpk::SUDPMessage>>	& clientQueue				= app.LobbyServer.MessagesToProcess[iClient];
-		for(uint32_t iMessage = 0; iMessage < clientQueue.size(); ++iMessage) {
+		for(::gpk::u2_t iMessage = 0; iMessage < clientQueue.size(); ++iMessage) {
 			::gpk::pobj<::gpk::SUDPMessage>	messageReceived				= clientQueue[iMessage];
-			::gpk::vcu8						viewPayload					= messageReceived->Payload;
+			::gpk::vcu0_t						viewPayload					= messageReceived->Payload;
 			info_printf("Client %i received: %s.", iClient, viewPayload.begin());
 			{
 				::std::lock_guard				lock						(app.LobbyServer.Server.Mutex);
@@ -105,7 +105,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 				if(client->State != ::gpk::UDP_CONNECTION_STATE_IDLE)
 					continue;
 
-				sprintf_s(messageToSend, "Message arrived(true, true    ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const uint8_t*)messageToSend, (uint32_t)strlen(messageToSend)}, true, true	, 10);
+				sprintf_s(messageToSend, "Message arrived(true, true    ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const ::gpk::u0_t*)messageToSend, (::gpk::u2_t)strlen(messageToSend)}, true, true	, 10);
 				//sprintf_s(messageToSend, "Message arrived(false, true   ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const uint8_t*)messageToSend, strlen(messageToSend)}, false, true	, 10);
 				//sprintf_s(messageToSend, "Message arrived(true, false   ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const uint8_t*)messageToSend, strlen(messageToSend)}, true, false	, 10);
 				//sprintf_s(messageToSend, "Message arrived(false, false  ): %u", currentMessage++); ::gpk::connectionPushData(*client, client->Queue, {(const uint8_t*)messageToSend, strlen(messageToSend)}, false, false	, 10);
@@ -128,7 +128,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Module Explorer");
 	::gpk::STimer					timer;
 	::gpk::pobj<::gpk::rtbgra8d32>	target;
 	target.create();
-	target->resize(app.Framework.RootWindow.Size, {0xFF, 0x40, 0x7F, 0xFF}, (uint32_t)-1);
+	target->resize(app.Framework.RootWindow.Size, {0xFF, 0x40, 0x7F, 0xFF}, (::gpk::u2_t)-1);
 	{
 		::std::lock_guard				lock				(app.LockGUI);
 		::gpk::guiDraw(*app.Framework.GUI, target->Color.View);

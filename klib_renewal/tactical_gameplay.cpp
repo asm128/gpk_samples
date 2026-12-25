@@ -5,22 +5,22 @@
 #include <algorithm>
 #include <time.h>
 
-static int32_t												getAgentsInTeamSight								(::klib::SAgentsReference& agentsInTeamSight, const ::klib::SAgentsReference& agentsInRange)								{
-	int32_t agentsAdded = 0, agentCount = (uint32_t)agentsInRange.Count;
+static ::gpk::s2_t												getAgentsInTeamSight								(::klib::SAgentsReference& agentsInTeamSight, const ::klib::SAgentsReference& agentsInRange)								{
+	::gpk::s2_t agentsAdded = 0, agentCount = (::gpk::u2_t)agentsInRange.Count;
 	while(agentsAdded < agentCount)
 		agentsInTeamSight.Agents[agentsInTeamSight.Count++] = agentsInRange.Agents[agentsAdded++];
 
 	return agentsAdded;
 }
 
-static int32_t												getAgentsInRange									(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, const ::gpk::n3<int32_t>& origin, double range, ::klib::SAgentsReference& agentsInRange)	{
+static ::gpk::s2_t												getAgentsInRange									(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, const ::gpk::n3<::gpk::s2_t>& origin, ::gpk::f3_t range, ::klib::SAgentsReference& agentsInRange)	{
 	agentsInRange												= {};
-	for(uint32_t iPlayer = 0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
+	for(::gpk::u2_t iPlayer = 0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
 		if(tacticalInfo.Setup.Players[iPlayer] == (::klib::PLAYER_INDEX)-1)
 			continue;
 
 		::klib::SGamePlayer												& currentPlayer										= players[tacticalInfo.Setup.Players[iPlayer]];
-		for(uint32_t iAgent = 0, agentCount =  currentPlayer.Tactical.Squad.Size; iAgent < agentCount; ++iAgent) {
+		for(::gpk::u2_t iAgent = 0, agentCount =  currentPlayer.Tactical.Squad.Size; iAgent < agentCount; ++iAgent) {
 			if(currentPlayer.Tactical.Squad.Agents[iAgent] == -1)
 				continue;
 
@@ -31,13 +31,13 @@ static int32_t												getAgentsInRange									(::klib::STacticalInfo & tact
 			//const SEntityPoints	& playerAgentPoints = agent.FinalPoints;
 			const ::klib::SEntityFlags										& playerAgentFlags									= agent.FinalFlags;
 
-			const ::gpk::n3<int32_t>									& coordAgent										= agent.Position;
-			const ::gpk::n3f32										distance											= (coordAgent-origin).Cast<float>();
+			const ::gpk::n3<::gpk::s2_t>									& coordAgent										= agent.Position;
+			const ::gpk::n3f2_t										distance											= (coordAgent-origin).Cast<::gpk::f2_t>();
 			if(distance.Length() > range && ::gpk::bit_false(playerAgentFlags.Tech.AttackType, ::klib::ATTACK_TYPE_RANGED))
 				continue;
 
-			agentsInRange.Agents[agentsInRange.Count++]					= {{tacticalInfo.Setup.TeamPerPlayer[iPlayer], (int8_t)iPlayer, 0, (int8_t)iAgent}, {0, 0, 0}};
-			if(agentsInRange.Count >= (int32_t)agentsInRange.Agents.size())
+			agentsInRange.Agents[agentsInRange.Count++]					= {{tacticalInfo.Setup.TeamPerPlayer[iPlayer], (::gpk::s0_t)iPlayer, 0, (::gpk::s0_t)iAgent}, {0, 0, 0}};
+			if(agentsInRange.Count >= (::gpk::s2_t)agentsInRange.Agents.size())
 				break;
 		}
 	}
@@ -46,13 +46,13 @@ static int32_t												getAgentsInRange									(::klib::STacticalInfo & tact
 
 void														recalculateAgentsInRangeAndSight					(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players)																	{
 	::memset(&tacticalInfo.AgentsInTeamSight[0], 0, sizeof(tacticalInfo.AgentsInTeamSight));
-	for(uint32_t iPlayer=0; iPlayer < tacticalInfo.Setup.TotalPlayers; ++iPlayer) 	{
+	for(::gpk::u2_t iPlayer=0; iPlayer < tacticalInfo.Setup.TotalPlayers; ++iPlayer) 	{
 		if(tacticalInfo.Setup.Players[iPlayer] == (::klib::PLAYER_INDEX)-1)
 			continue;
 
 		::klib::SGamePlayer												& player											= players[tacticalInfo.Setup.Players[iPlayer]];
-		uint16_t														squadSize											= tacticalInfo.Setup.SquadSize[iPlayer];
-		for(uint32_t iAgent=0; iAgent < squadSize; ++iAgent) {
+		::gpk::u1_t														squadSize											= tacticalInfo.Setup.SquadSize[iPlayer];
+		for(::gpk::u2_t iAgent=0; iAgent < squadSize; ++iAgent) {
 			if(player.Tactical.Squad.Agents[iAgent] == -1)
 				continue;
 
@@ -60,8 +60,8 @@ void														recalculateAgentsInRangeAndSight					(::klib::STacticalInfo & 
 			if(false == agent.IsAlive())
 				continue;
 
-			double															finalRange											= ::klib::getFinalRange(agent, agent.FinalPoints);
-			double															finalSight											= ::klib::getFinalSight(agent, agent.FinalPoints);
+			::gpk::f3_t															finalRange											= ::klib::getFinalRange(agent, agent.FinalPoints);
+			::gpk::f3_t															finalSight											= ::klib::getFinalSight(agent, agent.FinalPoints);
 			::getAgentsInRange(tacticalInfo, players, agent.Position, finalRange, player.Tactical.Squad.AgentsInRange[iAgent]);
 			::klib::getAgentsInSight(tacticalInfo, players, agent.Position, finalSight, player.Tactical.Squad.AgentsInSight[iAgent]);
 			player.Tactical.Squad.AgentsInSquadSight.Count													= 0;
@@ -72,15 +72,15 @@ void														recalculateAgentsInRangeAndSight					(::klib::STacticalInfo & 
 }
 
 // Returns
-bool														klib::moveStep										(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::STacticalPlayer& player, int8_t playerIndex, int32_t agentIndex, TEAM_TYPE teamId, STacticalBoard& board, ::gpk::n3<int32_t>& agentPosition_, ::klib::SGameMessages & messages) {
+::gpk::b8_t														klib::moveStep										(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::STacticalPlayer& player, ::gpk::s0_t playerIndex, ::gpk::s2_t agentIndex, TEAM_TYPE teamId, STacticalBoard& board, ::gpk::n3<::gpk::s2_t>& agentPosition_, ::klib::SGameMessages & messages) {
 	if(agentPosition_ == player.Squad.TargetPositions[agentIndex])
 		return player.Squad.ActionsLeft[agentIndex].Moves <= 0;	// I added this just in case but currently there is no situation in which this function is called when the agent is in the target position already.
 	else if(::gpk::bit_false(player.Squad.AgentStates[agentIndex], ::klib::AGENT_STATE_MOVE))
 		return player.Squad.ActionsLeft[agentIndex].Moves <= 0;	// I added this just in case but currently there is no situation in which this function is called when the agent is in the target position already.
 
-	const ::gpk::n3<int32_t>									initialPosition										= agentPosition_;
-	::gpk::n3<int32_t>											finalPosition										= agentPosition_;
-	int8_t															movesLeft											= player.Squad.ActionsLeft[agentIndex].Moves;
+	const ::gpk::n3<::gpk::s2_t>									initialPosition										= agentPosition_;
+	::gpk::n3<::gpk::s2_t>											finalPosition										= agentPosition_;
+	::gpk::s0_t															movesLeft											= player.Squad.ActionsLeft[agentIndex].Moves;
 
 	// This dice makes random the selection between moving left or moving forward first when both options are available.
 	// Along the epilepsy shock we give to the characters when they get stuck this improves our rudimentary pathfinding for unknown and small obstacles.
@@ -108,11 +108,11 @@ bool														klib::moveStep										(const ::klib::SEntityTables & entityT
 	player.Squad.ActionsLeft[agentIndex].Moves					= movesLeft;
 
 	::gpk::grid<::klib::STileCharacter>						terrainAgents										= board.Tiles.Entities.Agents;
-	bool															bArrived											= true;
+	::gpk::b8_t															bArrived											= true;
 	if( initialPosition == finalPosition ) {	// If we didn't move yet is because we're stuck.
 		bArrived													= false;
 		// The following noise gives epilepsy to the agents when they get stuck against a wall.
-		int32_t															tryCount											= 0
+		::gpk::s2_t															tryCount											= 0
 			,															maxTry												= 9
 			;
 		do {
@@ -122,8 +122,8 @@ bool														klib::moveStep										(const ::klib::SEntityTables & entityT
 				finalPosition.z												+= rand() % 3 - 1;
 		}
 		while( (maxTry > ++tryCount)
-			&& (finalPosition.x < 0 || finalPosition.x >= (int32_t)terrainAgents.metrics().x)
-			|| (finalPosition.z < 0 || finalPosition.z >= (int32_t)terrainAgents.metrics().y)
+			&& (finalPosition.x < 0 || finalPosition.x >= (::gpk::s2_t)terrainAgents.metrics().x)
+			|| (finalPosition.z < 0 || finalPosition.z >= (::gpk::s2_t)terrainAgents.metrics().y)
 		);
 	}
 	else {
@@ -132,14 +132,14 @@ bool														klib::moveStep										(const ::klib::SEntityTables & entityT
 		playerAgent.Points.Coins									+= board.Tiles.Entities.Coins[finalPosition.z][finalPosition.x] >> 1;
 		player.Money												+= board.Tiles.Entities.Coins[finalPosition.z][finalPosition.x] >> 1;
 		board.Tiles.Entities.Coins[finalPosition.z][finalPosition.x]= 0;
-		for(uint32_t iAOE = 0, countAOE = board.AreaOfEffect.AOE.size(); iAOE < countAOE; ++iAOE) {
+		for(::gpk::u2_t iAOE = 0, countAOE = board.AreaOfEffect.AOE.size(); iAOE < countAOE; ++iAOE) {
 			const ::klib::SAOE												& aoeInstance										= board.AreaOfEffect.AOE[iAOE];
-			const ::gpk::n3<int32_t>									aoeCell												= aoeInstance.Position.Cell;
-			::gpk::n3f32											aoePos												= aoeCell.Cast<float>();
+			const ::gpk::n3<::gpk::s2_t>									aoeCell												= aoeInstance.Position.Cell;
+			::gpk::n3f2_t											aoePos												= aoeCell.Cast<::gpk::f2_t>();
 			aoePos.x													+= aoeInstance.Position.Offset.x;
 			aoePos.y													+= aoeInstance.Position.Offset.y;
 			aoePos.z													+= aoeInstance.Position.Offset.z;
-			::gpk::n3f32											currentTilePos										= playerAgent.Position.Cast<float>();
+			::gpk::n3f2_t											currentTilePos										= playerAgent.Position.Cast<::gpk::f2_t>();
 			if((aoePos - currentTilePos).Length() <= aoeInstance.RadiusOrHalfSize && aoeInstance.StatusInflict)
 				::klib::applyAttackStatus(entityTables, messages, playerAgent, aoeInstance.StatusInflict, aoeInstance.Level, ::gpk::view_const_string{"Area of effect"});
 		}
@@ -151,7 +151,7 @@ bool														klib::moveStep										(const ::klib::SEntityTables & entityT
 
 	if( terrainAgents[finalPosition.z][finalPosition.x].AgentIndex  == -1
 	 && terrainAgents[finalPosition.z][finalPosition.x].PlayerIndex == -1 )
-		terrainAgents[finalPosition.z][finalPosition.x]				= {teamId, playerIndex, (int8_t)player.Selection.PlayerSquad, (int8_t)agentIndex};
+		terrainAgents[finalPosition.z][finalPosition.x]				= {teamId, playerIndex, (::gpk::s0_t)player.Selection.PlayerSquad, (::gpk::s0_t)agentIndex};
 
 	if(finalPosition != initialPosition) {
 		agentPosition_												= finalPosition;
@@ -162,9 +162,9 @@ bool														klib::moveStep										(const ::klib::SEntityTables & entityT
 	return (bArrived && finalPosition == player.Squad.TargetPositions[agentIndex]);
 }
 
-bool									klib::isTacticalValid			(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players)	{
-	bool										bResult							= false;
-	for(uint32_t iPlayer=0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer<playerCount; ++iPlayer ) {
+::gpk::b8_t									klib::isTacticalValid			(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players)	{
+	::gpk::b8_t										bResult							= false;
+	for(::gpk::u2_t iPlayer=0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer<playerCount; ++iPlayer ) {
 		if(tacticalInfo.Setup.Players[iPlayer] == -1)
 			continue;
 
@@ -178,7 +178,7 @@ bool									klib::isTacticalValid			(::klib::STacticalInfo & tacticalInfo, ::gp
 			continue;
 
 		// Compare this player against the others to make sure there are no other players of an opposite team.
-		for(uint32_t iPlayerOther=iPlayer+1; iPlayerOther < playerCount; ++iPlayerOther) {
+		for(::gpk::u2_t iPlayerOther=iPlayer+1; iPlayerOther < playerCount; ++iPlayerOther) {
 			if(tacticalInfo.Setup.Players[iPlayerOther] == -1)
 				continue;
 
@@ -204,7 +204,7 @@ bool									klib::isTacticalValid			(::klib::STacticalInfo & tacticalInfo, ::gp
 	return bResult;
 }
 
-static	bool							fixAgentSelection			(::klib::STacticalPlayer&	currentPlayer)																{
+static	::gpk::b8_t							fixAgentSelection			(::klib::STacticalPlayer&	currentPlayer)																{
 	if(currentPlayer.Selection.PlayerUnit == -1 || currentPlayer.Squad.Agents[currentPlayer.Selection.PlayerUnit] == -1)
 		return currentPlayer.SelectNextAgent();
 	else {
@@ -215,31 +215,31 @@ static	bool							fixAgentSelection			(::klib::STacticalPlayer&	currentPlayer)		
 	return true;
 }
 
-uint32_t								resolveNextPlayer			(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages)																	{
+::gpk::u2_t								resolveNextPlayer			(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages)																	{
 	::klib::STacticalSetup						& tacticalSetup				= tacticalInfo.Setup;
-	int32_t										currentPlayerSlot			= -1;
+	::gpk::s2_t										currentPlayerSlot			= -1;
 
-	uint32_t									playerCountToCheck			= 0;
+	::gpk::u2_t									playerCountToCheck			= 0;
 
-	bool										bNeedSkipCurrentPlayer		;
-	bool										bCantMove					;
+	::gpk::b8_t										bNeedSkipCurrentPlayer		;
+	::gpk::b8_t										bCantMove					;
 
 	do {
 		++tacticalInfo.CurrentTeam;
-		if(tacticalInfo.CurrentTeam >= (int32_t)tacticalSetup.TotalTeams)
+		if(tacticalInfo.CurrentTeam >= (::gpk::s2_t)tacticalSetup.TotalTeams)
 			tacticalInfo.CurrentTeam				= 0;
 
-		int32_t										totalPlayersForThisTeam		= 0;
+		::gpk::s2_t										totalPlayersForThisTeam		= 0;
 		do {
 			++tacticalInfo.CurrentPlayerPerTeam	[tacticalInfo.CurrentTeam];
-			if(tacticalInfo.CurrentPlayerPerTeam	[tacticalInfo.CurrentTeam] >= (int32_t)tacticalSetup.PlayerCountPerTeam[tacticalInfo.CurrentTeam])
+			if(tacticalInfo.CurrentPlayerPerTeam	[tacticalInfo.CurrentTeam] >= (::gpk::s2_t)tacticalSetup.PlayerCountPerTeam[tacticalInfo.CurrentTeam])
 				tacticalInfo.CurrentPlayerPerTeam	[tacticalInfo.CurrentTeam]			= 0;
 
 			currentPlayerSlot						= tacticalSetup.PlayersPerTeam[tacticalInfo.CurrentTeam][tacticalInfo.CurrentPlayerPerTeam[tacticalInfo.CurrentTeam]];
 			::klib::STacticalPlayer						& player					= players[tacticalSetup.Players[currentPlayerSlot]].Tactical;
 			bCantMove								= false == player.CanMove();
 			if(bCantMove) {
-				for(uint32_t iAgent=0, agentCount = tacticalSetup.SquadSize[currentPlayerSlot]; iAgent<agentCount; ++iAgent) {
+				for(::gpk::u2_t iAgent=0, agentCount = tacticalSetup.SquadSize[currentPlayerSlot]; iAgent<agentCount; ++iAgent) {
 					if(player.Squad.Agents[iAgent] == -1)
 						continue;
 					::klib::CCharacter																				& agent																	= *player.Army[player.Squad.Agents[iAgent]];
@@ -271,7 +271,7 @@ uint32_t								resolveNextPlayer			(const ::klib::SEntityTables & entityTables,
 // Ending the turn resets action and movement counters and executes minimal AI for selecting another unit.
 // This function changes the value of STacticalInfo::CurrentPlayer.
 void									klib::endTurn															(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages)		{
-	for(uint32_t iPlayer=0, playerCount=tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
+	for(::gpk::u2_t iPlayer=0, playerCount=tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
 		if(-1 == tacticalInfo.Setup.Players[iPlayer])
 			continue;
 
@@ -283,7 +283,7 @@ void									klib::endTurn															(const ::klib::SEntityTables & entityTa
 		playerToClear.Selection.TargetSquad		= -1;
 		playerToClear.Selection.TargetUnit		= -1;
 
-		for(uint32_t iAgent = 0, agentCount = tacticalInfo.Setup.SquadSize[iPlayer]; iAgent < agentCount; ++iAgent) {
+		for(::gpk::u2_t iAgent = 0, agentCount = tacticalInfo.Setup.SquadSize[iPlayer]; iAgent < agentCount; ++iAgent) {
 			if(-1 == playerToClear.Squad.Agents[iAgent])
 				continue;
 
@@ -293,7 +293,7 @@ void									klib::endTurn															(const ::klib::SEntityTables & entityTa
 
 			//character.Recalculate();
 			const ::klib::SEntityPoints																& agentFinalPoints														= character.FinalPoints;
-			playerToClear.Squad.ActionsLeft[iAgent].Moves								= (int8_t)agentFinalPoints.Fitness.Movement;
+			playerToClear.Squad.ActionsLeft[iAgent].Moves								= (::gpk::s0_t)agentFinalPoints.Fitness.Movement;
 			playerToClear.Squad.ActionsLeft[iAgent].Actions							= 1;
 			playerToClear.Squad.TargetPositions[iAgent]								= character.Position;
 
@@ -304,7 +304,7 @@ void									klib::endTurn															(const ::klib::SEntityTables & entityTa
 
 			if(!character.IsAlive())
 				::klib::handleAgentDeath(tacticalInfo, players, character, tacticalInfo.Setup.TeamPerPlayer[iPlayer], messages);
-			else if(((int8_t)iPlayer) == tacticalInfo.CurrentPlayer) {
+			else if(((::gpk::s0_t)iPlayer) == tacticalInfo.CurrentPlayer) {
 				::klib::applyRoundStatusAndBonusesAndSkipRound(entityTables, messages, character);
 				if(!character.IsAlive())
 					::klib::handleAgentDeath(tacticalInfo, players, character, tacticalInfo.Setup.TeamPerPlayer[iPlayer], messages);
@@ -325,7 +325,7 @@ void									klib::endTurn															(const ::klib::SEntityTables & entityTa
 		playerToClear.Squad.LockedAgent															= -1;
 	}
 
-	uint32_t																					iAOE																	= 0;
+	::gpk::u2_t																					iAOE																	= 0;
 	while(iAOE < tacticalInfo.Board.AreaOfEffect.AOE.size()) {
 		::klib::SAOE																				& aoeInstance															= tacticalInfo.Board.AreaOfEffect.AOE[iAOE];
 		if(0 == --aoeInstance.TurnsLeft) {
@@ -336,11 +336,11 @@ void									klib::endTurn															(const ::klib::SEntityTables & entityTa
 			++iAOE;
 	}
 
-	tacticalInfo.CurrentPlayer																= (int8_t)resolveNextPlayer(entityTables, tacticalInfo, players, messages);	// Change current player.
+	tacticalInfo.CurrentPlayer																= (::gpk::s0_t)resolveNextPlayer(entityTables, tacticalInfo, players, messages);	// Change current player.
 }
 
 void																					selectAIDestination														(::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players);
-bool																					klib::updateCurrentPlayer												(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages)																	{
+::gpk::b8_t																					klib::updateCurrentPlayer												(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages)																	{
 	::klib::STacticalPlayer																		& currentPlayer															= players[tacticalInfo.Setup.Players[tacticalInfo.CurrentPlayer]].Tactical;	// the current player is only valid in this scope. After this code the current player can change
 
 	if( !::fixAgentSelection(currentPlayer) )
@@ -349,9 +349,9 @@ bool																					klib::updateCurrentPlayer												(const ::klib::SEn
 	if( currentPlayer.Army[currentPlayer.Squad.Agents[currentPlayer.Selection.PlayerUnit]]->Points.LifeCurrent.Health <= 0 )
 		return false;
 
-	::gpk::n3<int32_t>																		& currentAgentPosition													= currentPlayer.Army[currentPlayer.Squad.Agents[currentPlayer.Selection.PlayerUnit]]->Position;
+	::gpk::n3<::gpk::s2_t>																		& currentAgentPosition													= currentPlayer.Army[currentPlayer.Squad.Agents[currentPlayer.Selection.PlayerUnit]]->Position;
 
-	bool																						bHasArrived																= true;
+	::gpk::b8_t																						bHasArrived																= true;
 	if( currentPlayer.Squad.TargetPositions[currentPlayer.Selection.PlayerUnit] != currentAgentPosition && (0 < currentPlayer.Squad.ActionsLeft[currentPlayer.Selection.PlayerUnit].Moves) ) {
 		bHasArrived																				= ::klib::moveStep(entityTables, tacticalInfo, players, currentPlayer, tacticalInfo.CurrentPlayer, currentPlayer.Selection.PlayerUnit, tacticalInfo.Setup.TeamPerPlayer[tacticalInfo.CurrentPlayer], tacticalInfo.Board, currentAgentPosition, messages);
 		if(bHasArrived)
@@ -375,10 +375,10 @@ template<typename _TEntity>
 void																					pickupEntities
 	(	::klib::SEntityContainer<_TEntity>	& playerEntities
 	,	::gpk::array_pod<_TEntity>			& mapEntities
-	,	int32_t								maxCount				= 4096
+	,	::gpk::s2_t								maxCount				= 4096
 	)
 {
-	int32_t																						currentCount															= 0;
+	::gpk::s2_t																						currentCount															= 0;
 	while(mapEntities.size() && currentCount < maxCount) {
 		mapEntities[0].Owner																	= -1;
 		playerEntities.AddElement(mapEntities[0]);
@@ -388,20 +388,20 @@ void																					pickupEntities
 }
 
 void																					distributeDropsForVictoriousTeam										(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::TEAM_TYPE teamVictorious, ::klib::SGameMessages & messages)											{
-	uint32_t																					totalWinners															= 0;
-	::gpk::array_static<int32_t, ::klib::MAX_TACTICAL_PLAYERS>									indexWinners															= {};
+	::gpk::u2_t																					totalWinners															= 0;
+	::gpk::array_static<::gpk::s2_t, ::klib::MAX_TACTICAL_PLAYERS>									indexWinners															= {};
 	::memset(&indexWinners[0], -1, sizeof(::klib::PLAYER_INDEX) * indexWinners.size());
 
-	for(uint32_t iPlayer = 0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
+	for(::gpk::u2_t iPlayer = 0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
 		if(tacticalInfo.Setup.Players[iPlayer] == -1 || tacticalInfo.Setup.TeamPerPlayer[iPlayer] != teamVictorious)
 			continue;
 
 		indexWinners[totalWinners++]															= iPlayer;
 	}
 
-	int64_t																						totalMapMoney															= 0;
-	for(uint32_t z = 0, depth = tacticalInfo.Board.Tiles.Terrain.Geometry.metrics().y; z < depth; ++z)
-	for(uint32_t x = 0, width = tacticalInfo.Board.Tiles.Terrain.Geometry.metrics().x; x < width; ++x)
+	::gpk::s3_t																						totalMapMoney															= 0;
+	for(::gpk::u2_t z = 0, depth = tacticalInfo.Board.Tiles.Terrain.Geometry.metrics().y; z < depth; ++z)
+	for(::gpk::u2_t x = 0, width = tacticalInfo.Board.Tiles.Terrain.Geometry.metrics().x; x < width; ++x)
 		totalMapMoney																			+= tacticalInfo.Board.Tiles.Entities.Coins[z][x];
 
 	if(totalWinners == 0) {
@@ -418,13 +418,13 @@ void																					distributeDropsForVictoriousTeam										(const ::klib
 		::pickupEntities(winnerPlayer.Inventory.Facility	, tacticalInfo.Drops.Facility	);
 		::pickupEntities(winnerPlayer.Inventory.StageProp	, tacticalInfo.Drops.StageProp	);
 		::pickupEntities(winnerPlayer.Inventory.Items		, tacticalInfo.Drops.Items		);
-		for(uint32_t iAgent = 0; iAgent < winnerPlayer.Tactical.Squad.Agents.size(); ++iAgent) {
-			int16_t currentAgent = winnerPlayer.Tactical.Squad.Agents[iAgent];
+		for(::gpk::u2_t iAgent = 0; iAgent < winnerPlayer.Tactical.Squad.Agents.size(); ++iAgent) {
+			::gpk::s1_t currentAgent = winnerPlayer.Tactical.Squad.Agents[iAgent];
 			if(-1 != currentAgent) {
 				winnerPlayer.Tactical.Army[currentAgent]->Recalculate(entityTables);
-				int64_t																					agentReward				= 0;
+				::gpk::s3_t																					agentReward				= 0;
 				if(winnerPlayer.Tactical.Army[currentAgent]->FinalPoints.LifeCurrent.Health > 0)
-					agentReward																				= int64_t(winnerPlayer.Tactical.Army[currentAgent]->Points.Coins / 4.0 * 3);
+					agentReward																				= ::gpk::s3_t(winnerPlayer.Tactical.Army[currentAgent]->Points.Coins / 4.0 * 3);
 				else
 					agentReward																				= winnerPlayer.Tactical.Army[currentAgent]->Points.Coins;
 				if(agentReward) {
@@ -444,15 +444,15 @@ void																					distributeDropsForVictoriousTeam										(const ::klib
 		messages.LogAuxSuccess();
 	}
 	else {
-		int32_t																						totalProfession															= tacticalInfo.Drops.Profession	.size();
-		int32_t																						totalAccessory															= tacticalInfo.Drops.Accessory	.size();
-		int32_t																						totalArmor																= tacticalInfo.Drops.Armor		.size();
-		int32_t																						totalWeapon																= tacticalInfo.Drops.Weapon		.size();
-		int32_t																						totalVehicle															= tacticalInfo.Drops.Vehicle	.size();
-		int32_t																						totalFacility															= tacticalInfo.Drops.Facility	.size();
-		int32_t																						totalStageProp															= tacticalInfo.Drops.StageProp	.size();
-		int32_t																						totalItems																= tacticalInfo.Drops.Items		.size();
-		for(uint32_t iWinner = 0; iWinner < totalWinners; ++iWinner) {
+		::gpk::s2_t																						totalProfession															= tacticalInfo.Drops.Profession	.size();
+		::gpk::s2_t																						totalAccessory															= tacticalInfo.Drops.Accessory	.size();
+		::gpk::s2_t																						totalArmor																= tacticalInfo.Drops.Armor		.size();
+		::gpk::s2_t																						totalWeapon																= tacticalInfo.Drops.Weapon		.size();
+		::gpk::s2_t																						totalVehicle															= tacticalInfo.Drops.Vehicle	.size();
+		::gpk::s2_t																						totalFacility															= tacticalInfo.Drops.Facility	.size();
+		::gpk::s2_t																						totalStageProp															= tacticalInfo.Drops.StageProp	.size();
+		::gpk::s2_t																						totalItems																= tacticalInfo.Drops.Items		.size();
+		for(::gpk::u2_t iWinner = 0; iWinner < totalWinners; ++iWinner) {
 			::klib::SGamePlayer																				& winnerPlayer															= players[tacticalInfo.Setup.Players[indexWinners[iWinner]]];
 			::pickupEntities(winnerPlayer.Inventory.Profession	, tacticalInfo.Drops.Profession	, totalProfession	/ totalWinners);
 			::pickupEntities(winnerPlayer.Inventory.Accessory	, tacticalInfo.Drops.Accessory	, totalAccessory	/ totalWinners);
@@ -465,9 +465,9 @@ void																					distributeDropsForVictoriousTeam										(const ::klib
 			winnerPlayer.Tactical.Score.BattlesWon															+= 1;
 		}
 
-		for(uint32_t iWinner = 0; iWinner < totalWinners; ++iWinner) {
+		for(::gpk::u2_t iWinner = 0; iWinner < totalWinners; ++iWinner) {
 			::klib::SGamePlayer																				& winnerPlayer															= players[tacticalInfo.Setup.Players[indexWinners[iWinner]]];
-			for(uint32_t iAgent = 0, agentCount = tacticalInfo.Setup.SquadSize[indexWinners[iWinner]]; iAgent < agentCount; ++iAgent) {
+			for(::gpk::u2_t iAgent = 0, agentCount = tacticalInfo.Setup.SquadSize[indexWinners[iWinner]]; iAgent < agentCount; ++iAgent) {
 				if(winnerPlayer.Tactical.Squad.Agents[iAgent] == -1)
 					continue;
 
@@ -478,7 +478,7 @@ void																					distributeDropsForVictoriousTeam										(const ::klib
 			}
 		}
 
-		const int32_t														playerIndices [] =
+		const ::gpk::s2_t														playerIndices [] =
 			{ tacticalInfo.Setup.Players[indexWinners[::rand() % totalWinners]]
 			, tacticalInfo.Setup.Players[indexWinners[::rand() % totalWinners]]
 			, tacticalInfo.Setup.Players[indexWinners[::rand() % totalWinners]]
@@ -499,8 +499,8 @@ void																					distributeDropsForVictoriousTeam										(const ::klib
 		if(	tacticalInfo.Drops.StageProp	.size()) ::pickupEntities(players[playerIndices[6]].Inventory.StageProp		, tacticalInfo.Drops.StageProp	);
 		if(	tacticalInfo.Drops.Items		.size()) ::pickupEntities(players[playerIndices[7]].Inventory.Items			, tacticalInfo.Drops.Items		);
 
-		int64_t																					reward																	= totalMapMoney / totalWinners;
-		for(uint32_t iWinner=0; iWinner<totalWinners; ++iWinner) {
+		::gpk::s3_t																					reward																	= totalMapMoney / totalWinners;
+		for(::gpk::u2_t iWinner=0; iWinner<totalWinners; ++iWinner) {
 			::klib::SGamePlayer																			& winnerPlayer															= players[tacticalInfo.Setup.Players[indexWinners[iWinner]]];
 			winnerPlayer.Tactical.Money															+= reward;
 			totalMapMoney																		-= reward;
@@ -508,13 +508,13 @@ void																					distributeDropsForVictoriousTeam										(const ::klib
 			sprintf_s(messages.Aux, "Money from map for player %u: %lli.", indexWinners[iWinner], reward);
 			messages.LogAuxSuccess();
 
-			for(uint32_t iAgent = 0; iAgent < winnerPlayer.Tactical.Squad.Size; ++iAgent) {
-				int16_t				currentAgent = winnerPlayer.Tactical.Squad.Agents[iAgent];
+			for(::gpk::u2_t iAgent = 0; iAgent < winnerPlayer.Tactical.Squad.Size; ++iAgent) {
+				::gpk::s1_t				currentAgent = winnerPlayer.Tactical.Squad.Agents[iAgent];
 				if(-1 != currentAgent) {
 					winnerPlayer.Tactical.Army[currentAgent]->Recalculate(entityTables);
-					int64_t																					agentReward				= 0;
+					::gpk::s3_t																					agentReward				= 0;
 					if(winnerPlayer.Tactical.Army[currentAgent]->FinalPoints.LifeCurrent.Health > 0)
-						agentReward																			= int64_t(winnerPlayer.Tactical.Army[currentAgent]->Points.Coins / 4.0 * 3);
+						agentReward																			= ::gpk::s3_t(winnerPlayer.Tactical.Army[currentAgent]->Points.Coins / 4.0 * 3);
 					else
 						agentReward																			= winnerPlayer.Tactical.Army[currentAgent]->Points.Coins;
 					if(agentReward) {
@@ -531,13 +531,13 @@ void																					distributeDropsForVictoriousTeam										(const ::klib
 			players[tacticalInfo.Setup.Players[indexWinners[::rand()%totalWinners]]].Tactical.Money	+= totalMapMoney;
 	}
 
-	for(uint32_t iPlayer = 0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
+	for(::gpk::u2_t iPlayer = 0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
 		if(tacticalInfo.Setup.Players[iPlayer] == -1)
 			continue;
 
-		bool																					bIsWinner																= false;
-		for(uint32_t iWinner = 0; iWinner < totalWinners; ++iWinner) {
-			if( indexWinners[iWinner] == (int32_t)iPlayer ) {
+		::gpk::b8_t																					bIsWinner																= false;
+		for(::gpk::u2_t iWinner = 0; iWinner < totalWinners; ++iWinner) {
+			if( indexWinners[iWinner] == (::gpk::s2_t)iPlayer ) {
 				bIsWinner																			= true;
 				break;
 			}
@@ -550,14 +550,14 @@ void																					distributeDropsForVictoriousTeam										(const ::klib
 	}
 }
 
-void																					klib::determineOutcome													(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages, bool aborted)																	{
+void																					klib::determineOutcome													(const ::klib::SEntityTables & entityTables, ::klib::STacticalInfo & tacticalInfo, ::gpk::view<::klib::SGamePlayer> players, ::klib::SGameMessages & messages, ::gpk::b8_t aborted)																	{
 	::klib::TEAM_TYPE																			teamVictorious															= ::klib::TEAM_TYPE_SPECTATOR;
 	if(aborted)  {
 		messages.UserMessage																	= ::gpk::view_const_string{"Mission aborted."};
 		messages.LogMessage();
 		return;
 	}
-	for(uint32_t iPlayer = 0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
+	for(::gpk::u2_t iPlayer = 0, playerCount = tacticalInfo.Setup.TotalPlayers; iPlayer < playerCount; ++iPlayer) {
 		if(tacticalInfo.Setup.Players[iPlayer] == -1)
 			continue;
 
@@ -566,7 +566,7 @@ void																					klib::determineOutcome													(const ::klib::SEnti
 		if(currentPlayer.Tactical.Control.Type == ::klib::PLAYER_CONTROL_AI && currentPlayer.Tactical.Control.AIMode != ::klib::PLAYER_AI_TEAMERS)	// Only team AI is considered for the victory
 			continue;
 
-		for(uint32_t iAgent = 0, agentCount = tacticalInfo.Setup.SquadSize[iPlayer]; iAgent < agentCount; ++iAgent) {
+		for(::gpk::u2_t iAgent = 0, agentCount = tacticalInfo.Setup.SquadSize[iPlayer]; iAgent < agentCount; ++iAgent) {
 			if(currentPlayer.Tactical.Squad.Agents[iAgent] == -1)
 				continue;
 
@@ -584,10 +584,10 @@ void																					klib::determineOutcome													(const ::klib::SEnti
 				continue;
 			}
 
-			int32_t																						oldAgentIndex															= currentPlayer.Tactical.Squad.Agents[iAgent];
+			::gpk::s2_t																						oldAgentIndex															= currentPlayer.Tactical.Squad.Agents[iAgent];
 			currentPlayer.Tactical.Squad.Agents[iAgent]												= -1;
 			currentPlayer.Memorial.push_back(deadCharacter);
-			if(oldAgentIndex == (int32_t)(currentPlayer.Tactical.Army.size()-1))
+			if(oldAgentIndex == (::gpk::s2_t)(currentPlayer.Tactical.Army.size()-1))
 				currentPlayer.Tactical.Army.pop_back();
 			else
 				currentPlayer.Tactical.Army[oldAgentIndex]												= {};
@@ -618,8 +618,8 @@ template<typename _TEntity>
 	void																				dropEntities
 	(	::gpk::array_pod<_TEntity>					& mapEntities
 	,	::klib::SEntityContainer<_TEntity>			& deadTargetEntities
-	,	::gpk::array_pod<::gpk::n3<int32_t>>	& entityCoords
-	,	const ::gpk::n3<int32_t>				& deadTargetCoords
+	,	::gpk::array_pod<::gpk::n3<::gpk::s2_t>>	& entityCoords
+	,	const ::gpk::n3<::gpk::s2_t>				& deadTargetCoords
 	) {
 	while(deadTargetEntities.Slots.size()) {
 		if(deadTargetEntities[0].Entity.Definition != -1) {
@@ -656,7 +656,7 @@ void																					klib::handleAgentDeath													(::klib::STacticalIn
 	tacticalInfo.Board.Tiles.Entities.Coins[deadTarget.Position.z][deadTarget.Position.x] += deadTarget.Points.Coins;
 	deadTarget.Points.Coins																	= 0;
 
-	::gpk::apod<char>																	ripText																	= deadTarget.Name;
+	::gpk::apod<::gpk::sc_t>																	ripText																	= deadTarget.Name;
 	ripText.append_string(" has died.");
 	if(teamId == tacticalInfo.Setup.TeamPerPlayer[::klib::PLAYER_INDEX_USER]) {
 		messages.UserMiss																		= ripText;

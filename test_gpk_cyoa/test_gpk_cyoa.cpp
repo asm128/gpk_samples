@@ -12,13 +12,13 @@
 
 GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventure");
 
-::gpk::error_t					resizeControlIdArray				(::gpk::SGUI & gui, ::gpk::array_pod<int32_t> & idArray, uint32_t newSize)						{
-	for(uint32_t iButton = newSize; iButton < idArray.size(); ++iButton) {
+::gpk::error_t					resizeControlIdArray				(::gpk::SGUI & gui, ::gpk::array_pod<::gpk::s2_t> & idArray, ::gpk::u2_t newSize)						{
+	for(::gpk::u2_t iButton = newSize; iButton < idArray.size(); ++iButton) {
 		::gpk::controlDelete(gui, idArray[iButton]);
 		idArray.remove(iButton--);
 	}
 	
-	for(uint32_t iButton = idArray.size(); iButton < newSize; ++iButton) {
+	for(::gpk::u2_t iButton = idArray.size(); iButton < newSize; ++iButton) {
 		idArray.push_back(::gpk::controlCreate(gui));
 	}
 	return 0;
@@ -36,20 +36,20 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 		::gpk::SControl							controlExit							= gui.Controls.Controls		[app.IdExit];
 		::gpk::SControlText						controlExitText						= gui.Controls.Text			[app.IdExit];
 		::gpk::SControlConstraints				controlExitConstraints				= gui.Controls.Constraints	[app.IdExit];
-		for(uint32_t iButton = 0; iButton < page.PageJumps.size(); ++iButton) {
-			const int32_t							idJump								= app.IdJumps[iButton];
+		for(::gpk::u2_t iButton = 0; iButton < page.PageJumps.size(); ++iButton) {
+			const ::gpk::s2_t							idJump								= app.IdJumps[iButton];
 			gui.Controls.Controls	[idJump]	= controlExit;
 			gui.Controls.Constraints[idJump]	= controlExitConstraints;
 			gui.Controls.Text		[idJump]	= controlExitText;
 
 			::gpk::SControl							& controlJump						= gui.Controls.Controls[idJump];
-			controlJump.Area.Size.x				= (int16_t)mainWindow.Size.x >> 1;
-			controlJump.Area.Offset.y			= (int16_t)(controlJump.Area.Size.y * iButton);
+			controlJump.Area.Size.x				= (::gpk::s1_t)mainWindow.Size.x >> 1;
+			controlJump.Area.Offset.y			= (::gpk::s1_t)(controlJump.Area.Size.y * iButton);
 			controlJump.Border					= {1, 1, 1, 1};
 			controlJump.Align					= ::gpk::ALIGN_CENTER_BOTTOM;
 		
 			::gpk::SControlText						& controlText						= gui.Controls.Text[idJump];
-			controlText.Text					= ::gpk::vcs{page.PageJumps[page.PageJumps.size() - 1 - iButton].Text.data(), (uint32_t)-1};
+			controlText.Text					= ::gpk::vcs{page.PageJumps[page.PageJumps.size() - 1 - iButton].Text.data(), (::gpk::u2_t)-1};
 			controlText.Align					= ::gpk::ALIGN_CENTER;
 
 			::gpk::controlSetParent(gui, idJump, -1);
@@ -61,20 +61,20 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 		const ::gpk::SControl					& controlExit						= gui.Controls.Controls		[app.IdExit];
 		const ::gpk::SControlText				& controlExitText					= gui.Controls.Text			[app.IdExit];
 		const ::gpk::SControlConstraints		& controlExitConstraints			= gui.Controls.Constraints	[app.IdExit];
-		for(uint32_t iButton = 0; iButton < page.TextLines.size(); ++iButton) {
-			const int32_t								idLine								= app.IdLines[iButton];
+		for(::gpk::u2_t iButton = 0; iButton < page.TextLines.size(); ++iButton) {
+			const ::gpk::s2_t								idLine								= app.IdLines[iButton];
 			gui.Controls.Controls	[idLine]		= controlExit;
 			gui.Controls.Constraints[idLine]		= controlExitConstraints;
 			gui.Controls.Text		[idLine]		= controlExitText;
 		
 			::gpk::SControl								& controlJump						= gui.Controls.Controls[idLine];
-			controlJump.Area.Size.x					= (int16_t)mainWindow.Size.x;
-			controlJump.Area.Offset.y				= (int16_t)(controlJump.Area.Size.y * iButton);
+			controlJump.Area.Size.x					= (::gpk::s1_t)mainWindow.Size.x;
+			controlJump.Area.Offset.y				= (::gpk::s1_t)(controlJump.Area.Size.y * iButton);
 			controlJump.Border						= {};
 			controlJump.Align						= ::gpk::ALIGN_TOP_LEFT;
 			
 			::gpk::SControlText							& controlText						= gui.Controls.Text[idLine];
-			controlText.Text						= ::gpk::vcs{page.TextLines[iButton].data(), (uint32_t)-1};
+			controlText.Text						= ::gpk::vcs{page.TextLines[iButton].data(), (::gpk::u2_t)-1};
 			controlText.Align						= ::gpk::ALIGN_CENTER;
 		
 			::gpk::SControlConstraints					& controlConstraints				= gui.Controls.Constraints[idLine];
@@ -126,15 +126,15 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 	::setupGUIForPage(app, app.CYOA.Pages[0]);
 
 	::gpk::SPNGData										pngDataCacheForFasterLoad;
-	char					fileName[4096]	= {};
-	char					folderName[4096]	= "test_story";
+	::gpk::sc_t					fileName[4096]	= {};
+	::gpk::sc_t					folderName[4096]	= "test_story";
 	sprintf_s(fileName, "%s/%u.png", folderName, app.CYOA.CurrentPage);
 	gerror_if(errored(::gpk::pngFileLoad(pngDataCacheForFasterLoad, ::gpk::vcs{fileName}, app.PNGImages[app.CYOA.CurrentPage])), "Failed to load file: %s.", fileName);
 
 	return 0;
 }
 
-			::gpk::error_t											update						(::gme::SApplication & app, bool exitSignal)	{
+			::gpk::error_t											update						(::gme::SApplication & app, ::gpk::b8_t exitSignal)	{
 	//::gpk::STimer															timer;
 	retval_ginfo_if(::gpk::APPLICATION_STATE_EXIT, exitSignal, "%s", "Exit requested by runtime.");
 	{
@@ -145,17 +145,17 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 	retval_ginfo_if(::gpk::APPLICATION_STATE_EXIT, ::gpk::APPLICATION_STATE_EXIT == ::gpk::updateFramework(app.Framework), "%s", "Exit requested by framework update.");
 
 	::gpk::SGUI																& gui						= *framework.GUI;
-	::gpk::array_pod<uint32_t>												controlsToProcess			= {};
+	::gpk::array_pod<::gpk::u2_t>												controlsToProcess			= {};
 	::gpk::guiGetProcessableControls(gui, controlsToProcess);
-	for(uint32_t iControl = 0, countControls = controlsToProcess.size(); iControl < countControls; ++iControl) {
-		const uint32_t															idControl					= controlsToProcess		[iControl];
+	for(::gpk::u2_t iControl = 0, countControls = controlsToProcess.size(); iControl < countControls; ++iControl) {
+		const ::gpk::u2_t															idControl					= controlsToProcess		[iControl];
 		const ::gpk::SControlState												& controlState				= gui.Controls.States	[idControl];
 		if(controlState.Execute) {
 			info_printf("Executed %u.", idControl);
-			if(idControl == (uint32_t)app.IdExit)
+			if(idControl == (::gpk::u2_t)app.IdExit)
 				return 1;
 
-			const int32_t				indexJump			= ::gpk::find((int32_t)idControl, ::gpk::view_array<const int32_t>{app.IdJumps});
+			const ::gpk::s2_t				indexJump			= ::gpk::find((::gpk::s2_t)idControl, ::gpk::view_array<const ::gpk::s2_t>{app.IdJumps});
 			if(0 <= indexJump) {
 				const ::rgbg::SPage			& currentPage		= app.CYOA.Pages[app.CYOA.CurrentPage];
 				app.CYOA.CurrentPage	= currentPage.PageJumps[currentPage.PageJumps.size() - 1 - indexJump].Jump;
@@ -170,8 +170,8 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 				::setupGUIForPage(app, newPage);
 				{
 					::gpk::SPNGData				pngDataCacheForFasterLoad;
-					char						fileName	[4096]	= {};
-					char						folderName	[4096]	= "test_story";
+					::gpk::sc_t						fileName	[4096]	= {};
+					::gpk::sc_t						folderName	[4096]	= "test_story";
 					sprintf_s(fileName, "%s/%u.png", folderName, app.CYOA.CurrentPage);
 					gerror_if(errored(::gpk::pngFileLoad(pngDataCacheForFasterLoad, ::gpk::vcs{fileName}, app.PNGImages[app.CYOA.CurrentPage])), "Failed to load file: %s.", fileName);
 				}
@@ -186,18 +186,18 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 			::gpk::error_t											draw					(::gme::SApplication & app)							{
 	//::gpk::STimer															timer;
 	(void)app;
-	::gpk::ptr_obj<::gpk::SRenderTarget<::gpk::SColorBGRA, uint32_t>>		target;
+	::gpk::ptr_obj<::gpk::SRenderTarget<::gpk::SColorBGRA, ::gpk::u2_t>>		target;
 	target.create();
 	target->resize(app.Framework.MainDisplay.Size, {}, 0xFFFFFFFFU);
-	for(uint32_t y = 0; y < target->Color.View.metrics().y; y += 2)
-	for(uint32_t x = 0; x < target->Color.View.metrics().x; x += 2) {
+	for(::gpk::u2_t y = 0; y < target->Color.View.metrics().y; y += 2)
+	for(::gpk::u2_t x = 0; x < target->Color.View.metrics().x; x += 2) {
 		target->Color.View[y][x]											= rand();
 		target->Color.View[y][x].a											= 255;
 	}
 
-	::gpk::SCoord2<uint32_t>												position				= 
+	::gpk::SCoord2<::gpk::u2_t>												position				= 
 		{ (target->metrics().x >> 1) - (app.PNGImages[app.CYOA.CurrentPage].View.metrics().x >> 1)
-		, uint16_t(20 + 20 * app.IdLines.size())//(target->metrics().y >> 1) - (app.PNGImages[app.CYOA.CurrentPage].View.metrics().y >> 1)
+		, ::gpk::u1_t(20 + 20 * app.IdLines.size())//(target->metrics().y >> 1) - (app.PNGImages[app.CYOA.CurrentPage].View.metrics().y >> 1)
 		};
 
 	::gpk::grid_copy_blend(target->Color.View, app.PNGImages[app.CYOA.CurrentPage].View, position);
@@ -212,7 +212,7 @@ GPK_DEFINE_APPLICATION_ENTRY_POINT(::gme::SApplication, "Choose Your Own Adventu
 		else if(target->metrics().x > 1280)
 			app.Framework.GUI->SelectedFont		= 8;
 
-		app.Framework.GUI->FontCharSize		= app.Framework.GUI->Fonts[app.Framework.GUI->SelectedFont].CharSize.Cast<uint16_t>();
+		app.Framework.GUI->FontCharSize		= app.Framework.GUI->Fonts[app.Framework.GUI->SelectedFont].CharSize.Cast<::gpk::u1_t>();
 		app.Framework.GUI->FontTexture		= app.Framework.GUI->Fonts[app.Framework.GUI->SelectedFont].Texture;
 	}
 	{

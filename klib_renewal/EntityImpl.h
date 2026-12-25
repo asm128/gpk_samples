@@ -12,7 +12,7 @@
 namespace klib
 {
 #pragma pack(push, 1)
-	GDEFINE_ENUM_TYPE(ENTITY_TYPE, int8_t);
+	GDEFINE_ENUM_TYPE(ENTITY_TYPE, ::gpk::s0_t);
 	GDEFINE_ENUM_VALUE(ENTITY_TYPE, CHARACTER	, 0);
 	GDEFINE_ENUM_VALUE(ENTITY_TYPE, PROFESSION	, 1);
 	GDEFINE_ENUM_VALUE(ENTITY_TYPE, WEAPON		, 2);
@@ -56,17 +56,17 @@ namespace klib
 	DECLARE_ENTITY(g_MultipliersTile		, ENTITY_TYPE_TILE			, Tile			);
 
 	struct SCombatStatus {
-		static					const uint32_t					MaxStatus						= MAX_COMBAT_STATUS_COUNT;
+		static					const ::gpk::u2_t					MaxStatus						= MAX_COMBAT_STATUS_COUNT;
 								COMBAT_STATUS					Status							= COMBAT_STATUS_NONE;
-								int8_t							TurnsLeft						[MAX_COMBAT_STATUS_COUNT]								= {};
+								::gpk::s0_t							TurnsLeft						[MAX_COMBAT_STATUS_COUNT]								= {};
 
 								void							Clear							()														{
 			Status													= COMBAT_STATUS_NONE;
-			memset(TurnsLeft, 0, sizeof(uint8_t)*::gpk::size(TurnsLeft));
+			memset(TurnsLeft, 0, sizeof(::gpk::u0_t)*::gpk::size(TurnsLeft));
 		}
-								int32_t							GetStatusTurns					(const COMBAT_STATUS status)			const			{
-			int32_t														turns							= 0;
-			for(uint32_t i=0, count = MaxStatus; i<count; ++i) {
+								::gpk::s2_t							GetStatusTurns					(const COMBAT_STATUS status)			const			{
+			::gpk::s2_t														turns							= 0;
+			for(::gpk::u2_t i=0, count = MaxStatus; i<count; ++i) {
 				COMBAT_STATUS	statusBit	= (COMBAT_STATUS)(1 << i);
 				if(0 == (statusBit & Status & status))
 					continue;
@@ -77,7 +77,7 @@ namespace klib
 		}
 
 								void							NextTurn						()														{
-			for(uint32_t i=0, count = MaxStatus; i<count; ++i) {
+			for(::gpk::u2_t i=0, count = MaxStatus; i<count; ++i) {
 				COMBAT_STATUS												statusBit						= (COMBAT_STATUS)(1 << i);
 				if(0 == (statusBit & Status))
 					continue;
@@ -109,7 +109,7 @@ namespace klib
 		}
 
 								void							NextEnemyTurn					()														{
-			for(uint32_t i=0, count = MaxStatus; i<count; ++i) {
+			for(::gpk::u2_t i=0, count = MaxStatus; i<count; ++i) {
 				COMBAT_STATUS	statusBit	= (COMBAT_STATUS)(1 << i);
 				if(0 == (statusBit & Status))
 					continue;
@@ -150,7 +150,7 @@ namespace klib
 		}
 
 								void							NextRound						()														{
-			for(uint32_t i=0, count = MaxStatus; i<count; ++i) {
+			for(::gpk::u2_t i=0, count = MaxStatus; i<count; ++i) {
 				COMBAT_STATUS	statusBit	= (COMBAT_STATUS)(1 << i);
 				if(0 == (statusBit & Status))
 					continue;
@@ -173,7 +173,7 @@ namespace klib
 		}
 	};
 
-							void							addStatus						(SCombatStatus& characterStatus, COMBAT_STATUS statusType, int32_t turnCount);
+							void							addStatus						(SCombatStatus& characterStatus, COMBAT_STATUS statusType, ::gpk::s2_t turnCount);
 
 	typedef					SEntityPoints					SEntityPointsTurns;
 	struct SCombatBonus {
@@ -267,22 +267,22 @@ namespace klib
 
 
 	template<typename _tEntity>
-	inline					int32_t								getArmorAbsorption				(const ::klib::SEntityTable<_tEntity> & table, const SArmor& armor)			{
-		return	(int32_t)((table.Definitions[armor.Definition].Points.Attack.Absorption + table.Modifiers[armor.Modifier].Points.Attack.Absorption) * armor.Level);
+	inline					::gpk::s2_t								getArmorAbsorption				(const ::klib::SEntityTable<_tEntity> & table, const SArmor& armor)			{
+		return	(::gpk::s2_t)((table.Definitions[armor.Definition].Points.Attack.Absorption + table.Modifiers[armor.Modifier].Points.Attack.Absorption) * armor.Level);
 	}
 #pragma pack(pop)
 
 	struct SLogLine {
-							uint16_t							Color;
-							const ::gpk::apod<char>		Message;
+							::gpk::u1_t							Color;
+							const ::gpk::apod<::gpk::sc_t>		Message;
 	};
 	struct SGameMessages {
-							char								Aux		[4096]					= {};
-							::gpk::apod<char>			UserMessage						= "";
-							::gpk::apod<char>			UserSuccess						= "";
-							::gpk::apod<char>			UserMiss						= "";
-							::gpk::apod<char>			UserError						= "";
-							::gpk::apod<char>			StateMessage					= "";
+							::gpk::sc_t								Aux		[4096]					= {};
+							::gpk::apod<::gpk::sc_t>			UserMessage						= "";
+							::gpk::apod<::gpk::sc_t>			UserSuccess						= "";
+							::gpk::apod<::gpk::sc_t>			UserMiss						= "";
+							::gpk::apod<::gpk::sc_t>			UserError						= "";
+							::gpk::apod<::gpk::sc_t>			StateMessage					= "";
 							::gpk::array_obj<SLogLine>			UserLog							= {};
 							void								ClearMessages					()	{
 			UserError	.clear();
@@ -319,8 +319,8 @@ namespace klib
 	template<typename _EntityType>
 	struct SResearchGroup {
 		_EntityType										MaxResearch;
-		SEntityContainer<int16_t>						Definitions;
-		SEntityContainer<int16_t>						Modifiers;
+		SEntityContainer<::gpk::s1_t>						Definitions;
+		SEntityContainer<::gpk::s1_t>						Modifiers;
 	};
 } // namespace
 

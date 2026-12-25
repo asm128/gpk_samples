@@ -35,7 +35,7 @@ static	::gpk::error_t	loadNetworkConfig	(const ::gpk::SJSONReader & jsonConfig, 
 
 static	::gpk::error_t	updateSizeDependentResources(::SApplication & app)											{
 	::gpk::SWindow				& mainWindow		= app.Framework.RootWindow;
-	const ::gpk::n2u16			newSize				= mainWindow.Size;
+	const ::gpk::n2u1_t			newSize				= mainWindow.Size;
 	gpk_necs(mainWindow.BackBuffer->resize(newSize, ::gpk::bgra{0, 0, 0, 0}, 0xFFFFFFFF));
 	mainWindow.Resized		= false;
 	return 0;
@@ -77,12 +77,12 @@ static	::gpk::error_t	processSystemEvent	(::SApplication & app, const ::gpk::SEv
 	return 0;
 }
 
-::gpk::error_t			update				(::SApplication & app, bool systemRequestedExit)					{
+::gpk::error_t			update				(::SApplication & app, ::gpk::b8_t systemRequestedExit)					{
 	::gpk::SFramework			& framework			= app.Framework;
 	::gpk::SWindow				& mainWindow		= app.Framework.RootWindow;
 	::gpk::SGUI					& gui				= *framework.GUI;
 
-	bool						systemExit			= false;
+	::gpk::b8_t						systemExit			= false;
 
 	gpk::TQueueSystemEvent		eventsToProcess		= mainWindow.EventQueue;
 	gpk_necs(eventsToProcess.append(gui.Controls.EventQueue));
@@ -104,21 +104,21 @@ static	::gpk::error_t	processSystemEvent	(::SApplication & app, const ::gpk::SEv
  		return 0;
 	});
 
-	int32_t						clientResult;
+	::gpk::s2_t						clientResult;
 	gpk_necs(clientResult = ::gpk::clientUpdate(app.Client, gui));
 	rvi_if(::gpk::APPLICATION_STATE_EXIT, clientResult > 0, "User requested close (%i). Terminating execution.", clientResult);
 
 	app.Client.QueueReceived.for_each([&app](::gpk::pobj<::gpk::SUDPMessage> & udp){ 
 		if(udp && udp->Payload.size()) {
 			::gpk::pobj<::gpk::SEventSystem>	eventReceived;
-			::gpk::vcu8							inputBytes			= udp->Payload;
+			::gpk::vcu0_t							inputBytes			= udp->Payload;
 			es_if_failed(eventReceived->Load(inputBytes)); 
 		}
 	});
 
 	//-----------------------------
 	::gpk::STimer				& timer					= app.Framework.Timer;
-	char						buffer	[256]			= {};
+	::gpk::sc_t						buffer	[256]			= {};
 	sprintf_s(buffer, "[%u x %u]. FPS: %g. Last frame seconds: %g.", mainWindow.Size.x, mainWindow.Size.y, 1 / timer.LastTimeSeconds, timer.LastTimeSeconds);
 	::HWND						windowHandle			= mainWindow.PlatformDetail.WindowHandle;
 	SetWindowTextA(windowHandle, buffer);
@@ -127,13 +127,13 @@ static	::gpk::error_t	processSystemEvent	(::SApplication & app, const ::gpk::SEv
 }
 
 ::gpk::error_t			draw					(::SApplication& app)											{	// --- This function will draw some coloured symbols in each cell of the ASCII screen.
-	const ::gpk::n3f32			sunlightPos				= ::gpk::calcSunPosition();
-	const double				sunlightFactor			= ::gpk::calcSunlightFactor();
+	const ::gpk::n3f2_t			sunlightPos				= ::gpk::calcSunPosition();
+	const ::gpk::f3_t				sunlightFactor			= ::gpk::calcSunlightFactor();
 	const ::gpk::rgbaf			clearColor				= ::gpk::interpolate_linear(::gpk::DARKBLUE * .25, ::gpk::LIGHTBLUE * 1.1, sunlightFactor);
 
 	::gpk::SFramework			& framework				= app.Framework;
 	::gpk::prtbgra8d32			backBuffer				= framework.RootWindow.BackBuffer;
-	backBuffer->resize(framework.RootWindow.BackBuffer->Color.metrics(), clearColor, (uint32_t)-1);
+	backBuffer->resize(framework.RootWindow.BackBuffer->Color.metrics(), clearColor, (::gpk::u2_t)-1);
 	gpk_necs(::gpk::guiDraw(*framework.GUI, backBuffer->Color));
 	memcpy(framework.RootWindow.BackBuffer->Color.View.begin(), backBuffer->Color.View.begin(), backBuffer->Color.View.byte_count());
 	//::gpk::grid_mirror_y(framework.RootWindow.BackBuffer->Color.View, backBuffer->Color.View);
